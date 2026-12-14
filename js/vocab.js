@@ -66,7 +66,7 @@ route(/^\/mindmap$/, ()=>{
 route(/^\/mindmap\/w\/(\w+)$/, wid=>{
   const w=WORLDS.find(x=>x.id===wid); if(!w) return A.go("/mindmap"); const v=view(); const wi=WORLDS.indexOf(w);
   const draw=()=>{ v.innerHTML=`${A.backLink("/mindmap","Thế giới từ vựng")}
-    <section class="vp-hero reveal" style="--c:${w.color}"><div class="vp-art">${pic(w.e,150,"floaty")}</div><div><div class="eyebrow" style="color:#fff;opacity:.85">Vùng ${wi+1} · ${esc(w.level)}</div><h1 class="display">${esc(w.name)}</h1><p>${esc(w.blurb)}</p></div></section>
+    <section class="vp-hero reveal" style="--c:${w.color}"><div class="vp-art">${pic(w.e,150,"floaty")}</div><div><div class="eyebrow" style="color:#fff;opacity:.85">Vùng ${wi+1} · ${esc(w.level)}</div><h1 class="display">${esc(w.name)}</h1><p>${esc(w.blurb)}</p><a class="btn sm" href="#/mindmap/w/${w.id}/quiz" style="margin-top:12px;background:rgba(255,255,255,.92);color:#2A1A12">🏆 Ôn tập cả vùng · 15 câu</a></div></section>
     <div class="vp-path" style="--c:${w.color}">${w.topics.map(([id,name,e],k)=>{ const has=!!TOPICS[id]; const n=has?allWords(TOPICS[id]).length:0; const d=doneN(id); const pct=n?Math.round(d/n*100):0;
       return `<a class="vp-node ${has?"":"soon"} ${k%2?"r":"l"} reveal" ${has?`href="#/mindmap/${id}"`:""} style="--k:${k}">
         <span class="vp-dot">${ring(pct,w.color)}${pic(e,58)}${pct===100?'<i class="vp-crown">👑</i>':""}</span>
@@ -74,6 +74,22 @@ route(/^\/mindmap\/w\/(\w+)$/, wid=>{
     ${(window.LIBRARY||[]).filter(r=>r.world===wid).map(r=>`<a class="vp-read glass reveal" href="#/read/${r.id}" style="--c:${w.color}">${pic("📖",56)}<span><small>Bài đọc của vùng · ${esc(r.level)}</small><b>${esc(r.title)}</b><span class="muted small">Đọc, nghe và trả lời 3 câu hỏi</span></span></a>`).join("")}`; };
   v.innerHTML=A.backLink("/mindmap","Thế giới từ vựng")+loading();
   VOCAB.load(wid).then(()=>{ if (location.hash==="#/mindmap/w/"+wid) { draw(); A.reveal&&A.reveal(v); } });
+});
+
+/* ---------------- WORLD REVIEW QUIZ ---------------- */
+route(/^\/mindmap\/w\/(\w+)\/quiz$/, wid=>{
+  const w=WORLDS.find(x=>x.id===wid); if(!w) return A.go("/mindmap"); const v=view(); v.innerHTML=A.backLink("/mindmap/w/"+wid,w.name)+loading();
+  VOCAB.load(wid).then(()=>{ if (location.hash!=="#/mindmap/w/"+wid+"/quiz") return;
+    const all=w.topics.map(t=>TOPICS[t[0]]).filter(Boolean).flatMap(t=>allWords(t).map(x=>({w:x,t})));
+    const mine=all.filter(o=>st(o.w[0])!=="none"); const src=mine.length>=15?mine:all; const pool=A.shuffle(src.slice()).slice(0,15); let i=0, ok=0;
+    function draw(){ if(i>=pool.length) return end(); const {w:x,t}=pool[i]; const opts=A.shuffle(all.filter(o=>o.w[0]!==x[0]).slice()).slice(0,3).map(o=>o.w).concat([x]); const sh=A.shuffle(opts); const mode=i%3;
+      const prompt = mode===0 ? `<div class="qz-art">${wpic(x,130,"pop-in")}</div><p class="muted small">Hình này là từ nào?</p>` : mode===1 ? `<div class="en-big">${esc(x[2])}</div><p class="muted small">Chọn từ tiếng Anh đúng · ${esc(t.name)}</p>` : `<div class="en-big">${esc(x[0])}</div><p class="muted small">Chọn nghĩa đúng · ${esc(t.name)}</p>`;
+      v.innerHTML=`${A.backLink("/mindmap/w/"+wid,w.name)}<div class="hunt reveal"><div class="row between"><span class="badge">Ôn tập vùng · ${i+1}/${pool.length}</span><span class="badge">${ok} ✓</span></div><div class="bar" style="margin:10px 0 18px"><i style="width:${i/pool.length*100}%;background:${w.color}"></i></div>
+        <div class="hunt-card glass">${prompt}</div><div class="opts g2">${sh.map(o=>`<button class="opt lg" data-k="${esc(o[0])}">${esc(mode===2?o[2]:o[0])}</button>`).join("")}</div></div>`;
+      $$(".opt",v).forEach(b=>b.onclick=()=>{ const good=b.dataset.k===x[0]; b.classList.add(good?"right":"wrong"); Fun.sfx(good?"right":"wrong"); Speech.speak(x[0]); if(good) ok++; else $$(".opt",v).forEach(y=>{ if(y.dataset.k===x[0]) y.classList.add("right"); }); $$(".opt",v).forEach(y=>y.disabled=true); setTimeout(()=>{ i++; draw(); },good?650:1300); }); }
+    function end(){ const sc=Math.round(ok/pool.length*100); A.addXP(25); A.state.flags["mmw_"+wid]=Math.max(A.state.flags["mmw_"+wid]||0,sc); A.save();
+      v.innerHTML=A.backLink("/mindmap/w/"+wid,w.name)+Fun.result(sc,`<p class="muted small">${ok}/${pool.length} câu đúng.</p><div class="row wrap" style="justify-content:center;margin-top:14px"><a class="btn primary" href="#/mindmap/w/${wid}">Về vùng</a><a class="btn" href="#/mindmap/w/${wid}/quiz">Làm lại</a></div>`,"Ôn tập: "+w.name); }
+    draw(); A.reveal&&A.reveal(v); });
 });
 
 /* ---------------- MIND MAP ---------------- */
