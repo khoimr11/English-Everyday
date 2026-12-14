@@ -12,10 +12,10 @@ route(/^\/chat$/, ()=>{
   const v=view(); const hist=(A.state.chats||[]).slice(-5).reverse();
   v.innerHTML=`${backLink("/speak","Luyện nói")}
   <section class="hero blk c-olive-d reveal"><div class="hero-flex"><div style="flex:1">
-    <div class="eyebrow" style="color:#F2E6D2">Phòng trò chuyện</div><h1 class="display" style="margin-top:8px">Nói chuyện với Mia</h1>
-    <p class="sub" style="color:inherit">Mia hỏi, bạn trả lời bằng giọng nói. Từ nào phát âm chưa chuẩn sẽ được chỉnh ngay, có mẫu để nghe và nói lại cho đến khi đúng.</p></div>
+    <div class="eyebrow" style="color:#F2E6D2">Phòng trò chuyện</div><h1 class="display" style="margin-top:8px">Nói chuyện với Cacao</h1>
+    <p class="sub" style="color:inherit">Cacao hỏi, bạn trả lời bằng giọng nói. Từ nào phát âm chưa chuẩn sẽ được chỉnh ngay, có mẫu để nghe và nói lại cho đến khi đúng.</p></div>
     <div class="hero-m">${Fun.mascot("happy",140,"float")}</div></div></section>
-  ${cfg.aiEndpoint?`<section class="section"><a class="glass task reveal" href="${aiOn()?"#/chat/ai":"#/account"}"><span class="tile-ic blk c-terra">${ic("star",'width="22" height="22"')}</span><span class="t"><b>Trò chuyện tự do với AI</b><span>${aiOn()?"Nói bất cứ chủ đề nào, Mia trả lời và sửa câu theo thời gian thực":"Đăng nhập để mở chế độ AI"}</span></span><span class="go">${ic("chev",'width="18" height="18"')}</span></a></section>`:""}
+  ${cfg.aiEndpoint?`<section class="section"><a class="glass task reveal" href="${aiOn()?"#/chat/ai":"#/account"}"><span class="tile-ic blk c-terra">${ic("star",'width="22" height="22"')}</span><span class="t"><b>Trò chuyện tự do với AI</b><span>${aiOn()?"Nói bất cứ chủ đề nào, Cacao trả lời và sửa câu theo thời gian thực":"Đăng nhập để mở chế độ AI"}</span></span><span class="go">${ic("chev",'width="18" height="18"')}</span></a></section>`:""}
   ${["Đời sống","Du lịch","Công việc"].map((cat,ci)=>`<section class="section"><div class="section-head reveal"><h2>${cat}</h2></div><div class="grid g3">
     ${CHATS.filter(c=>c.cat===cat).map((c,k)=>{ const best=(A.state.chats||[]).filter(x=>x.id===c.id).reduce((m,x)=>Math.max(m,x.avg||0),0);
       return `<a class="tile swatch blk c-${["sand","clay","sage","tan","rose","terra","taupe","olive"][(ci*3+k)%8]} reveal" href="#/chat/${c.id}"><div class="row between"><span class="badge">${c.level} · ${c.turns.length} lượt</span>${best?`<span class="badge">${best}</span>`:""}</div><div class="foot"><h4>${esc(c.title)}</h4><span class="rule"></span><p>${esc(c.intro)}</p></div></a>`; }).join("")}</div></section>`).join("")}
@@ -31,7 +31,7 @@ route(/^\/chat\/(\w+)$/, id=>{
   Fun.sessionStart();
   v.innerHTML=`<div class="chat-top row between">${backLink("/chat","Phòng trò chuyện")}
       <div class="row" style="gap:6px"><button class="btn sm" id="tHint" aria-pressed="true">Gợi ý</button><button class="btn sm" id="tTr" aria-pressed="false">Dịch</button>${isAI?`<button class="btn sm" id="tEnd">Kết thúc</button>`:""}</div></div>
-    <div class="chat-head reveal"><div class="row">${Fun.mascot("happy",54)}<div><b>${isAI?"Mia · AI coach":esc(sc.title)}</b><div class="small muted">${isAI?"Trò chuyện tự do, nói bất cứ điều gì":esc(sc.intro)}</div></div></div></div>
+    <div class="chat-head reveal"><div class="row">${Fun.mascot("happy",54)}<div><b>${isAI?"Cacao · AI coach":esc(sc.title)}</b><div class="small muted">${isAI?"Trò chuyện tự do, nói bất cứ điều gì":esc(sc.intro)}</div></div></div></div>
     <div class="chat-log" id="log" aria-live="polite"></div>
     <div class="composer glass strong" id="comp">
       <div id="sugg" class="sugg"></div>
@@ -154,7 +154,7 @@ route(/^\/chat\/(\w+)$/, id=>{
 
   /* ---------------- AI conversation ---------------- */
   async function runAI(){
-    const opener=`Hi ${nameAscii()||"there"}! I'm Mia. What would you like to talk about today? Work, travel, or your weekend?`;
+    const opener=`Hi ${nameAscii()||"there"}! I'm Cacao. What would you like to talk about today? Work, travel, or your weekend?`;
     history.push({role:"assistant",content:opener});
     await botSay(opener,"Chào bạn! Hôm nay bạn muốn nói về chủ đề gì? Công việc, du lịch hay cuối tuần?");
     showSugg(["Let's talk about my work.","I want to practice for a trip.","Let's talk about my weekend."]);

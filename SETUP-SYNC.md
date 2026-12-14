@@ -46,7 +46,7 @@ Commit và push lên GitHub. Khoảng 1 phút sau, app sẽ hiện nút **Đăng
 - Khi đăng nhập trên thiết bị mới, app **gộp** tiến độ hai bên thay vì ghi đè: lấy điểm cao hơn, lần ôn thẻ mới hơn, và hợp nhất lịch sử học. Không mất bài nào đã học.
 
 ## 5. (Không bắt buộc) Bật trò chuyện tự do với AI
-Phòng trò chuyện có sẵn 8 tình huống chạy offline, không cần AI. Nếu muốn nói chuyện tự do về bất cứ chủ đề gì, Mia sẽ trả lời và sửa câu theo thời gian thực bằng Claude:
+Phòng trò chuyện có sẵn 8 tình huống chạy offline, không cần AI. Nếu muốn nói chuyện tự do về bất cứ chủ đề gì, Cacao sẽ trả lời và sửa câu theo thời gian thực bằng Claude:
 
 1. Lấy API key tại https://console.anthropic.com (có tính phí theo lượng dùng).
 2. Cài Supabase CLI rồi chạy trong thư mục repo:

@@ -464,3 +464,71 @@ code{font-size:.9em;padding:1px 6px;border-radius:6px;background:rgba(94,74,60,.
 .sugg .small{width:100%}
 .sg{border:1px solid var(--stroke);background:var(--surface-hi);border-radius:14px;padding:8px 12px;font-size:14px;cursor:pointer;text-align:left;color:var(--ink);transition:transform .2s var(--spring)}
 .sg:active{transform:scale(.96)}
+/* ================= brand: Cacao English ================= */
+.brand .logo{width:40px;height:40px;display:grid;place-items:center;background:none!important;box-shadow:none!important}
+.brand .logo .mascot{width:40px;height:40px;filter:drop-shadow(0 3px 5px rgba(60,30,15,.25))}
+.wordmark{font-weight:800;letter-spacing:-.035em;font-size:21px}
+.wordmark em{font-style:normal;font-weight:500;letter-spacing:-.01em;margin-left:5px;color:var(--accent2);font-size:.86em}
+@media(max-width:440px){.wordmark{font-size:19px}.wordmark em{display:none}}
+
+/* ================= Cacao the cat: life & interaction ================= */
+.mwrap{display:inline-block;position:relative;line-height:0;vertical-align:middle;-webkit-user-select:none;user-select:none}
+.mwrap.live{cursor:pointer;touch-action:manipulation;border-radius:24px}
+.mwrap.live:focus-visible{outline:2px solid var(--terra);outline-offset:4px}
+.feedback .mwrap.fb-m{float:left;margin:-4px 10px 0 -4px}
+.result .mwrap{display:block;width:max-content;margin:0 auto}
+.mascot.cat{overflow:visible}
+.mascot.cat .m-body,.mascot.cat .head,.mascot.cat .tail,.mascot.cat .ear,.mascot.cat .eye,.mascot.cat .bell{transform-box:view-box}
+.mascot.cat .m-body{transform-origin:60px 112px;animation:breathe 3.6s ease-in-out infinite}
+.mascot.cat.float{animation:catfloat 4.2s ease-in-out infinite}
+.mascot.cat.bounce{animation:mbounce .9s var(--spring) both}
+.mascot.cat.float .m-body,.mascot.cat.bounce .m-body{animation:breathe 3.6s ease-in-out infinite}
+.mascot.cat .head{transform-origin:60px 76px;transition:transform .45s var(--spring)}
+.mwrap.live:hover .mascot.cat .head{transform:rotate(-7deg)!important}
+.mascot.cat .tail{transform-origin:88px 104px;animation:tail 2.8s ease-in-out infinite}
+.mascot.cat.mood-cheer .tail,.mascot.cat.mood-love .tail,.mascot.cat.pet .tail{animation-duration:.9s}
+.mascot.cat.mood-sad .tail,.mascot.cat.mood-sleepy .tail{animation-duration:6s}
+.mascot.cat .ear-l{transform-origin:40px 32px;transition:transform .3s}
+.mascot.cat .ear-r{transform-origin:80px 32px;transition:transform .3s}
+.mascot.cat.droop .ear-l{transform:rotate(-16deg)}
+.mascot.cat.droop .ear-r{transform:rotate(16deg)}
+.mascot.cat.twitch-l .ear-l{animation:twitchL .5s ease}
+.mascot.cat.twitch-r .ear-r{animation:twitchR .5s ease}
+.mascot.cat .eye{transform-origin:center;transform-box:fill-box;transition:transform .08s ease}
+.mascot.cat.blink .eye{transform:scaleY(.08)}
+.mascot.cat .lid{display:none}
+.mascot.cat .pupils{transition:transform .22s ease-out}
+.mascot.cat.mood-cheer .m-body,.mascot.cat.mood-love .m-body{animation:hop .9s ease-in-out infinite}
+.mascot.cat.mood-sad .m-body{animation:breathe 5s ease-in-out infinite}
+.mascot.cat.pet .head{animation:squish .7s var(--spring)}
+.mascot.cat.pet .bell,.mwrap.live:hover .mascot.cat .bell{transform-origin:60px 80px;animation:ring .6s ease-in-out 2}
+.mascot.cat .zzz text{animation:zzz 2.4s ease-in-out infinite}
+.mascot.cat .zzz text:nth-child(2){animation-delay:.6s}
+.mascot.cat .tear{animation:tear 2.2s ease-in infinite}
+.mascot.cat .m-think circle{animation:spark 1.6s ease-in-out infinite}
+.mascot.cat .m-think circle:nth-child(2){animation-delay:.3s}
+.mascot.cat .hearteye{transform-box:fill-box;transform-origin:center;animation:beat .9s ease-in-out infinite}
+.mascot.cat .blush{transition:opacity .3s}
+.mascot.cat.pet .blush{opacity:.85}
+@keyframes breathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.015,.985)}}
+@keyframes catfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes tail{0%,100%{transform:rotate(0)}50%{transform:rotate(-16deg)}}
+@keyframes twitchL{0%,100%{transform:rotate(0)}30%{transform:rotate(-12deg)}60%{transform:rotate(4deg)}}
+@keyframes twitchR{0%,100%{transform:rotate(0)}30%{transform:rotate(12deg)}60%{transform:rotate(-4deg)}}
+@keyframes hop{0%,100%{transform:translateY(0) scale(1,1)}40%{transform:translateY(-7px) scale(.98,1.03)}70%{transform:translateY(0) scale(1.04,.96)}}
+@keyframes squish{0%{transform:scale(1)}30%{transform:scale(1.08,.9)}60%{transform:scale(.96,1.05) rotate(4deg)}100%{transform:scale(1)}}
+@keyframes ring{0%,100%{transform:rotate(0)}25%{transform:rotate(18deg)}75%{transform:rotate(-18deg)}}
+@keyframes zzz{0%{opacity:0;transform:translate(0,4px)}40%{opacity:1}100%{opacity:0;transform:translate(6px,-8px)}}
+@keyframes tear{0%{opacity:0;transform:translateY(-3px)}20%{opacity:1}100%{opacity:0;transform:translateY(10px)}}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+.heart-float{position:fixed;z-index:160;pointer-events:none;animation:heartUp 1.6s ease-out forwards}
+@keyframes heartUp{0%{opacity:0;transform:translate(0,0) scale(.4)}15%{opacity:1;transform:translate(0,-10px) scale(1.1)}100%{opacity:0;transform:translate(var(--dx),-110px) scale(.8) rotate(12deg)}}
+.mbubble{position:absolute;z-index:160;max-width:260px;padding:10px 14px;border-radius:18px;background:#FFFBF4;color:#33261D;font-weight:600;font-size:14px;line-height:1.35;
+  box-shadow:0 12px 28px -14px rgba(60,35,20,.6),0 0 0 1px rgba(94,74,60,.12);animation:pop .4s var(--spring) both}
+.mbubble::after{content:"";position:absolute;left:50%;bottom:-6px;width:12px;height:12px;background:#FFFBF4;transform:translateX(-50%) rotate(45deg);box-shadow:3px 3px 4px -2px rgba(60,35,20,.15)}
+.mbubble.below::after{bottom:auto;top:-6px;box-shadow:-2px -2px 4px -2px rgba(60,35,20,.12)}
+.mbubble.out{animation:fadeOut .3s both}
+[data-theme="dark"] .mbubble,[data-theme="dark"] .mbubble::after{background:#4A3A2E;color:#F3E9DC}
+.brand .logo .mwrap{width:42px;height:42px}
+.brand .logo .mascot{width:42px;height:42px;filter:drop-shadow(0 3px 5px rgba(60,30,15,.25))}
+@media (prefers-reduced-motion:reduce){.mascot.cat *,.mascot.cat{animation:none!important}}

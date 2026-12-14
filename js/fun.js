@@ -12,47 +12,117 @@ F.name = () => { const p=(st().profile.name||"").trim().split(/\s+/).filter(Bool
   return /[à-ỹđ]/i.test(p.join(""))?p[p.length-1]:p[0]; };
 F.fill = s => s.replace(/\{name\}/g, F.name());
 
-/* ---------------- Mascot "Gốm": a little clay pot with feelings ---------------- */
-const EYES = {
-  open:'<ellipse cx="38" cy="58" rx="4.2" ry="5.2" fill="#2B1B12"/><ellipse cx="62" cy="58" rx="4.2" ry="5.2" fill="#2B1B12"/><circle cx="39.4" cy="56.2" r="1.4" fill="#fff"/><circle cx="63.4" cy="56.2" r="1.4" fill="#fff"/>',
-  smile:'<path d="M33 59q5-6 10 0M57 59q5-6 10 0" stroke="#2B1B12" stroke-width="3" fill="none" stroke-linecap="round"/>',
-  wide:'<circle cx="38" cy="57" r="6" fill="#fff"/><circle cx="62" cy="57" r="6" fill="#fff"/><circle cx="38" cy="58" r="3.6" fill="#2B1B12"/><circle cx="62" cy="58" r="3.6" fill="#2B1B12"/>',
-  sad:'<ellipse cx="38" cy="60" rx="3.8" ry="4.6" fill="#2B1B12"/><ellipse cx="62" cy="60" rx="3.8" ry="4.6" fill="#2B1B12"/><path d="M31 53l10-3M69 53l-10-3" stroke="#2B1B12" stroke-width="2.6" stroke-linecap="round"/>',
-  sleepy:'<path d="M33 60h10M57 60h10" stroke="#2B1B12" stroke-width="3" stroke-linecap="round"/>',
-  look:'<ellipse cx="40" cy="56" rx="4" ry="5" fill="#2B1B12"/><ellipse cx="64" cy="56" rx="4" ry="5" fill="#2B1B12"/><path d="M32 49l10-2M58 47l10 2" stroke="#2B1B12" stroke-width="2.4" stroke-linecap="round"/>',
-  heart:'<path d="M38 63l-6-6a3.6 3.6 0 0 1 6-4 3.6 3.6 0 0 1 6 4zM62 63l-6-6a3.6 3.6 0 0 1 6-4 3.6 3.6 0 0 1 6 4z" fill="#C0392B"/>'
+/* ---------------- Mascot "Cacao": a chocolate bicolor cat with amber eyes and a gold bell ---------------- */
+function catSVG(mood="happy", size=120, opts={}){
+  const P = '<g class="pupils">';
+  const eye = (cx,r=10.5,pr=7,dy=0,look="")=>`<g class="eye" style="transform-origin:${cx}px ${50+dy}px"><circle cx="${cx}" cy="${50+dy}" r="${r}" fill="url(#cc-iris)"/><circle cx="${cx}" cy="${50+dy}" r="${r}" fill="none" stroke="#5A2E12" stroke-width="1.2" opacity=".5"/>${P}<g ${look?`transform="${look}"`:""}><circle cx="${cx}" cy="${51+dy}" r="${pr}" fill="#120905"/><circle cx="${cx+pr*.42}" cy="${51+dy-pr*.62}" r="${Math.max(1.6,pr*.42)}" fill="#fff"/><circle cx="${cx-pr*.4}" cy="${51+dy+pr*.5}" r="${Math.max(.9,pr*.18)}" fill="#fff" opacity=".85"/></g></g></g>`;
+  const E = {
+    open: eye(45)+eye(75),
+    wide: eye(45,11.5,4.6)+eye(75,11.5,4.6),
+    sad: eye(45,9.6,6.6,2)+eye(75,9.6,6.6,2)+'<path d="M35 39.5l12 3.5M85 39.5l-12 3.5" stroke="#FBEFE2" stroke-width="2.6" stroke-linecap="round" opacity=".9"/>',
+    look: eye(45,10.5,7,0,"translate(2.6 -2.2)")+eye(75,10.5,7,0,"translate(2.6 -2.2)")+'<path d="M37 38l12-2M71 36l12 2" stroke="#FBEFE2" stroke-width="2.4" stroke-linecap="round" opacity=".85"/>',
+    smile:'<path d="M35.5 52q9.5-10 19 0M65.5 52q9.5-10 19 0" stroke="#1B0E08" stroke-width="3.6" fill="none" stroke-linecap="round"/>',
+    sleepy:'<path d="M36 52q9 5 18 0M66 52q9 5 18 0" stroke="#1B0E08" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M36 52.5l-2 2.5M54 52.5l2 2.5M66 52.5l-2 2.5M84 52.5l2 2.5" stroke="#1B0E08" stroke-width="2" stroke-linecap="round"/>',
+    heart:'<path class="hearteye" d="M45 59l-9.2-8.8a5.3 5.3 0 0 1 9.2-5.2 5.3 5.3 0 0 1 9.2 5.2zM75 59l-9.2-8.8a5.3 5.3 0 0 1 9.2-5.2 5.3 5.3 0 0 1 9.2 5.2z" fill="#E4505A"/><circle cx="41" cy="48" r="1.8" fill="#fff"/><circle cx="71" cy="48" r="1.8" fill="#fff"/>'
+  };
+  const M = {
+    smile:'<path d="M53 69q3.5 3.6 7 0q3.5 3.6 7 0" stroke="#3A2016" stroke-width="2.2" fill="none" stroke-linecap="round"/>',
+    grin:'<path d="M52.5 68.5q7.5 11 15 0z" fill="#3A1A10"/><path d="M55.5 72.6q4.5 3.2 9 0" fill="#F08F97"/>',
+    o:'<ellipse cx="60" cy="71.5" rx="3.6" ry="4.4" fill="#3A1A10"/><ellipse cx="60" cy="73" rx="2.2" ry="1.8" fill="#F08F97"/>',
+    flat:'<path d="M55 71h10" stroke="#3A2016" stroke-width="2.2" stroke-linecap="round"/>',
+    sad:'<path d="M54 73.5q6-5.5 12 0" stroke="#3A2016" stroke-width="2.2" fill="none" stroke-linecap="round"/>',
+    hmm:'<path d="M54.5 71.5q2.8-2.4 5.5 0t5.5 0" stroke="#3A2016" stroke-width="2.1" fill="none" stroke-linecap="round"/>'
+  };
+  const MOODS={happy:["open","smile",1],cheer:["smile","grin",1],proud:["smile","smile",1],love:["heart","grin",1],wow:["wide","o",0],think:["look","hmm",0],sad:["sad","sad",0],worried:["sad","flat",0],sleepy:["sleepy","flat",1]};
+  const [e,m,blush]=MOODS[mood]||MOODS.happy;
+  const extra = mood==="cheer"||mood==="love" ? '<g class="m-spark"><path d="M10 26l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#EDB64C"/><path d="M108 14l2.2 5 5 2.2-5 2.2-2.2 5-2.2-5-5-2.2 5-2.2z" fill="#EDB64C"/><circle cx="104" cy="40" r="2.2" fill="#EDB64C"/></g>'
+    : mood==="sleepy" ? '<g class="zzz" font-family="-apple-system,sans-serif" font-weight="800" fill="#8C8F6E"><text x="92" y="26" font-size="14">z</text><text x="102" y="14" font-size="10">z</text></g>'
+    : mood==="think" ? '<g class="m-think"><circle cx="100" cy="28" r="3" fill="#B49A80"/><circle cx="108" cy="16" r="4.6" fill="#B49A80"/></g>'
+    : mood==="sad" ? '<path class="tear" d="M86 56q2.6 6 0 8.4q-2.6-2.4 0-8.4z" fill="#8EC5E8"/>' : "";
+  const droop = (mood==="sad"||mood==="worried"||mood==="sleepy") ? " droop" : "";
+  return `<svg class="mascot cat mood-${mood}${droop} ${opts.cls||""}" width="${size}" height="${size}" viewBox="0 0 120 120" role="img" aria-label="${opts.label||"Cacao"}">
+  <defs>
+    <radialGradient id="cc-fur" cx=".4" cy=".28" r=".8"><stop offset="0" stop-color="#93604A"/><stop offset=".5" stop-color="#6E412E"/><stop offset="1" stop-color="#43251A"/></radialGradient>
+    <linearGradient id="cc-white" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFB"/><stop offset="1" stop-color="#EFE4D6"/></linearGradient>
+    <radialGradient id="cc-iris" cx=".42" cy=".35" r=".7"><stop offset="0" stop-color="#FFE08E"/><stop offset=".55" stop-color="#F0A93C"/><stop offset="1" stop-color="#B0661A"/></radialGradient>
+    <linearGradient id="cc-ear" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E7A99D"/><stop offset="1" stop-color="#A9665A"/></linearGradient>
+    <radialGradient id="cc-bell" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFF1B8"/><stop offset=".5" stop-color="#E8B544"/><stop offset="1" stop-color="#A97716"/></radialGradient>
+    <linearGradient id="cc-col" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9A4E36"/><stop offset=".5" stop-color="#C1795E"/><stop offset="1" stop-color="#9A4E36"/></linearGradient>
+  </defs>
+  <ellipse class="m-shadow" cx="60" cy="113" rx="34" ry="4" fill="rgba(60,35,20,.18)"/>
+  <g class="tail"><path d="M88 104c14 2 22-6 20-18-1-6-6-9-9-6-2 2 0 4 1 7 2 7-4 11-13 10" fill="url(#cc-fur)"/></g>
+  <g class="m-body">
+    <path class="torso" d="M28 105c-6-18 6-33 32-33s38 15 32 33c-3 6-14 8-32 8s-29-2-32-8z" fill="url(#cc-fur)"/>
+    <path d="M47 74c1 14 5 26 13 33 8-7 12-19 13-33z" fill="url(#cc-white)"/>
+    <path d="M50 80q3 3 1 6M70 80q-3 3-1 6M56 92q4 2 8 0" stroke="#E2D4C2" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+    <g class="paws"><ellipse cx="47" cy="108" rx="8.6" ry="5" fill="url(#cc-white)"/><ellipse cx="73" cy="108" rx="8.6" ry="5" fill="url(#cc-white)"/>
+      <path d="M44 108.5v2.2M48 108.5v2.2M70 108.5v2.2M74 108.5v2.2" stroke="#D9CBB8" stroke-width="1" stroke-linecap="round"/></g>
+    <g class="head">
+      <g class="ear ear-l"><path d="M28 40C23 25 25 13 31 9c4-2 14 6 22 14z" fill="url(#cc-fur)"/><path d="M31 35c-3-9-2.4-17 1.6-20 3-.8 8.4 3.8 13.4 9.4z" fill="url(#cc-ear)"/><path d="M33 25l3 4M35 21l2.6 5" stroke="#F7EEE6" stroke-width="1" stroke-linecap="round" opacity=".8"/></g>
+      <g class="ear ear-r"><path d="M92 40C97 25 95 13 89 9c-4-2-14 6-22 14z" fill="url(#cc-fur)"/><path d="M89 35c3-9 2.4-17-1.6-20-3-.8-8.4 3.8-13.4 9.4z" fill="url(#cc-ear)"/><path d="M87 25l-3 4M85 21l-2.6 5" stroke="#F7EEE6" stroke-width="1" stroke-linecap="round" opacity=".8"/></g>
+      <path d="M60 17c25 0 39 15 39 33 0 7-2 11 2 15-6 1-8 6-14 8-8 5-17 7-27 7s-19-2-27-7c-6-2-8-7-14-8 4-4 2-8 2-15 0-18 14-33 39-33z" fill="url(#cc-fur)"/>
+      <path d="M41 26q7-5 15-5.5" stroke="rgba(255,235,215,.25)" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+      <path d="M57 24l1.4 5M63 24l-1.4 5M60 23v5.4" stroke="rgba(30,15,8,.25)" stroke-width="1.3" stroke-linecap="round"/>
+      <path d="M60 55c-10.5 0-18 6-18 12.4C43 74.6 50.5 79 60 79s17-4.4 18-11.6C78 61 70.5 55 60 55z" fill="url(#cc-white)"/>
+      <path d="M60 50c-1 2.4-1.6 5-1.6 7h3.2c0-2-.6-4.6-1.6-7z" fill="url(#cc-white)" opacity=".9"/>
+      ${blush?'<ellipse class="blush" cx="34.5" cy="63" rx="6" ry="3.4" fill="#EE8F92" opacity=".5"/><ellipse class="blush" cx="85.5" cy="63" rx="6" ry="3.4" fill="#EE8F92" opacity=".5"/>':""}
+      <g class="eyes">${E[e]}</g>
+      <path d="M56.4 62.2h7.2c1 0 1.4 1.1.8 1.8l-3.6 3.2c-.5.4-1.1.4-1.6 0l-3.6-3.2c-.6-.7-.2-1.8.8-1.8z" fill="#D8828A"/>
+      <path d="M57.5 63.2q1.2-.6 2.2 0" stroke="#fff" stroke-width=".9" opacity=".7" fill="none" stroke-linecap="round"/>
+      <path d="M60 67.2v1.6" stroke="#3A2016" stroke-width="2" stroke-linecap="round"/>
+      ${M[m]}
+      <g class="whiskers" stroke="#FFF8EE" stroke-width="1.2" stroke-linecap="round" opacity=".8"><path d="M43 66.5L22 62M43 70L23 71.5M77 66.5L98 62M77 70l20 1.5"/></g>
+    </g>
+    <path d="M38 77q22 9 44 0" stroke="url(#cc-col)" stroke-width="4.2" fill="none" stroke-linecap="round"/>
+    <g class="bell"><circle cx="60" cy="85" r="5" fill="url(#cc-bell)"/><path d="M55.6 84.4h8.8" stroke="#8A5E10" stroke-width=".9" opacity=".7"/><circle cx="60" cy="87.2" r="1.1" fill="#6B4508"/><circle cx="58.2" cy="83" r="1.2" fill="#fff" opacity=".8"/></g>
+  </g>${extra}</svg>`;
+}
+const MOOD_VI={happy:"vui",cheer:"ăn mừng",proud:"tự hào",love:"rất thích",wow:"ngạc nhiên",think:"suy nghĩ",sad:"buồn",worried:"lo lắng",sleepy:"buồn ngủ"};
+/* live = blinks, follows the pointer and reacts to taps */
+F.mascot = (mood="happy", size=96, cls="") => {
+  const live = /\b(float|live|bounce)\b/.test(cls) || size>=100;
+  return `<span class="mwrap ${live?"live":""} ${cls}" data-mood="${mood}" data-size="${size}" ${live?'tabindex="0" role="button" aria-label="Chạm để chơi với Cacao"':""}>${catSVG(mood, size, {cls:cls.replace(/\bfb-m\b/,""), label:"Cacao đang "+(MOOD_VI[mood]||"vui")})}</span>`;
 };
-const MOUTH = {
-  smile:'<path d="M42 70q8 8 16 0" stroke="#2B1B12" stroke-width="3" fill="none" stroke-linecap="round"/>',
-  grin:'<path d="M40 68q10 14 20 0z" fill="#2B1B12"/><path d="M44 72q6 4 12 0" fill="#E07A6A"/>',
-  o:'<ellipse cx="50" cy="72" rx="4.6" ry="5.6" fill="#2B1B12"/>',
-  flat:'<path d="M43 72h14" stroke="#2B1B12" stroke-width="3" stroke-linecap="round"/>',
-  sad:'<path d="M42 75q8-7 16 0" stroke="#2B1B12" stroke-width="3" fill="none" stroke-linecap="round"/>',
-  hmm:'<path d="M44 73q4-3 8 0t8 0" stroke="#2B1B12" stroke-width="2.6" fill="none" stroke-linecap="round"/>'
-};
-const MOODS = {
-  happy:["open","smile",true], cheer:["smile","grin",true], proud:["smile","smile",true], love:["heart","grin",true],
-  wow:["wide","o",false], think:["look","hmm",false], sad:["sad","sad",false], worried:["sad","flat",false], sleepy:["sleepy","flat",false]
-};
-F.mascot = function(mood="happy", size=96, cls=""){
-  const [e,m,blush] = MOODS[mood]||MOODS.happy;
-  const extra = mood==="cheer"||mood==="love" ? '<g class="m-spark"><path d="M10 22l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#E9B44C"/><path d="M88 14l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#E9B44C"/></g>'
-    : mood==="sleepy" ? '<text x="74" y="30" font-size="14" font-weight="800" fill="#8C8F6E" font-family="-apple-system,sans-serif">z</text><text x="84" y="20" font-size="10" font-weight="800" fill="#8C8F6E" font-family="-apple-system,sans-serif">z</text>'
-    : mood==="think" ? '<circle cx="84" cy="24" r="3" fill="#A48C72"/><circle cx="91" cy="14" r="4.4" fill="#A48C72"/>' : "";
-  return `<svg class="mascot mood-${mood} ${cls}" width="${size}" height="${size}" viewBox="0 0 100 100" role="img" aria-label="Gốm đang ${({happy:"vui",cheer:"ăn mừng",proud:"tự hào",love:"rất thích",wow:"ngạc nhiên",think:"suy nghĩ",sad:"buồn",worried:"lo lắng",sleepy:"buồn ngủ"})[mood]||"vui"}">
-    <defs><linearGradient id="gm-b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D98F6E"/><stop offset=".55" stop-color="#C1795E"/><stop offset="1" stop-color="#9A4E36"/></linearGradient>
-    <linearGradient id="gm-r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E5A688"/><stop offset="1" stop-color="#B8654A"/></linearGradient></defs>
-    <ellipse cx="50" cy="95" rx="26" ry="3.5" fill="rgba(60,35,20,.18)"/>
-    <g class="m-body">
-      <path d="M26 34h48c2 0 3 2 2 4-3 4-3 8 1 13 8 10 8 26-2 34-7 6-17 9-25 9s-18-3-25-9c-10-8-10-24-2-34 4-5 4-9 1-13-1-2 0-4 2-4z" fill="url(#gm-b)"/>
-      <path d="M33 44c-6 8-7 20-1 28" stroke="rgba(255,240,225,.35)" stroke-width="4" fill="none" stroke-linecap="round"/>
-      <rect x="22" y="26" width="56" height="11" rx="5.5" fill="url(#gm-r)"/>
-      <path d="M30 86c6 4 13 6 20 6s14-2 20-6" stroke="rgba(60,25,10,.25)" stroke-width="2" fill="none"/>
-      ${blush?'<ellipse cx="29" cy="68" rx="5" ry="3" fill="#E5867A" opacity=".55"/><ellipse cx="71" cy="68" rx="5" ry="3" fill="#E5867A" opacity=".55"/>':""}
-      ${EYES[e]}${MOUTH[m]}
-      <path d="M50 26c-1-6 2-11 8-13-1 6-3 10-8 13z" fill="#8C8F6E"/><path d="M50 26c-3-5-8-6-12-5 3 4 7 6 12 5z" fill="#6B7152"/>
-    </g>${extra}</svg>`;
-};
+F.logo = (size=36) => `<span class="mwrap live logo-cat" data-mood="happy" data-size="${size}">${catSVG("happy", size, {cls:"", label:"Cacao English"})}</span>`;
+
+/* ---------------- Mascot life: eyes follow, blink, ear twitch, petting ---------------- */
+const LINES = ["Meow! Mình là Cacao.","Purr… gãi cằm thêm chút nữa đi {name}.","Học nhanh 3 phút với mình không?","Hôm nay {name} đã nói tiếng Anh chưa?","Mình mê nghe {name} phát âm lắm đó.","Chăm học thế này, Cacao tự hào ghê!","Ăn hạt xong mình học tiếp nha.","Mỗi ngày một chút, giỏi lúc nào không hay.","Đừng sợ sai, sai là nhớ lâu hơn đó.","Meow meow! Say “hello” với mình đi!","Bạn có biết? “Purr” là tiếng mèo gừ gừ đó."];
+const live = () => [...document.querySelectorAll(".mwrap.live")].filter(w=>{ const r=w.getBoundingClientRect(); return r.bottom>0 && r.top<innerHeight && r.width>0; });
+let px=innerWidth/2, py=innerHeight/3, raf=0;
+function look(){ raf=0; live().forEach(w=>{ const r=w.getBoundingClientRect(); const cx=r.left+r.width/2, cy=r.top+r.height*.42; let dx=px-cx, dy=py-cy; const d=Math.hypot(dx,dy)||1; const k=Math.min(1,d/260); dx=dx/d*2.8*k; dy=dy/d*2.2*k;
+  w.querySelectorAll(".pupils").forEach(p=>p.setAttribute("transform",`translate(${dx.toFixed(2)} ${dy.toFixed(2)})`));
+  const h=w.querySelector(".head"); if(h && !w.matches(":hover")) h.style.transform=`rotate(${(dx*1.1).toFixed(2)}deg)`; }); }
+addEventListener("pointermove",e=>{ px=e.clientX; py=e.clientY; if(!raf) raf=requestAnimationFrame(look); },{passive:true});
+addEventListener("touchstart",e=>{ const t=e.touches[0]; if(t){ px=t.clientX; py=t.clientY; if(!raf) raf=requestAnimationFrame(look); } },{passive:true});
+const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+(function blinkLoop(){ setTimeout(()=>{ if(!reduce.matches) live().forEach(w=>{ if(Math.random()<.8){ const s=w.querySelector("svg"); s.classList.add("blink"); setTimeout(()=>s.classList.remove("blink"),170); if(Math.random()<.25) setTimeout(()=>{ s.classList.add("blink"); setTimeout(()=>s.classList.remove("blink"),150); },260); } }); blinkLoop(); }, 2600+Math.random()*2600); })();
+(function twitchLoop(){ setTimeout(()=>{ if(!reduce.matches) live().forEach(w=>{ if(Math.random()<.5){ const s=w.querySelector("svg"); const c=Math.random()<.5?"twitch-l":"twitch-r"; s.classList.add(c); setTimeout(()=>s.classList.remove(c),600); } }); twitchLoop(); }, 5000+Math.random()*5000); })();
+function meow(){ const s=st().settings; if (s.sound===false) return; try{ ac = ac || new (window.AudioContext||window.webkitAudioContext)(); if (ac.state==="suspended") ac.resume();
+  const t0=ac.currentTime, o=ac.createOscillator(), f=ac.createBiquadFilter(), g=ac.createGain(); o.type="sawtooth";
+  const base=560+Math.random()*120; o.frequency.setValueAtTime(base,t0); o.frequency.linearRampToValueAtTime(base*1.65,t0+.12); o.frequency.linearRampToValueAtTime(base*1.15,t0+.42);
+  f.type="bandpass"; f.frequency.setValueAtTime(1300,t0); f.frequency.linearRampToValueAtTime(2200,t0+.15); f.frequency.linearRampToValueAtTime(900,t0+.42); f.Q.value=3.2;
+  g.gain.setValueAtTime(0,t0); g.gain.linearRampToValueAtTime(.2,t0+.04); g.gain.linearRampToValueAtTime(.14,t0+.25); g.gain.exponentialRampToValueAtTime(.0001,t0+.5);
+  o.connect(f).connect(g).connect(ac.destination); o.start(t0); o.stop(t0+.55); }catch(e){} }
+F.meow = meow;
+let taps=[];
+function pet(w){
+  const now=Date.now(); taps=taps.filter(t=>now-t<4000); taps.push(now);
+  const size=+w.dataset.size||100, mood=w.dataset.mood||"happy", r=w.getBoundingClientRect();
+  meow(); F.buzz([12,30,12]);
+  const tickle = taps.length>=6;
+  w.innerHTML = catSVG(tickle?"wow":(Math.random()<.5?"love":"cheer"), size, {cls:"pet", label:"Cacao"});
+  clearTimeout(w._t); w._t=setTimeout(()=>{ w.innerHTML=catSVG(mood,size,{cls:"",label:"Cacao"}); look(); }, 1700);
+  for (let i=0;i<(tickle?6:3);i++){ const h=document.createElement("span"); h.className="heart-float"; h.style.left=(r.left+r.width*(.3+Math.random()*.4))+"px"; h.style.top=(r.top+r.height*.25)+"px"; h.style.animationDelay=(i*.12)+"s"; h.style.setProperty("--dx",((Math.random()-.5)*60)+"px");
+    h.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 21l-8.3-8.1a5.3 5.3 0 0 1 8.3-6.6 5.3 5.3 0 0 1 8.3 6.6z" fill="#E4505A"/></svg>'; document.body.appendChild(h); setTimeout(()=>h.remove(),1800); }
+  document.querySelectorAll(".mbubble").forEach(b=>b.remove());
+  const b=document.createElement("div"); b.className="mbubble"; b.textContent = tickle ? `Hihi, nhột quá ${F.name()} ơi!` : F.fill(pick(LINES));
+  document.body.appendChild(b); const bw=b.offsetWidth; b.style.left=Math.max(10,Math.min(innerWidth-bw-10, r.left+r.width/2-bw/2))+"px"; b.style.top=(r.top+scrollY-b.offsetHeight-6)+"px";
+  if (r.top-b.offsetHeight<70){ b.classList.add("below"); b.style.top=(r.bottom+scrollY+8)+"px"; }
+  setTimeout(()=>{ b.classList.add("out"); setTimeout(()=>b.remove(),300); }, 2600);
+  if (taps.length===1 && window.App && App.state){ const s=App.state; s.flags=s.flags||{}; s.flags.pets=(s.flags.pets||0)+1; }
+}
+document.addEventListener("click",e=>{ const w=e.target.closest(".mwrap.live"); if(w){ e.preventDefault(); e.stopPropagation(); pet(w); } },true);
+document.addEventListener("keydown",e=>{ if((e.key==="Enter"||e.key===" ") && e.target.matches && e.target.matches(".mwrap.live")){ e.preventDefault(); pet(e.target); } });
 
 /* ---------------- Sound effects (Web Audio, no files) ---------------- */
 let ac=null;
@@ -102,6 +172,7 @@ F.BADGES = [
  ["goal150","Vượt chỉ tiêu","Đạt 150% chỉ tiêu XP trong một ngày","bolt", s=>Object.values(s.days).some(d=>d.xp>=F.goalXP()*1.5)],
  ["early","Chim sớm","Học trước 7 giờ sáng","sun", s=>!!(s.flags&&s.flags.early)],
  ["owl","Cú đêm","Học sau 10 giờ tối","moon", s=>!!(s.flags&&s.flags.owl)],
+ ["petter","Bạn thân của Cacao","Vuốt ve Cacao 20 lần","star", s=>(s.flags&&s.flags.pets||0)>=20],
  ["fixer","Sửa là nhớ","Dọn sạch 10 câu khỏi sổ lỗi sai","repeat", s=>(s.flags&&s.flags.fixed||0)>=10]
 ];
 function doneUnits(s){ return window.UNITS.filter(u=>{ const x=s.units[u.id]; return x && ["vocab","grammar","ex","read","listen","speak","write"].every(p=>x[p]!=null); }).length; }
@@ -136,7 +207,7 @@ const MSG = {
   top:["Xuất sắc, {name}! Không còn gì để chê.","Đỉnh thật sự. Giữ phong độ này nhé, {name}!","Hoàn hảo! Não bạn đang ghi nhớ rất tốt."],
   good:["Tốt lắm, {name}! Chỉ còn vài chỗ nhỏ thôi.","Ổn áp rồi đó. Ôn lại câu sai là chắc kiến thức.","Rất khá! Thêm một lượt nữa là lên điểm tối đa."],
   mid:["Khá rồi, {name}. Làm thêm một lượt sẽ chắc hơn nhiều.","Đang đúng hướng. Sai chính là lúc não ghi nhớ sâu nhất.","Được hơn nửa rồi. Xem lại câu sai rồi thử lần nữa nhé."],
-  low:["Bài này hơi khó nhỉ, {name}. Không sao, mình làm lại cùng nhau.","Ai mới học cũng vậy cả. Lần thứ hai thường tăng điểm rất rõ.","Đừng nản nhé. Đọc lại phần ngữ pháp rồi quay lại, Gốm đợi bạn."]
+  low:["Bài này hơi khó nhỉ, {name}. Không sao, mình làm lại cùng nhau.","Ai mới học cũng vậy cả. Lần thứ hai thường tăng điểm rất rõ.","Đừng nản nhé. Đọc lại phần ngữ pháp rồi quay lại, Cacao đợi bạn."]
 };
 F.band = sc => sc>=90?"top":sc>=75?"good":sc>=50?"mid":"low";
 F.moodFor = sc => ({top:"cheer",good:"proud",mid:"think",low:"sad"})[F.band(sc)];
@@ -170,7 +241,7 @@ F.greeting = function(){
   const hello = h<5?"Khuya rồi":h<11?"Chào buổi sáng":h<13?"Chào buổi trưa":h<18?"Chào buổi chiều":"Chào buổi tối";
   if (pct>=150) return {title:`Hôm nay bạn quá đỉnh, ${name}!`,sub:`Đã đạt ${pct}% chỉ tiêu. Chỉ những người học nghiêm túc nhất mới làm được vậy.`,mood:"love"};
   if (pct>=100) return {title:`Vượt chỉ tiêu rồi, ${name}!`,sub:`Bạn đã đạt ${pct}% chỉ tiêu hôm nay. Học thêm chút nữa hay nghỉ ngơi đều xứng đáng.`,mood:"cheer"};
-  if (gap!=null && gap>=3 && today.xp===0) return {title:`Lâu rồi không gặp, ${name}!`,sub:`Đã ${gap} ngày rồi đấy, Gốm nhớ bạn. Mình ôn nhẹ 3 phút cho nóng máy nhé?`,mood:"sad",cta:true};
+  if (gap!=null && gap>=3 && today.xp===0) return {title:`Lâu rồi không gặp, ${name}!`,sub:`Đã ${gap} ngày rồi đấy, Cacao nhớ bạn lắm. Mình ôn nhẹ 3 phút cho nóng máy nhé?`,mood:"sad",cta:true};
   if (s.flags && s.flags.shieldUsed===localDate(new Date())) return {title:`${hello}, ${name}!`,sub:`Hôm qua bạn vắng, nhưng khiên đã giữ chuỗi ${s.streak.count} ngày. Hôm nay học tiếp nhé!`,mood:"wow"};
   if (h>=20 && today.xp===0 && s.streak.count>0) return {title:`${name} ơi, giữ chuỗi ${s.streak.count} ngày nhé!`,sub:"Chỉ cần 3 phút trước khi ngủ là chuỗi tiếp tục.",mood:"worried",cta:true};
   if (h<5 || h>=23) return {title:`${hello}, ${name}`,sub:today.xp?"Học khuya chăm quá! Ôn thêm vài thẻ rồi đi ngủ nhé, ngủ đủ giúp nhớ từ lâu hơn.":"Muộn rồi, chỉ ôn 3 phút thôi rồi nghỉ nhé.",mood:"sleepy",cta:!today.xp};

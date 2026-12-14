@@ -355,8 +355,10 @@ function onboarding(step=0, data={}){
   const v=view();
   if (step===0){
     v.innerHTML = `<section class="hero blk c-sand reveal" style="margin-top:6vh">
-      <div class="eyebrow">English Everyday</div>
-      <h1 class="display" style="margin-top:12px">Nói tiếng Anh <span class="hl">trôi chảy</span><br>sau 6–12 tháng.</h1>
+      <div class="hero-m" style="position:absolute;right:22px;top:18px">${Fun.mascot("happy",140,"float")}</div>
+      <div class="eyebrow">Cacao English · Speak with poise</div>
+      <h1 class="display" style="margin-top:12px;padding-right:120px">Nói tiếng Anh <span class="hl">trôi chảy</span><br>sau 6–12 tháng.</h1>
+      <p class="small" style="margin:10px 0 0;font-weight:600">Chào bạn, mình là Cacao, chú mèo sẽ học cùng bạn mỗi ngày.</p>
       <p class="sub">Mỗi ngày 60–120 phút: từ vựng ôn ngắt quãng, ngữ pháp có bài tập từ dễ đến khó, đọc, nghe, viết, và chấm điểm phát âm từng từ.</p>
       <div class="stack" style="margin-top:26px;max-width:420px">
         <label class="small muted">Tên của bạn</label>
@@ -432,7 +434,7 @@ route(/^\/quick$/, ()=>{
   const sentence=shuffle(cu.speak)[0];
   v.innerHTML=`${backLink("/","Hôm nay")}<div id="qbox"></div>`;
   exRunner($("#qbox",v), items, {title:"Học nhanh 3 phút · Phần 1/2", onEnd:(sc)=>{
-    const box=$("#qbox",v); box.innerHTML=`<div class="glass card" style="max-width:720px;margin:0 auto"><div class="eyebrow">Học nhanh 3 phút · Phần 2/2</div><p class="muted" style="margin:6px 0 14px">Nói to câu này. Gốm sẽ chấm từng từ.</p><div id="qs"></div></div>`;
+    const box=$("#qbox",v); box.innerHTML=`<div class="glass card" style="max-width:720px;margin:0 auto"><div class="eyebrow">Học nhanh 3 phút · Phần 2/2</div><p class="muted" style="margin:6px 0 14px">Nói to câu này. Cacao sẽ chấm từng từ.</p><div id="qs"></div></div>`;
     speakBlock($("#qs",box), sentence, {onScore:sp=>{ const total=Math.round(sc*.7+sp*.3); const t=todayRec(); t.quick=(t.quick||0)+1; save();
       setTimeout(()=>{ box.innerHTML=scoreCard(total,`<p class="muted small">Trắc nghiệm ${sc}% · Phát âm ${sp}</p><div class="row wrap" style="justify-content:center;margin-top:14px"><a class="btn" href="#/quick" onclick="setTimeout(()=>location.reload(),10)">Thêm 3 phút</a><a class="btn primary" href="#/">Về Hôm nay</a></div>`,"Học nhanh 3 phút"); }, 1600); }});
   }});
@@ -1024,7 +1026,7 @@ route(/^\/speak$/, ()=>{
   const v=view(); const t=todayRec(); const arr=t.speak||[]; const avg=arr.length?Math.round(arr.reduce((a,b)=>a+b,0)/arr.length):null;
   v.innerHTML=`<div class="reveal"><div class="eyebrow">Luyện nói</div><h1 class="display" style="font-size:clamp(34px,6vw,60px);margin-top:8px">Nói to. <span class="hl">Mỗi ngày.</span></h1>
    <p class="sub">${avg!=null?`Hôm nay bạn đã nói ${arr.length} lượt, điểm trung bình ${avg}.`:"Hôm nay bạn chưa luyện nói. Bắt đầu với 1 hội thoại hoặc âm của ngày."}</p></div>
-   <div class="grid g2 section">${[["/chat","chat","Phòng trò chuyện","Nói qua lại với Mia, sửa phát âm ngay lập tức"],["/sounds","sound","Phát âm 44 âm IPA","Cách đặt lưỡi, môi; lỗi người Việt hay gặp; luyện từng âm"],["/sounds/pairs","ear","Cặp âm dễ nhầm","ship/sheep, think/sink… nghe phân biệt và nói"],["/talk","chat","Hội thoại nhập vai","Sân bay, khách sạn, nhà cung cấp, Seller Support"],["/fluency","timer","Fluency Lab","Nói tự do 2 phút theo chủ đề, đo tốc độ và độ dài"],["/travel","plane","Tiếng Anh du lịch","Mẫu câu theo tình huống, chấm phát âm từng câu"],["/review","cards","Flashcard có chấm phát âm","Bấm “Nói thử” trên mỗi thẻ"]].map(([h,i,a,b],k)=>`<a class="tile swatch ${blk(k+1)} reveal" href="#${h}"><div class="ic">${ic(i)}</div><div class="foot"><h4>${a}</h4><span class="rule"></span><p>${b}</p></div></a>`).join("")}</div>`;
+   <div class="grid g2 section">${[["/chat","chat","Phòng trò chuyện","Nói qua lại với Cacao, sửa phát âm ngay lập tức"],["/sounds","sound","Phát âm 44 âm IPA","Cách đặt lưỡi, môi; lỗi người Việt hay gặp; luyện từng âm"],["/sounds/pairs","ear","Cặp âm dễ nhầm","ship/sheep, think/sink… nghe phân biệt và nói"],["/talk","chat","Hội thoại nhập vai","Sân bay, khách sạn, nhà cung cấp, Seller Support"],["/fluency","timer","Fluency Lab","Nói tự do 2 phút theo chủ đề, đo tốc độ và độ dài"],["/travel","plane","Tiếng Anh du lịch","Mẫu câu theo tình huống, chấm phát âm từng câu"],["/review","cards","Flashcard có chấm phát âm","Bấm “Nói thử” trên mỗi thẻ"]].map(([h,i,a,b],k)=>`<a class="tile swatch ${blk(k+1)} reveal" href="#${h}"><div class="ic">${ic(i)}</div><div class="foot"><h4>${a}</h4><span class="rule"></span><p>${b}</p></div></a>`).join("")}</div>`;
 });
 
 /* --- sounds --- */
@@ -1179,7 +1181,7 @@ route(/^\/me$/, ()=>{
   $("#snd",v).onclick=e=>{ st.settings.sound=st.settings.sound===false; e.target.classList.toggle("on",st.settings.sound); save(); Fun.sfx("right"); };
   $("#hap",v).onclick=e=>{ st.settings.haptics=st.settings.haptics===false; e.target.classList.toggle("on",st.settings.haptics); save(); Fun.buzz(30); };
   $("#tv",v).onclick=()=>Speech.speak("Could you please confirm the delivery date?");
-  $("#ex",v).onclick=()=>{ const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([JSON.stringify(st)],{type:"application/json"})); a.download=`english-everyday-${ymd()}.json`; a.click(); };
+  $("#ex",v).onclick=()=>{ const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([JSON.stringify(st)],{type:"application/json"})); a.download=`cacao-english-${ymd()}.json`; a.click(); };
   $("#im",v).onchange=e=>{ const f=e.target.files[0]; if(!f) return; f.text().then(t=>{ try{ const d=JSON.parse(t); App.mergeState(d); toast("Đã gộp dữ liệu từ file"); render(); }catch(err){ toast("File không hợp lệ"); } }); };
   $("#rs",v).onclick=()=>{ const b=$("#rs",v); if(b.dataset.c){ localStorage.removeItem(KEY); location.hash=""; location.reload(); } else { b.dataset.c=1; b.textContent="Bấm lần nữa để xác nhận xóa"; } };
 });
@@ -1259,9 +1261,10 @@ App.afterSync = () => { applyTheme(); renderChips(); const h=location.hash; if (
 Object.assign(App,{route,view,$,$$,esc,shuffle,backLink,reveal,popWord,COMMON,todayRec,ymd,speakBtn,wordSpans,DICT,render});
 
 /* ======================= BOOT ======================= */
+function brandLogo(){ const l=$("#brandLogo"); if(l && !l.firstChild) l.innerHTML=Fun.logo(42); }
 function applyTheme(){ document.documentElement.dataset.theme = st.settings.theme==="dark"?"dark":"light"; const m=$('meta[name="theme-color"]'); if(m) m.content = st.settings.theme==="dark"?"#2A201A":"#ECE3D4"; }
 function boot(){
-  applyTheme(); renderChips();
+  applyTheme(); brandLogo(); renderChips();
   addEventListener("scroll",()=>{ const y=scrollY; const tb=$(".topbar"); if(tb) tb.classList.toggle("scrolled",y>12); $$(".blob").forEach((b,i)=>b.style.translate=`0 ${y*(i+1)*-.06}px`); },{passive:true});
   render();
   if (window.Cloud){ Cloud.on(()=>{ renderChips(); const ss=$("#ss"); if(ss) ss.textContent=syncStatus(); }); Cloud.init(); }

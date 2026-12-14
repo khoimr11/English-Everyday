@@ -1,4 +1,4 @@
-# Rà soát English Everyday (14/12/2026)
+# Rà soát Cacao English (14/12/2026)
 
 App được rà soát từ 4 góc nhìn. Mỗi phần ghi lại điểm đang tốt và đã nâng cấp thêm, điểm còn yếu và đã sửa, và điểm chưa xử lý được.
 
@@ -51,6 +51,6 @@ Người học bỏ app vì 3 lý do: không thấy tiến bộ, buổi học qu
 | Thấy mình tiến bộ | Chỉ tiêu XP ngày (vượt chỉ tiêu có thông báo riêng), cấp độ kèm danh hiệu, 21 huy hiệu, lịch ôn 7 ngày, điểm phát âm từng lượt nói |
 | Không sợ mất công sức | Khiên chuỗi: cứ 7 ngày nhận 1 khiên, lỡ vắng 1 ngày vẫn giữ chuỗi; đồng bộ nhiều máy |
 | Tận dụng thời gian rảnh | “Học nhanh 3 phút”: 5 thẻ, 2 câu ngữ pháp hay sai, 1 câu nói có chấm điểm |
-| Có người để nói cùng | Phòng trò chuyện với Mia: hỏi đáp tự nhiên, gợi ý câu, sửa phát âm ngay tại chỗ, tóm tắt cuối buổi |
+| Có người để nói cùng | Phòng trò chuyện với Cacao: hỏi đáp tự nhiên, gợi ý câu, sửa phát âm ngay tại chỗ, tóm tắt cuối buổi |
 
 Lời chê luôn đi kèm hướng làm tiếp (“lần hai thường tăng điểm rõ”), không bao giờ chỉ báo sai.

@@ -1,7 +1,7 @@
 {
-  "name": "English Everyday",
-  "short_name": "English",
-  "description": "Lộ trình 12 tháng học tiếng Anh giao tiếp: từ vựng, ngữ pháp, nghe, nói, đọc, viết.",
+  "name": "Cacao English",
+  "short_name": "Cacao",
+  "description": "Cacao English — lộ trình 12 tháng nói tiếng Anh trôi chảy: từ vựng, ngữ pháp, nghe, nói, đọc, viết, trò chuyện cùng mèo Cacao.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -9,6 +9,26 @@
   "theme_color": "#ECE3D4",
   "lang": "vi",
   "icons": [
-    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
   ]
 }
