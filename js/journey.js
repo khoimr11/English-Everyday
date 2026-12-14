@@ -146,14 +146,44 @@ function intro(after){
     $("#cineNext",el).onclick=()=>{ if (i<pages.length-1){ i++; draw(); } else { g.seen.intro=1; save(); closeOverlay(); after&&after(); } }; }
   draw();
 }
-function chapterIntro(ch, after){
+function chapterIntro(ch, after, onClose){
   const g=G(); g.seen["ch_"+ch.id]=1; save();
-  showOverlay(`<div class="ov-card cine"><div class="cine-sky">${skyline(ch.id)}</div><div class="ov-cat">${Fun.mascot("cheer",120,"bounce")}</div>
+  const el=showOverlay(`<div class="ov-card cine"><div class="cine-sky">${skyline(ch.id)}</div><div class="ov-cat">${Fun.mascot("cheer",120,"bounce")}</div>
    <div class="eyebrow">Chương mới · ${esc(ch.level)}</div><h2 class="display" style="font-size:34px;margin:6px 0">${ch.flag} ${esc(ch.name)}</h2><p>${esc(ch.intro)}</p>
    <p class="muted small">${ch.stops.length} điểm đến: ${ch.stops.map(s=>esc(SP(s).city)).join(" → ")}</p>
-   <button class="btn primary lg" data-ov="close">Khám phá</button></div>`);
+   <button class="btn primary lg" id="chGo">Khám phá</button></div>`);
+  $("#chGo",el).onclick=()=>{ closeOverlay(); onClose&&setTimeout(onClose,280); };
   after&&after();
 }
+
+
+/* ---------------- arrival scene (visual novel) ---------------- */
+function arrivalScene(id, after){
+  const g=G(); const s=SP(id); const ch=CH(s.ch); const fw=FRIEND_WEAR[id]||{}; const nm=Fun.name()||"bạn";
+  const L=[
+    ["f", s.friend.hi, `${s.friend.name}, ${s.friend.who}, chào đón bạn đến ${s.city}.`],
+    ["c", `Hello! I'm Cacao. I'm travelling all the way to London.`, "Xin chào! Mình là Cacao. Mình đang đi đến tận London."],
+    ["f", `London? Wow! Then you should learn about ${s.en} first. This place has a long history.`, `London á? Vậy trước hết bạn nên tìm hiểu về ${s.city}. Nơi này có lịch sử lâu đời lắm.`],
+    ["f", `Read my postcard, find six words in the city, and keep studying every day. Then I'll give you a ticket!`, "Đọc bưu thiếp của mình, tìm 6 từ trong thành phố và học mỗi ngày. Rồi mình sẽ tặng bạn vé đi tiếp!"],
+    ["c", `Deal! ${nm.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d")} and I will do our best!`, `Chốt! Mình và ${nm} sẽ cố hết sức!`]
+  ];
+  let i=0, typing=null;
+  const el=showOverlay(`<div class="vn" style="--ink:${ch.ink}"><div class="vn-bg">${skyline(ch.id,{tod:tod()})}</div>
+    <div class="vn-place"><span>${ch.flag} ${esc(s.city)}</span><small>${esc(s.place)} · ${esc(s.era)}</small></div>
+    <div class="vn-cast"><div class="vn-f">${Fun.cat("happy",170,{fur:s.friend.fur,wear:fw})}</div><div class="vn-c">${Fun.cat("happy",170,{})}</div></div>
+    <div class="vn-box"><div class="vn-name" id="vnN"></div><div class="vn-en" id="vnE"></div><div class="vn-vi" id="vnV"></div>
+      <div class="vn-ctl"><button class="btn sm ghost" id="vnS">Bỏ qua</button><button class="btn sm primary" id="vnX">Tiếp ▸</button></div></div></div>`);
+  el.classList.add("vn-ov");
+  const draw=()=>{ const [who,en,vi]=L[i]; $(".vn-f",el).classList.toggle("talk",who==="f"); $(".vn-c",el).classList.toggle("talk",who==="c");
+    $("#vnN",el).textContent= who==="f"? s.friend.name : "Cacao"; $("#vnN",el).className="vn-name "+who; $("#vnV",el).textContent=vi;
+    const E=$("#vnE",el); E.textContent=""; let k=0; clearInterval(typing); typing=setInterval(()=>{ E.textContent=en.slice(0,++k); if(k>=en.length) clearInterval(typing); },22);
+    Speech.speak(en); Fun.sfx("tap"); $("#vnX",el).textContent = i<L.length-1 ? "Tiếp ▸" : "Bắt đầu khám phá"; };
+  const next=()=>{ const E=$("#vnE",el); if (E.textContent.length < L[i][1].length){ clearInterval(typing); E.textContent=L[i][1]; return; } if (i<L.length-1){ i++; draw(); } else end(); };
+  const end=()=>{ clearInterval(typing); Speech.stop(); g.seen["st_"+id]=1; save(); closeOverlay(); after&&after(); };
+  $("#vnX",el).onclick=next; $("#vnS",el).onclick=end; $(".vn-cast",el).onclick=next;
+  draw();
+}
+Game.arrivalScene = arrivalScene;
 
 /* ---------------- MAP ---------------- */
 route(/^\/journey$/, ()=>{
@@ -223,8 +253,11 @@ route(/^\/stop\/(\w+)$/, id=>{
   $("#tVi",v).onclick=e=>{ showVi=!showVi; $("#pcVi",v).hidden=!showVi; e.target.textContent=showVi?"Ẩn bản dịch":"Xem bản dịch"; };
   $$("#quiz .opt",v).forEach(b=>b.onclick=()=>{ const ok=+b.dataset.k===s.quiz.a; b.classList.add(ok?"right":"wrong"); Fun.sfx(ok?"right":"wrong"); Fun.buzz(ok?[15]:[50]);
     if (ok){ $$("#quiz .opt",v).forEach(x=>x.disabled=true); if (award(id,"read")){ A.toast("Đóng dấu Bưu thiếp! +15 🐟 +1 🧶"); setTimeout(()=>A.render(),900); } } });
-  const ch0=ch.stops[0]; if (id===ch0 && !g.seen["ch_"+ch.id] && g.seen.intro) chapterIntro(ch);
-  if (!g.seen.intro) intro();
+  const scene=()=>{ if (!g.seen["st_"+id] && !g.cleared[id]) arrivalScene(id); };
+  const ch0=ch.stops[0];
+  if (!g.seen.intro) intro(()=>{ if (id===ch0 && !g.seen["ch_"+ch.id]) chapterIntro(ch, null, scene); else scene(); });
+  else if (id===ch0 && !g.seen["ch_"+ch.id]) chapterIntro(ch, null, scene);
+  else scene();
 });
 
 /* ---------------- WORD HUNT ---------------- */
