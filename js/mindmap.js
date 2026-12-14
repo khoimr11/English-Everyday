@@ -5,7 +5,7 @@ const MM = window.MINDMAPS || [];
 const ROAD = [
  ["me","Bản thân & gia đình","A1","👨‍👩‍👧"],["home","Nhà cửa & sinh hoạt","A1","🏠"],["food","Ăn uống","A1","🍜"],
  ["shopping","Mua sắm & tiền bạc","A2","🛍️"],["travel","Đi lại & du lịch","A2","✈️"],["health","Sức khoẻ & cơ thể","A2","🩺"],
- ["work","Công việc & văn phòng","B1","💼"],["feelings","Cảm xúc & tính cách","B1","💗"],["tech","Công nghệ & mạng xã hội","B1","📱"],
+ ["work","Công việc & văn phòng","B1","💼"],["feelings","Cảm xúc","B1","💗"],["tech","Công nghệ & mạng xã hội","B1","📱"],
  ["nature","Môi trường & thời tiết","B1","🌿"],["study","Giáo dục & học tập","B2","🎓"],["economy","Kinh doanh & kinh tế","B2","📈"]];
 const POS = {n:["Danh từ","#5B7FA6"],v:["Động từ","#B8654A"],adj:["Tính từ","#5E8A5A"],adv:["Trạng từ","#8C6BA8"]};
 const T = id => MM.find(m=>m.id===id);

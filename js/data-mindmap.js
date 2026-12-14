@@ -120,4 +120,38 @@ window.MINDMAPS = [
   ["goal","n","mục tiêu",""],["progress","n","tiến độ","progress (v)"],["feedback","n","góp ý, phản hồi",""],["improve","v","cải thiện","improvement (n)"],
   ["priority","n","việc ưu tiên","prioritize (v)"],["efficient","adj","hiệu quả","efficiency (n), efficiently (adv)"],["result","n","kết quả","result (v)"],["achieve","v","đạt được","achievement (n)"]]}
 ]}
+,{id:"feelings", name:"Cảm xúc", en:"Feelings", level:"B1", e:"💗", color:"#C2566E", branches:[
+ {n:"Vui vẻ", en:"Happy", e:"😊", words:[
+  ["happy","adj","vui","happiness (n), happily (adv), unhappy (adj)"],["excited","adj","háo hức","excite (v), excitement (n), exciting (adj)"],["proud","adj","tự hào","pride (n), proudly (adv)"],["grateful","adj","biết ơn","gratitude (n)"],
+  ["relieved","adj","nhẹ nhõm","relief (n), relieve (v)"],["satisfied","adj","hài lòng","satisfy (v), satisfaction (n)"],["cheerful","adj","vui tươi","cheer (v, n)"],["delighted","adj","rất vui","delight (n), delightful (adj)"]]},
+ {n:"Buồn", en:"Sad", e:"😢", words:[
+  ["sad","adj","buồn","sadness (n), sadly (adv)"],["lonely","adj","cô đơn","loneliness (n), alone (adj)"],["upset","adj","buồn bực","upset (v)"],["disappointed","adj","thất vọng","disappoint (v), disappointment (n)"],
+  ["homesick","adj","nhớ nhà",""],["miss","v","nhớ (ai đó)",""],["cry","v","khóc","cry (n)"],["regret","v","hối tiếc","regret (n), regretful (adj)"]]},
+ {n:"Lo lắng", en:"Worried", e:"😟", words:[
+  ["worried","adj","lo lắng","worry (v, n)"],["nervous","adj","hồi hộp, căng thẳng","nerve (n), nervously (adv)"],["afraid","adj","sợ",""],["anxious","adj","bồn chồn, lo âu","anxiety (n)"],
+  ["confused","adj","bối rối","confuse (v), confusion (n), confusing (adj)"],["embarrassed","adj","ngượng","embarrass (v), embarrassing (adj)"],["scared","adj","hoảng sợ","scare (v), scary (adj)"],["shocked","adj","sốc","shock (n, v)"]]},
+ {n:"Bực bội", en:"Angry", e:"😠", words:[
+  ["angry","adj","tức giận","anger (n), angrily (adv)"],["annoyed","adj","khó chịu","annoy (v), annoying (adj)"],["jealous","adj","ghen tị","jealousy (n)"],["bored","adj","chán","bore (v), boring (adj), boredom (n)"],
+  ["frustrated","adj","bực bội vì bế tắc","frustrate (v), frustration (n)"],["calm down","v","bình tĩnh lại","calm (adj)"],["complain","v","phàn nàn","complaint (n)"],["mood","n","tâm trạng","moody (adj)"]]},
+ {n:"Thể hiện", en:"Express", e:"🗣️", words:[
+  ["feel","v","cảm thấy","feeling (n)"],["emotion","n","cảm xúc","emotional (adj), emotionally (adv)"],["share","v","chia sẻ","share (n)"],["hug","v","ôm","hug (n)"],
+  ["smile","v","mỉm cười","smile (n)"],["comfort","v","an ủi","comfort (n), comfortable (adj)"],["support","v","ủng hộ, nâng đỡ","support (n), supportive (adj)"],["trust","v","tin tưởng","trust (n)"]]}
+]}
+,{id:"tech", name:"Công nghệ & mạng xã hội", en:"Technology", level:"B1", e:"📱", color:"#3E6E8E", branches:[
+ {n:"Thiết bị", en:"Devices", e:"💻", words:[
+  ["laptop","n","máy tính xách tay",""],["smartphone","n","điện thoại thông minh",""],["charger","n","cục sạc","charge (v)"],["screen","n","màn hình",""],
+  ["keyboard","n","bàn phím",""],["headphones","n","tai nghe",""],["battery","n","pin",""],["device","n","thiết bị",""]]},
+ {n:"Internet", en:"Online", e:"🌐", words:[
+  ["website","n","trang web",""],["search","v","tìm kiếm","search (n)"],["download","v","tải xuống","download (n)"],["upload","v","tải lên","upload (n)"],
+  ["connect","v","kết nối","connection (n)"],["Wi-Fi","n","mạng không dây",""],["link","n","đường dẫn","link (v)"],["browser","n","trình duyệt","browse (v)"]]},
+ {n:"Mạng xã hội", en:"Social", e:"📲", words:[
+  ["post","v","đăng bài","post (n)"],["comment","n","bình luận","comment (v)"],["follower","n","người theo dõi","follow (v)"],["share","v","chia sẻ",""],
+  ["profile","n","trang cá nhân",""],["message","n","tin nhắn","message (v)"],["notification","n","thông báo","notify (v)"],["viral","adj","lan truyền mạnh",""]]},
+ {n:"Phần mềm", en:"Software", e:"⚙️", words:[
+  ["app","n","ứng dụng","application (n)"],["install","v","cài đặt","installation (n)"],["update","v","cập nhật","update (n)"],["account","n","tài khoản",""],
+  ["password","n","mật khẩu",""],["log in","v","đăng nhập","login (n)"],["file","n","tệp",""],["settings","n","phần cài đặt","set (v)"]]},
+ {n:"Sự cố", en:"Problems", e:"🛠️", words:[
+  ["crash","v","bị treo, sập","crash (n)"],["freeze","v","đơ máy","frozen (adj)"],["restart","v","khởi động lại","restart (n)"],["virus","n","vi-rút máy tính",""],
+  ["back up","v","sao lưu","backup (n)"],["delete","v","xoá","deletion (n)"],["secure","adj","an toàn, bảo mật","security (n), securely (adv)"],["fix","v","sửa","fix (n)"]]}
+]}
 ];
