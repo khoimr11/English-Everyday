@@ -1185,3 +1185,7 @@ body.intro-open{overflow:hidden}
 .ob-film-p i,.j-trailer .pl i{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;color:#fff;font-size:20px;background:rgba(0,0,0,.25)}
 .ob-film b{display:block;font-size:16px}.ob-film small{color:var(--muted,#6B5444)}
 .j-trailer .pl{width:56px;height:76px;border-radius:12px;background:#F2C14E}
+.tile-ic .ic3,.sk-ic .ic3{filter:drop-shadow(0 3px 5px rgba(60,30,15,.25));transition:transform .3s cubic-bezier(.2,.9,.3,1.4)}
+.task:hover .ic3,.sk-item:hover .ic3{transform:scale(1.12) rotate(-6deg)}
+.tile-ic:has(.ic3),.sk-ic:has(.ic3){background:radial-gradient(circle at 35% 30%,#fff,color-mix(in oklab,var(--c,#C8714F) 18%,#F7EBDA))!important;}
+.sk-e .e3d{display:block}

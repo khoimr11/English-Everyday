@@ -1,6 +1,6 @@
 /* Cacao English — "Luyện tập" hub: every feature grouped by skill, color-coded, one line each. */
 (function(){
-const A = window.App, {route,view,$,$$,esc} = A, ic = A.ic;
+const A = window.App, {route,view,$,$$,esc} = A, ic = A.ic, ic3 = (n,sz)=>A.ic3?A.ic3(n,sz):ic(n);
 const GROUPS = [
  {k:"V", name:"Từ vựng", e:"📚", col:"#6B7152", why:"Ôn đúng lúc sắp quên để nhớ lâu",
   items:[["/mindmap","Thế giới từ vựng có hình","12 vùng đất · 96 chủ đề · 2.200+ từ có hình 3D, câu ví dụ, sơ đồ tư duy","grid"],["/review","Ôn flashcard hôm nay","Thẻ đến hạn và từ mới","cards", ()=>{ const n=A.SRS.due().length; return n?`${n} thẻ đến hạn`:""; }],
@@ -24,8 +24,8 @@ route(/^\/train$/, ()=>{
     <p class="sub">Bài luyện được xếp theo kỹ năng. Mỗi kỹ năng một màu, giống nhau ở mọi nơi trong app.</p>
     <div class="legend">${GROUPS.map(g=>`<a href="#g-${g.k}" style="--c:${g.col}"><i></i>${g.name}</a>`).join("")}</div></div>
     ${last?`<a class="glass tr-result" href="#/results"><span class="small muted">Trình độ gần nhất</span><b class="cefr-mid">${A.lvName(last.overall)}</b>${weak?`<span class="small">Nên ưu tiên: <b style="color:${A.SK[weak].col}">${A.SK[weak].name}</b></span>`:""}</a>`:`<a class="glass tr-result" href="#/test"><span class="small muted">Chưa đo trình độ</span><b>Kiểm tra 4 kỹ năng</b><span class="small">10–12 phút</span></a>`}</section>
-  ${order.map(g=>`<section class="skill-sec reveal" id="g-${g.k}" style="--c:${g.col}"><div class="skill-head"><span class="sk-e">${g.e}</span><div><h2>${g.name}${weak===g.k?' <span class="badge">Ưu tiên cho bạn</span>':""}</h2><p class="muted small">${g.why}</p></div></div>
-    <div class="skill-items">${g.items.map(([h,t,s,i,f])=>{ const extra=f?f():""; return `<a class="sk-item" href="#${h}"><span class="sk-ic">${ic(i,'width="22" height="22"')}</span><span class="t"><b>${t}</b><span>${s}</span></span>${extra?`<span class="badge">${extra}</span>`:""}<span class="go">${ic("chev",'width="18" height="18"')}</span></a>`; }).join("")}</div></section>`).join("")}`;
+  ${order.map(g=>`<section class="skill-sec reveal" id="g-${g.k}" style="--c:${g.col}"><div class="skill-head"><span class="sk-e">${window.Art?Art.img(g.e,46):g.e}</span><div><h2>${g.name}${weak===g.k?' <span class="badge">Ưu tiên cho bạn</span>':""}</h2><p class="muted small">${g.why}</p></div></div>
+    <div class="skill-items">${g.items.map(([h,t,s,i,f])=>{ const extra=f?f():""; return `<a class="sk-item" href="#${h}"><span class="sk-ic">${ic3(i,32)}</span><span class="t"><b>${t}</b><span>${s}</span></span>${extra?`<span class="badge">${extra}</span>`:""}<span class="go">${ic("chev",'width="18" height="18"')}</span></a>`; }).join("")}</div></section>`).join("")}`;
   $$(".legend a",v).forEach(a=>a.onclick=e=>{ e.preventDefault(); const t=document.getElementById(a.getAttribute("href").slice(1)); t&&t.scrollIntoView({behavior:"smooth",block:"start"}); });
 });
 

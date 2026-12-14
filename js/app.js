@@ -50,6 +50,8 @@ const I = {
  keyboard:'<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/>'
 };
 const ic = (n,extra="") => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ${extra}>${I[n]||""}</svg>`;
+const IC3 = {cards:"🃏",book:"📖",grid:"🗺️",plane:"✈️",ear:"🎧",pen:"✍️",sound:"🔊",timer:"⏱️",chat:"💬",repeat:"🔁",check:"✅",star:"⭐",user:"👤",flame:"🔥",send:"💌",mic:"🎙️",speaker:"📻",globe:"🌏",path:"🧭",play:"▶️",lock:"🔒",sun:"☀️",moon:"🌙",keyboard:"⌨️",copy:"📋",head:"🗣️",bolt:"⚡",stop:"⏹️",turtle:"🐢",back:"⬅️",chev:"➡️"};
+const ic3 = (n,size=34) => (window.Art && IC3[n] && Art.slug(IC3[n])) ? Art.img(IC3[n],size,"ic3") : ic(n,'width="22" height="22"');
 App.ic = ic;
 
 /* ---------------- state ---------------- */
@@ -541,10 +543,10 @@ route(/^\/$/, ()=>{
   </section>`; })()}
   ${window.Game?Game.questCard()+Game.homeCard():""}
   ${App.installCard?App.installCard():""}
-  ${window.Cloud&&Cloud.enabled&&!Cloud.user?`<a class="glass task reveal" href="#/account" style="margin-top:14px"><span class="tile-ic blk c-olive-d">${ic("user",'width="22" height="22"')}</span><span class="t"><b>Đăng nhập để giữ tiến độ</b><span>Học tiếp trên điện thoại, máy tính bảng hay máy tính mà không phải bắt đầu lại</span></span><span class="go">${ic("chev",'width="18" height="18"')}</span></a>`:""}
+  ${window.Cloud&&Cloud.enabled&&!Cloud.user?`<a class="glass task reveal" href="#/account" style="margin-top:14px"><span class="tile-ic blk c-olive-d">${ic3("user")}</span><span class="t"><b>Đăng nhập để giữ tiến độ</b><span>Học tiếp trên điện thoại, máy tính bảng hay máy tính mà không phải bắt đầu lại</span></span><span class="go">${ic("chev",'width="18" height="18"')}</span></a>`:""}
   <section class="section">
     <div class="section-head reveal"><h2>Kế hoạch hôm nay</h2><span class="muted small">${doneN}/${tasks.length} xong</span></div>
-    <div class="glass reveal" style="padding:6px">${tasks.map(x=>`<a class="task ${x.done?"done":""}" href="#${x.href}"><span class="check"></span><span class="tile-ic ${blk(tasks.indexOf(x))}">${ic(x.ic,'width="22" height="22"')}</span><span class="t"><b>${esc(x.title)}</b><span>${skTag(x)}${esc(x.sub)}</span></span><span class="go">${ic("chev",'width="18" height="18"')}</span></a>`).join("")}</div>
+    <div class="glass reveal" style="padding:6px">${tasks.map(x=>`<a class="task ${x.done?"done":""}" href="#${x.href}"><span class="check"></span><span class="tile-ic ${blk(tasks.indexOf(x))}">${ic3(x.ic)}</span><span class="t"><b>${esc(x.title)}</b><span>${skTag(x)}${esc(x.sub)}</span></span><span class="go">${ic("chev",'width="18" height="18"')}</span></a>`).join("")}</div>
   </section>
   ${cu?`<section class="section"><div class="section-head reveal"><h2>Đang học</h2><a href="#/path" class="small">Xem lộ trình</a></div>
     <a class="tile blk c-olive-d reveal" href="#/unit/${cu.id}" style="padding:26px">
@@ -552,8 +554,8 @@ route(/^\/$/, ()=>{
       <h3 style="font-size:26px;margin-top:14px">${esc(cu.title)}</h3><p style="font-size:15px">${esc(cu.vi)}</p>
       <div class="bar"><i style="width:${unitPct(cu.id)}%"></i></div></a></section>`:""}
   ${(()=>{ const lt=(st.tests||[]).filter(x=>x.type==="4skill").slice(-1)[0]; const ago=lt?Math.round((Date.now()-lt.t)/DAY):null;
-    return !lt ? `<a class="glass task reveal" href="#/test" style="margin-top:14px"><span class="tile-ic blk c-terra">${ic("check",'width="22" height="22"')}</span><span class="t"><b>Đo trình độ 4 kỹ năng</b><span>10–12 phút · Biết chính xác mình đang ở đâu để học đúng chỗ</span></span><span class="go">${ic("chev",'width="18" height="18"')}</span></a>`
-      : ago>=14 ? `<a class="glass task reveal" href="#/test" style="margin-top:14px"><span class="tile-ic blk c-terra">${ic("star",'width="22" height="22"')}</span><span class="t"><b>Đã ${ago} ngày từ lần đo trước</b><span>Kiểm tra lại để xem bạn tiến bộ bao nhiêu (lần trước: ${App.lvName(lt.overall)})</span></span><span class="go">${ic("chev",'width="18" height="18"')}</span></a>` : ""; })()}
+    return !lt ? `<a class="glass task reveal" href="#/test" style="margin-top:14px"><span class="tile-ic blk c-terra">${ic3("check")}</span><span class="t"><b>Đo trình độ 4 kỹ năng</b><span>10–12 phút · Biết chính xác mình đang ở đâu để học đúng chỗ</span></span><span class="go">${ic("chev",'width="18" height="18"')}</span></a>`
+      : ago>=14 ? `<a class="glass task reveal" href="#/test" style="margin-top:14px"><span class="tile-ic blk c-terra">${ic3("star")}</span><span class="t"><b>Đã ${ago} ngày từ lần đo trước</b><span>Kiểm tra lại để xem bạn tiến bộ bao nhiêu (lần trước: ${App.lvName(lt.overall)})</span></span><span class="go">${ic("chev",'width="18" height="18"')}</span></a>` : ""; })()}
   <section class="section"><a class="train-cta reveal" href="#/train"><div><b>Muốn luyện thêm?</b><span>Tất cả bài luyện Nghe, Nói, Đọc, Viết, Từ vựng được xếp gọn theo kỹ năng</span></div><div class="dots4"><i style="--c:#5B7FA6"></i><i style="--c:#5E8A5A"></i><i style="--c:#B8654A"></i><i style="--c:#8C6BA8"></i><i style="--c:#6B7152"></i></div>${ic("chev",'width="20" height="20"')}</a></section>`;
   updateRing($("#goalRing")); window.Game&&Game.bindQuests(v);
 });
@@ -1190,17 +1192,17 @@ route(/^\/me$/, ()=>{
   const voices=Speech.voices();
   v.innerHTML=`<div class="reveal"><div class="eyebrow">Tiến độ</div><h1 class="display" style="font-size:clamp(34px,6vw,56px);margin-top:8px">${esc(st.profile.name)}</h1><p class="sub">${st.profile.username?`@${esc(st.profile.username)} · `:""}Bắt đầu ${st.profile.startDate||""} · Trình độ ${esc(st.profile.level)}</p>
   ${window.Cloud&&Cloud.user?`<div class="row wrap" style="gap:10px;align-items:center"><span class="small muted" id="ss">${esc(syncStatus())}</span><button class="btn sm" id="syncNow">${ic("repeat",'width="16" height="16"')} Đồng bộ ngay</button></div>`:""}</div>
-  <div class="grid g3 section reveal"><a class="glass task" href="#/results"><span class="tile-ic blk c-terra">${ic("star",'width="22" height="22"')}</span><span class="t"><b>Kết quả học tập</b><span>Biểu đồ 4 kỹ năng, tiến bộ qua từng lần đo</span></span></a>
-    <a class="glass task" href="#/report"><span class="tile-ic blk c-sage">${ic("timer",'width="22" height="22"')}</span><span class="t"><b>Báo cáo tuần</b><span>7 ngày qua và thẻ khoe thành tích</span></span></a>
-    <a class="glass task" href="#/leaderboard"><span class="tile-ic blk c-rose">${ic("flame",'width="22" height="22"')}</span><span class="t"><b>Bảng xếp hạng tuần</b><span>Thi đua với bạn bè, đồng nghiệp</span></span></a>
-    <button class="glass task" onclick="App.invite()" style="font:inherit;text-align:left;color:inherit"><span class="tile-ic blk c-clay">${ic("send",'width="22" height="22"')}</span><span class="t"><b>Mời bạn bè học cùng</b><span>Gửi link app qua Zalo, Messenger…</span></span></button>
-    <a class="glass task" href="#/badges"><span class="tile-ic blk c-sand">${ic("check",'width="22" height="22"')}</span><span class="t"><b>Huy hiệu và cấp độ</b><span>Thành tích đã mở khoá</span></span></a>
-    <a class="glass task" href="#/account"><span class="tile-ic blk c-olive-d">${ic("user",'width="22" height="22"')}</span><span class="t"><b>Tài khoản</b><span>${window.Cloud&&Cloud.user?"Đã đăng nhập, đang đồng bộ":"Đăng ký để học trên nhiều máy"}</span></span></a></div>
+  <div class="grid g3 section reveal"><a class="glass task" href="#/results"><span class="tile-ic blk c-terra">${ic3("star")}</span><span class="t"><b>Kết quả học tập</b><span>Biểu đồ 4 kỹ năng, tiến bộ qua từng lần đo</span></span></a>
+    <a class="glass task" href="#/report"><span class="tile-ic blk c-sage">${ic3("timer")}</span><span class="t"><b>Báo cáo tuần</b><span>7 ngày qua và thẻ khoe thành tích</span></span></a>
+    <a class="glass task" href="#/leaderboard"><span class="tile-ic blk c-rose">${ic3("flame")}</span><span class="t"><b>Bảng xếp hạng tuần</b><span>Thi đua với bạn bè, đồng nghiệp</span></span></a>
+    <button class="glass task" onclick="App.invite()" style="font:inherit;text-align:left;color:inherit"><span class="tile-ic blk c-clay">${ic3("send")}</span><span class="t"><b>Mời bạn bè học cùng</b><span>Gửi link app qua Zalo, Messenger…</span></span></button>
+    <a class="glass task" href="#/badges"><span class="tile-ic blk c-sand">${ic3("check")}</span><span class="t"><b>Huy hiệu và cấp độ</b><span>Thành tích đã mở khoá</span></span></a>
+    <a class="glass task" href="#/account"><span class="tile-ic blk c-olive-d">${ic3("user")}</span><span class="t"><b>Tài khoản</b><span>${window.Cloud&&Cloud.user?"Đã đăng nhập, đang đồng bộ":"Đăng ký để học trên nhiều máy"}</span></span></a></div>
    <div class="grid g4 section">${[[st.streak.count,"ngày liên tiếp"],[SRS.learnedCount(),"từ đã học"],[`${unitsDone}/24`,"bài hoàn thành"],[totalMin,"phút đã học"],[st.xp,"XP"],[avgSp||"–","điểm nói trung bình"],[st.fluency.length,"lượt Fluency Lab"],[Object.keys(st.dialogs).length+"/"+DIALOGUES.length,"hội thoại đã làm"]].map(([n,l],k)=>`<div class="card stat ${blk(k)} reveal" style="border-radius:var(--r-lg)"><b>${n}</b><span>${l}</span></div>`).join("")}</div>
    <section class="section"><div class="section-head reveal"><h2>8 tuần gần nhất</h2><span class="muted small">Đậm = đạt mục tiêu ngày</span></div><div class="glass card reveal"><div class="heat">${heat.map(c=>`<i class="${c}"></i>`).join("")}</div></div></section>
-   <section class="section"><a class="glass task reveal" href="#/badges"><span class="tile-ic blk c-terra">${ic("star",'width="22" height="22"')}</span><span class="t"><b>Cấp ${Fun.level(st.xp).lv} · ${esc(Fun.title(Fun.level(st.xp).lv))}</b><span>${Object.keys(st.badges||{}).length}/${Fun.BADGES.length} huy hiệu · ${st.shields||0} khiên chuỗi</span></span><span class="go">${ic("chev",'width="18" height="18"')}</span></a></section>
+   <section class="section"><a class="glass task reveal" href="#/badges"><span class="tile-ic blk c-terra">${ic3("star")}</span><span class="t"><b>Cấp ${Fun.level(st.xp).lv} · ${esc(Fun.title(Fun.level(st.xp).lv))}</b><span>${Object.keys(st.badges||{}).length}/${Fun.BADGES.length} huy hiệu · ${st.shields||0} khiên chuỗi</span></span><span class="go">${ic("chev",'width="18" height="18"')}</span></a></section>
    <section class="section"><div class="section-head reveal"><h2>Tài khoản</h2></div>
-     <a class="glass task reveal" href="#/account"><span class="tile-ic blk c-olive-d">${ic("user",'width="22" height="22"')}</span><span class="t"><b>${window.Cloud&&Cloud.user?esc(Cloud.user.email):"Đăng nhập / Tạo tài khoản"}</b><span>${esc(syncStatus())}</span></span><span class="go">${ic("chev",'width="18" height="18"')}</span></a></section>
+     <a class="glass task reveal" href="#/account"><span class="tile-ic blk c-olive-d">${ic3("user")}</span><span class="t"><b>${window.Cloud&&Cloud.user?esc(Cloud.user.email):"Đăng nhập / Tạo tài khoản"}</b><span>${esc(syncStatus())}</span></span><span class="go">${ic("chev",'width="18" height="18"')}</span></a></section>
    <section class="section"><div class="section-head reveal"><h2>Mục tiêu học</h2></div><div class="glass card reveal"><div class="row wrap" style="gap:8px" id="goalEd">${[["work","💼 Công việc"],["travel","✈️ Du lịch"],["exam","🎓 Thi chứng chỉ"],["daily","💬 Giao tiếp"]].map(([k,l])=>`<button class="btn sm ${(st.profile.goals||[]).includes(k)?"primary":""}" data-goal="${k}">${l}</button>`).join("")}</div><p class="small muted" style="margin:10px 0 0">Kế hoạch hôm nay và từ vựng gợi ý thay đổi theo mục tiêu bạn chọn.</p></div></section>
    <section class="section"><div class="section-head reveal"><h2>Ngành & chủ đề của bạn</h2></div><div class="glass card reveal">${industryPicker()}
      <p class="small" style="margin:16px 0 8px;font-weight:600">Chủ đề đời sống ưu tiên</p><div class="row wrap" style="gap:8px">${LIFE.map(t=>`<button class="btn sm ${st.interests.includes(t.id)?"primary":""}" data-int="${t.id}">${esc(t.name)}</button>`).join("")}</div></div></section>
@@ -1316,7 +1318,7 @@ route(/^\/account$/, ()=>{
 App.afterSync = () => { applyTheme(); renderChips(); const h=location.hash; if (!st.profile.onboarded) return; if (/^#\/?$|^#\/me|^#\/account/.test(h) || !h) render(); };
 
 /* expose helpers for feature modules (chat.js) */
-Object.assign(App,{route,view,$,$$,esc,shuffle,backLink,reveal,popWord,COMMON,todayRec,ymd,speakBtn,wordSpans,DICT,render});
+Object.assign(App,{ic3,route,view,$,$$,esc,shuffle,backLink,reveal,popWord,COMMON,todayRec,ymd,speakBtn,wordSpans,DICT,render});
 
 /* ======================= BOOT ======================= */
 function brandLogo(){ const l=$("#brandLogo"); if(l && !l.firstChild) l.innerHTML=Fun.logo(42); }
