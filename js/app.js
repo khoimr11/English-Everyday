@@ -346,7 +346,7 @@ function updateTabbar(h){
   const tb=$(".tabbar"); if(!tb) return; tb.hidden = !st.profile.onboarded;
   const key = h==="/"?"/":"/"+(h.split("/")[1]||"");
   const map={"/":"/","/path":"/path","/unit":"/path","/review":"/vocab","/vocab":"/vocab","/deck":"/vocab","/words":"/vocab","/practice":"/vocab","/review-stats":"/vocab","/daily-words":"/vocab","/library":"/library","/read":"/library","/speak":"/speak","/sounds":"/speak","/talk":"/speak","/dialog":"/speak","/fluency":"/speak","/topic":"/speak","/travel":"/speak","/me":"/","/account":"/","/level-test":"/","/quick":"/","/badges":"/","/chat":"/speak"};
-  Object.keys(map).forEach(k=>map[k]="/train"); map["/"]="/"; Object.assign(map,{"/train":"/train","/test":"/train","/dictation":"/train","/write":"/train","/chat":"/train","/journey":"/journey","/stop":"/journey","/album":"/journey","/home":"/home","/shop":"/home","/wardrobe":"/home","/decorate":"/home","/me":"/me","/badges":"/me","/account":"/me","/results":"/me","/settings":"/me","/leaderboard":"/me"});
+  Object.keys(map).forEach(k=>map[k]="/train"); map["/"]="/"; Object.assign(map,{"/train":"/train","/test":"/train","/dictation":"/train","/write":"/train","/chat":"/train","/journey":"/journey","/stop":"/journey","/album":"/journey","/home":"/home","/shop":"/home","/wardrobe":"/home","/decorate":"/home","/me":"/me","/badges":"/me","/account":"/me","/results":"/me","/settings":"/me","/leaderboard":"/me","/report":"/me","/cards":"/train"});
   const target = map[key]||"/";
   $$("a",tb).forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+target));
   const on=$("a.on",tb), lens=$(".lens",tb); if(on&&lens){ lens.style.left=on.offsetLeft+"px"; lens.style.width=on.offsetWidth+"px"; }
@@ -1161,6 +1161,7 @@ route(/^\/me$/, ()=>{
   const voices=Speech.voices();
   v.innerHTML=`<div class="reveal"><div class="eyebrow">Tiến độ</div><h1 class="display" style="font-size:clamp(34px,6vw,56px);margin-top:8px">${esc(st.profile.name)}</h1><p class="sub">${st.profile.username?`@${esc(st.profile.username)} · `:""}Bắt đầu ${st.profile.startDate||""} · Trình độ ${esc(st.profile.level)}</p></div>
   <div class="grid g3 section reveal"><a class="glass task" href="#/results"><span class="tile-ic blk c-terra">${ic("star",'width="22" height="22"')}</span><span class="t"><b>Kết quả học tập</b><span>Biểu đồ 4 kỹ năng, tiến bộ qua từng lần đo</span></span></a>
+    <a class="glass task" href="#/report"><span class="tile-ic blk c-sage">${ic("timer",'width="22" height="22"')}</span><span class="t"><b>Báo cáo tuần</b><span>7 ngày qua và thẻ khoe thành tích</span></span></a>
     <a class="glass task" href="#/leaderboard"><span class="tile-ic blk c-rose">${ic("flame",'width="22" height="22"')}</span><span class="t"><b>Bảng xếp hạng tuần</b><span>Thi đua với bạn bè, đồng nghiệp</span></span></a>
     <button class="glass task" onclick="App.invite()" style="font:inherit;text-align:left;color:inherit"><span class="tile-ic blk c-clay">${ic("send",'width="22" height="22"')}</span><span class="t"><b>Mời bạn bè học cùng</b><span>Gửi link app qua Zalo, Messenger…</span></span></button>
     <a class="glass task" href="#/badges"><span class="tile-ic blk c-sand">${ic("check",'width="22" height="22"')}</span><span class="t"><b>Huy hiệu và cấp độ</b><span>Thành tích đã mở khoá</span></span></a>

@@ -355,6 +355,7 @@ route(/^\/home$/, ()=>{
   $("#dVi",v).onclick=()=>{ $(".diary-vi",v).hidden=!$(".diary-vi",v).hidden; $(".diary-en",v).hidden=!$(".diary-vi",v).hidden; };
   $$(".food",v).forEach(bn=>bn.onclick=()=>feed(bn.dataset.f, bn));
   $("#openBox",v).onclick=openBox;
+  A.strayVisit && setTimeout(()=>A.strayVisit(v),1200);
 });
 function feed(id, btn){
   const g=G(); const it=IT[id]; if (!g.inv[id]) return;
