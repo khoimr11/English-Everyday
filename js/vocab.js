@@ -143,10 +143,10 @@ route(/^\/mindmap\/(\w+)\/learn$/, id=> withTopic(id, t=>{
   const br=w=>(t.branches.find(b=>b.words.includes(w))||{}).e;
   function draw(){ if (i>=deck.length) return end(); const w=deck[i]; const P=POS[w[1]]||[w[1],t.color];
     v.innerHTML=`${A.backLink("/mindmap/"+id,t.name)}<div class="lc-top"><span class="badge">Thẻ ${i+1}/${deck.length}</span><div class="bar" style="flex:1"><i style="width:${i/deck.length*100}%;background:${t.color}"></i></div></div>
-      <div class="lc-stage"><div class="lc" id="lc" style="--c:${t.color}"><div class="lc-f front"><div class="lc-art">${wpic(w,180,"floaty",br(w))}</div><div class="lc-word">${esc(w[0])}</div><span class="skt" style="--c:${P[1]}">${P[0]}</span><p class="muted small">Chạm để lật thẻ</p></div>
-        <div class="lc-f back"><div class="lc-art sm">${wpic(w,88,"",br(w))}</div><div class="lc-vi">${esc(w[2])}</div><div class="lc-word sm">${esc(w[0])}</div>${w[5]?`<p class="lc-ex">“${esc(w[5])}”</p>${w[6]?`<p class="lc-exvi">${esc(w[6])}</p>`:""}`:""}${w[3]?`<p class="small muted">Họ từ: ${esc(w[3])}</p>`:""}</div></div></div>
+      <div class="lc-stage"><div class="lc" id="lc" style="--c:${t.color}"><div class="lc-f front"><div class="lc-art">${wpic(w,180,"floaty",br(w))}</div><div class="lc-word">${esc(w[0])}</div><span class="skt" style="--c:${P[1]}">${P[0]}</span><div class="row" style="gap:8px;justify-content:center">${A.speakBtn(w[0],"btn sm","&nbsp;Nghe")}<button class="btn sm" data-say="${esc(w[0])}" data-slow>${ic("turtle")} Chậm</button></div><p class="muted small">Chạm vào thẻ để lật</p></div>
+        <div class="lc-f back"><div class="lc-art sm">${wpic(w,88,"",br(w))}</div><div class="lc-vi">${esc(w[2])}</div><div class="lc-word sm">${esc(w[0])}</div>${w[5]?`<p class="lc-ex">“${esc(w[5])}” <button class="btn sm icon" data-say="${esc(w[5])}" aria-label="Nghe câu">${ic("speaker")}</button></p>${w[6]?`<p class="lc-exvi">${esc(w[6])}</p>`:""}`:""}${w[3]?`<p class="small muted">Họ từ: ${esc(w[3])}</p>`:""}</div></div></div>
       <div class="lc-act"><button class="btn lg" id="k">${ic("check")} Đã biết</button><button class="btn primary lg" id="l">${ic("plus")} Học từ này</button></div>`;
-    const lc=$("#lc",v); lc.onclick=()=>{ lc.classList.toggle("flip"); if (lc.classList.contains("flip")&&w[5]) Speech.speak(w[5]); };
+    const lc=$("#lc",v); lc.onclick=e=>{ if (e.target.closest("button")) return; lc.classList.toggle("flip"); if (lc.classList.contains("flip")&&w[5]) Speech.speak(w[5]); };
     setTimeout(()=>Speech.speak(w[0]),250);
     $("#k",v).onclick=()=>{ known++; remember(w,t); if (A.SRS.add(w[0],"mm-"+t.id,true)) {} A.save(); out(1); };
     $("#l",v).onclick=()=>{ added+=addWords([w],t); out(-1); };

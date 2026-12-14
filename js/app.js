@@ -1217,6 +1217,7 @@ route(/^\/me$/, ()=>{
      <div class="row between"><span>Tự phát âm khi mở thẻ</span><button class="switch ${st.settings.autoplay?"on":""}" id="ap" role="switch" aria-checked="${st.settings.autoplay}" aria-label="Tự phát âm khi mở thẻ"></button></div>
      <div class="row between"><span>Âm thanh hiệu ứng</span><button class="switch ${st.settings.sound!==false?"on":""}" id="snd" role="switch" aria-checked="${st.settings.sound!==false}" aria-label="Âm thanh hiệu ứng"></button></div>
      <div class="row between"><span>Rung phản hồi (Android)</span><button class="switch ${st.settings.haptics!==false?"on":""}" id="hap" role="switch" aria-checked="${st.settings.haptics!==false}" aria-label="Rung phản hồi"></button></div>
+     <div class="row between" style="gap:10px;flex-wrap:wrap"><span>Kiểm tra âm thanh<br><small class="muted" id="sndInfo">${Speech.ttsOK?"":"Trình duyệt này không hỗ trợ đọc tiếng Anh"}</small></span><button class="btn sm" id="sndTest">🔊 Phát thử</button></div>
      <div class="row between"><span>Giao diện tối</span><button class="switch ${st.settings.theme==="dark"?"on":""}" id="th" role="switch" aria-checked="${st.settings.theme==="dark"}" aria-label="Giao diện tối"></button></div>
      <hr class="sep"><div class="row wrap"><button class="btn sm" id="ex">Xuất dữ liệu</button><label class="btn sm">Nhập dữ liệu<input type="file" id="im" accept=".json" hidden></label><button class="btn sm" id="tv">${ic("speaker",'width="16" height="16"')} Thử giọng</button><button class="btn sm bad" id="rs">Xóa toàn bộ tiến độ</button></div>
      <p class="small muted">${window.Cloud&&Cloud.user?"Tiến độ được đồng bộ với tài khoản của bạn. File xuất dùng để sao lưu thêm.":"Dữ liệu đang lưu trong trình duyệt này. Đăng nhập để đồng bộ, hoặc xuất file để sao lưu."}</p>
@@ -1229,6 +1230,7 @@ route(/^\/me$/, ()=>{
   $("#vc",v).onchange=e=>{ st.settings.voice=e.target.value; save(); Speech.speak("Hello, this is your English coach."); };
   $("#rt",v).oninput=e=>{ st.settings.rate=+e.target.value; $("#rv",v).textContent=e.target.value; save(); };
   $("#ap",v).onclick=e=>{ st.settings.autoplay=!st.settings.autoplay; e.target.classList.toggle("on",st.settings.autoplay); save(); };
+  { const t=$("#sndTest",v); if(t) t.onclick=()=>{ Fun.audioUnlock&&Fun.audioUnlock(); Fun.sfx("right"); const vo=Speech.pickVoice(st.settings.voice); $("#sndInfo",v).textContent=vo?("Giọng: "+vo.name):"Không tìm thấy giọng tiếng Anh trên máy. Hãy cài thêm giọng English trong Cài đặt của điện thoại."; setTimeout(()=>Speech.speak("Hello! I'm Cacao. Can you hear me?"),300); }; }
   $("#th",v).onclick=e=>{ st.settings.theme=st.settings.theme==="light"?"dark":"light"; applyTheme(); e.target.classList.toggle("on",st.settings.theme==="dark"); save(); };
   $("#snd",v).onclick=e=>{ st.settings.sound=st.settings.sound===false; e.target.classList.toggle("on",st.settings.sound); save(); Fun.sfx("right"); };
   $("#hap",v).onclick=e=>{ st.settings.haptics=st.settings.haptics===false; e.target.classList.toggle("on",st.settings.haptics); save(); Fun.buzz(30); };

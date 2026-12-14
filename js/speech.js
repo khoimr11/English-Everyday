@@ -3,32 +3,57 @@
 const S = window.Speech = {};
 let voices = [];
 function loadVoices(){ voices = (window.speechSynthesis ? speechSynthesis.getVoices() : []).filter(v=>/^en[-_]/i.test(v.lang)); }
-if (window.speechSynthesis){ loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
+if (window.speechSynthesis){ loadVoices(); try{ speechSynthesis.addEventListener("voiceschanged", loadVoices); }catch(e){ speechSynthesis.onvoiceschanged = loadVoices; } }
+const bad = new Set();            // voices that failed on this device (e.g. network voices that are blocked)
+let lastU = null;                 // keep a reference so the utterance is not garbage-collected mid-sentence (Chrome bug)
 
 S.voices = () => voices;
 S.ttsOK = !!window.speechSynthesis;
 S.pickVoice = function(name){
-  if (name){ const v = voices.find(v=>v.name===name); if (v) return v; }
-  const pref = [/Natural.*(Aria|Jenny|Guy|Ava|Andrew)/i,/Google US English/i,/Samantha/i,/Ava/i,/Allison/i,/Alex/i,/en-US/i];
-  for (const re of pref){ const v = voices.find(v=>re.test(v.name) || re.test(v.lang)); if (v) return v; }
-  return voices[0] || null;
+  if (!voices.length) loadVoices();
+  const ok = voices.filter(v=>!bad.has(v.name));
+  if (name){ const v = ok.find(v=>v.name===name); if (v) return v; }
+  const pref = [/Natural.*(Aria|Jenny|Guy|Ava|Andrew)/i,/Samantha/i,/Ava/i,/Allison/i,/Daniel/i,/Karen/i,/Google US English/i,/Alex/i];
+  const local = ok.filter(v=>v.localService!==false);
+  for (const pool of [local, ok]) for (const re of pref){ const v = pool.find(v=>re.test(v.name)); if (v) return v; }
+  return local.find(v=>/en[-_]US/i.test(v.lang)) || local[0] || ok[0] || null;
 };
+/* Mobile browsers only allow speech/audio after a tap: unlock both on the first touch */
+let unlocked = false;
+function unlock(){ if (unlocked) return; unlocked = true;
+  try{ if (S.ttsOK){ const u=new SpeechSynthesisUtterance(" "); u.volume=0; speechSynthesis.speak(u); } }catch(e){}
+  try{ window.Fun && Fun.audioUnlock && Fun.audioUnlock(); }catch(e){} }
+["pointerdown","touchend","keydown"].forEach(ev=>addEventListener(ev, unlock, {once:false, passive:true, capture:true}));
+
+function say(text, opts, voice, res, attempt){
+  const u = new SpeechSynthesisUtterance(text);
+  const st = (window.App && App.state.settings) || {};
+  if (voice) u.voice = voice;
+  u.lang = (voice && voice.lang) || "en-US";
+  u.rate = Math.max(.5, Math.min(1.4, (opts.slow ? 0.68 : (st.rate || 0.95)) * (opts.rateMul || 1)));
+  u.pitch = 1; u.volume = 1;
+  if (opts.onboundary) u.onboundary = opts.onboundary;
+  let started = false; u.onstart = ()=>{ started = true; };
+  u.onend = ()=>res();
+  u.onerror = e=>{ const err=e&&e.error; if (err==="interrupted"||err==="canceled"){ res(); return; }
+    if (voice) bad.add(voice.name);
+    if (attempt<2) say(text, opts, attempt===0?S.pickVoice(""):null, res, attempt+1); else res(); };
+  lastU = u;
+  try{ speechSynthesis.resume(); }catch(e){}
+  speechSynthesis.speak(u);
+  // Chrome sometimes never starts an utterance queued right after cancel(): nudge it once
+  setTimeout(()=>{ if (!started && lastU===u && !speechSynthesis.speaking && attempt<2){ speechSynthesis.cancel(); say(text, opts, attempt===0?null:voice, res, attempt+1); } }, 1200);
+}
 S.speak = function(text, opts={}){
   return new Promise(res=>{
-    if (!S.ttsOK){ res(); return; }
-    speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
-    const st = (window.App && App.state.settings) || {};
-    const v = S.pickVoice(st.voice); if (v) u.voice = v;
-    u.lang = (v && v.lang) || "en-US";
-    u.rate = (opts.slow ? 0.68 : (st.rate || 0.95)) * (opts.rateMul || 1);
-    u.pitch = 1;
-    if (opts.onboundary) u.onboundary = opts.onboundary;
-    u.onend = ()=>res(); u.onerror = ()=>res();
-    speechSynthesis.speak(u);
+    if (!S.ttsOK || !text){ res(); return; }
+    const busy = speechSynthesis.speaking || speechSynthesis.pending;
+    if (busy) speechSynthesis.cancel();
+    const go = ()=>say(String(text), opts, S.pickVoice(((window.App&&App.state.settings)||{}).voice), res, 0);
+    busy ? setTimeout(go, 80) : go();
   });
 };
-S.stop = ()=>{ if (S.ttsOK) speechSynthesis.cancel(); };
+S.stop = ()=>{ if (S.ttsOK && (speechSynthesis.speaking||speechSynthesis.pending)) speechSynthesis.cancel(); };
 
 /* ---------- recognition ---------- */
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
