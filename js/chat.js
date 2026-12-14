@@ -29,7 +29,7 @@ route(/^\/chat\/(\w+)$/, id=>{
   if (isAI && !aiOn()) return A.go("/account");
   const v=view(); let hints=true, trans=false, idx=0, scores=[], fixed=[], spoken=0, history=[], busy=false, ended=false;
   Fun.sessionStart();
-  v.innerHTML=`<div class="chat-top row between">${backLink("/chat","Phòng trò chuyện")}
+  v.innerHTML=`<div class="chat-top row between">${sc&&sc.boss?backLink("/journey","Hành trình"):backLink("/chat","Phòng trò chuyện")}
       <div class="row" style="gap:6px"><button class="btn sm" id="tHint" aria-pressed="true">Gợi ý</button><button class="btn sm" id="tTr" aria-pressed="false">Dịch</button>${isAI?`<button class="btn sm" id="tEnd">Kết thúc</button>`:""}</div></div>
     <div class="chat-head reveal"><div class="row">${Fun.mascot("happy",54)}<div><b>${isAI?"Cacao · AI coach":esc(sc.title)}</b><div class="small muted">${isAI?"Trò chuyện tự do, nói bất cứ điều gì":esc(sc.intro)}</div></div></div></div>
     <div class="chat-log" id="log" aria-live="polite"></div>
@@ -191,11 +191,11 @@ route(/^\/chat\/(\w+)$/, id=>{
     if (ended && $(".chat-sum",v)) return; ended=true; if (waiter){ const w=waiter; waiter=null; }
     const avg=scores.length?Math.round(scores.reduce((a,b)=>a+b,0)/scores.length):null;
     const rec={id:isAI?"ai":sc.id,title:isAI?"Trò chuyện tự do với AI":sc.title,d:A.ymd(),turns:spoken,avg,fixed:fixed.length};
-    A.state.chats=[...(A.state.chats||[]),rec]; const t=A.todayRec(); if(!t.extras.includes("chat")) t.extras.push("chat"); A.addXP(20); A.save();
+    A.state.chats=[...(A.state.chats||[]),rec]; const t=A.todayRec(); if(!t.extras.includes("chat")) t.extras.push("chat"); A.addXP(20); A.save(); const gb = window.Game ? Game.onChat(rec) : "";
     const cp=$("#comp"); if(cp) cp.remove();
     const box=document.createElement("div"); box.className="chat-sum"; log.appendChild(box);
     box.innerHTML=Fun.result(avg??80,`<p class="muted small">${spoken} lượt nói${avg!=null?` · phát âm trung bình ${avg}`:""}${fixed.length?` · đã sửa: ${fixed.map(esc).join(", ")}`:""}</p>
-      <div class="row wrap" style="justify-content:center;margin-top:14px"><a class="btn" href="#/chat">Chọn tình huống khác</a><button class="btn primary" onclick="location.reload()">Nói lại</button></div>`, isAI?"Trò chuyện với AI":sc.title);
+      <div class="row wrap" style="justify-content:center;margin-top:14px">${gb||`<a class="btn" href="#/chat">Chọn tình huống khác</a>`}<button class="btn primary" onclick="location.reload()">Nói lại</button></div>`, isAI?"Trò chuyện với AI":sc.title);
     scroll();
   }
   (isAI?runAI:runScript)();

@@ -13,7 +13,30 @@ F.name = () => { const p=(st().profile.name||"").trim().split(/\s+/).filter(Bool
 F.fill = s => s.replace(/\{name\}/g, F.name());
 
 /* ---------------- Mascot "Cacao": a chocolate bicolor cat with amber eyes and a gold bell ---------------- */
+const FURS={cacao:["#93604A","#6E412E","#43251A"],ginger:["#F5BC78","#DE8B43","#A9561E"],black:["#5E5A66","#302D36","#141217"],grey:["#C3C6CE","#8F939E","#5C606B"],cream:["#FFFAF2","#F3E6D4","#D6C2A6"],calico:["#EDC48F","#C98A4B","#6E4224"]};
+const ACC={
+ nonla:'<path d="M20 31L60 2l40 29q-40 9-80 0z" fill="url(#cc-straw)"/><path d="M60 2L38 33M60 2L50 35M60 2L70 35M60 2L82 33" stroke="#A87A35" stroke-width=".9" opacity=".55"/><path d="M20 31q40 9 80 0" stroke="#9C6E2C" stroke-width="1.6" fill="none"/>',
+ hachimaki:'<path d="M23 35q37-12 74 0v6q-37-12-74 0z" fill="#FFFDF7"/><circle cx="60" cy="30.5" r="3.8" fill="#D33B3B"/><path d="M96 37l13-5-3 6 6 4-14-1z" fill="#FFFDF7"/><path d="M23 41q37-12 74 0" stroke="#E5DCCB" stroke-width="1" fill="none"/>',
+ stationcap:'<path d="M35 27q25-26 50 0z" fill="#22305A"/><rect x="35" y="22" width="50" height="5.4" rx="2" fill="#D9A93A"/><path d="M37 27q23 6 46 0l4 3q-27 9-54 0z" fill="#121A31"/><path d="M55 14h10l-5 6z" fill="#D9A93A"/><circle cx="60" cy="13" r="2.4" fill="#C0392B"/>',
+ sakuraclip:'<g transform="translate(85 27)">'+[0,72,144,216,288].map(a=>`<ellipse cx="0" cy="-4.6" rx="3.4" ry="4.6" fill="#F7B7C8" stroke="#E58AA5" stroke-width=".6" transform="rotate(${a})"/>`).join("")+'<circle r="2" fill="#F2C94C"/></g>',
+ kabuto:'<path d="M26 35Q60-3 94 35v4Q60 29 26 39z" fill="#2B2E3F"/><path d="M27 37l-11 8 13-3zM93 37l11 8-13-3z" fill="#2B2E3F"/><path d="M33 31q27-13 54 0" stroke="#C0392B" stroke-width="1.8" fill="none"/><path d="M60 15L43-6M60 15l17-21" stroke="#E2B54A" stroke-width="3.4" stroke-linecap="round"/><circle cx="60" cy="17" r="4.4" fill="url(#cc-bell)"/>',
+ captain:'<path d="M33 27q0-19 27-19t27 19z" fill="#FAFAF7"/><rect x="33" y="22" width="54" height="6" fill="#1E2B4D"/><path d="M36 28q24 8 48 0l-3 4q-21 7-42 0z" fill="#111827"/><path d="M55 13q5-4 10 0l-5 7z" fill="#E2B54A"/>',
+ beanie:'<path d="M29 32q0-26 31-26t31 26z" fill="#C9473C"/><rect x="28" y="26" width="64" height="9" rx="4" fill="#A9352C"/><path d="M37 28v6M45 28v6M53 28v6M61 28v6M69 28v6M77 28v6M85 28v6" stroke="#8E2A22" stroke-width="1.2"/><circle cx="60" cy="6" r="6" fill="#F3E6D3"/>',
+ tophat:'<rect x="42" y="-8" width="36" height="30" rx="3" fill="#1B1B22"/><rect x="42" y="13" width="36" height="5" fill="#8E2A3A"/><ellipse cx="60" cy="23" rx="29" ry="5" fill="#0E0E12"/><path d="M47-4v20" stroke="rgba(255,255,255,.12)" stroke-width="3"/>',
+ crownhat:'<path d="M39 25l2-17 9 9 10-13 10 13 9-9 2 17z" fill="url(#cc-bell)" stroke="#A97716" stroke-width=".8"/><rect x="39" y="21" width="42" height="5" rx="2" fill="#C99A2E"/><circle cx="60" cy="5" r="2.6" fill="#D33B3B"/><circle cx="41" cy="8.5" r="2" fill="#3B6FD3"/><circle cx="79" cy="8.5" r="2" fill="#3B6FD3"/>',
+ bowtie:'<path d="M60 80L46 72.5v15zM60 80l14-7.5v15z" fill="#B23A48"/><path d="M48 75l6 3M72 75l-6 3" stroke="#8E2A3A" stroke-width="1"/><circle cx="60" cy="80" r="3.8" fill="#8E2A3A"/>',
+ scarf:'<path d="M36 76q24 11 48 0" stroke="#B5463A" stroke-width="9.5" fill="none" stroke-linecap="round"/><path d="M37 77q23 9 46 0" stroke="#E8C66A" stroke-width="1.4" fill="none" stroke-dasharray="3 4"/><path d="M70 80l7 22-9 1-4-20z" fill="#B5463A"/><path d="M69 97l8-1M68 92l8-1" stroke="#E8C66A" stroke-width="1.3"/>',
+ bandana:'<path d="M37 75q23 9 46 0L60 101z" fill="#2F4A7A"/>'+[[50,82],[60,86],[70,82],[55,92],[65,92],[60,97]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.3" fill="#F3EDE0"/>`).join(""),
+ haori:'<path d="M28 104c-5-16 4-28 19-30l6 36q-15 1-25-6z" fill="#3B4A78"/><path d="M92 104c5-16-4-28-19-30l-6 36q15 1 25-6z" fill="#3B4A78"/><path d="M47 74l6 36M73 74l-6 36" stroke="#D9B25A" stroke-width="2.2"/><circle cx="36" cy="92" r="3.4" fill="none" stroke="#F3EDE0" stroke-width="1.2"/><circle cx="84" cy="92" r="3.4" fill="none" stroke="#F3EDE0" stroke-width="1.2"/>',
+ aodai:'<path d="M28 104c-5-16 4-28 19-30l6 36q-15 1-25-6z" fill="#C2363B"/><path d="M92 104c5-16-4-28-19-30l-6 36q15 1 25-6z" fill="#C2363B"/><path d="M47 74l6 36M73 74l-6 36" stroke="#F0C75A" stroke-width="1.8"/>'+[[36,88],[40,98],[84,88],[80,98],[33,100],[87,100]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.6" fill="#F0C75A"/>`).join(""),
+ roundglasses:'<g fill="rgba(255,255,255,.14)" stroke="#C9A24A" stroke-width="2"><circle cx="45" cy="50" r="12.6"/><circle cx="75" cy="50" r="12.6"/></g><path d="M57.6 49q2.4-2.6 4.8 0M32.6 48l-8-3M87.4 48l8-3" stroke="#C9A24A" stroke-width="2" fill="none"/>',
+ sunglasses:'<path d="M31 43h27q0 15-13.5 15T31 43zM62 43h27q0 15-13.5 15T62 43z" fill="#151820" opacity=".93"/><path d="M58 45h4M31 44l-7-3M89 44l7-3" stroke="#151820" stroke-width="2.4"/><path d="M35 46h8M66 46h8" stroke="#fff" stroke-width="1.8" opacity=".45" stroke-linecap="round"/>'
+};
+F.ACC = ACC;
+function curWear(){ try{ return (window.App&&App.state.game&&App.state.game.wear)||{}; }catch(e){ return {}; } }
 function catSVG(mood="happy", size=120, opts={}){
+  const fur = opts.fur||"cacao"; const FC = FURS[fur]||FURS.cacao; const fid = "cc-fur-"+fur;
+  const W = opts.wear || (fur==="cacao" ? curWear() : {}); const acc = k => (W[k] && ACC[W[k]]) ? `<g class="acc acc-${k}">${ACC[W[k]]}</g>` : "";
   const P = '<g class="pupils">';
   const eye = (cx,r=10.5,pr=7,dy=0,look="")=>`<g class="eye" style="transform-origin:${cx}px ${50+dy}px"><circle cx="${cx}" cy="${50+dy}" r="${r}" fill="url(#cc-iris)"/><circle cx="${cx}" cy="${50+dy}" r="${r}" fill="none" stroke="#5A2E12" stroke-width="1.2" opacity=".5"/>${P}<g ${look?`transform="${look}"`:""}><circle cx="${cx}" cy="${51+dy}" r="${pr}" fill="#120905"/><circle cx="${cx+pr*.42}" cy="${51+dy-pr*.62}" r="${Math.max(1.6,pr*.42)}" fill="#fff"/><circle cx="${cx-pr*.4}" cy="${51+dy+pr*.5}" r="${Math.max(.9,pr*.18)}" fill="#fff" opacity=".85"/></g></g></g>`;
   const E = {
@@ -42,7 +65,8 @@ function catSVG(mood="happy", size=120, opts={}){
   const droop = (mood==="sad"||mood==="worried"||mood==="sleepy") ? " droop" : "";
   return `<svg class="mascot cat mood-${mood}${droop} ${opts.cls||""}" width="${size}" height="${size}" viewBox="0 0 120 120" role="img" aria-label="${opts.label||"Cacao"}">
   <defs>
-    <radialGradient id="cc-fur" cx=".4" cy=".28" r=".8"><stop offset="0" stop-color="#93604A"/><stop offset=".5" stop-color="#6E412E"/><stop offset="1" stop-color="#43251A"/></radialGradient>
+    <radialGradient id="${fid}" cx=".4" cy=".28" r=".8"><stop offset="0" stop-color="${FC[0]}"/><stop offset=".5" stop-color="${FC[1]}"/><stop offset="1" stop-color="${FC[2]}"/></radialGradient>
+    <linearGradient id="cc-straw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6E3B0"/><stop offset="1" stop-color="#D2A85E"/></linearGradient>
     <linearGradient id="cc-white" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFB"/><stop offset="1" stop-color="#EFE4D6"/></linearGradient>
     <radialGradient id="cc-iris" cx=".42" cy=".35" r=".7"><stop offset="0" stop-color="#FFE08E"/><stop offset=".55" stop-color="#F0A93C"/><stop offset="1" stop-color="#B0661A"/></radialGradient>
     <linearGradient id="cc-ear" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E7A99D"/><stop offset="1" stop-color="#A9665A"/></linearGradient>
@@ -50,35 +74,38 @@ function catSVG(mood="happy", size=120, opts={}){
     <linearGradient id="cc-col" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9A4E36"/><stop offset=".5" stop-color="#C1795E"/><stop offset="1" stop-color="#9A4E36"/></linearGradient>
   </defs>
   <ellipse class="m-shadow" cx="60" cy="113" rx="34" ry="4" fill="rgba(60,35,20,.18)"/>
-  <g class="tail"><path d="M88 104c14 2 22-6 20-18-1-6-6-9-9-6-2 2 0 4 1 7 2 7-4 11-13 10" fill="url(#cc-fur)"/></g>
+  <g class="tail"><path d="M88 104c14 2 22-6 20-18-1-6-6-9-9-6-2 2 0 4 1 7 2 7-4 11-13 10" fill="url(#${fid})"/></g>
   <g class="m-body">
-    <path class="torso" d="M28 105c-6-18 6-33 32-33s38 15 32 33c-3 6-14 8-32 8s-29-2-32-8z" fill="url(#cc-fur)"/>
+    <path class="torso" d="M28 105c-6-18 6-33 32-33s38 15 32 33c-3 6-14 8-32 8s-29-2-32-8z" fill="url(#${fid})"/>
     <path d="M47 74c1 14 5 26 13 33 8-7 12-19 13-33z" fill="url(#cc-white)"/>
-    <path d="M50 80q3 3 1 6M70 80q-3 3-1 6M56 92q4 2 8 0" stroke="#E2D4C2" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+    <path d="M50 80q3 3 1 6M70 80q-3 3-1 6M56 92q4 2 8 0" stroke="#E2D4C2" stroke-width="1.2" fill="none" stroke-linecap="round"/>${acc("body")}
     <g class="paws"><ellipse cx="47" cy="108" rx="8.6" ry="5" fill="url(#cc-white)"/><ellipse cx="73" cy="108" rx="8.6" ry="5" fill="url(#cc-white)"/>
       <path d="M44 108.5v2.2M48 108.5v2.2M70 108.5v2.2M74 108.5v2.2" stroke="#D9CBB8" stroke-width="1" stroke-linecap="round"/></g>
     <g class="head">
-      <g class="ear ear-l"><path d="M28 40C23 25 25 13 31 9c4-2 14 6 22 14z" fill="url(#cc-fur)"/><path d="M31 35c-3-9-2.4-17 1.6-20 3-.8 8.4 3.8 13.4 9.4z" fill="url(#cc-ear)"/><path d="M33 25l3 4M35 21l2.6 5" stroke="#F7EEE6" stroke-width="1" stroke-linecap="round" opacity=".8"/></g>
-      <g class="ear ear-r"><path d="M92 40C97 25 95 13 89 9c-4-2-14 6-22 14z" fill="url(#cc-fur)"/><path d="M89 35c3-9 2.4-17-1.6-20-3-.8-8.4 3.8-13.4 9.4z" fill="url(#cc-ear)"/><path d="M87 25l-3 4M85 21l-2.6 5" stroke="#F7EEE6" stroke-width="1" stroke-linecap="round" opacity=".8"/></g>
-      <path d="M60 17c25 0 39 15 39 33 0 7-2 11 2 15-6 1-8 6-14 8-8 5-17 7-27 7s-19-2-27-7c-6-2-8-7-14-8 4-4 2-8 2-15 0-18 14-33 39-33z" fill="url(#cc-fur)"/>
+      <g class="ear ear-l"><path d="M28 40C23 25 25 13 31 9c4-2 14 6 22 14z" fill="url(#${fid})"/><path d="M31 35c-3-9-2.4-17 1.6-20 3-.8 8.4 3.8 13.4 9.4z" fill="url(#cc-ear)"/><path d="M33 25l3 4M35 21l2.6 5" stroke="#F7EEE6" stroke-width="1" stroke-linecap="round" opacity=".8"/></g>
+      <g class="ear ear-r"><path d="M92 40C97 25 95 13 89 9c-4-2-14 6-22 14z" fill="url(#${fid})"/><path d="M89 35c3-9 2.4-17-1.6-20-3-.8-8.4 3.8-13.4 9.4z" fill="url(#cc-ear)"/><path d="M87 25l-3 4M85 21l-2.6 5" stroke="#F7EEE6" stroke-width="1" stroke-linecap="round" opacity=".8"/></g>
+      <path d="M60 17c25 0 39 15 39 33 0 7-2 11 2 15-6 1-8 6-14 8-8 5-17 7-27 7s-19-2-27-7c-6-2-8-7-14-8 4-4 2-8 2-15 0-18 14-33 39-33z" fill="url(#${fid})"/>
       <path d="M41 26q7-5 15-5.5" stroke="rgba(255,235,215,.25)" stroke-width="3.4" fill="none" stroke-linecap="round"/>
       <path d="M57 24l1.4 5M63 24l-1.4 5M60 23v5.4" stroke="rgba(30,15,8,.25)" stroke-width="1.3" stroke-linecap="round"/>
       <path d="M60 55c-10.5 0-18 6-18 12.4C43 74.6 50.5 79 60 79s17-4.4 18-11.6C78 61 70.5 55 60 55z" fill="url(#cc-white)"/>
       <path d="M60 50c-1 2.4-1.6 5-1.6 7h3.2c0-2-.6-4.6-1.6-7z" fill="url(#cc-white)" opacity=".9"/>
       ${blush?'<ellipse class="blush" cx="34.5" cy="63" rx="6" ry="3.4" fill="#EE8F92" opacity=".5"/><ellipse class="blush" cx="85.5" cy="63" rx="6" ry="3.4" fill="#EE8F92" opacity=".5"/>':""}
-      <g class="eyes">${E[e]}</g>
+      <g class="eyes">${E[e]}</g>${acc("eyes")}
       <path d="M56.4 62.2h7.2c1 0 1.4 1.1.8 1.8l-3.6 3.2c-.5.4-1.1.4-1.6 0l-3.6-3.2c-.6-.7-.2-1.8.8-1.8z" fill="#D8828A"/>
       <path d="M57.5 63.2q1.2-.6 2.2 0" stroke="#fff" stroke-width=".9" opacity=".7" fill="none" stroke-linecap="round"/>
       <path d="M60 67.2v1.6" stroke="#3A2016" stroke-width="2" stroke-linecap="round"/>
       ${M[m]}
       <g class="whiskers" stroke="#FFF8EE" stroke-width="1.2" stroke-linecap="round" opacity=".8"><path d="M43 66.5L22 62M43 70L23 71.5M77 66.5L98 62M77 70l20 1.5"/></g>
+      ${acc("hat")}
     </g>
     <path d="M38 77q22 9 44 0" stroke="url(#cc-col)" stroke-width="4.2" fill="none" stroke-linecap="round"/>
     <g class="bell"><circle cx="60" cy="85" r="5" fill="url(#cc-bell)"/><path d="M55.6 84.4h8.8" stroke="#8A5E10" stroke-width=".9" opacity=".7"/><circle cx="60" cy="87.2" r="1.1" fill="#6B4508"/><circle cx="58.2" cy="83" r="1.2" fill="#fff" opacity=".8"/></g>
+    ${acc("neck")}
   </g>${extra}</svg>`;
 }
 const MOOD_VI={happy:"vui",cheer:"ăn mừng",proud:"tự hào",love:"rất thích",wow:"ngạc nhiên",think:"suy nghĩ",sad:"buồn",worried:"lo lắng",sleepy:"buồn ngủ"};
 /* live = blinks, follows the pointer and reacts to taps */
+F.cat = catSVG;
 F.mascot = (mood="happy", size=96, cls="") => {
   const live = /\b(float|live|bounce)\b/.test(cls) || size>=100;
   return `<span class="mwrap ${live?"live":""} ${cls}" data-mood="${mood}" data-size="${size}" ${live?'tabindex="0" role="button" aria-label="Chạm để chơi với Cacao"':""}>${catSVG(mood, size, {cls:cls.replace(/\bfb-m\b/,""), label:"Cacao đang "+(MOOD_VI[mood]||"vui")})}</span>`;

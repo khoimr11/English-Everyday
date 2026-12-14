@@ -138,6 +138,7 @@ function addXP(n){
   else if (before < goal*1.5 && t.xp >= goal*1.5) setTimeout(()=>Fun.celebrate({mood:"love",title:"Vượt 150% chỉ tiêu!",sub:"Hôm nay bạn học như một nhà vô địch."}),700);
   const lvAfter = Fun.level(st.xp).lv;
   if (lvAfter > lvBefore) setTimeout(()=>Fun.celebrate({mood:"cheer",title:`Lên cấp ${lvAfter}!`,sub:`Danh hiệu: ${Fun.title(lvAfter)}. Tiếp tục giữ nhịp nhé.`,sfx:"level"}),1200);
+  window.Game && Game.onXP(n);
   clearTimeout(badgeT); badgeT = setTimeout(()=>{ if (Fun.checkBadges()) save(); }, 1500);
   save(); renderChips();
 }
@@ -340,13 +341,14 @@ function updateTabbar(h){
   const tb=$(".tabbar"); if(!tb) return; tb.hidden = !st.profile.onboarded;
   const key = h==="/"?"/":"/"+(h.split("/")[1]||"");
   const map={"/":"/","/path":"/path","/unit":"/path","/review":"/vocab","/vocab":"/vocab","/deck":"/vocab","/words":"/vocab","/practice":"/vocab","/review-stats":"/vocab","/daily-words":"/vocab","/library":"/library","/read":"/library","/speak":"/speak","/sounds":"/speak","/talk":"/speak","/dialog":"/speak","/fluency":"/speak","/topic":"/speak","/travel":"/speak","/me":"/","/account":"/","/level-test":"/","/quick":"/","/badges":"/","/chat":"/speak"};
+  Object.assign(map,{"/journey":"/journey","/stop":"/journey","/album":"/journey","/path":"/journey","/unit":"/journey","/home":"/home","/shop":"/home","/wardrobe":"/home","/decorate":"/home"});
   const target = map[key]||"/";
   $$("a",tb).forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+target));
   const on=$("a.on",tb), lens=$(".lens",tb); if(on&&lens){ lens.style.left=on.offsetLeft+"px"; lens.style.width=on.offsetWidth+"px"; }
 }
 addEventListener("resize",()=>updateTabbar(location.hash.slice(1)||"/"));
 function renderChips(){ const c=$("#chips"); if(!c) return; const nm=(window.Cloud&&Cloud.user?Cloud.name():st.profile.name)||"?";
-  c.innerHTML = `<span class="chip glass" title="Chuỗi ngày học">${ic("flame",'width="16" height="16" style="color:#B8654A"')} ${st.streak.count}</span><span class="chip glass" title="Điểm kinh nghiệm">${ic("bolt",'width="16" height="16" style="color:#A87422"')} ${st.xp}</span>
+  c.innerHTML = `<span class="chip glass" title="Chuỗi ngày học">${ic("flame",'width="16" height="16" style="color:#B8654A"')} ${st.streak.count}</span><span class="chip glass" title="Điểm kinh nghiệm">${ic("bolt",'width="16" height="16" style="color:#A87422"')} ${st.xp}</span>${st.game?`<a class="chip glass" href="#/home" title="Cá của Cacao">🐟 ${st.game.fish}</a>`:""}
   <a class="avatar blk c-olive-d" href="#/me" aria-label="Trang cá nhân và cài đặt">${esc(nm[0].toUpperCase())}${window.Cloud&&Cloud.enabled?`<i class="dot ${Cloud.user?(Cloud.error?"err":"on"):""}"></i>`:""}</a>`; }
 const backLink = (href,label) => `<a class="btn sm ghost" href="#${href}" style="margin:-6px 0 8px -10px">${ic("back",'width="18" height="18"')} ${label}</a>`;
 
@@ -500,6 +502,7 @@ route(/^\/$/, ()=>{
     <div class="glass card dash-c col"><div class="row between"><b>${t.xp} / ${goal} XP</b><span class="badge ${xpPct>=100?"green":""}">${xpPct>=100?`Vượt ${Math.round(t.xp/goal*100)}%`:"Chỉ tiêu hôm nay"}</span></div><div class="bar big"><i style="width:${xpPct}%"></i></div><span class="muted small">${xpPct>=100?"Tuyệt! Mọi XP thêm là điểm cộng.":`Còn ${goal-t.xp} XP để đạt chỉ tiêu`}</span></div>
     <a class="glass card dash-c col" href="#/badges"><div class="row between"><b>Cấp ${L.lv} · ${esc(Fun.title(L.lv))}</b><span class="badge">${st.streak.count} ngày ${st.shields?`· ${st.shields} khiên`:""}</span></div><div class="bar big"><i style="width:${L.pct}%"></i></div><span class="muted small">${L.cur}/${L.next} XP lên cấp ${L.lv+1} · ${Object.keys(st.badges||{}).length}/${Fun.BADGES.length} huy hiệu</span></a>
   </section>`; })()}
+  ${window.Game?Game.homeCard():""}
   ${window.Cloud&&Cloud.enabled&&!Cloud.user?`<a class="glass task reveal" href="#/account" style="margin-top:14px"><span class="tile-ic blk c-olive-d">${ic("user",'width="22" height="22"')}</span><span class="t"><b>Đăng nhập để giữ tiến độ</b><span>Học tiếp trên điện thoại, máy tính bảng hay máy tính mà không phải bắt đầu lại</span></span><span class="go">${ic("chev",'width="18" height="18"')}</span></a>`:""}
   <section class="section">
     <div class="section-head reveal"><h2>Kế hoạch hôm nay</h2><span class="muted small">${doneN}/${tasks.length} xong</span></div>
