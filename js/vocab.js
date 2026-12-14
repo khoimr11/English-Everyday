@@ -56,6 +56,7 @@ route(/^\/mindmap$/, ()=>{
     <p class="sub">${WORLDS.length} vùng đất, ${totalTopics} chủ đề, từ A1 tới B2. Mỗi từ có hình minh hoạ, câu ví dụ, họ từ và giọng đọc.</p>
     <div class="vw-stats"><span><b>${learned}</b> từ đã học</span><span><b>${totalTopics}</b> chủ đề</span><span><b>3.000+</b> từ có hình</span></div></div>
     <div class="vw-hero-art"><div class="orb">${pic("🗺️",150,"floaty")}</div>${pic("📚",70,"floaty d1 sat a")}${pic("✨",46,"floaty d2 sat b")}${pic("🌏",62,"floaty d3 sat c")}</div></section>
+  <a class="rm-cta reveal" href="#/friends" style="background:linear-gradient(120deg,#FBE8D6,#F3E0F0)">🃏 <b>Những người bạn của Cacao · ${window.Story?Story.FRIENDS.filter(f=>Story.rarity(f[0])>0).length:0}/12 thẻ</b><small>Mỗi vùng có một người bạn và câu chuyện 3 chương, mở dần khi bạn học</small></a>
   <div class="vw-grid">${WORLDS.map((w,i)=>{ const ids=w.topics.map(t=>t[0]); const d=ids.reduce((a,id)=>a+doneN(id),0); const n=ids.reduce((a,id)=>a+((A.state.flags.mmn||{})[id]||0),0);
     return `<a class="vw-card reveal" href="#/mindmap/w/${w.id}" style="--c:${w.color};--i:${i}">
       <div class="vw-art">${pic(w.e,104,"floaty")}</div>
@@ -69,6 +70,7 @@ route(/^\/mindmap\/w\/(\w+)$/, wid=>{
   const w=WORLDS.find(x=>x.id===wid); if(!w) return A.go("/mindmap"); const v=view(); const wi=WORLDS.indexOf(w);
   const draw=()=>{ v.innerHTML=`${A.backLink("/mindmap","Thế giới từ vựng")}
     <section class="vp-hero reveal" style="--c:${w.color}"><div class="vp-art">${pic(w.e,150,"floaty")}</div><div><div class="eyebrow" style="color:#fff;opacity:.85">Vùng ${wi+1} · ${esc(w.level)}</div><h1 class="display">${esc(w.name)}</h1><p>${esc(w.blurb)}</p><a class="btn sm" href="#/mindmap/w/${w.id}/quiz" style="margin-top:12px;background:rgba(255,255,255,.92);color:#2A1A12">🏆 Ôn tập cả vùng · 15 câu</a></div></section>
+    ${window.Story?Story.panel(wid):""}
     <div class="vp-path" style="--c:${w.color}">${w.topics.map(([id,name,e],k)=>{ const has=!!TOPICS[id]; const n=has?allWords(TOPICS[id]).length:0; const d=doneN(id); const pct=n?Math.round(d/n*100):0;
       return `<a class="vp-node ${has?"":"soon"} ${k%2?"r":"l"} reveal" ${has?`href="#/mindmap/${id}"`:""} style="--k:${k}">
         <span class="vp-dot">${ring(pct,w.color)}${pic(e,58)}${(A.crowns&&A.crowns(id))?`<i class="vp-crown ${A.crowns(id)>=5?"gold":""}">👑<b>${A.crowns(id)}</b></i>`:""}</span>
