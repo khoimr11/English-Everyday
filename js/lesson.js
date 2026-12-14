@@ -129,3 +129,40 @@ route(/^\/mindmap\/(\w+)\/lesson$/, id=>{
   v.innerHTML=`<div class="vw-loading"><div class="dots"><i></i><i></i><i></i></div></div>`; V().topic(id).then(t=>{ if(location.hash==="#/mindmap/"+id+"/lesson") go(t); });
 });
 })();
+
+/* ---------- Speed match: 60 seconds, match as many pairs as you can ---------- */
+(function(){
+const A = window.App, {route,view,$,$$,esc} = A;
+function pool(){ const out=[]; const seen=new Set();
+  Object.values(A.state.cards).forEach(c=>{ const k=c.w.toLowerCase(); const d=A.DICT[k]; if(d&&d.vi&&!seen.has(k)&&c.w.length<=18){ seen.add(k); out.push([c.w, d.vi.split(" · ")[0].split(",")[0].slice(0,26)]); } });
+  return out; }
+route(/^\/speedmatch$/, ()=>{
+  const v=view(); const start=list=>{
+    if (list.length<8){ v.innerHTML=`${A.backLink("/train","Luyện tập")}<div class="ls-end">${Art.img("⏱️",110)}<h2 class="display">Ghép cặp tốc độ</h2><p class="sub">Cần ít nhất 8 từ đã học. Học một bài trong Thế giới từ vựng trước nhé.</p><a class="btn primary lg" href="#/mindmap">Mở Thế giới từ vựng</a></div>`; return; }
+    let deck=A.shuffle(list.slice()), score=0, combo=0, time=60, timer=null, sel=null; const best=A.state.flags.speedBest||0;
+    const slotsL=[], slotsR=[];
+    v.innerHTML=`${A.backLink("/train","Luyện tập")}<div class="sm-wrap"><div class="sm-top"><span class="sm-time" id="tm">⏱️ 60</span><span class="sm-score" id="sc">0</span><span class="small muted">Kỷ lục ${best}</span></div>
+      <div class="ls-match sm-grid"><div id="L"></div><div id="R"></div></div><p class="small muted" style="text-align:center">Chạm một từ tiếng Anh rồi chạm nghĩa của nó. Ghép càng nhanh, combo càng cao.</p></div>`;
+    const L=$("#L",v), R=$("#R",v);
+    const nextPair=()=>{ if(!deck.length) deck=A.shuffle(list.slice()); return deck.pop(); };
+    const render=()=>{ L.innerHTML=slotsL.map((p,k)=>`<button class="ls-m" data-s="en" data-i="${k}">${esc(p[0])}</button>`).join(""); R.innerHTML=slotsR.map((p,k)=>`<button class="ls-m" data-s="vi" data-i="${k}">${esc(p[1])}</button>`).join("");
+      $$(".ls-m",v).forEach(b=>b.onclick=()=>tap(b)); };
+    for(let k=0;k<5;k++){ const p=nextPair(); slotsL.push(p); }
+    A.shuffle(slotsL.slice()).forEach(p=>slotsR.push(p)); render();
+    function tap(b){ if(time<=0) return; if(b.dataset.s==="en") Speech.speak(slotsL[+b.dataset.i][0]);
+      if(!sel||sel.dataset.s===b.dataset.s){ $$(".ls-m",v).forEach(y=>y.classList.remove("sel")); b.classList.add("sel"); sel=b; return; }
+      const en=sel.dataset.s==="en"?sel:b, vi=sel.dataset.s==="vi"?sel:b; const pe=slotsL[+en.dataset.i], pv=slotsR[+vi.dataset.i];
+      if (pe===pv){ combo++; score+=10+Math.min(combo,10)*2; Fun.sfx(combo%5===0?"combo":"right"); $("#sc",v).textContent=score; [en,vi].forEach(y=>y.classList.add("pop"));
+        const np=nextPair(); slotsL[+en.dataset.i]=np; const free=+vi.dataset.i; const ri=Math.floor(Math.random()*slotsR.length); slotsR[free]=slotsR[ri]; slotsR[ri]=np; if(ri===free) slotsR[free]=np; setTimeout(render,160); }
+      else { combo=0; Fun.sfx("wrong"); [en,vi].forEach(y=>y.classList.add("shake")); setTimeout(()=>[en,vi].forEach(y=>y.classList.remove("shake","sel")),350); }
+      sel=null; }
+    timer=setInterval(()=>{ time--; const t=$("#tm",v); if(!t){ clearInterval(timer); return; } t.textContent="⏱️ "+time; t.classList.toggle("hot",time<=10); if(time<=0){ clearInterval(timer); end(); } },1000);
+    function end(){ const rec=score>best; if(rec) A.state.flags.speedBest=score; A.addXP(Math.round(score/10)); A.save();
+      v.innerHTML=`${A.backLink("/train","Luyện tập")}<div class="ls-end">${Art.img(rec?"🏆":"⏱️",120,"pop-in")}<h2 class="display">${rec?"Kỷ lục mới!":"Hết giờ!"}</h2><p class="sub">${score} điểm · kỷ lục ${Math.max(best,score)}</p><div class="row wrap" style="justify-content:center;gap:8px"><a class="btn primary lg" href="#/speedmatch" onclick="setTimeout(()=>App.render(),0)">Chơi lại</a><a class="btn lg" href="#/train">Xong</a></div></div>`; if(rec&&A.confetti) A.confetti(); }
+    addEventListener("hashchange",()=>clearInterval(timer),{once:true});
+  };
+  const list=pool(); if(list.length>=8) return start(list);
+  // not enough learned words yet: use the first world as a warm-up
+  window.VOCAB.load("basics").then(()=>{ const t=Object.values(window.VOCAB.TOPICS).filter(x=>x.world==="basics"); const ws=t.flatMap(x=>x.branches.flatMap(b=>b.words)).filter(w=>w[0].length<=14).map(w=>[w[0],w[2].split(",")[0]]); start(A.shuffle(ws).slice(0,40)); });
+});
+})();
