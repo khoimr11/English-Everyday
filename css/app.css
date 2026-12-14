@@ -1191,3 +1191,5 @@ body.intro-open{overflow:hidden}
 .sk-e .e3d{display:block}
 .e3d-in{display:inline-block;width:1.22em;height:1.22em;vertical-align:-.24em;object-fit:contain;margin:0 .04em;filter:drop-shadow(0 2px 3px rgba(60,30,15,.18))}
 button .e3d-in,.btn .e3d-in{width:1.3em;height:1.3em}
+.vp-read{display:flex;align-items:center;gap:14px;max-width:640px;margin:6px auto 24px;padding:14px 18px;border-radius:24px;text-decoration:none;color:var(--ink);border:1px solid color-mix(in oklab,var(--c) 30%,transparent)}
+.vp-read small{color:var(--c);font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:11px;display:block}.vp-read b{display:block;font-size:18px}

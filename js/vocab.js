@@ -70,7 +70,8 @@ route(/^\/mindmap\/w\/(\w+)$/, wid=>{
     <div class="vp-path" style="--c:${w.color}">${w.topics.map(([id,name,e],k)=>{ const has=!!TOPICS[id]; const n=has?allWords(TOPICS[id]).length:0; const d=doneN(id); const pct=n?Math.round(d/n*100):0;
       return `<a class="vp-node ${has?"":"soon"} ${k%2?"r":"l"} reveal" ${has?`href="#/mindmap/${id}"`:""} style="--k:${k}">
         <span class="vp-dot">${ring(pct,w.color)}${pic(e,58)}${pct===100?'<i class="vp-crown">👑</i>':""}</span>
-        <span class="vp-t"><small>Chủ đề ${k+1}</small><b>${esc(name)}</b><small>${has?`${n} từ · đã học ${d}`:"Đang biên soạn"}</small></span></a>`; }).join("")}</div>`; };
+        <span class="vp-t"><small>Chủ đề ${k+1}</small><b>${esc(name)}</b><small>${has?`${n} từ · đã học ${d}`:"Đang biên soạn"}</small></span></a>`; }).join("")}</div>
+    ${(window.LIBRARY||[]).filter(r=>r.world===wid).map(r=>`<a class="vp-read glass reveal" href="#/read/${r.id}" style="--c:${w.color}">${pic("📖",56)}<span><small>Bài đọc của vùng · ${esc(r.level)}</small><b>${esc(r.title)}</b><span class="muted small">Đọc, nghe và trả lời 3 câu hỏi</span></span></a>`).join("")}`; };
   v.innerHTML=A.backLink("/mindmap","Thế giới từ vựng")+loading();
   VOCAB.load(wid).then(()=>{ if (location.hash==="#/mindmap/w/"+wid) { draw(); A.reveal&&A.reveal(v); } });
 });
