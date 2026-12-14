@@ -34,7 +34,7 @@ route(/^\/dictation$/, ()=>{
       const b=$("#ck",v); b.textContent="Câu tiếp"; b.onclick=()=>{ i++; draw(); }; };
     $("#in",v).focus();
   }
-  function end(){ const sc=total?Math.round(right/total*100):0; A.state.dict=[...(A.state.dict||[]),{d:A.ymd(),sc,n:items.length}]; A.addXP(20); A.save();
+  function end(){ const sc=total?Math.round(right/total*100):0; A.state.dict=[...(A.state.dict||[]),{d:A.ymd(),sc,n:items.length}]; { const t=A.todayRec(); if(!t.extras.includes("dict")) t.extras.push("dict"); } A.addXP(20); A.save();
     v.innerHTML=A.backLink("/train","Luyện tập")+Fun.result(sc,`<p class="muted small">${right}/${total} từ nghe đúng.</p><div class="row wrap" style="justify-content:center;margin-top:14px"><a class="btn primary" href="#/dictation" onclick="setTimeout(()=>App.render(),0)">Làm lượt mới</a><a class="btn" href="#/train">Luyện tập khác</a></div>`,"Chép chính tả"); }
   draw();
 });
@@ -72,7 +72,7 @@ route(/^\/write(?:\/(\d+))?$/, k=>{
     const words=(tx.value.toLowerCase().match(/[a-z']+/g)||[]); const conns=["and","but","because","so","however","although","therefore","moreover","while","which","who","when","if","firstly","finally","in addition","on the other hand"].filter(c=>tx.value.toLowerCase().includes(c));
     const rep=Object.entries(words.reduce((m,w)=>(w.length>3&&(m[w]=(m[w]||0)+1),m),{})).filter(([,c])=>c>=3).map(([w])=>w);
     const sc=Math.round(Math.min(100, e.lv/5*70 + Math.min(1,e.n/p.min)*30));
-    A.state.essays=[...(A.state.essays||[]),{d:A.ymd(),title:p.t,n:e.n,lv:e.lv,sc}]; delete A.state.flags[key]; A.addXP(25); A.save();
+    A.state.essays=[...(A.state.essays||[]),{d:A.ymd(),title:p.t,n:e.n,lv:e.lv,sc}]; { const t=A.todayRec(); if(!t.extras.includes("write")) t.extras.push("write"); } delete A.state.flags[key]; A.addXP(25); A.save();
     $("#fb",v).innerHTML=`<div class="wfb">${Fun.result(sc,`<div class="grid g3" style="margin:12px 0"><div class="mini"><b>${A.lvName(e.lv)}</b><span>Trình độ ước tính</span></div><div class="mini"><b>${e.n}</b><span>Số từ</span></div><div class="mini"><b>${e.ttr}%</b><span>Độ đa dạng từ</span></div></div>
       <ul class="tips">${e.notes.map(n=>`<li>${esc(n)}</li>`).join("")}${rep.length?`<li>Lặp từ nhiều lần: <b>${rep.map(esc).join(", ")}</b>. Thử dùng từ đồng nghĩa.</li>`:""}${e.n<p.min?`<li>Bài còn ngắn, mục tiêu là ${p.min} từ.</li>`:""}</ul>
       <p class="small muted">Từ nối đã dùng: ${conns.length?conns.map(c=>`<span class="badge">${esc(c)}</span>`).join(" "):"chưa có"}</p>`,"Kết quả bài viết")}</div>`;

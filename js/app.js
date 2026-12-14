@@ -333,8 +333,13 @@ function render(){
   Speech.stop(); $$(".pop").forEach(p=>p.remove()); $$("body > .composer").forEach(c=>c.remove());
   if (!st.profile.onboarded){ onboarding(); updateTabbar(""); return; }
   const h = location.hash.slice(1) || "/";
-  for (const [re,fn] of routes){ const m=h.match(re); if (m){ const v=view(); v.classList.remove("view"); void v.offsetWidth; v.classList.add("view"); fn(...m.slice(1)); updateTabbar(h); reveal(v); window.scrollTo({top:0,behavior:"instant"}); return; } }
-  go("/");
+  const run = () => { for (const [re,fn] of routes){ const m=h.match(re); if (m){ const v=view(); fn(...m.slice(1)); updateTabbar(h); reveal(v); window.scrollTo({top:0,behavior:"instant"}); return true; } } return false; };
+  const same = render._last===h; render._last=h;
+  const vt = document.startViewTransition && !same && !matchMedia("(prefers-reduced-motion: reduce)").matches && document.visibilityState==="visible";
+  if (vt){ document.documentElement.dataset.dir = (render._depth||0) < h.split("/").length ? "fwd" : "back"; render._depth=h.split("/").length; const t=document.startViewTransition(()=>{ if(!run()) go("/"); }); t.finished.catch(()=>{}); t.ready&&t.ready.catch(()=>{}); t.updateCallbackDone&&t.updateCallbackDone.catch(()=>{}); return; }
+  if (!same){ const v=view(); v.classList.remove("view"); void v.offsetWidth; v.classList.add("view"); }
+  render._depth=h.split("/").length;
+  if (!run()) go("/");
 }
 addEventListener("hashchange", render);
 function updateTabbar(h){
@@ -440,6 +445,9 @@ route(/^\/quick$/, ()=>{
   }});
 });
 function sayHello(){ const h=new Date().getHours(); return h<11?"Chào buổi sáng":h<14?"Chào buổi trưa":h<18?"Chào buổi chiều":"Chào buổi tối"; }
+const SKC={V:["Từ vựng","#6B7152"],L:["Nghe","#5B7FA6"],S:["Nói","#5E8A5A"],R:["Đọc","#B8654A"],W:["Viết","#8C6BA8"],G:["Ngữ pháp","#A88A5C"]};
+function skOf(x){ const h=x.href||""; if (/review|daily-words|vocab/.test(h)) return "V"; if (/dictation/.test(h)) return "L"; if (/write/.test(h)) return "W"; if (/read\//.test(h)) return "R"; if (/sounds|topic|dialog|chat|fluency/.test(h)) return "S"; if (/unit\/\d+\/(listen)/.test(h)) return "L"; if (/unit\/\d+\/(read)/.test(h)) return "R"; if (/unit\/\d+\/(write)/.test(h)) return "W"; if (/unit\/\d+\/(speak)/.test(h)) return "S"; return "G"; }
+function skTag(x){ const k=skOf(x); const [n,c]=SKC[k]; return `<i class="skt" style="--c:${c}">${n}</i>`; }
 function todayTasks(){
   const t=todayRec(); const tasks=[]; const dayN = daysBetween(st.profile.startDate||ymd(), ymd());
   const due=SRS.due().length, fresh=SRS.fresh().length;
@@ -458,6 +466,9 @@ function todayTasks(){
   if (mist>=3 || t.extras.includes("practice")) tasks.push({ic:"repeat",title:"Luyện lại lỗi sai",sub:`${mist} câu trong sổ lỗi sai`,href:"/practice",done:t.extras.includes("practice")});
   if (dayN%2===0 || t.extras.includes("read")){ const lv=(cu&&cu.id>12)||!cu?["B1","B2"]:["A2","B1"]; const next=LIBRARY.find(r=>st.library[r.id]==null&&lv.includes(r.level))||LIBRARY.find(r=>st.library[r.id]==null)||LIBRARY[dayN%LIBRARY.length];
     tasks.push({ic:"book",title:`Đọc: ${next.title}`,sub:`${LIBTYPE[next.type][0]} · ${next.level}`,href:`/read/${next.id}`,done:t.extras.includes("read")}); }
+  const lastT=(st.tests||[]).filter(x=>x.type==="4skill").slice(-1)[0]; const weak=lastT?["L","R","W","S"].filter(k=>lastT[k]!=null).sort((a,b)=>lastT[a]-lastT[b])[0]:null;
+  if (weak==="L"||dayN%3===0||t.extras.includes("dict")) tasks.push({ic:"ear",title:"Nghe chép chính tả 8 câu",sub:"Luyện tai, chấm từng từ",href:"/dictation",done:t.extras.includes("dict")});
+  if (weak==="W"||dayN%3===1||t.extras.includes("write")) tasks.push({ic:"pen",title:"Viết một đoạn ngắn có chấm điểm",sub:"Chọn đề hợp trình độ",href:"/write",done:t.extras.includes("write")});
   const s = SOUNDS[dayN % SOUNDS.length];
   tasks.push({ic:"sound",title:`Âm của ngày: /${s[0]}/`,sub:s[2],href:`/sounds/${dayN % SOUNDS.length}`,done:t.extras.includes("sound")});
   const rot = dayN % 7;
@@ -504,17 +515,17 @@ route(/^\/$/, ()=>{
   ${window.Cloud&&Cloud.enabled&&!Cloud.user?`<a class="glass task reveal" href="#/account" style="margin-top:14px"><span class="tile-ic blk c-olive-d">${ic("user",'width="22" height="22"')}</span><span class="t"><b>Đăng nhập để giữ tiến độ</b><span>Học tiếp trên điện thoại, máy tính bảng hay máy tính mà không phải bắt đầu lại</span></span><span class="go">${ic("chev",'width="18" height="18"')}</span></a>`:""}
   <section class="section">
     <div class="section-head reveal"><h2>Kế hoạch hôm nay</h2><span class="muted small">${doneN}/${tasks.length} xong</span></div>
-    <div class="glass reveal" style="padding:6px">${tasks.map(x=>`<a class="task ${x.done?"done":""}" href="#${x.href}"><span class="check"></span><span class="tile-ic ${blk(tasks.indexOf(x))}">${ic(x.ic,'width="22" height="22"')}</span><span class="t"><b>${esc(x.title)}</b><span>${esc(x.sub)}</span></span><span class="go">${ic("chev",'width="18" height="18"')}</span></a>`).join("")}</div>
+    <div class="glass reveal" style="padding:6px">${tasks.map(x=>`<a class="task ${x.done?"done":""}" href="#${x.href}"><span class="check"></span><span class="tile-ic ${blk(tasks.indexOf(x))}">${ic(x.ic,'width="22" height="22"')}</span><span class="t"><b>${esc(x.title)}</b><span>${skTag(x)}${esc(x.sub)}</span></span><span class="go">${ic("chev",'width="18" height="18"')}</span></a>`).join("")}</div>
   </section>
   ${cu?`<section class="section"><div class="section-head reveal"><h2>Đang học</h2><a href="#/path" class="small">Xem lộ trình</a></div>
     <a class="tile blk c-olive-d reveal" href="#/unit/${cu.id}" style="padding:26px">
       <div class="row between"><span class="badge blue">Bài ${cu.id} · ${cu.level}</span><span class="muted small">${unitPct(cu.id)}%</span></div>
       <h3 style="font-size:26px;margin-top:14px">${esc(cu.title)}</h3><p style="font-size:15px">${esc(cu.vi)}</p>
       <div class="bar"><i style="width:${unitPct(cu.id)}%"></i></div></a></section>`:""}
-  <section class="section"><div class="section-head reveal"><h2>Luyện thêm</h2></div>
-    <div class="grid g4">
-      ${[["/review","cards","Flashcard","Ôn ngắt quãng"],["/library","book","Thư viện đọc","Truyện, bản tin, tạp chí"],["/vocab","grid","Từ vựng ngành","Chọn ngành, chủ đề"],["/sounds","sound","Phát âm","44 âm IPA"],["/talk","chat","Hội thoại","Nhập vai, chấm điểm"],["/fluency","timer","Fluency Lab","Nói tự do 2 phút"],["/travel","plane","Du lịch","Mẫu câu theo tình huống"],["/practice","repeat","Sổ lỗi sai","Ôn câu hay sai"]].map(([h,i,a,b],k)=>`<a class="tile swatch ${blk(k)} reveal" href="#${h}"><div class="ic">${ic(i)}</div><div class="foot"><h4>${a}</h4><span class="rule"></span><p>${b}</p></div></a>`).join("")}
-    </div></section>`;
+  ${(()=>{ const lt=(st.tests||[]).filter(x=>x.type==="4skill").slice(-1)[0]; const ago=lt?Math.round((Date.now()-lt.t)/DAY):null;
+    return !lt ? `<a class="glass task reveal" href="#/test" style="margin-top:14px"><span class="tile-ic blk c-terra">${ic("check",'width="22" height="22"')}</span><span class="t"><b>Đo trình độ 4 kỹ năng</b><span>10–12 phút · Biết chính xác mình đang ở đâu để học đúng chỗ</span></span><span class="go">${ic("chev",'width="18" height="18"')}</span></a>`
+      : ago>=14 ? `<a class="glass task reveal" href="#/test" style="margin-top:14px"><span class="tile-ic blk c-terra">${ic("star",'width="22" height="22"')}</span><span class="t"><b>Đã ${ago} ngày từ lần đo trước</b><span>Kiểm tra lại để xem bạn tiến bộ bao nhiêu (lần trước: ${App.lvName(lt.overall)})</span></span><span class="go">${ic("chev",'width="18" height="18"')}</span></a>` : ""; })()}
+  <section class="section"><a class="train-cta reveal" href="#/train"><div><b>Muốn luyện thêm?</b><span>Tất cả bài luyện Nghe, Nói, Đọc, Viết, Từ vựng được xếp gọn theo kỹ năng</span></div><div class="dots4"><i style="--c:#5B7FA6"></i><i style="--c:#5E8A5A"></i><i style="--c:#B8654A"></i><i style="--c:#8C6BA8"></i><i style="--c:#6B7152"></i></div>${ic("chev",'width="20" height="20"')}</a></section>`;
   updateRing($("#goalRing"));
 });
 

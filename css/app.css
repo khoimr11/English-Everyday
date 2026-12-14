@@ -836,3 +836,27 @@ code{font-size:.9em;padding:1px 6px;border-radius:6px;background:rgba(94,74,60,.
 .lb li{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.65)}
 .lb li.me{background:#FBEDE4;outline:2px solid var(--terra)}
 .lb .rk{width:32px;text-align:center;font-weight:900;font-size:18px}.lb .nm{flex:1;display:flex;flex-direction:column}.lb .nm small{color:var(--ink2)}.lb .xp{font-weight:800;color:var(--terra)}
+/* cinematic page transitions */
+.tabbar{view-transition-name:tabbar}
+header.top,.topbar,#chips{view-transition-name:none}
+::view-transition-old(root){animation:vtOut .28s cubic-bezier(.4,0,1,1) both}
+::view-transition-new(root){animation:vtIn .5s cubic-bezier(.2,.8,.2,1) both}
+[data-dir="back"]::view-transition-old(root){animation:vtOutB .28s cubic-bezier(.4,0,1,1) both}
+[data-dir="back"]::view-transition-new(root){animation:vtInB .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes vtOut{to{opacity:0;transform:scale(.97) translateY(-8px);filter:blur(4px)}}
+@keyframes vtIn{from{opacity:0;transform:scale(1.02) translateY(14px);filter:blur(6px)}}
+@keyframes vtOutB{to{opacity:0;transform:scale(1.02) translateY(10px);filter:blur(4px)}}
+@keyframes vtInB{from{opacity:0;transform:scale(.97) translateY(-10px);filter:blur(6px)}}
+::view-transition-group(tabbar){animation:none}
+.skt{display:inline-block;font-style:normal;font-size:11px;font-weight:700;color:#fff;background:var(--c);padding:1px 7px;border-radius:999px;margin-right:6px;vertical-align:1px}
+.train-cta{display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:22px;background:linear-gradient(120deg,#FFF8EE,#F4E7D6);border:1px solid var(--stroke);color:var(--ink);box-shadow:var(--shadow)}
+.train-cta>div:first-child{flex:1;display:flex;flex-direction:column;gap:2px}.train-cta span{font-size:13px;color:var(--ink2)}
+.dots4{display:flex}.dots4 i{width:22px;height:22px;border-radius:50%;background:var(--c);border:2px solid #fff;margin-left:-6px}
+@media (max-width:640px){
+ .hero .btn.lg{padding:11px 15px;font-size:15px;min-height:44px}
+ .hero .row.wrap{gap:8px!important}
+ .dash{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding-bottom:6px;scrollbar-width:none}
+ .dash::-webkit-scrollbar{display:none}
+ .dash>*{flex:0 0 80%;scroll-snap-align:start}
+ .greet{font-size:34px!important}
+}
