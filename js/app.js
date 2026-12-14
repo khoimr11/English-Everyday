@@ -534,7 +534,8 @@ route(/^\/$/, ()=>{
 route(/^\/path$/, ()=>{
   const v=view(); const cu=currentUnit();
   v.innerHTML = `<div class="reveal"><div class="eyebrow">Lộ trình 12 tháng</div><h1 class="display" style="font-size:clamp(34px,6vw,60px);margin-top:8px">Từng bước, <span class="hl">mỗi ngày.</span></h1>
-    <p class="sub">Mỗi bài gồm 7 phần: từ vựng, ngữ pháp, bài tập 3 cấp độ, đọc, nghe, nói, viết. Nhịp khuyến nghị: 1 bài mỗi tuần.</p></div>
+    <p class="sub">Mỗi bài gồm 7 phần: từ vựng, ngữ pháp, bài tập 3 cấp độ, đọc, nghe, nói, viết. Nhịp khuyến nghị: 1 bài mỗi tuần.</p>
+    <div class="glass story-note"><span style="font-size:28px">📖</span><div><b>Câu chuyện xuyên suốt khoá học</b><p class="small" style="margin:4px 0 0">Các bài đọc và hội thoại kể về Minh, trưởng nhóm ở công ty nội thất Golden Wood bán hàng online cho khách nước ngoài. Ngữ pháp và mẫu câu dùng được cho mọi nghề: bạn làm văn phòng, đi học hay kinh doanh đều học được. Phần viết luôn cho phép bạn viết về chính cuộc sống của mình.</p></div></div></div>
   ${PHASES.map(ph=>`<section class="phase">
     <div class="phase-head reveal"><h3>Giai đoạn ${ph.n}: ${esc(ph.name)}</h3><span class="badge blue">${ph.months}</span><span class="badge">${ph.level}</span></div>
     <p class="muted small reveal" style="margin:-4px 0 12px">${esc(ph.goal)}</p>
