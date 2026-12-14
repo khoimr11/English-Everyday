@@ -93,7 +93,8 @@ App.mergeState = function(r){
   if (r.profile){ if(!st.profile.username && r.profile.username) st.profile.username=r.profile.username; if(!(st.profile.goals||[]).length && r.profile.goals) st.profile.goals=r.profile.goals; }
   if (r.game){ const sc=g=>g?Object.keys(g.cleared||{}).length*1000+Object.keys(g.stamps||{}).length*50+(g.fish||0)/100:0;
     if (!st.game || sc(r.game)>sc(st.game)) st.game=JSON.parse(JSON.stringify(r.game));
-    else { st.game.seen={...(r.game.seen||{}),...(st.game.seen||{})}; st.game.side={...(r.game.side||{}),...(st.game.side||{})}; } }
+    else { st.game.seen={...(r.game.seen||{}),...(st.game.seen||{})}; st.game.side={...(r.game.side||{}),...(st.game.side||{})};
+      const q=st.game.q=st.game.q||{}; for (const [d,x] of Object.entries(r.game.q||{})){ const y=q[d]; q[d]= y ? {c:[...new Set([...(y.c||[]),...(x.c||[])])], chest:!!(y.chest||x.chest)} : x; } } }
   st.custom=uniq(st.custom,r.custom,c=>c.w.toLowerCase()); st.custom.forEach(c=>addDict(`${c.w}|${c.ipa||""}|${c.vi}|${c.ex||""}`,"Từ của tôi"));
   for (const [k,v] of Object.entries(r.mistakes||{})) if(!st.mistakes[k] || v.t>st.mistakes[k].t) st.mistakes[k]=v;
   st.industries=[...new Set([...(st.industries||[]),...(r.industries||[])])]; st.interests=[...new Set([...(st.interests||[]),...(r.interests||[])])];
@@ -1174,7 +1175,8 @@ route(/^\/me$/, ()=>{
   const unitsDone=UNITS.filter(u=>unitDone(u.id)).length;
   const heat=[...Array(56)].map((_,i)=>{ const d=ymd(new Date(Date.now()-(55-i)*DAY)); const m=(st.days[d]?.sec||0)/60; return m===0?"":m<20?"l1":m<st.profile.goalMin?"l2":"l3"; });
   const voices=Speech.voices();
-  v.innerHTML=`<div class="reveal"><div class="eyebrow">Tiến độ</div><h1 class="display" style="font-size:clamp(34px,6vw,56px);margin-top:8px">${esc(st.profile.name)}</h1><p class="sub">${st.profile.username?`@${esc(st.profile.username)} · `:""}Bắt đầu ${st.profile.startDate||""} · Trình độ ${esc(st.profile.level)}</p></div>
+  v.innerHTML=`<div class="reveal"><div class="eyebrow">Tiến độ</div><h1 class="display" style="font-size:clamp(34px,6vw,56px);margin-top:8px">${esc(st.profile.name)}</h1><p class="sub">${st.profile.username?`@${esc(st.profile.username)} · `:""}Bắt đầu ${st.profile.startDate||""} · Trình độ ${esc(st.profile.level)}</p>
+  ${window.Cloud&&Cloud.user?`<div class="row wrap" style="gap:10px;align-items:center"><span class="small muted" id="ss">${esc(syncStatus())}</span><button class="btn sm" id="syncNow">${ic("repeat",'width="16" height="16"')} Đồng bộ ngay</button></div>`:""}</div>
   <div class="grid g3 section reveal"><a class="glass task" href="#/results"><span class="tile-ic blk c-terra">${ic("star",'width="22" height="22"')}</span><span class="t"><b>Kết quả học tập</b><span>Biểu đồ 4 kỹ năng, tiến bộ qua từng lần đo</span></span></a>
     <a class="glass task" href="#/report"><span class="tile-ic blk c-sage">${ic("timer",'width="22" height="22"')}</span><span class="t"><b>Báo cáo tuần</b><span>7 ngày qua và thẻ khoe thành tích</span></span></a>
     <a class="glass task" href="#/leaderboard"><span class="tile-ic blk c-rose">${ic("flame",'width="22" height="22"')}</span><span class="t"><b>Bảng xếp hạng tuần</b><span>Thi đua với bạn bè, đồng nghiệp</span></span></a>
@@ -1217,6 +1219,7 @@ route(/^\/me$/, ()=>{
   $("#hap",v).onclick=e=>{ st.settings.haptics=st.settings.haptics===false; e.target.classList.toggle("on",st.settings.haptics); save(); Fun.buzz(30); };
   $("#tv",v).onclick=()=>Speech.speak("Could you please confirm the delivery date?");
   $("#ex",v).onclick=()=>{ const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([JSON.stringify(st)],{type:"application/json"})); a.download=`cacao-english-${ymd()}.json`; a.click(); };
+  const sn=$("#syncNow",v); if (sn) sn.onclick=async()=>{ sn.disabled=true; await Cloud.sync(); sn.disabled=false; toast(Cloud.error?"Chưa đồng bộ được: "+Cloud.error:"Đã đồng bộ tiến độ"); };
   $$("[data-goal]",v).forEach(b=>b.onclick=()=>{ const k=b.dataset.goal; const g=st.profile.goals||[]; st.profile.goals=g.includes(k)?g.filter(x=>x!==k):[...g,k]; if(k==="exam"&&st.profile.goals.includes("exam")&&!st.industries.includes("academic")) st.industries.push("academic"); b.classList.toggle("primary"); save(); });
   $("#im",v).onchange=e=>{ const f=e.target.files[0]; if(!f) return; f.text().then(t=>{ try{ const d=JSON.parse(t); App.mergeState(d); toast("Đã gộp dữ liệu từ file"); render(); }catch(err){ toast("File không hợp lệ"); } }); };
   $("#rs",v).onclick=()=>{ const b=$("#rs",v); if(b.dataset.c){ localStorage.removeItem(KEY); location.hash=""; location.reload(); } else { b.dataset.c=1; b.textContent="Bấm lần nữa để xác nhận xóa"; } };
