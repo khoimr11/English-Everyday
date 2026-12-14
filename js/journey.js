@@ -62,6 +62,7 @@ function clearStop(id){
   if (next){ g.stop=next; g.arrived[next]=Date.now(); g.arriveXP[next]=A.state.xp; }
   else { g.inv.crownhat=1; g.wear.hat="crownhat"; }
   save(); A.confetti();
+  if (!next) return ending();
   const chEnd = s.boss; const ch=CH(s.ch);
   showOverlay(`<div class="ov-card postcard-win">
     <div class="pc-stamp">${s.emoji}</div>
@@ -146,9 +147,29 @@ function intro(after){
     $("#cineNext",el).onclick=()=>{ if (i<pages.length-1){ i++; draw(); } else { g.seen.intro=1; save(); closeOverlay(); after&&after(); } }; }
   draw();
 }
+
+function petals(n=22){ return `<div class="petals" aria-hidden="true">${Array.from({length:n},(_,i)=>`<i style="left:${(i*37)%100}%;animation-delay:${(i*0.37)%5}s;animation-duration:${6+(i%5)}s;--dx:${(i%2?1:-1)*(20+i%40)}px"></i>`).join("")}</div>`; }
+function ending(){
+  const st=A.state; const nm=Fun.name()||"bạn"; const words=Object.values(st.cards||{}).filter(c=>c.reps>=1).length; const days=Object.values(st.days||{}).filter(d=>d.xp>0).length;
+  const lt=(st.tests||[]).filter(t=>t.type==="4skill"); const lv0=lt[0]?A.lvName(lt[0].overall):"A1", lv1=lt.length?A.lvName(lt[lt.length-1].overall):(st.profile.level||"");
+  const pages=[
+    {m:"wow", t:"London, một buổi chiều sương mù", p:"Tiếng chuông Big Ben ngân vang. Cacao đứng trước Cung điện Westminster, đúng nơi in trên tấm bưu thiếp năm nào."},
+    {m:"proud", t:"Hội Mèo Hoàng gia đứng dậy vỗ tay", p:"Sir Earl Grey trao cho Cacao chiếc vương miện quý ông. “Speak with poise” giờ không còn là một dòng chữ, mà là chính Cacao."},
+    {m:"love", t:`Nhưng Cacao biết, công lớn là của ${nm}`, p:`Hai bạn đã đi qua 16 điểm đến, ${days} ngày học, ${words} từ đã học${lt.length>1&&lv0!==lv1?`, và trình độ từ ${lv0} lên ${lv1}`:""}. Mỗi bước chân của Cacao là một buổi học của bạn.`},
+    {m:"cheer", t:"Hành trình chưa dừng lại", p:"Hãy tiếp tục ôn từ, trò chuyện và đo lại trình độ. Cacao vẫn ở đây, đội vương miện và chờ bạn mỗi ngày."}
+  ];
+  let i=0; const el=showOverlay(`<div class="ov-card cine ending"><div class="cine-sky">${skyline("uk",{tod:"dusk"})}</div>${petals(26).replace('petals','petals gold')}<div id="cineBody"></div></div>`);
+  Fun.motif("uk");
+  const draw=()=>{ const p=pages[i]; $("#cineBody",el).innerHTML=`<div class="ov-cat">${Fun.mascot(p.m,150,"bounce")}</div><div class="eyebrow">Hồi kết · ${i+1}/${pages.length}</div><h2 class="display" style="font-size:30px;margin:8px 0">${esc(p.t)}</h2><p>${esc(p.p)}</p><div class="dots">${pages.map((_,k)=>`<i class="${k===i?"on":""}"></i>`).join("")}</div><button class="btn primary lg" id="cineNext">${i<pages.length-1?"Tiếp":"Về nhà Cacao"}</button>`;
+    Fun.sfx(i===pages.length-1?"level":"tap");
+    $("#cineNext",el).onclick=()=>{ if(i<pages.length-1){ i++; draw(); } else { closeOverlay(); A.go("/home"); } }; };
+  draw();
+}
+Game.ending = ending;
+
 function chapterIntro(ch, after, onClose){
   const g=G(); g.seen["ch_"+ch.id]=1; save();
-  const el=showOverlay(`<div class="ov-card cine"><div class="cine-sky">${skyline(ch.id)}</div><div class="ov-cat">${Fun.mascot("cheer",120,"bounce")}</div>
+  const el=showOverlay(`<div class="ov-card cine ${ch.id==="jp"?"sakura":""}"><div class="cine-sky">${skyline(ch.id)}</div>${ch.id==="jp"?petals():""}<div class="ov-cat">${Fun.mascot("cheer",120,"bounce")}</div>
    <div class="eyebrow">Chương mới · ${esc(ch.level)}</div><h2 class="display" style="font-size:34px;margin:6px 0">${ch.flag} ${esc(ch.name)}</h2><p>${esc(ch.intro)}</p>
    <p class="muted small">${ch.stops.length} điểm đến: ${ch.stops.map(s=>esc(SP(s).city)).join(" → ")}</p>
    <button class="btn primary lg" id="chGo">Khám phá</button></div>`); Fun.motif(ch.id);

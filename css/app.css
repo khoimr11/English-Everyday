@@ -959,3 +959,9 @@ header.top,.topbar,#chips{view-transition-name:none}
 .tile.swatch.blk.c-sand{box-shadow:var(--shadow)}.tile.swatch.blk.c-sand :is(b,h3,span,small,.small,p){text-shadow:none}
 @media (max-width:390px){.tabbar a{font-size:10px;letter-spacing:-.01em;white-space:nowrap}}
 .story-note{display:flex;gap:12px;align-items:flex-start;padding:16px 18px;border-radius:20px;margin-top:14px}
+.petals{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.petals i{position:absolute;top:-20px;width:12px;height:10px;border-radius:12px 0 12px 0;background:linear-gradient(135deg,#FBD3DE,#F29BB3);opacity:.9;animation:petal linear infinite}
+.petals.gold i{background:linear-gradient(135deg,#FFF1B8,#E8B544);border-radius:2px;width:8px;height:12px}
+@keyframes petal{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(var(--dx),720px) rotate(540deg)}}
+.cine>*:not(.petals){position:relative;z-index:1}
+@media (prefers-reduced-motion:reduce){.petals{display:none}}
