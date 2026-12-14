@@ -5,6 +5,7 @@ const WORLDS = window.VOCAB_WORLDS || [];
 const POS = {n:["Danh từ","#5B7FA6"],v:["Động từ","#B8654A"],adj:["Tính từ","#5E8A5A"],adv:["Trạng từ","#8C6BA8"],phr:["Cụm từ","#A88A5C"],prep:["Giới từ","#3E6E8E"],conj:["Liên từ","#6B5BA8"],idiom:["Thành ngữ","#C2566E"],exc:["Cảm thán","#C98A2E"]};
 const allWords = t => t.branches.flatMap(b=>b.words);
 const IPA = w => (window.IPA||{})[String(w).toLowerCase()]||"";
+const MN = w => (window.MNEMO||{})[String(w).toLowerCase()]||"";
 const TOPICS = {};           // id -> {id,name,en,level,e,color,world,branches:[{n,en,e,words:[[w,pos,vi,fam,e,ex,exvi]]}]}
 const LOADED = {};
 const VER = (()=>{ const s=document.querySelector('script[src*="js/vocab.js"]'); const m=s&&s.src.match(/v=(\w+)/); return m?m[1]:"1"; })();
@@ -128,7 +129,7 @@ function sheet(t,w){
   const forms=(fam||"").split(/,\s*(?![^()]*\))/).filter(Boolean).map(f=>{ const m=f.match(/^(.*?)\s*\(([^)]*)\)$/); return m?[m[1],m[2]]:[f,""]; });
   const el=document.createElement("div"); el.className="overlay in"; el.id="gameOv";
   el.innerHTML=`<div class="ov-back"></div><div class="ov-card mm-sheet" style="--c:${t.color}"><div class="ws-art">${wpic(w,132,"pop-in",br&&br.e)}</div><span class="skt" style="--c:${P[1]}">${P[0]}</span>
-    <h2 class="display ws-word">${esc(word)}</h2>${IPA(word)?`<p class="ws-ipa">/${esc(IPA(word))}/</p>`:""}<p class="ws-vi">${esc(vi)}</p>
+    <h2 class="display ws-word">${esc(word)}</h2>${IPA(word)?`<p class="ws-ipa">/${esc(IPA(word))}/</p>`:""}<p class="ws-vi">${esc(vi)}</p>${MN(word)?`<div class="mn"><b>💡 Mẹo nhớ</b><span>${esc(MN(word))}</span></div>`:""}
     <div class="row" style="justify-content:center;gap:8px;margin:10px 0">${A.speakBtn(word,"btn sm","&nbsp;Nghe")}<button class="btn sm" data-say="${esc(word)}" data-slow>${ic("turtle")} Chậm</button></div>
     ${ex?`<div class="ws-ex"><button class="ws-play" data-say="${esc(ex)}" aria-label="Nghe câu ví dụ">${ic("play")}</button><div><p>${esc(ex).replace(new RegExp("\\b("+word.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\w*)","i"),"<mark>$1</mark>")}</p>${exvi?`<small>${esc(exvi)}</small>`:""}</div></div>`:""}
     ${forms.length?`<div class="fam"><b class="small">Họ từ</b>${forms.map(([f,p])=>`<button class="fam-i" data-say="${esc(f)}"><span>${esc(f)}</span>${p?p.split(/,\s*/).map(x=>`<i class="skt" style="--c:${(POS[x.trim()]||["","#A88A5C"])[1]}">${esc(x.trim())}</i>`).join(""):""}</button>`).join("")}</div>`:""}
@@ -163,7 +164,7 @@ route(/^\/mindmap\/(\w+)\/learn$/, id=> withTopic(id, t=>{
   function draw(){ if (i>=deck.length) return end(); const w=deck[i]; const P=POS[w[1]]||[w[1],t.color];
     v.innerHTML=`${A.backLink("/mindmap/"+id,t.name)}<div class="lc-top"><span class="badge">Thẻ ${i+1}/${deck.length}</span><div class="bar" style="flex:1"><i style="width:${i/deck.length*100}%;background:${t.color}"></i></div></div>
       <div class="lc-stage"><div class="lc" id="lc" style="--c:${t.color}"><div class="lc-f front"><div class="lc-art">${wpic(w,180,"floaty",br(w))}</div><div class="lc-word">${esc(w[0])}</div>${IPA(w[0])?`<div class="lc-ipa">/${esc(IPA(w[0]))}/</div>`:""}<span class="skt" style="--c:${P[1]}">${P[0]}</span><div class="row" style="gap:8px;justify-content:center">${A.speakBtn(w[0],"btn sm","&nbsp;Nghe")}<button class="btn sm" data-say="${esc(w[0])}" data-slow>${ic("turtle")} Chậm</button></div><p class="muted small">Chạm vào thẻ để lật</p></div>
-        <div class="lc-f back"><div class="lc-art sm">${wpic(w,88,"",br(w))}</div><div class="lc-vi">${esc(w[2])}</div><div class="lc-word sm">${esc(w[0])}</div>${w[5]?`<p class="lc-ex">“${esc(w[5])}” <button class="btn sm icon" data-say="${esc(w[5])}" aria-label="Nghe câu">${ic("speaker")}</button></p>${w[6]?`<p class="lc-exvi">${esc(w[6])}</p>`:""}`:""}${w[3]?`<p class="small muted">Họ từ: ${esc(w[3])}</p>`:""}</div></div></div>
+        <div class="lc-f back"><div class="lc-art sm">${wpic(w,88,"",br(w))}</div><div class="lc-vi">${esc(w[2])}</div><div class="lc-word sm">${esc(w[0])}</div>${w[5]?`<p class="lc-ex">“${esc(w[5])}” <button class="btn sm icon" data-say="${esc(w[5])}" aria-label="Nghe câu">${ic("speaker")}</button></p>${w[6]?`<p class="lc-exvi">${esc(w[6])}</p>`:""}`:""}${MN(w[0])?`<div class="mn dark"><b>💡</b><span>${esc(MN(w[0]))}</span></div>`:""}${w[3]?`<p class="small muted">Họ từ: ${esc(w[3])}</p>`:""}</div></div></div>
       <div class="lc-act"><button class="btn lg" id="k">${ic("check")} Đã biết</button><button class="btn primary lg" id="l">${ic("plus")} Học từ này</button></div>`;
     const lc=$("#lc",v); lc.onclick=e=>{ if (e.target.closest("button")) return; lc.classList.toggle("flip"); if (lc.classList.contains("flip")&&w[5]) Speech.speak(w[5]); };
     setTimeout(()=>Speech.speak(w[0]),250);

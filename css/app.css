@@ -1269,3 +1269,6 @@ body.lesson-mode .tabbar,body.lesson-mode .topbar{visibility:hidden!important}
 .ws-ipa,.lc-ipa{font-family:"Charis SIL","Doulos SIL",ui-serif,Georgia,serif;font-size:18px;color:var(--muted,#6B5444);margin:2px 0 0;letter-spacing:.02em}
 .lc-ipa{font-size:20px;margin-top:-4px}
 .gold-chip{background:linear-gradient(135deg,#FFE27A,#F2B53A);color:#5a3a00;font-weight:800;border:0;animation:pulse 1.6s infinite}
+.mn{display:flex;gap:8px;text-align:left;background:#FFF6D8;border:1px dashed #E2B54A;border-radius:16px;padding:10px 12px;margin:8px 0;font-size:14.5px;line-height:1.4}
+.mn b{white-space:nowrap;color:#9A6A00}.mn.dark{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.35);color:#fff}.mn.dark b{color:#FFE27A}
+[data-theme="dark"] .mn:not(.dark){background:#3a3018;color:var(--ink)}
