@@ -21,7 +21,12 @@ const POOL = {
   {lv:4,t:"Although sales were slightly down in the first quarter, the second quarter more than made up for it, so overall we're ahead of last year.",q:"Overall, how are sales compared with last year?",o:["Higher","Lower","About the same"],a:0},
   {lv:4,t:"If I'd known the traffic would be this bad, I would have left an hour earlier.",q:"What does the speaker mean?",o:["They left too late","They arrived early","The traffic was light"],a:0},
   {lv:5,t:"Frankly, the proposal isn't without merit, but I'd hesitate to commit until we've seen the figures.",q:"What is the speaker's attitude to the proposal?",o:["Cautiously open","Strongly against it","Completely supportive"],a:0},
-  {lv:5,t:"Hardly had we arrived at the venue when the fire alarm went off.",q:"What happened?",o:["The alarm rang just after they arrived","They arrived after the alarm stopped","There was no alarm"],a:0}],
+  {lv:5,t:"Hardly had we arrived at the venue when the fire alarm went off.",q:"What happened?",o:["The alarm rang just after they arrived","They arrived after the alarm stopped","There was no alarm"],a:0},
+  {lv:1,t:"I have two brothers and one sister. My sister is a nurse.",q:"How many brothers does the speaker have?",o:["Two","One","Three"],a:0},
+  {lv:2,t:"Sorry, the coffee machine is broken today. Would you like some tea instead?",q:"What problem is there?",o:["The coffee machine doesn't work","There is no tea","The café is closed"],a:0},
+  {lv:3,t:"I'd recommend booking the tickets online, because they're about twenty percent cheaper than at the station.",q:"Why does the speaker recommend booking online?",o:["It is cheaper","It is faster","The station is closed"],a:0},
+  {lv:4,t:"The new manager isn't exactly popular, but you have to admit she's turned the department around.",q:"What does the speaker think of the manager?",o:["She is effective, though not well liked","She is popular but weak","She should be replaced"],a:0},
+  {lv:5,t:"Were it not for the generous grant, the research would never have got off the ground.",q:"What made the research possible?",o:["The grant","A new manager","Public pressure"],a:0}],
  R:[
   {lv:1,t:"Anna has a small dog. Its name is Max. Max likes to play in the park every morning.",q:"When does Max play in the park?",o:["In the morning","In the evening","At night"],a:0},
   {lv:1,t:"CLOSED ON SUNDAYS\nOpen Monday – Saturday, 8 am – 5 pm",q:"Can you visit on Sunday?",o:["No","Yes, in the morning","Yes, after 5 pm"],a:0},
@@ -32,7 +37,12 @@ const POOL = {
   {lv:4,t:"Critics argue that the new policy, while well-intentioned, may inadvertently penalise small businesses, which lack the resources to cope with the additional paperwork.",q:"What is the critics' main concern?",o:["Small businesses may be hurt by extra paperwork","The policy has bad intentions","Large companies will pay more tax"],a:0},
   {lv:4,t:"Despite mounting evidence from customers and independent testers, the company has yet to acknowledge the defect.",q:"What has the company done so far?",o:["It has not admitted the problem","It has fixed the defect","It has apologised to customers"],a:0},
   {lv:5,t:"The author's tone throughout is one of wry detachment; she chronicles the family's misfortunes with an almost clinical precision that only occasionally gives way to tenderness.",q:"How does the author mostly write?",o:["With ironic distance","With anger","With constant warmth"],a:0},
-  {lv:5,t:"Far from being a setback, the delay afforded the team a rare opportunity to rethink the design from first principles.",q:"How does the writer see the delay?",o:["As a useful opportunity","As a disaster","As unimportant"],a:0}],
+  {lv:5,t:"Far from being a setback, the delay afforded the team a rare opportunity to rethink the design from first principles.",q:"How does the writer see the delay?",o:["As a useful opportunity","As a disaster","As unimportant"],a:0},
+  {lv:1,t:"My name is Ben. I get up at seven. I eat bread and drink milk for breakfast.",q:"What does Ben drink for breakfast?",o:["Milk","Coffee","Juice"],a:0},
+  {lv:2,t:"Notice: The swimming pool will be closed from Monday to Wednesday for cleaning. It will open again on Thursday morning.",q:"When can people swim again?",o:["On Thursday","On Monday","On Wednesday"],a:0},
+  {lv:3,t:"Although the hotel was a little far from the city centre, the staff were so friendly and helpful that we would definitely stay there again.",q:"How did the writer feel about the hotel?",o:["Positive overall","Disappointed","Angry about the location"],a:0},
+  {lv:4,t:"The report concludes that, contrary to popular belief, younger consumers are increasingly willing to pay more for products that are produced sustainably.",q:"What does the report find about younger consumers?",o:["They will pay more for sustainable products","They only buy cheap products","They ignore sustainability"],a:0},
+  {lv:5,t:"His apology, though eloquent, rang somewhat hollow given that the very practices he condemned had flourished under his leadership.",q:"Why did the apology seem insincere?",o:["The problems grew while he was in charge","It was too short","He refused to apologise"],a:0}],
  W:[
   {lv:1,t:"She ___ a teacher.",o:["is","are","am"],a:0},
   {lv:1,t:"I ___ coffee every morning.",o:["drink","drinks","drinking"],a:0},
@@ -43,13 +53,19 @@ const POOL = {
   {lv:4,t:"The report ___ by Friday.",o:["must be finished","must finish","must finishing"],a:0},
   {lv:4,t:"I wish I ___ more time to travel.",o:["had","have","will have"],a:0},
   {lv:5,t:"Not until the end of the meeting ___ the real problem.",o:["did they mention","they mentioned","they did mention"],a:0},
-  {lv:5,t:"Had I known about the delay, I ___ differently.",o:["would have acted","will act","would act"],a:0}],
+  {lv:5,t:"Had I known about the delay, I ___ differently.",o:["would have acted","will act","would act"],a:0},
+  {lv:1,t:"They ___ from Japan.",o:["are","is","be"],a:0},
+  {lv:2,t:"She is ___ than her brother.",o:["taller","more tall","tallest"],a:0},
+  {lv:3,t:"I'm looking forward ___ you next week.",o:["to seeing","to see","seeing"],a:0},
+  {lv:4,t:"By the time we arrived, the film ___.",o:["had already started","already started","has already started"],a:0},
+  {lv:5,t:"Rarely ___ such a talented young musician.",o:["have I heard","I have heard","I heard"],a:0}],
  S:[
   {lv:1,t:"My name is Anna and I live in a small city."},
   {lv:2,t:"Could you tell me how to get to the train station?"},
   {lv:3,t:"I've been working here for three years, and I really enjoy it."},
   {lv:4,t:"Although the project was challenging, we managed to finish it ahead of schedule."},
-  {lv:5,t:"Notwithstanding the setbacks, the committee remained thoroughly convinced of the proposal's merits."}]
+  {lv:5,t:"Notwithstanding the setbacks, the committee remained thoroughly convinced of the proposal's merits."},
+  {lv:1,t:"I like coffee and I have a cat."},{lv:2,t:"What time does the next train leave?"},{lv:3,t:"I would rather stay at home if the weather is bad."},{lv:4,t:"The company has significantly reduced its environmental impact over the past decade."},{lv:5,t:"It is particularly worth emphasising that the results were statistically significant."}]
 };
 const CANDO = {
   L:["Hiểu câu chào hỏi, số, giờ giấc nói chậm","Hiểu hướng dẫn, thông báo đơn giản hằng ngày","Nắm ý chính cuộc họp, tin tức về chủ đề quen thuộc","Theo kịp thảo luận dài, hiểu ý ngầm của người nói","Hiểu gần như mọi thứ, kể cả giọng nhanh và cách nói hàm ý"],
@@ -66,7 +82,7 @@ const TIPS = {
 
 /* staircase over a pool: start at level 2 */
 function stair(pool, n=6){ let lv=2; const used=new Set(); const log=[];
-  return { next(){ let c=pool.filter((q,i)=>q.lv===lv&&!used.has(i)); if(!c.length) c=pool.filter((q,i)=>!used.has(i)).sort((a,b)=>Math.abs(a.lv-lv)-Math.abs(b.lv-lv)); const q=c[0]; used.add(pool.indexOf(q)); return q; },
+  return { next(){ let c=pool.filter((q,i)=>q.lv===lv&&!used.has(i)).sort(()=>Math.random()-.5); if(!c.length) c=pool.filter((q,i)=>!used.has(i)).sort((a,b)=>Math.abs(a.lv-lv)-Math.abs(b.lv-lv)); const q=c[0]; used.add(pool.indexOf(q)); return q; },
     answer(q,ok){ log.push([q.lv,ok]); lv=Math.max(1,Math.min(5,lv+(ok?1:-1))); },
     done(){ return log.length>=n; }, est(){ const l=log.slice(-4); const th=l.reduce((s,[v,ok])=>s+v+(ok?.5:-.5),0)/l.length; return Math.max(1,Math.min(5,th)); }, log }; }
 

@@ -247,6 +247,9 @@ route(/^\/stop\/(\w+)$/, id=>{
     </div>
     <p class="muted small reveal" style="margin-top:10px">Hoàn thành tất cả dấu mộc để nhận 🐟 40, 🫘 ${s.boss?10:3}, 1 hộp quà, ${IT[s.souvenir]?`quà lưu niệm ${IT[s.souvenir].e} ${esc(IT[s.souvenir].n)}`:""} và vé đến điểm tiếp theo.</p>
   </section>
+  <section class="section"><div class="section-head reveal"><h2>⭐ Thử thách phụ</h2><span class="muted small">Không bắt buộc · lần đầu đạt từ 60% được +2 🫘</span></div><div class="grid g2">
+    <a class="glass task reveal" href="#/stop/${id}/listen"><span class="tile-ic" style="background:#5B7FA6;color:#fff">${ic("ear",'width="22" height="22"')}</span><span class="t"><b>Nghe và chọn</b><span>Nghe từ, chạm hình đúng</span></span>${sideDone(id,"listen")?'<span class="badge green">✓</span>':""}</a>
+    <a class="glass task reveal" href="#/stop/${id}/build"><span class="tile-ic" style="background:#A88A5C;color:#fff">${ic("grid",'width="22" height="22"')}</span><span class="t"><b>Ghép câu</b><span>Xếp lại câu trong bưu thiếp</span></span>${sideDone(id,"build")?'<span class="badge green">✓</span>':""}</a></div></section>
   <section class="section"><div class="section-head reveal"><h2>🍽️ Đặc sản và quà lưu niệm</h2></div><div class="shop-grid">
     ${[s.food,s.food2,s.souvenir].filter(Boolean).map(f=>{ const it=IT[f]; return `<a class="item glass reveal" href="#/shop/${it.t==="food"?"food":"decor"}"><div class="prev e">${it.e}</div><b>${esc(it.n)}</b><span class="small muted en-line">${esc(it.en)}</span><span class="badge">${it.t==="food"?price(it.p):"Quà khi hoàn thành"}</span></a>`; }).join("")}
   </div></section>`;
@@ -296,6 +299,42 @@ route(/^\/stop\/(\w+)\/words$/, id=>{
     const first=award(id,"words"); A.addXP(15);
     v.innerHTML=`${backLink("/stop/"+id,s.city)}`+Fun.result(sc,`<p class="muted small">6 từ của ${esc(s.city)} đã vào bộ flashcard để ôn lại.${first?" Đóng dấu Săn từ: +15 🐟 +1 🧶":""}</p><div class="row wrap" style="justify-content:center;margin-top:14px"><a class="btn primary" href="#/stop/${id}">Về ${esc(s.city)}</a><a class="btn" href="#/stop/${id}/words">Chơi lại</a></div>`,"Săn từ "+s.city);
   }
+  draw();
+});
+
+
+/* ---------------- side challenges ---------------- */
+function sideDone(id,k){ const g=G(); g.side=g.side||{}; return !!(g.side[id]&&g.side[id][k]); }
+function sideReward(id,k,sc){ const g=G(); g.side=g.side||{}; g.side[id]=g.side[id]||{}; const first=!g.side[id][k]; g.side[id][k]=Math.max(g.side[id][k]||0,sc); if(first&&sc>=60){ g.beans+=2; g.fish+=15; } A.addXP(10); save(); return first&&sc>=60; }
+route(/^\/stop\/(\w+)\/listen$/, id=>{
+  const s=SP(id); if(!s||!reached(id)) return A.go("/journey"); const v=view(); const W=A.shuffle(s.words.slice()); let i=0, ok=0;
+  function draw(){ if(i>=W.length) return end(); const [en,vi,e]=W[i]; const opts=A.shuffle(s.words.filter(w=>w[0]!==en)).slice(0,3).concat([W[i]]); const sh=A.shuffle(opts);
+    v.innerHTML=`${backLink("/stop/"+id,s.city)}<div class="hunt reveal"><div class="row between"><span class="badge">Nghe và chọn · ${i+1}/${W.length}</span><span class="badge">${ok} ✓</span></div>
+      <div class="bar" style="margin:10px 0 18px"><i style="width:${i/W.length*100}%;background:#5B7FA6"></i></div>
+      <div class="hunt-card glass"><button class="play-big" id="pl" style="--c:#5B7FA6">${ic("speaker",'width="40" height="40"')}</button><p class="muted small">Nghe từ tiếng Anh rồi chạm vào hình đúng</p></div>
+      <div class="emo-grid">${sh.map(w=>`<button class="emo" data-w="${esc(w[0])}"><span>${w[2]}</span><small>${esc(w[1])}</small></button>`).join("")}</div></div>`;
+    const say=()=>Speech.speak(en); $("#pl",v).onclick=say; setTimeout(say,350);
+    $$(".emo",v).forEach(b=>b.onclick=()=>{ const good=b.dataset.w===en; b.classList.add(good?"right":"wrong"); Fun.sfx(good?"right":"wrong"); if(good){ ok++; $$(".emo",v).forEach(x=>x.disabled=true); setTimeout(()=>{ i++; draw(); },650); } else { $$(".emo",v).forEach(x=>{ if(x.dataset.w===en) x.classList.add("right"); x.disabled=true; }); setTimeout(()=>{ i++; draw(); },1200); } }); }
+  function end(){ const sc=Math.round(ok/W.length*100); const first=sideReward(id,"listen",sc); v.innerHTML=backLink("/stop/"+id,s.city)+Fun.result(sc,`<p class="muted small">${first?"Lần đầu hoàn thành: +2 🫘 +15 🐟":"Chơi lại để luyện tai nhé."}</p><div class="row wrap" style="justify-content:center;margin-top:14px"><a class="btn primary" href="#/stop/${id}">Về ${esc(s.city)}</a></div>`,"Nghe và chọn"); }
+  draw();
+});
+route(/^\/stop\/(\w+)\/build$/, id=>{
+  const s=SP(id); if(!s||!reached(id)) return A.go("/journey"); const v=view();
+  const sents=s.story.en.split(/[.!?]\s+/).map(x=>x.trim()).filter(x=>{ const n=x.split(" ").length; return n>=4&&n<=13; }).slice(0,3);
+  let i=0, ok=0;
+  function draw(){ if(i>=sents.length) return end(); const target=sents[i].replace(/[.!?]$/,""); const words=target.split(" "); const pool=A.shuffle(words.map((w,k)=>({w,k}))); let built=[];
+    v.innerHTML=`${backLink("/stop/"+id,s.city)}<div class="hunt reveal"><div class="row between"><span class="badge">Ghép câu · ${i+1}/${sents.length}</span><span class="badge">${ok} ✓</span></div>
+      <div class="bar" style="margin:10px 0 18px"><i style="width:${i/sents.length*100}%;background:#A88A5C"></i></div>
+      <div class="hunt-card glass"><p class="muted small">Ghép lại câu trong bưu thiếp ${esc(s.city)}</p><div class="built" id="bt"></div></div>
+      <div class="chips-row" id="pool" style="justify-content:center"></div><div class="row" style="justify-content:center;gap:8px;margin-top:14px"><button class="btn ghost" id="clr">Làm lại</button><button class="btn primary" id="ck">Kiểm tra</button></div><div id="res" style="text-align:center;margin-top:10px"></div></div>`;
+    const paint=()=>{ $("#bt",v).innerHTML=built.map((x,j)=>`<button class="wchip on" data-j="${j}">${esc(x.w)}</button>`).join("")||'<span class="muted">Chạm các từ bên dưới theo đúng thứ tự</span>'; $("#pool",v).innerHTML=pool.filter(x=>!built.includes(x)).map(x=>`<button class="wchip" data-k="${x.k}">${esc(x.w)}</button>`).join("");
+      $$("#pool .wchip",v).forEach(b=>b.onclick=()=>{ built.push(pool.find(x=>x.k==b.dataset.k)); Fun.sfx("tap"); paint(); });
+      $$("#bt .wchip",v).forEach(b=>b.onclick=()=>{ built.splice(+b.dataset.j,1); paint(); }); };
+    paint(); $("#clr",v).onclick=()=>{ built=[]; paint(); };
+    $("#ck",v).onclick=()=>{ const good=built.map(x=>x.w).join(" ")===target; Fun.sfx(good?"right":"wrong"); if(good) ok++; Speech.speak(target);
+      $("#res",v).innerHTML=good?`<b style="color:#4F7A3A">Chính xác!</b>`:`Câu đúng: <b>${esc(target)}</b>`; $("#ck",v).textContent="Câu tiếp"; $("#ck",v).onclick=()=>{ i++; draw(); }; };
+  }
+  function end(){ const sc=Math.round(ok/Math.max(1,sents.length)*100); const first=sideReward(id,"build",sc); v.innerHTML=backLink("/stop/"+id,s.city)+Fun.result(sc,`<p class="muted small">${first?"Lần đầu hoàn thành: +2 🫘 +15 🐟":"Tốt lắm!"}</p><div class="row wrap" style="justify-content:center;margin-top:14px"><a class="btn primary" href="#/stop/${id}">Về ${esc(s.city)}</a></div>`,"Ghép câu"); }
   draw();
 });
 

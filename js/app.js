@@ -731,7 +731,7 @@ function paneTest(p,u){
 function readingView(p, r, opts={}){
   const tokHTML = s => s.split(/(\s+)/).map(t=>/^\s+$/.test(t)?t:`<span class="tok${lookup(t)?" known":""}">${esc(t)}</span>`).join("");
   const paras = r.text.split(/\n\s*\n|\n(?=[A-Z•0-9])/).map(x=>x.trim()).filter(Boolean);
-  let sk=0; const paraHTML = paras.map(pp=>`<p>${pp.split(/(?<=[.!?:])\s+(?=[A-Z"“0-9•])/).map(se=>`<span class="sent" data-s="${sk++}">${tokHTML(se)}</span>`).join(" ")}</p>`).join("");
+  let sk=0; const paraHTML = paras.map(pp=>`<p>${(pp.match(/[^.!?:]+(?:[.!?:]+["”]?|$)/g)||[pp]).map(x=>x.trim()).filter(Boolean).map(se=>`<span class="sent" data-s="${sk++}">${tokHTML(se)}</span>`).join(" ")}</p>`).join("");
   const words=(r.text.match(/[A-Za-z']+/g)||[]).length;
   p.innerHTML=`<div class="grid read-grid">
    <article class="glass card reveal"><div class="row between wrap"><div>${opts.kicker?`<div class="eyebrow">${opts.kicker}</div>`:""}<h3 style="font-family:var(--serif);font-size:28px;font-weight:700;letter-spacing:-.03em;margin-top:4px">${esc(r.title)}</h3><p class="small muted" style="margin:2px 0 0">${words} từ · khoảng ${Math.max(1,Math.round(words/120))} phút đọc</p></div>
@@ -835,7 +835,7 @@ function paneWrite(p,u){
   $("#sb",p).onclick=()=>{
     const t=tx.value.trim(); const n=(t.match(/[A-Za-z']+/g)||[]).length; const issues=[];
     if (n<w.min*.6){ $("#fb",p).innerHTML=`<div class="feedback no">Bài còn ngắn (${n} từ). Hãy viết ít nhất ${w.min} từ.</div>`; return; }
-    t.split(/(?<=[.!?])\s+/).forEach(s=>{ if(/^[a-z]/.test(s)) issues.push(`Viết hoa chữ đầu câu: “${esc(s.slice(0,24))}…”`); });
+    t.split(/[.!?]\s+/).forEach(s=>{ if(/^[a-z]/.test(s)) issues.push(`Viết hoa chữ đầu câu: “${esc(s.slice(0,24))}…”`); });
     if (/(^|\s)i(\s|')/.test(t)) issues.push("Đại từ “I” luôn viết hoa.");
     if (!/[.!?]$/.test(t)) issues.push("Kết thúc bài bằng dấu chấm.");
     COMMON.forEach(([re,msg])=>{ const m=t.match(re); if(m) issues.push(`“${esc(m[0])}” → ${msg}`); });

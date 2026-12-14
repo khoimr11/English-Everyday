@@ -939,3 +939,9 @@ header.top,.topbar,#chips{view-transition-name:none}
 [data-theme="dark"] .diary{background:repeating-linear-gradient(180deg,transparent 0 31px,rgba(255,235,210,.1) 31px 32px),#3A2E26}
 [data-theme="dark"] :is(.chap-t h2,.node .lbl b,.node,.jcard,.jc-city){color:#F3E9DC}[data-theme="dark"] .node .lbl small{color:#CBB9A6}
 .j-sky .skyline,.jc-sky .skyline,.ob-sky .skyline,.room .win .skyline{will-change:transform;transition:transform .15s linear}
+.emo-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.emo{display:flex;flex-direction:column;align-items:center;gap:4px;padding:16px;border-radius:20px;border:1.5px solid var(--stroke);background:rgba(255,251,244,.85);cursor:pointer;font:inherit;color:var(--ink);transition:transform .3s var(--spring)}
+.emo span{font-size:46px}.emo small{color:var(--ink2)}
+.emo.right{border-color:#5E8A5A;background:#E3EFD9;transform:scale(1.04)}.emo.wrong{border-color:#B23A48;background:#F6D9D9;animation:shake .4s}
+.built{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;min-height:48px;padding:10px;border-radius:14px;border:2px dashed rgba(94,74,60,.2);margin-top:8px}
+[data-theme="dark"] .emo{background:rgba(58,46,38,.82);color:#F3E9DC}
