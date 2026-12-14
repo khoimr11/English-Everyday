@@ -50,6 +50,16 @@ const norm = t => String(t).trim().replace(/\s+/g," ").toLowerCase();
 const fnv = t => { let h=0x811c9dc5; for (let i=0;i<t.length;i++){ h^=t.charCodeAt(i); h=Math.imul(h,0x01000193)>>>0; } return h.toString(16); };
 const AUD = new Set(window.AUDIO_INDEX||[]); let player=null, ttsWorks=null;
 S.hasClip = t => AUD.has(fnv(norm(t)));
+const IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform==="MacIntel" && navigator.maxTouchPoints>1);
+let seq = 0;
+function stitch(text){ const out=[]; let hit=0, all=0;
+  for (const sent of String(text).split(/(?<=[.!?])\s+/)){ if (!sent.trim()) continue;
+    if (S.hasClip(sent)){ out.push(sent); hit+=sent.split(/\s+/).length; all+=sent.split(/\s+/).length; continue; }
+    const ws=sent.split(/\s+/).map(w=>w.replace(/^[^A-Za-z0-9']+|[^A-Za-z0-9']+$/g,"")).filter(Boolean);
+    for (let i=0;i<ws.length;i++){ all++; const two=ws[i]+" "+(ws[i+1]||"");
+      if (ws[i+1] && S.hasClip(two)){ out.push(two); hit+=2; all++; i++; }
+      else if (S.hasClip(ws[i])){ out.push(ws[i]); hit++; } } }
+  return all && hit/all>=0.5 ? out : null; }
 function playClip(text, opts){ return new Promise((res,rej)=>{ const h=fnv(norm(text)); if(!AUD.has(h)) return rej();
   try{ if(!player){ player=new Audio(); player.preload="auto"; } player.pause(); player.src=`audio/${h}.mp3`; player.playbackRate=opts.slow?0.75:1; player.defaultPlaybackRate=player.playbackRate;
     player.onended=()=>res(); player.onerror=()=>rej(); const p=player.play(); if(p&&p.catch) p.catch(rej); }catch(e){ rej(e); } }); }
@@ -57,6 +67,9 @@ S.speak = function(text, opts={}){
   return new Promise(res=>{
     if (!text){ res(); return; }
     if (S.hasClip(text) && !opts.onboundary){ try{ if (S.ttsOK && (speechSynthesis.speaking||speechSynthesis.pending)) speechSynthesis.cancel(); }catch(e){} playClip(text,opts).then(res,()=>ttsSpeak(text,opts,res)); return; }
+    // no clip for the whole text: on iPhone/iPad (speech synthesis is often silent there) stitch clips of its sentences, then of its words
+    const pieces = (IOS || !S.ttsOK) ? stitch(text) : null;
+    if (pieces && pieces.length){ const my=++seq; (async()=>{ for (const pc of pieces){ if (my!==seq) break; try{ await playClip(pc,opts); }catch(e){} } res(); })(); return; }
     ttsSpeak(text,opts,res);
   });
 };
@@ -67,7 +80,7 @@ function ttsSpeak(text, opts, res){
     const go = ()=>say(String(text), opts, S.pickVoice(((window.App&&App.state.settings)||{}).voice), res, 0);
     busy ? setTimeout(go, 80) : go();
 }
-S.stop = ()=>{ try{ if(player) player.pause(); }catch(e){} if (S.ttsOK && (speechSynthesis.speaking||speechSynthesis.pending)) speechSynthesis.cancel(); };
+S.stop = ()=>{ seq++; try{ if(player) player.pause(); }catch(e){} if (S.ttsOK && (speechSynthesis.speaking||speechSynthesis.pending)) speechSynthesis.cancel(); };
 
 /* ---------- recognition ---------- */
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
