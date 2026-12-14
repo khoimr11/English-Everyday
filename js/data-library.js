@@ -187,4 +187,54 @@ See: Many of the best views are free. Walk around Xuan Huong Lake at sunrise, ex
 
 Tip: Bring a warm jacket. Even in summer, evenings can be surprisingly cold, and you'll want to stay out late enjoying the market.`,
 qs:[{q:"Where should budget travelers stay?",o:["Luxury resorts","Family-run guesthouses","Camping only"],a:1},{q:"What can you find at the night market?",o:["Grilled rice paper and hot soy milk","Only souvenirs","Expensive seafood"],a:0},{q:"Why should you bring a warm jacket?",o:["It rains every day","Evenings can be cold","Cafés are air-conditioned"],a:1}]}
+,{id:"x1",type:"story",level:"A2",title:"The Cat at the Station",text:`There is a small train station in a quiet town. Not many people use it. Every morning, an old man named Mr. Tan opens the station and sweeps the floor.
+
+One rainy day, a little grey cat walked in and sat on the ticket counter. Mr. Tan gave her some fish. The next day, she came back. And the next day. Soon, she sat on the counter every morning and watched the trains.
+
+A girl took a photo of the cat and put it online. "Look! This station has a cat stationmaster!" she wrote. The photo became very popular.
+
+The next weekend, twenty people came to the station. The weekend after that, a hundred people came. They bought tickets, took photos and drank coffee at the small shop outside.
+
+Mr. Tan made the cat a tiny blue hat. Now the town is busy again, and the little cat is the most famous worker in town.`,
+qs:[{q:"Where did the cat sit every morning?",o:["On the ticket counter","On the train","In the coffee shop"],a:0},{q:"Why did many people come to the station?",o:["A photo of the cat became popular","Tickets were free","There was a festival"],a:0},{q:"What did Mr. Tan make for the cat?",o:["A tiny blue hat","A small bed","A new ticket"],a:0}]},
+
+{id:"x2",type:"story",level:"B1",title:"The Interview",text:`Linh had prepared for the interview for two weeks. She had practised answers in the mirror, researched the company and even timed the bus journey twice. But on the morning of the interview, the bus broke down halfway.
+
+She had twenty minutes. Instead of panicking, she called the company and explained the situation politely. "I'm very sorry. My bus has broken down, and I might be ten minutes late. Would that still be okay?" The receptionist thanked her for calling and said it was fine.
+
+When she finally arrived, slightly out of breath, the interviewer smiled. "Tell me," he said, "how did you deal with the bus problem?" Linh described exactly what she had done: she stayed calm, communicated early and found a taxi.
+
+At the end, the interviewer said something she didn't expect. "Honestly, that was the best answer you gave today. In this job, things go wrong all the time. We need people who handle problems the way you just did."
+
+Two days later, she got the job.`,
+qs:[{q:"What problem did Linh have on the morning of the interview?",o:["Her bus broke down","She forgot her CV","The interview was cancelled"],a:0},{q:"What did Linh do first?",o:["She called the company to explain","She went home","She waited for the next bus"],a:0},{q:"Why did the interviewer like her answer?",o:["It showed she could handle problems calmly","She arrived early","She had a lot of experience"],a:0}]},
+
+{id:"x3",type:"news",level:"B1",title:"More Companies Try the Four-Day Week",text:`A growing number of companies around the world are experimenting with a four-day working week. In most trials, employees work fewer hours but receive the same salary.
+
+Supporters say the idea is simple: when people have more time to rest, they come back to work with more energy and focus. Several companies that took part in trials reported that staff took fewer sick days and were less likely to quit.
+
+However, not everyone is convinced. Critics point out that the model may not work for every industry. Hospitals, restaurants and shops, for example, need staff every day of the week. Some managers also worry that customers will be unhappy if offices are closed on Fridays.
+
+Experts suggest that companies should start with a short trial, measure results carefully and listen to both employees and customers before making a final decision.`,
+qs:[{q:"In most trials, what happens to salaries?",o:["They stay the same","They go down","They go up a lot"],a:0},{q:"What is one benefit supporters mention?",o:["Fewer sick days","Longer meetings","Cheaper offices"],a:0},{q:"Why might the model not work for hospitals?",o:["They need staff every day","Doctors don't like it","It is too expensive"],a:0}]},
+
+{id:"x4",type:"magazine",level:"B2",title:"Why Sleep Is Your Secret Study Partner",text:`If you have ever stayed up all night to cram for an exam, you may have been working against your own brain. Researchers have long observed that sleep plays a central role in turning short-term learning into long-term memory.
+
+During deep sleep, the brain appears to replay and strengthen the connections formed during the day. In other words, the vocabulary you studied at 9 p.m. is, in a sense, still being studied while you sleep. Skipping sleep may interrupt that process, leaving new information fragile and easy to forget.
+
+This has practical implications for language learners. Rather than one long session before bed, studies suggest that short, spaced sessions across the day, followed by a full night's rest, lead to better recall. A brief review the next morning can then lock the material in.
+
+So the next time you feel guilty about going to bed instead of finishing one more flashcard deck, remember: rest is not the opposite of learning. It is part of it.`,
+qs:[{q:"What does the article say happens during deep sleep?",o:["The brain strengthens new connections","The brain deletes new words","Nothing related to learning"],a:0},{q:"What study pattern does the article recommend?",o:["Short, spaced sessions plus a full night's sleep","One long session before bed","Studying all night"],a:0},{q:"What is the main message of the last paragraph?",o:["Rest is part of learning","Flashcards are not useful","You should study more at night"],a:0}]},
+
+{id:"x5",type:"magazine",level:"A2",title:"A Street Food Morning in Hanoi",text:`Hanoi wakes up early. By six o'clock, small plastic stools are already on the sidewalks, and the smell of soup is everywhere.
+
+Start your day with a bowl of pho. The broth is hot and clear, with soft rice noodles and thin slices of beef. Add some lime, chili and fresh herbs. It costs less than two dollars.
+
+Next, try banh cuon. These are soft rice rolls filled with pork and mushrooms. They are light, so you will still have room for more.
+
+Then it is time for coffee. Many cafés serve strong coffee with condensed milk, and some serve the famous egg coffee. It is sweet and creamy, almost like a dessert.
+
+Tip: Look for places full of local people. A busy shop usually means the food is good. And don't be shy. Smile, point at what you want and say "cam on", which means "thank you".`,
+qs:[{q:"What time do street food stalls start to open?",o:["Around six o'clock","At noon","In the evening"],a:0},{q:"What is banh cuon?",o:["Soft rice rolls with pork and mushrooms","A kind of coffee","A beef soup"],a:0},{q:"How can you find good food, according to the tip?",o:["Look for places full of local people","Choose the most expensive shop","Only eat at hotels"],a:0}]}
 ];
