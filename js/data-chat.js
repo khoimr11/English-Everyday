@@ -90,4 +90,34 @@ window.CHATS = [
 {b:"And how did you overcome it?",vi:"Và bạn đã vượt qua nó thế nào?",s:["I practised a little every day, recorded myself, and focused on progress rather than perfection.","I treated every mistake as feedback, not failure."],r:"Wise words indeed."},
 {b:"A tricky question: some say AI makes learners lazy. Do you agree?",vi:"Câu hỏi khó: có người cho rằng AI khiến người học lười. Bạn có đồng ý không?",s:["I see the point, but I'd argue it depends on how you use it. It's a tool, not a shortcut.","Partly. If you only copy answers, yes. But if you use it to practise speaking, it's incredibly powerful."],r:"A balanced view. Well argued."},
 {b:"Would you like to say a few closing words?",vi:"Bạn có muốn nói vài lời kết không?",s:["To sum up, consistency beats talent. Thank you all for listening.","My journey started with a postcard. I hope yours starts today. Thank you."],r:"Bravo! Bravo!"}]}
+,{id:"standup",title:"Họp nhanh đầu ngày (IT)",level:"A2",cat:"Công việc",intro:"Báo cáo trong buổi daily stand-up: hôm qua làm gì, hôm nay làm gì, có vướng mắc gì.",turns:[
+{b:"Morning, everyone. Let's start. What did you work on yesterday?",vi:"Chào buổi sáng. Bắt đầu nhé. Hôm qua bạn làm gì?",s:["Yesterday I fixed the login bug and reviewed two pull requests.","I worked on the new payment page."],r:"Great, thanks."},
+{b:"And what's your plan for today?",vi:"Hôm nay bạn định làm gì?",s:["Today I'll write tests for the payment page.","I'm going to finish the design for the settings screen."],r:"Sounds good."},
+{b:"Any blockers?",vi:"Có gì vướng không?",s:["Yes, I'm waiting for access to the test server.","No blockers for now."],r:"Okay, I'll follow up on that."},
+{b:"Can you demo it on Friday?",vi:"Thứ Sáu bạn demo được không?",s:["Yes, I think it will be ready by Friday.","It might be tight. Can we do it on Monday?"],r:"Let's aim for Friday then."}]}
+,{id:"restaurant",title:"Phục vụ khách nước ngoài (Nhà hàng)",level:"A2",cat:"Công việc",intro:"Bạn là nhân viên nhà hàng. Chào khách, giới thiệu món, nhận order và xử lý yêu cầu đặc biệt.",turns:[
+{b:"Hi, a table for two, please.",vi:"Chào, cho bàn hai người.",s:["Welcome! Please follow me. Here is your table.","Of course. Would you like to sit inside or outside?"],r:"Thank you!"},
+{b:"What do you recommend?",vi:"Bạn gợi ý món gì?",s:["I recommend our beef pho. It's very popular.","Our grilled fish with herbs is excellent today."],r:"That sounds delicious."},
+{b:"Is it spicy? My friend can't eat spicy food.",vi:"Có cay không? Bạn tôi không ăn cay được.",s:["It's not spicy, but we can serve chili on the side.","Don't worry, we can make it without chili."],r:"Perfect."},
+{b:"Can we have the bill, please?",vi:"Cho chúng tôi thanh toán.",s:["Sure. Would you like to pay by cash or card?","Here's your bill. Thank you for coming!"],r:"By card, please. Thanks!"}]}
+,{id:"clinic",title:"Tiếp nhận bệnh nhân (Y tế)",level:"B1",cat:"Công việc",intro:"Bạn làm ở quầy lễ tân phòng khám. Hỏi triệu chứng, thông tin và hẹn lịch khám.",turns:[
+{b:"Hello, I'd like to see a doctor, please.",vi:"Chào, tôi muốn gặp bác sĩ.",s:["Of course. Is this your first visit to our clinic?","Sure. Could I have your name and date of birth, please?"],r:"Yes, it's my first time."},
+{b:"I've had a bad headache and a fever since yesterday.",vi:"Tôi bị đau đầu và sốt từ hôm qua.",s:["I'm sorry to hear that. Have you taken any medicine?","How high is your fever?"],r:"Just some paracetamol."},
+{b:"How long do I have to wait?",vi:"Tôi phải đợi bao lâu?",s:["About fifteen minutes. Please take a seat.","The doctor can see you at ten thirty."],r:"Okay, thank you."},
+{b:"Do I need to bring anything next time?",vi:"Lần sau tôi cần mang gì không?",s:["Please bring your ID and your insurance card.","Just bring this appointment card."],r:"Got it."}]}
+,{id:"salescall",title:"Gọi điện chào hàng (Sales)",level:"B1",cat:"Công việc",intro:"Giới thiệu sản phẩm, hỏi nhu cầu, xử lý phản đối và hẹn buổi demo.",turns:[
+{b:"Hello, who's calling?",vi:"Alo, ai gọi vậy?",s:["Hi, this is Minh from Golden Wood. Do you have two minutes?","Good morning, I'm calling about your office furniture needs."],r:"Sure, go ahead."},
+{b:"What exactly are you offering?",vi:"Cụ thể bạn chào bán gì?",s:["We make ergonomic desks that help teams work more comfortably.","We offer office furniture with free delivery and a five-year warranty."],r:"Hmm, interesting."},
+{b:"To be honest, it sounds expensive.",vi:"Thật lòng thì nghe có vẻ đắt.",s:["I understand. We have flexible plans, and many clients save money in the long run.","That's a fair point. Could I send you a quote so you can compare?"],r:"Okay, send me a quote."},
+{b:"Alright, what's the next step?",vi:"Được, bước tiếp theo là gì?",s:["Could we book a short demo next Tuesday?","I'll email you the details today. Does that work?"],r:"Tuesday works for me."}]}
+,{id:"neighbor",title:"Làm quen hàng xóm mới",level:"A1",cat:"Đời sống",intro:"Một người hàng xóm nước ngoài vừa chuyển đến. Chào hỏi và giúp họ làm quen khu phố.",turns:[
+{b:"Hi! I just moved in next door. I'm Sarah.",vi:"Chào! Tôi vừa chuyển đến nhà bên cạnh. Tôi là Sarah.",s:["Hi Sarah, welcome! I'm Minh.","Nice to meet you! Welcome to the neighborhood."],r:"Thank you!"},
+{b:"Is there a supermarket near here?",vi:"Gần đây có siêu thị không?",s:["Yes, there's one at the end of the street.","There's a small market just around the corner."],r:"Great, that's very helpful."},
+{b:"What's the best local food around here?",vi:"Quanh đây có món gì ngon?",s:["You should try the noodle shop across the road.","The bakery on the corner is really good."],r:"I'll try it tonight."},
+{b:"Thanks so much. Let me know if you need anything!",vi:"Cảm ơn nhiều. Cần gì cứ nói nhé!",s:["You too! See you around.","No problem. Have a good evening!"],r:"See you!"}]}
+,{id:"doctor_self",title:"Đi khám bệnh ở nước ngoài",level:"A2",cat:"Du lịch",intro:"Bạn bị ốm khi đi du lịch. Mô tả triệu chứng với bác sĩ và hỏi cách uống thuốc.",turns:[
+{b:"Hello. What seems to be the problem?",vi:"Chào bạn. Bạn bị sao vậy?",s:["I have a sore throat and a cough.","I've had a stomachache since last night."],r:"I see. Let me check."},
+{b:"Do you have any allergies?",vi:"Bạn có dị ứng gì không?",s:["No, I don't have any allergies.","Yes, I'm allergic to penicillin."],r:"Thank you for telling me."},
+{b:"Take this medicine twice a day after meals.",vi:"Uống thuốc này ngày hai lần sau bữa ăn.",s:["How many days should I take it?","Should I avoid any food?"],r:"For five days. Drink plenty of water."},
+{b:"If you don't feel better in three days, come back.",vi:"Nếu ba ngày không đỡ thì quay lại nhé.",s:["Okay, thank you, doctor.","Got it. Thanks for your help."],r:"Get well soon!"}]}
 ];
