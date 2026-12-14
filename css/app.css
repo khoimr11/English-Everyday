@@ -888,3 +888,14 @@ header.top,.topbar,#chips{view-transition-name:none}
 .btn.primary{background:linear-gradient(160deg,#C97A5E 0%,#B05A3E 55%,#8C4430 100%)!important;color:#FFF6EE!important;text-shadow:0 1px 1px rgba(40,15,5,.25)}
 .btn.good{background:linear-gradient(160deg,#9DA07E,#7F8462 55%,#63684A)!important;color:#FBF8EE!important}
 .btn.bad{background:linear-gradient(160deg,#B4624C,#9E4B37 55%,#7D3727)!important;color:#FFF3EE!important}
+.quests{margin-top:14px;padding:18px 18px 10px;border-radius:24px}
+.quest{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid rgba(94,74,60,.08)}
+.quest:first-of-type{margin-top:10px}
+.quest .qe{font-size:24px;width:40px;height:40px;display:grid;place-items:center;border-radius:12px;background:rgba(255,255,255,.7)}
+.quest .qt{flex:1;min-width:0}.quest .qt b{font-size:14px}
+.quest.done .qe{background:#E3EFD9}
+.chest{font:inherit;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;background:none;border:0;cursor:pointer;line-height:1}
+.chest .ce{font-size:34px}
+.chest small{font-size:11px;font-weight:700;color:var(--ink2)}
+.chest.ready{animation:wob 1.2s ease-in-out infinite;filter:drop-shadow(0 0 12px rgba(242,201,76,.8))}
+.chest:disabled{cursor:default}

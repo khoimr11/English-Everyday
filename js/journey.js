@@ -358,7 +358,7 @@ route(/^\/home$/, ()=>{
 });
 function feed(id, btn){
   const g=G(); const it=IT[id]; if (!g.inv[id]) return;
-  g.inv[id]--; g.full=Math.min(100,g.full+it.full); g.joy=Math.min(100,g.joy+(it.joy||0)); g.feeds++; g.lastFood=id; save();
+  g.inv[id]--; g.fedDay=A.ymd(); g.full=Math.min(100,g.full+it.full); g.joy=Math.min(100,g.joy+(it.joy||0)); g.feeds++; g.lastFood=id; save();
   const r=btn.getBoundingClientRect(); const cat=$(".room-cat .mwrap"); const c=cat.getBoundingClientRect();
   const f=document.createElement("div"); f.className="fly-food"; f.textContent=it.e; f.style.left=r.left+r.width/2+"px"; f.style.top=r.top+"px";
   f.style.setProperty("--dx",(c.left+c.width/2-(r.left+r.width/2))+"px"); f.style.setProperty("--dy",(c.top+c.height*.55-r.top)+"px"); document.body.appendChild(f);
@@ -448,6 +448,40 @@ route(/^\/album$/, ()=>{
   <div class="album">${ORDER.map(id=>{ const s=SP(id); const ch=CH(s.ch); const got=!!g.cleared[id];
     return `<a class="pc-mini reveal ${got?"":"lock"}" ${reached(id)?`href="#/stop/${id}"`:""} style="--ink:${ch.ink}"><div class="pc-sky">${skyline(ch.id)}</div><div class="pc-b"><span class="pc-stamp sm">${got?s.emoji:"?"}</span><div><b>${got||reached(id)?esc(s.city):"???"}</b><small>${ch.flag} ${esc(s.era)}</small></div></div></a>`; }).join("")}</div>`;
 });
+
+
+/* ---------------- daily quests ---------------- */
+const QPOOL = {
+  review:{t:"Ôn 15 thẻ flashcard", e:"📚", href:"#/review", prog:t=>[Math.min(15,t.reviewed||0),15]},
+  speak:{t:"Trò chuyện với Cacao 1 lần", e:"🎙️", href:"#/chat", prog:t=>[t.extras.includes("chat")?1:0,1]},
+  dict:{t:"Chép chính tả 1 lượt", e:"🎧", href:"#/dictation", prog:t=>[t.extras.includes("dict")?1:0,1]},
+  write:{t:"Viết 1 bài có chấm điểm", e:"✍️", href:"#/write", prog:t=>[t.extras.includes("write")?1:0,1]},
+  feed:{t:"Cho Cacao ăn 1 bữa", e:"🍙", href:"#/home", prog:()=>[G().fedDay===A.ymd()?1:0,1]},
+  read:{t:"Đọc 1 bài trong thư viện", e:"📖", href:"#/library", prog:t=>[t.extras.includes("read")?1:0,1]},
+  stamp:{t:"Đóng 1 dấu mộc trên hành trình", e:"🏮", href:"#/journey", prog:()=>{ const d0=new Date(); d0.setHours(0,0,0,0); return [Object.values(G().stamps).some(o=>Object.values(o).some(ts=>ts>=+d0))?1:0,1]; }}
+};
+function questsToday(){
+  const d=A.ymd(); const n=+d.replace(/-/g,""); const keys=Object.keys(QPOOL); const goal=Math.max(40,Math.round(Fun.goalXP()*.6));
+  const a=keys[n%keys.length], b=keys[(n*7+3)%keys.length]===a?keys[(n+1)%keys.length]:keys[(n*7+3)%keys.length];
+  return [{id:"xp",t:`Kiếm ${goal} XP`,e:"⚡",href:"#/quick",prog:t=>[Math.min(goal,t.xp),goal]}, {id:a,...QPOOL[a]}, {id:b,...QPOOL[b]}];
+}
+function questCard(){
+  const g=G(); const d=A.ymd(); const t=A.todayRec(); g.q=g.q||{}; const st=g.q[d]=g.q[d]||{c:[],chest:false};
+  const qs=questsToday(); const done=qs.map(q=>{ const [a,b]=q.prog(t); return a>=b; }); const all=done.every(Boolean);
+  return `<section class="quests glass reveal" id="quests"><div class="row between"><div><div class="eyebrow">Nhiệm vụ hôm nay</div><b style="font-size:18px">${done.filter(Boolean).length}/3 hoàn thành</b></div>
+    <button class="chest ${all&&!st.chest?"ready":""} ${st.chest?"open":""}" id="chest" ${all&&!st.chest?"":"disabled"} title="Rương ngày"><span class="ce">${st.chest?"📭":"🧰"}</span><small>${st.chest?"Đã mở":all?"Mở rương!":"Rương ngày"}</small></button></div>
+    ${qs.map((q,i)=>{ const [a,b]=q.prog(t); const claimed=st.c.includes(q.id);
+      return `<div class="quest ${done[i]?"done":""}"><span class="qe">${q.e}</span><div class="qt"><b>${esc(q.t)}</b><div class="bar sm"><i style="width:${Math.round(a/b*100)}%"></i></div></div>
+      ${done[i]? (claimed?`<span class="badge green">+10 🐟</span>`:`<button class="btn sm primary" data-claim="${q.id}">Nhận 10 🐟</button>`) : `<a class="btn sm" href="${q.href}">Làm</a>`}</div>`; }).join("")}
+  </section>`;
+}
+function bindQuests(root){
+  const g=G(); const d=A.ymd(); const st=g.q&&g.q[d]; if(!st) return;
+  $$("[data-claim]",root).forEach(b=>b.onclick=()=>{ if(st.c.includes(b.dataset.claim)) return; st.c.push(b.dataset.claim); g.fish+=10; save(); Fun.sfx("right"); const r=b.getBoundingClientRect(); pop("+10 🐟",r.left+r.width/2,r.top); b.outerHTML='<span class="badge green">+10 🐟</span>'; });
+  const c=$("#chest",root); if (c) c.onclick=()=>{ if(st.chest) return; st.chest=true; g.boxes+=1; g.beans+=2; g.yarn+=2; save(); A.confetti(); Fun.sfx("level");
+    showOverlay(`<div class="ov-card"><div class="prize">🧰</div><div class="eyebrow">Rương ngày</div><h2 class="display" style="font-size:28px">Hoàn thành cả 3 nhiệm vụ!</h2><div class="reward-row"><span>🎁 +1 hộp quà</span><span>🫘 +2</span><span>🧶 +2</span></div><p class="muted">Ngày mai sẽ có 3 nhiệm vụ mới.</p><button class="btn primary lg" data-ov="close">Tuyệt vời</button></div>`); c.outerHTML='<button class="chest open" disabled><span class="ce">📭</span><small>Đã mở</small></button>'; };
+}
+Game.questCard = questCard; Game.bindQuests = bindQuests;
 
 /* ---------------- home card on Today ---------------- */
 Game.homeCard = function(){
