@@ -29,6 +29,7 @@ C.init = async function(){
     if (C.user) C.sync();
   }catch(e){ C.error = e.message; C.ready = true; emit(); }
 };
+C.token = async () => { if(!sb) return null; const { data } = await sb.auth.getSession(); return data.session ? data.session.access_token : null; };
 C.name = () => C.user ? ((C.user.user_metadata && C.user.user_metadata.name) || C.user.email.split("@")[0]) : "";
 
 const VI = {

@@ -42,7 +42,11 @@ const I = {
  repeat:'<path d="M4 12a8 8 0 0 1 14-5l2 2M20 12a8 8 0 0 1-14 5l-2-2"/><path d="M20 4v5h-5M4 20v-5h5"/>',
  copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>',
  timer:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>',
- globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>'
+ globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+ moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>',
+ send:'<path d="M4 12l16-8-6 16-2.5-6.5z"/>',
+ keyboard:'<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/>'
 };
 const ic = (n,extra="") => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ${extra}>${I[n]||""}</svg>`;
 App.ic = ic;
@@ -51,9 +55,9 @@ App.ic = ic;
 const KEY = "english-everyday.v1";
 const DEFAULT = {
   profile:{name:"", goalMin:90, startDate:null, startUnit:1, onboarded:false, level:"A1"},
-  settings:{voice:"", rate:.95, newPerDay:20, theme:"light", autoplay:true},
+  settings:{voice:"", rate:.95, newPerDay:20, theme:"light", autoplay:true, sound:true, haptics:true},
   xp:0, streak:{count:0,last:null}, days:{}, cards:{}, units:{}, speakBest:{}, writing:{}, fluency:[], dialogs:{},
-  industries:["ecom"], interests:[], mistakes:{}, custom:[], library:{}, tests:[], updatedAt:0, v:2
+  industries:["ecom"], interests:[], mistakes:{}, custom:[], library:{}, tests:[], badges:{}, chats:[], flags:{}, shields:0, updatedAt:0, v:3
 };
 function load(){ try{ const s = JSON.parse(localStorage.getItem(KEY)); if (s) return deepMerge(structuredClone(DEFAULT), s); }catch(e){} return structuredClone(DEFAULT); }
 function deepMerge(a,b){ for (const k in b){ if (b[k] && typeof b[k]==="object" && !Array.isArray(b[k]) && a[k] && typeof a[k]==="object") deepMerge(a[k],b[k]); else a[k]=b[k]; } return a; }
@@ -115,15 +119,26 @@ function lookup(word){
 }
 
 /* ---------------- XP, streak, time ---------------- */
+let badgeT;
 function addXP(n){
-  const t = todayRec(); t.xp += n; st.xp += n;
-  const today = ymd();
+  const t = todayRec(); const lvBefore = Fun.level(st.xp).lv; const goal = Fun.goalXP(); const before = t.xp;
+  t.xp += n; st.xp += n; Fun.addSession(n);
+  const today = ymd(), h = new Date().getHours();
+  if (h<7) st.flags.early = true; if (h>=22) st.flags.owl = true;
   if (st.streak.last !== today){
-    const y = ymd(new Date(Date.now()-DAY));
-    st.streak.count = st.streak.last===y ? st.streak.count+1 : 1;
+    const y = ymd(new Date(Date.now()-DAY)), y2 = ymd(new Date(Date.now()-2*DAY));
+    if (st.streak.last===y) st.streak.count++;
+    else if (st.streak.last===y2 && st.shields>0){ st.shields--; st.streak.count++; st.flags.shieldUsed=today; setTimeout(()=>Fun.celebrate({mood:"wow",title:"Khiên chuỗi đã bảo vệ bạn!",sub:`Hôm qua bạn vắng, nhưng chuỗi ${st.streak.count} ngày vẫn còn nguyên.`,small:true}),600); }
+    else st.streak.count = 1;
     st.streak.last = today;
-    if (st.streak.count>1) toast(`Chuỗi ${st.streak.count} ngày liên tiếp`);
+    if (st.streak.count>1 && st.streak.count%7===0 && st.shields<2){ st.shields++; setTimeout(()=>Fun.celebrate({mood:"love",title:`${st.streak.count} ngày liên tiếp!`,sub:"Bạn nhận được 1 khiên chuỗi: nếu lỡ vắng một ngày, chuỗi vẫn được giữ.",small:true}),900); }
+    else if (st.streak.count>1) toast(`Chuỗi ${st.streak.count} ngày liên tiếp`);
   }
+  if (before < goal && t.xp >= goal) setTimeout(()=>Fun.celebrate({mood:"cheer",title:`Đạt chỉ tiêu hôm nay rồi, ${Fun.name()}!`,sub:`${t.xp} XP — học thêm là vượt chỉ tiêu đấy.`}),700);
+  else if (before < goal*1.5 && t.xp >= goal*1.5) setTimeout(()=>Fun.celebrate({mood:"love",title:"Vượt 150% chỉ tiêu!",sub:"Hôm nay bạn học như một nhà vô địch."}),700);
+  const lvAfter = Fun.level(st.xp).lv;
+  if (lvAfter > lvBefore) setTimeout(()=>Fun.celebrate({mood:"cheer",title:`Lên cấp ${lvAfter}!`,sub:`Danh hiệu: ${Fun.title(lvAfter)}. Tiếp tục giữ nhịp nhé.`,sfx:"level"}),1200);
+  clearTimeout(badgeT); badgeT = setTimeout(()=>{ if (Fun.checkBadges()) save(); }, 1500);
   save(); renderChips();
 }
 App.addXP = addXP;
@@ -184,7 +199,7 @@ function nextPart(u){ return PARTS.find(([p])=>unitState(u.id)[p]==null); }
 
 /* ---------------- UI helpers ---------------- */
 function toast(msg){ const t=document.createElement("div"); t.className="toast glass strong"; t.textContent=msg; document.body.appendChild(t); setTimeout(()=>t.remove(),2700); }
-App.toast = toast;
+App.toast = toast; App.confetti = (...a)=>confetti(...a);
 function confetti(){
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const c=document.createElement("canvas"); c.className="confetti"; c.width=innerWidth; c.height=innerHeight; document.body.appendChild(c);
@@ -281,6 +296,7 @@ function speakBlock(el, sentence, opts={}){
     finish(sc.total);
   };
   function finish(score){
+    Fun.sfx(score>=80?"right":score>=60?"tap":"wrong"); Fun.buzz(score>=80?15:[30,20,30]);
     st.speakBest[sentence] = Math.max(st.speakBest[sentence]||0, score);
     const t=todayRec(); t.speak=(t.speak||[]); t.speak.push(score); addXP(Math.max(1,Math.round(score/10)));
     opts.onScore && opts.onScore(score); save();
@@ -313,7 +329,7 @@ function route(re, fn){ routes.push([re,fn]); }
 function go(hash){ location.hash = hash; }
 App.go = go;
 function render(){
-  Speech.stop(); $$(".pop").forEach(p=>p.remove());
+  Speech.stop(); $$(".pop").forEach(p=>p.remove()); $$("body > .composer").forEach(c=>c.remove());
   if (!st.profile.onboarded){ onboarding(); updateTabbar(""); return; }
   const h = location.hash.slice(1) || "/";
   for (const [re,fn] of routes){ const m=h.match(re); if (m){ const v=view(); v.classList.remove("view"); void v.offsetWidth; v.classList.add("view"); fn(...m.slice(1)); updateTabbar(h); reveal(v); window.scrollTo({top:0,behavior:"instant"}); return; } }
@@ -323,7 +339,7 @@ addEventListener("hashchange", render);
 function updateTabbar(h){
   const tb=$(".tabbar"); if(!tb) return; tb.hidden = !st.profile.onboarded;
   const key = h==="/"?"/":"/"+(h.split("/")[1]||"");
-  const map={"/":"/","/path":"/path","/unit":"/path","/review":"/vocab","/vocab":"/vocab","/deck":"/vocab","/words":"/vocab","/practice":"/vocab","/review-stats":"/vocab","/daily-words":"/vocab","/library":"/library","/read":"/library","/speak":"/speak","/sounds":"/speak","/talk":"/speak","/dialog":"/speak","/fluency":"/speak","/topic":"/speak","/travel":"/speak","/me":"/","/account":"/","/level-test":"/"};
+  const map={"/":"/","/path":"/path","/unit":"/path","/review":"/vocab","/vocab":"/vocab","/deck":"/vocab","/words":"/vocab","/practice":"/vocab","/review-stats":"/vocab","/daily-words":"/vocab","/library":"/library","/read":"/library","/speak":"/speak","/sounds":"/speak","/talk":"/speak","/dialog":"/speak","/fluency":"/speak","/topic":"/speak","/travel":"/speak","/me":"/","/account":"/","/level-test":"/","/quick":"/","/badges":"/","/chat":"/speak"};
   const target = map[key]||"/";
   $$("a",tb).forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+target));
   const on=$("a.on",tb), lens=$(".lens",tb); if(on&&lens){ lens.style.left=on.offsetLeft+"px"; lens.style.width=on.offsetWidth+"px"; }
@@ -402,6 +418,25 @@ function startApp(data, unit, lvl){
 }
 
 /* ======================= HOME ======================= */
+/* quick 3-minute session for spare time: flashcards → mixed exercises → one sentence to speak */
+route(/^\/quick$/, ()=>{
+  const v=view(); Fun.sessionStart();
+  const cards=[...SRS.due(),...Object.values(st.cards).filter(c=>!c.isNew)].slice(0,40);
+  const pool=Object.values(DICT); const mk=(w)=>{ const d=DICT[w.toLowerCase()]; if(!d) return null; const o=shuffle([d.vi,...shuffle(pool.filter(x=>x.vi!==d.vi)).slice(0,3).map(x=>x.vi)]); return {q:{t:"mcq",lv:1,q:`“${d.w}” nghĩa là gì?`,o,a:o.indexOf(d.vi)},uid:null}; };
+  let vocab=shuffle(cards).slice(0,5).map(c=>mk(c.w)).filter(Boolean);
+  if (vocab.length<5){ const cu=currentUnit()||UNITS[0]; vocab=[...vocab,...shuffle(cu.vocab).slice(0,5-vocab.length).map(s=>mk(s.split("|")[0])).filter(Boolean)]; }
+  const ms=Object.values(st.mistakes).slice(0,2).map(m=>({q:UNITS.find(x=>x.id==m.uid).ex[m.idx],uid:m.uid,idx:m.idx}));
+  const cu=currentUnit()||UNITS[UNITS.length-1];
+  const exs=ms.length>=2?ms:[...ms,...shuffle(cu.ex.filter(q=>q.lv<=2).map((q,idx)=>({q,uid:cu.id,idx:cu.ex.indexOf(q)}))).slice(0,2-ms.length)];
+  const items=[...vocab,...exs];
+  const sentence=shuffle(cu.speak)[0];
+  v.innerHTML=`${backLink("/","Hôm nay")}<div id="qbox"></div>`;
+  exRunner($("#qbox",v), items, {title:"Học nhanh 3 phút · Phần 1/2", onEnd:(sc)=>{
+    const box=$("#qbox",v); box.innerHTML=`<div class="glass card" style="max-width:720px;margin:0 auto"><div class="eyebrow">Học nhanh 3 phút · Phần 2/2</div><p class="muted" style="margin:6px 0 14px">Nói to câu này. Gốm sẽ chấm từng từ.</p><div id="qs"></div></div>`;
+    speakBlock($("#qs",box), sentence, {onScore:sp=>{ const total=Math.round(sc*.7+sp*.3); const t=todayRec(); t.quick=(t.quick||0)+1; save();
+      setTimeout(()=>{ box.innerHTML=scoreCard(total,`<p class="muted small">Trắc nghiệm ${sc}% · Phát âm ${sp}</p><div class="row wrap" style="justify-content:center;margin-top:14px"><a class="btn" href="#/quick" onclick="setTimeout(()=>location.reload(),10)">Thêm 3 phút</a><a class="btn primary" href="#/">Về Hôm nay</a></div>`,"Học nhanh 3 phút"); }, 1600); }});
+  }});
+});
 function sayHello(){ const h=new Date().getHours(); return h<11?"Chào buổi sáng":h<14?"Chào buổi trưa":h<18?"Chào buổi chiều":"Chào buổi tối"; }
 function todayTasks(){
   const t=todayRec(); const tasks=[]; const dayN = daysBetween(st.profile.startDate||ymd(), ymd());
@@ -446,15 +481,23 @@ route(/^\/$/, ()=>{
   const tasks=todayTasks(); const doneN=tasks.filter(x=>x.done).length;
   const ph = PHASES.find(p=>p.units? (cu && cu.id>=p.units[0]&&cu.id<=p.units[1]) : !cu) || PHASES[3];
   v.innerHTML = `
-  <section class="hero blk c-sand reveal">
+  ${(()=>{ const g=Fun.greeting(); const L=Fun.level(st.xp); const goal=Fun.goalXP(); const xpPct=Math.min(100,Math.round(t.xp/goal*100));
+    const first=tasks.find(x=>!x.done);
+    return `<section class="hero blk c-sand reveal">
     <div class="hero-flex">
-      <div><div class="eyebrow">Ngày ${dayN} · ${esc(ph.name)}</div>
-      <h1 class="display" style="margin-top:12px">${sayHello()},<br><span class="hl">${esc(st.profile.name)}.</span></h1>
-      <p class="sub">${doneN===tasks.length?"Bạn đã xong kế hoạch hôm nay. Muốn học thêm thì chọn một mục bên dưới.":`Hôm nay còn ${tasks.length-doneN} việc. Bắt đầu với việc đầu tiên nhé.`}</p></div>
-      <div class="ring" id="goalRing"><span></span></div>
-    </div>
-    <div class="meta"><span class="badge blue">${esc(ph.level)}</span><span class="badge">${SRS.learnedCount()} từ đã học</span><span class="badge">${st.streak.count} ngày liên tiếp</span></div>
-  </section>
+      <div style="flex:1;min-width:0"><div class="eyebrow">Ngày ${dayN} · ${esc(ph.name)} · ${esc(ph.level)}</div>
+      <h1 class="display greet" style="margin-top:12px">${esc(g.title)}</h1>
+      <p class="sub">${esc(g.sub)}</p>
+      <div class="row wrap" style="margin-top:20px;gap:10px">
+        ${g.cta||!first?`<a class="btn primary lg" href="#/quick">${ic("bolt")} Học nhanh 3 phút</a>`:`<a class="btn primary lg" href="#${first.href}">${ic("play")} ${esc(first.title)}</a><a class="btn lg" href="#/quick">${ic("bolt")} 3 phút</a>`}
+        <a class="btn lg" href="#/chat">${ic("chat")} Trò chuyện</a></div></div>
+      <div class="hero-m">${Fun.mascot(g.mood,150,"float")}</div>
+    </div></section>
+  <section class="grid g3 dash reveal" style="margin-top:14px">
+    <div class="glass card dash-c"><div class="ring sm" id="goalRing"><span></span></div><div><b>Thời gian học</b><span class="muted small">Mục tiêu ${st.profile.goalMin} phút/ngày</span></div></div>
+    <div class="glass card dash-c col"><div class="row between"><b>${t.xp} / ${goal} XP</b><span class="badge ${xpPct>=100?"green":""}">${xpPct>=100?`Vượt ${Math.round(t.xp/goal*100)}%`:"Chỉ tiêu hôm nay"}</span></div><div class="bar big"><i style="width:${xpPct}%"></i></div><span class="muted small">${xpPct>=100?"Tuyệt! Mọi XP thêm là điểm cộng.":`Còn ${goal-t.xp} XP để đạt chỉ tiêu`}</span></div>
+    <a class="glass card dash-c col" href="#/badges"><div class="row between"><b>Cấp ${L.lv} · ${esc(Fun.title(L.lv))}</b><span class="badge">${st.streak.count} ngày ${st.shields?`· ${st.shields} khiên`:""}</span></div><div class="bar big"><i style="width:${L.pct}%"></i></div><span class="muted small">${L.cur}/${L.next} XP lên cấp ${L.lv+1} · ${Object.keys(st.badges||{}).length}/${Fun.BADGES.length} huy hiệu</span></a>
+  </section>`; })()}
   ${window.Cloud&&Cloud.enabled&&!Cloud.user?`<a class="glass task reveal" href="#/account" style="margin-top:14px"><span class="tile-ic blk c-olive-d">${ic("user",'width="22" height="22"')}</span><span class="t"><b>Đăng nhập để giữ tiến độ</b><span>Học tiếp trên điện thoại, máy tính bảng hay máy tính mà không phải bắt đầu lại</span></span><span class="go">${ic("chev",'width="18" height="18"')}</span></a>`:""}
   <section class="section">
     <div class="section-head reveal"><h2>Kế hoạch hôm nay</h2><span class="muted small">${doneN}/${tasks.length} xong</span></div>
@@ -538,7 +581,7 @@ function paneVocab(p,u){
     $("#nx",p).onclick=()=>{ if(i<words.length-1){i++;card();} else quiz(); };
   }
   function quiz(){
-    const qs=shuffle(words).slice(0,8); let k=0, ok=0;
+    const qs=shuffle(words).slice(0,8); let k=0, ok=0; Fun.sessionStart();
     function q(){
       const x=qs[k]; const opts=shuffle([x.vi,...shuffle(words.filter(y=>y!==x)).slice(0,3).map(y=>y.vi)]);
       p.innerHTML=`<div class="glass card" style="max-width:640px;margin:0 auto">
@@ -547,15 +590,14 @@ function paneVocab(p,u){
         <div class="row"><div class="q" style="font-size:28px">${esc(x.w)}</div>${speakBtn(x.w)}</div>
         <div class="opts">${opts.map(o=>`<button class="opt">${esc(o)}</button>`).join("")}</div></div>`;
       Speech.speak(x.w);
-      $$(".opt",p).forEach(b=>b.onclick=()=>{ const r=b.textContent===x.vi; if(r)ok++; b.classList.add(r?"right":"wrong"); if(!r) $$(".opt",p).find(o=>o.textContent===x.vi).classList.add("right"); $$(".opt",p).forEach(o=>o.disabled=true);
+      $$(".opt",p).forEach(b=>b.onclick=()=>{ const r=b.textContent===x.vi; if(r){ok++; addXP(3); Fun.sfx("right");} else Fun.sfx("wrong"); b.classList.add(r?"right":"wrong"); if(!r) $$(".opt",p).find(o=>o.textContent===x.vi).classList.add("right"); $$(".opt",p).forEach(o=>o.disabled=true);
         setTimeout(()=>{ k++; k<qs.length?q():end(); }, r?550:1300); });
     }
     function end(){
       const sc=Math.round(ok/qs.length*100); let added=0; words.forEach(w=>{ if(SRS.add(w.w,"Bài "+u.id,true)) added++; });
       completePart(u.id,"vocab",sc); refreshDots(u);
-      p.innerHTML=`<div class="glass card" style="max-width:640px;margin:0 auto;text-align:center;padding:34px">
-        <div class="score ${sc>=80?"hi":sc>=60?"mid":"lo"}">${sc}%</div><p class="sub">${ok}/${qs.length} câu đúng. ${added} từ đã vào lịch ôn tập — app sẽ nhắc bạn đúng lúc sắp quên.</p>
-        <div class="row wrap" style="justify-content:center;margin-top:16px"><button class="btn" id="again">Học lại</button>${afterPart(u,"vocab")}</div></div>`;
+      p.innerHTML=scoreCard(sc,`<p class="muted small">${ok}/${qs.length} câu đúng · ${added} từ đã vào lịch ôn tập, app sẽ nhắc đúng lúc bạn sắp quên.</p>
+        <div class="row wrap" style="justify-content:center;margin-top:16px"><button class="btn" id="again">Học lại</button>${afterPart(u,"vocab")}</div>`,"Từ vựng · Bài "+u.id);
       $("#again",p).onclick=()=>{i=0;card();};
     }
     q();
@@ -585,11 +627,11 @@ function recordResult(item, right){
   if (item.uid==null) return;
   const key=item.uid+":"+item.idx; const m=st.mistakes[key];
   if (!right){ st.mistakes[key]={uid:item.uid,idx:item.idx,n:(m?m.n:0)+1,t:Date.now(),ok:0}; }
-  else if (m){ m.ok++; if (m.ok>=2) delete st.mistakes[key]; }
+  else if (m){ m.ok++; if (m.ok>=2){ delete st.mistakes[key]; st.flags.fixed=(st.flags.fixed||0)+1; } }
   save();
 }
 function exRunner(p, items, opts={}){
-  let i=0, ok=0; const res=[];
+  let i=0, ok=0, combo=0; const res=[]; Fun.sessionStart();
   function show(){
     const it=items[i], q=it.q;
     p.innerHTML=`<div class="glass card" style="max-width:720px;margin:0 auto">
@@ -601,7 +643,11 @@ function exRunner(p, items, opts={}){
     const next=()=>{ i++; i<items.length?show():finish(); };
     const nextBtn=()=>`<div class="row" style="margin-top:12px">${q.t!=="mcq"?speakBtn((Array.isArray(q.a)?q.a[0]:q.a),"btn sm"," Nghe đáp án"):""}<button class="btn primary" id="nx">Tiếp ${ic("chev",'width="16" height="16"')}</button></div>`;
     const bindNext=()=>{ const b=$("#nx",p); b.onclick=next; b.focus({preventScroll:true}); };
-    const mark=r=>{ res[i]=r; if(r){ok++; addXP(10);} recordResult(it,r); };
+    const mark=r=>{ res[i]=r; recordResult(it,r);
+      if(r){ ok++; combo++; addXP(10); Fun.sfx("right"); Fun.buzz(15);
+        if(combo>=3 && combo%2===1){ addXP(5); Fun.sfx("combo"); setTimeout(()=>{ const fb=$("#fb",p); fb&&fb.insertAdjacentHTML("afterbegin",`<div class="combo">Combo x${combo} · +5 XP</div>`); },30); } }
+      else { combo=0; Fun.sfx("wrong"); Fun.buzz([40,30,40]); }
+      setTimeout(()=>{ const f=$("#fb .feedback",p); if(f && !$(".mascot",f)) f.insertAdjacentHTML("afterbegin",Fun.mascot(r?(combo>=3?"cheer":"happy"):"think",44,"fb-m")); },0); };
     if (q.t==="mcq"){
       qb.innerHTML=`<div class="q">${esc(q.q)}</div><div class="opts">${q.o.map((o,k)=>`<button class="opt" data-k="${k}"><span class="kbd" style="margin-right:8px">${k+1}</span>${esc(o)}</button>`).join("")}</div>`;
       const pick=b=>{ if(b.disabled) return; const r=+b.dataset.k===q.a; mark(r); b.classList.add(r?"right":"wrong"); $$(".opt",qb)[q.a].classList.add("right"); $$(".opt",qb).forEach(o=>o.disabled=true);
@@ -632,7 +678,7 @@ function exRunner(p, items, opts={}){
   function finish(){ p.onkeydown=null; const sc=Math.round(ok/items.length*100); opts.onEnd && opts.onEnd(sc,res,items); }
   show();
 }
-function scoreCard(sc, html){ return `<div class="glass card" style="max-width:640px;margin:0 auto;text-align:center;padding:34px"><div class="score ${sc>=80?"hi":sc>=60?"mid":"lo"}">${sc}%</div>${html}</div>`; }
+function scoreCard(sc, html, title){ return Fun.result(sc, html, title); }
 
 /* --- unit exercises (easy → hard) --- */
 function paneEx(p,u){
@@ -673,7 +719,7 @@ function readingView(p, r, opts={}){
   let sk=0; const paraHTML = paras.map(pp=>`<p>${pp.split(/(?<=[.!?:])\s+(?=[A-Z"“0-9•])/).map(se=>`<span class="sent" data-s="${sk++}">${tokHTML(se)}</span>`).join(" ")}</p>`).join("");
   const words=(r.text.match(/[A-Za-z']+/g)||[]).length;
   p.innerHTML=`<div class="grid read-grid">
-   <article class="glass card reveal"><div class="row between wrap"><div>${opts.kicker?`<div class="eyebrow">${opts.kicker}</div>`:""}<h3 style="font-family:var(--serif);font-size:30px;font-weight:600;margin-top:4px">${esc(r.title)}</h3><p class="small muted" style="margin:2px 0 0">${words} từ · khoảng ${Math.max(1,Math.round(words/120))} phút đọc</p></div>
+   <article class="glass card reveal"><div class="row between wrap"><div>${opts.kicker?`<div class="eyebrow">${opts.kicker}</div>`:""}<h3 style="font-family:var(--serif);font-size:28px;font-weight:700;letter-spacing:-.03em;margin-top:4px">${esc(r.title)}</h3><p class="small muted" style="margin:2px 0 0">${words} từ · khoảng ${Math.max(1,Math.round(words/120))} phút đọc</p></div>
      <div class="row wrap"><button class="btn sm" id="rd">${ic("speaker",'width="16" height="16"')} Đọc to</button><button class="btn sm" id="rds" aria-label="Đọc chậm">${ic("turtle",'width="16" height="16"')}</button><button class="btn sm" id="hide" aria-pressed="false">${ic("ear",'width="16" height="16"')} Nghe trước, ẩn chữ</button></div></div>
      <p class="small muted" style="margin:10px 0 14px">Chạm vào từ bất kỳ để xem nghĩa và nghe. Từ có gạch chấm có trong từ điển của app. Bấm “Đọc to” để nghe và đọc theo từng câu.</p>
      <div class="passage">${paraHTML}</div></article>
@@ -699,7 +745,7 @@ function paneRead(p,u){ readingView(p,u.read,{kicker:"Bài "+u.id,onDone:sc=>{ c
 
 /* --- listening: dictation + minimal pairs --- */
 function paneListen(p,u){
-  const items=u.listen; let i=0, total=0;
+  const items=u.listen; let i=0, total=0; Fun.sessionStart();
   function show(){
     const s=items[i];
     p.innerHTML=`<div class="glass card" style="max-width:720px;margin:0 auto">
@@ -731,8 +777,7 @@ function paneListen(p,u){
   }
   function end(pairRate){
     const sc=Math.round((total/items.length)*.75 + pairRate*100*.25); completePart(u.id,"listen",sc); refreshDots(u);
-    p.innerHTML=`<div class="glass card" style="max-width:640px;margin:0 auto;text-align:center;padding:34px"><div class="score ${sc>=80?"hi":sc>=60?"mid":"lo"}">${sc}%</div>
-     <p class="sub">Mẹo: nghe lại câu sai 3 lần, rồi nói đuổi theo (shadowing) để tai quen với nối âm.</p><div class="row wrap" style="justify-content:center;margin-top:14px"><button class="btn" id="again">Làm lại</button>${afterPart(u,"listen")}</div></div>`;
+    p.innerHTML=scoreCard(sc,`<p class="muted small">Mẹo: nghe lại câu sai 3 lần rồi nói đuổi theo (shadowing) để tai quen với nối âm.</p><div class="row wrap" style="justify-content:center;margin-top:14px"><button class="btn" id="again">Làm lại</button>${afterPart(u,"listen")}</div>`,"Luyện nghe · Bài "+u.id);
     $("#again",p).onclick=()=>paneListen(p,u);
   }
   show();
@@ -979,7 +1024,7 @@ route(/^\/speak$/, ()=>{
   const v=view(); const t=todayRec(); const arr=t.speak||[]; const avg=arr.length?Math.round(arr.reduce((a,b)=>a+b,0)/arr.length):null;
   v.innerHTML=`<div class="reveal"><div class="eyebrow">Luyện nói</div><h1 class="display" style="font-size:clamp(34px,6vw,60px);margin-top:8px">Nói to. <span class="hl">Mỗi ngày.</span></h1>
    <p class="sub">${avg!=null?`Hôm nay bạn đã nói ${arr.length} lượt, điểm trung bình ${avg}.`:"Hôm nay bạn chưa luyện nói. Bắt đầu với 1 hội thoại hoặc âm của ngày."}</p></div>
-   <div class="grid g2 section">${[["/sounds","sound","Phát âm 44 âm IPA","Cách đặt lưỡi, môi; lỗi người Việt hay gặp; luyện từng âm"],["/sounds/pairs","ear","Cặp âm dễ nhầm","ship/sheep, think/sink… nghe phân biệt và nói"],["/talk","chat","Hội thoại nhập vai","Sân bay, khách sạn, nhà cung cấp, Seller Support"],["/fluency","timer","Fluency Lab","Nói tự do 2 phút theo chủ đề, đo tốc độ và độ dài"],["/travel","plane","Tiếng Anh du lịch","Mẫu câu theo tình huống, chấm phát âm từng câu"],["/review","cards","Flashcard có chấm phát âm","Bấm “Nói thử” trên mỗi thẻ"]].map(([h,i,a,b],k)=>`<a class="tile swatch ${blk(k+1)} reveal" href="#${h}"><div class="ic">${ic(i)}</div><div class="foot"><h4>${a}</h4><span class="rule"></span><p>${b}</p></div></a>`).join("")}</div>`;
+   <div class="grid g2 section">${[["/chat","chat","Phòng trò chuyện","Nói qua lại với Mia, sửa phát âm ngay lập tức"],["/sounds","sound","Phát âm 44 âm IPA","Cách đặt lưỡi, môi; lỗi người Việt hay gặp; luyện từng âm"],["/sounds/pairs","ear","Cặp âm dễ nhầm","ship/sheep, think/sink… nghe phân biệt và nói"],["/talk","chat","Hội thoại nhập vai","Sân bay, khách sạn, nhà cung cấp, Seller Support"],["/fluency","timer","Fluency Lab","Nói tự do 2 phút theo chủ đề, đo tốc độ và độ dài"],["/travel","plane","Tiếng Anh du lịch","Mẫu câu theo tình huống, chấm phát âm từng câu"],["/review","cards","Flashcard có chấm phát âm","Bấm “Nói thử” trên mỗi thẻ"]].map(([h,i,a,b],k)=>`<a class="tile swatch ${blk(k+1)} reveal" href="#${h}"><div class="ic">${ic(i)}</div><div class="foot"><h4>${a}</h4><span class="rule"></span><p>${b}</p></div></a>`).join("")}</div>`;
 });
 
 /* --- sounds --- */
@@ -1102,6 +1147,7 @@ route(/^\/me$/, ()=>{
   v.innerHTML=`<div class="reveal"><div class="eyebrow">Tiến độ</div><h1 class="display" style="font-size:clamp(34px,6vw,56px);margin-top:8px">${esc(st.profile.name)}</h1><p class="sub">Bắt đầu ${st.profile.startDate||""} · Trình độ đầu vào ${esc(st.profile.level)}</p></div>
    <div class="grid g4 section">${[[st.streak.count,"ngày liên tiếp"],[SRS.learnedCount(),"từ đã học"],[`${unitsDone}/24`,"bài hoàn thành"],[totalMin,"phút đã học"],[st.xp,"XP"],[avgSp||"–","điểm nói trung bình"],[st.fluency.length,"lượt Fluency Lab"],[Object.keys(st.dialogs).length+"/"+DIALOGUES.length,"hội thoại đã làm"]].map(([n,l],k)=>`<div class="card stat ${blk(k)} reveal" style="border-radius:var(--r-lg)"><b>${n}</b><span>${l}</span></div>`).join("")}</div>
    <section class="section"><div class="section-head reveal"><h2>8 tuần gần nhất</h2><span class="muted small">Đậm = đạt mục tiêu ngày</span></div><div class="glass card reveal"><div class="heat">${heat.map(c=>`<i class="${c}"></i>`).join("")}</div></div></section>
+   <section class="section"><a class="glass task reveal" href="#/badges"><span class="tile-ic blk c-terra">${ic("star",'width="22" height="22"')}</span><span class="t"><b>Cấp ${Fun.level(st.xp).lv} · ${esc(Fun.title(Fun.level(st.xp).lv))}</b><span>${Object.keys(st.badges||{}).length}/${Fun.BADGES.length} huy hiệu · ${st.shields||0} khiên chuỗi</span></span><span class="go">${ic("chev",'width="18" height="18"')}</span></a></section>
    <section class="section"><div class="section-head reveal"><h2>Tài khoản</h2></div>
      <a class="glass task reveal" href="#/account"><span class="tile-ic blk c-olive-d">${ic("user",'width="22" height="22"')}</span><span class="t"><b>${window.Cloud&&Cloud.user?esc(Cloud.user.email):"Đăng nhập / Tạo tài khoản"}</b><span>${esc(syncStatus())}</span></span><span class="go">${ic("chev",'width="18" height="18"')}</span></a></section>
    <section class="section"><div class="section-head reveal"><h2>Ngành & chủ đề của bạn</h2></div><div class="glass card reveal">${industryPicker()}
@@ -1115,6 +1161,8 @@ route(/^\/me$/, ()=>{
      <div class="row between wrap"><span>Giọng đọc</span><select class="select" id="vc" style="max-width:260px"><option value="">Tự động (ưu tiên giọng Mỹ tự nhiên)</option>${voices.map(x=>`<option ${x.name===st.settings.voice?"selected":""} value="${esc(x.name)}">${esc(x.name)} (${x.lang})</option>`).join("")}</select></div>
      <div class="row between wrap"><span>Tốc độ đọc: <b id="rv">${st.settings.rate}</b></span><input type="range" id="rt" min=".6" max="1.2" step=".05" value="${st.settings.rate}"></div>
      <div class="row between"><span>Tự phát âm khi mở thẻ</span><button class="switch ${st.settings.autoplay?"on":""}" id="ap" role="switch" aria-checked="${st.settings.autoplay}" aria-label="Tự phát âm khi mở thẻ"></button></div>
+     <div class="row between"><span>Âm thanh hiệu ứng</span><button class="switch ${st.settings.sound!==false?"on":""}" id="snd" role="switch" aria-checked="${st.settings.sound!==false}" aria-label="Âm thanh hiệu ứng"></button></div>
+     <div class="row between"><span>Rung phản hồi (Android)</span><button class="switch ${st.settings.haptics!==false?"on":""}" id="hap" role="switch" aria-checked="${st.settings.haptics!==false}" aria-label="Rung phản hồi"></button></div>
      <div class="row between"><span>Giao diện tối</span><button class="switch ${st.settings.theme==="dark"?"on":""}" id="th" role="switch" aria-checked="${st.settings.theme==="dark"}" aria-label="Giao diện tối"></button></div>
      <hr class="sep"><div class="row wrap"><button class="btn sm" id="ex">Xuất dữ liệu</button><label class="btn sm">Nhập dữ liệu<input type="file" id="im" accept=".json" hidden></label><button class="btn sm" id="tv">${ic("speaker",'width="16" height="16"')} Thử giọng</button><button class="btn sm bad" id="rs">Xóa toàn bộ tiến độ</button></div>
      <p class="small muted">${window.Cloud&&Cloud.user?"Tiến độ được đồng bộ với tài khoản của bạn. File xuất dùng để sao lưu thêm.":"Dữ liệu đang lưu trong trình duyệt này. Đăng nhập để đồng bộ, hoặc xuất file để sao lưu."}</p>
@@ -1128,10 +1176,21 @@ route(/^\/me$/, ()=>{
   $("#rt",v).oninput=e=>{ st.settings.rate=+e.target.value; $("#rv",v).textContent=e.target.value; save(); };
   $("#ap",v).onclick=e=>{ st.settings.autoplay=!st.settings.autoplay; e.target.classList.toggle("on",st.settings.autoplay); save(); };
   $("#th",v).onclick=e=>{ st.settings.theme=st.settings.theme==="light"?"dark":"light"; applyTheme(); e.target.classList.toggle("on",st.settings.theme==="dark"); save(); };
+  $("#snd",v).onclick=e=>{ st.settings.sound=st.settings.sound===false; e.target.classList.toggle("on",st.settings.sound); save(); Fun.sfx("right"); };
+  $("#hap",v).onclick=e=>{ st.settings.haptics=st.settings.haptics===false; e.target.classList.toggle("on",st.settings.haptics); save(); Fun.buzz(30); };
   $("#tv",v).onclick=()=>Speech.speak("Could you please confirm the delivery date?");
   $("#ex",v).onclick=()=>{ const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([JSON.stringify(st)],{type:"application/json"})); a.download=`english-everyday-${ymd()}.json`; a.click(); };
   $("#im",v).onchange=e=>{ const f=e.target.files[0]; if(!f) return; f.text().then(t=>{ try{ const d=JSON.parse(t); App.mergeState(d); toast("Đã gộp dữ liệu từ file"); render(); }catch(err){ toast("File không hợp lệ"); } }); };
   $("#rs",v).onclick=()=>{ const b=$("#rs",v); if(b.dataset.c){ localStorage.removeItem(KEY); location.hash=""; location.reload(); } else { b.dataset.c=1; b.textContent="Bấm lần nữa để xác nhận xóa"; } };
+});
+
+/* ======================= BADGES & LEVEL ======================= */
+route(/^\/badges$/, ()=>{
+  const v=view(); const L=Fun.level(st.xp); const got=st.badges||{};
+  v.innerHTML=`${backLink("/me","Tôi")}<section class="hero blk c-olive-d reveal"><div class="hero-flex"><div><div class="eyebrow" style="color:#F2E6D2">Cấp độ</div><h1 class="display" style="margin-top:8px">Cấp ${L.lv}</h1><p class="sub" style="color:inherit">${esc(Fun.title(L.lv))} · ${st.xp} XP tổng · còn ${L.next-L.cur} XP lên cấp ${L.lv+1}</p><div class="bar big" style="margin-top:14px;max-width:420px"><i style="width:${L.pct}%"></i></div></div><div class="hero-m">${Fun.mascot("proud",130,"float")}</div></div></section>
+   <section class="section"><div class="section-head reveal"><h2>Huy hiệu</h2><span class="muted small">${Object.keys(got).length}/${Fun.BADGES.length}</span></div>
+   <div class="grid g4">${Fun.BADGES.map(([id,name,desc,icon],k)=>`<div class="card badge-card ${got[id]?blk(k):"glass locked"} reveal" style="border-radius:var(--r-lg)"><div class="ic">${ic(I[icon]?icon:"star")}</div><b>${esc(name)}</b><span class="small">${esc(desc)}</span>${got[id]?`<span class="small" style="opacity:.8">Đạt ngày ${got[id]}</span>`:""}</div>`).join("")}</div></section>
+   <section class="section"><div class="glass card reveal"><b>Khiên chuỗi: ${st.shields||0}/2</b><p class="muted small" style="margin:4px 0 0">Cứ 7 ngày học liên tiếp, bạn nhận 1 khiên. Nếu lỡ vắng một ngày, khiên tự bảo vệ chuỗi.</p></div></section>`;
 });
 
 /* ======================= ACCOUNT ======================= */
@@ -1195,6 +1254,9 @@ route(/^\/account$/, ()=>{
   }
 });
 App.afterSync = () => { applyTheme(); renderChips(); const h=location.hash; if (!st.profile.onboarded) return; if (/^#\/?$|^#\/me|^#\/account/.test(h) || !h) render(); };
+
+/* expose helpers for feature modules (chat.js) */
+Object.assign(App,{route,view,$,$$,esc,shuffle,backLink,reveal,popWord,COMMON,todayRec,ymd,speakBtn,wordSpans,DICT,render});
 
 /* ======================= BOOT ======================= */
 function applyTheme(){ document.documentElement.dataset.theme = st.settings.theme==="dark"?"dark":"light"; const m=$('meta[name="theme-color"]'); if(m) m.content = st.settings.theme==="dark"?"#2A201A":"#ECE3D4"; }

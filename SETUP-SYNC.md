@@ -44,3 +44,18 @@ Commit và push lên GitHub. Khoảng 1 phút sau, app sẽ hiện nút **Đăng
 ## Cách đồng bộ hoạt động
 - Học offline vẫn được. Tiến độ lưu ngay trên máy, rồi tự đẩy lên đám mây sau vài giây, hoặc khi bạn đóng app.
 - Khi đăng nhập trên thiết bị mới, app **gộp** tiến độ hai bên thay vì ghi đè: lấy điểm cao hơn, lần ôn thẻ mới hơn, và hợp nhất lịch sử học. Không mất bài nào đã học.
+
+## 5. (Không bắt buộc) Bật trò chuyện tự do với AI
+Phòng trò chuyện có sẵn 8 tình huống chạy offline, không cần AI. Nếu muốn nói chuyện tự do về bất cứ chủ đề gì, Mia sẽ trả lời và sửa câu theo thời gian thực bằng Claude:
+
+1. Lấy API key tại https://console.anthropic.com (có tính phí theo lượng dùng).
+2. Cài Supabase CLI rồi chạy trong thư mục repo:
+   ```bash
+   supabase login
+   supabase link --project-ref <mã-project>
+   supabase secrets set ANTHROPIC_API_KEY=sk-ant-...
+   supabase functions deploy coach
+   ```
+3. Điền vào `js/config.js`: `aiEndpoint: "https://<mã-project>.supabase.co/functions/v1/coach"`.
+
+Chỉ người đã đăng nhập mới gọi được AI, vì Supabase kiểm tra token đăng nhập trước khi chạy function. API key nằm trên máy chủ, không lộ ra trình duyệt. Muốn đổi model thì đặt thêm secret `COACH_MODEL`.
