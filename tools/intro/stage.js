@@ -21,7 +21,7 @@ function build(root){
   root.innerHTML=`<div class="iv" id="iv">
   <div class="iv-bg"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
   <div class="iv-l" id="L0"><div class="iv-k" id="k0">CACAO ENGLISH</div><div class="iv-h" id="h0"><span>Bạn học</span><span>tiếng Anh</span><span>bao lâu rồi?</span></div>
-    <div class="iv-count" id="c0">1 năm</div><div class="iv-fl" id="f0a" style="left:8%;top:64%">${A3("📚",190)}</div><div class="iv-fl" id="f0b" style="right:6%;top:58%">${A3("⏳",150)}</div><div class="iv-fl" id="f0c" style="left:40%;top:72%">${A3("📖",130)}</div></div>
+    <div class="iv-count" id="c0">1 năm</div><div class="iv-fl" id="f0a" style="left:8%;top:55%">${A3("📚",190)}</div><div class="iv-fl" id="f0b" style="right:6%;top:50%">${A3("⏳",150)}</div><div class="iv-fl" id="f0c" style="left:40%;top:62%">${A3("📖",130)}</div></div>
   <div class="iv-l" id="L1"><div class="iv-face" id="face">${A3("😶",330)}</div><div class="iv-words" id="wd">${"Hello · Nice to meet you · Could I · actually · I think · Well…".split(" · ").map((w,i)=>`<b style="--i:${i}">${w}</b>`).join("")}</div><div class="iv-h sm" id="h1">Đến lúc nói thì<br><mark>chữ bay mất.</mark></div></div>
   <div class="iv-l" id="L2"><div class="iv-sky">${sky("uk","dusk")}</div><div class="iv-bub" id="bub">${A3("🎡",120)}${A3("💂",120)}${A3("☕",110)}</div><div class="iv-cat" id="cat2">${cat("love",420)}</div><div class="iv-h" id="h2"><span>Cacao</span><small>giấc mơ: London</small></div></div>
   <div class="iv-l" id="L3"><div class="iv-k" id="k3">HÀNH TRÌNH</div><div class="iv-h sm" id="h3">16 điểm dừng · 6 quốc gia</div>

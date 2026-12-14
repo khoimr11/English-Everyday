@@ -21,9 +21,11 @@ function register(id, data){
 }
 const VOCAB = window.VOCAB = {
   TOPICS, WORLDS, meta, POS,
-  pack(worldId, topics){ Object.entries(topics).forEach(([id,d])=>register(id,d)); LOADED[worldId]=true; },
-  load(worldId){ if (LOADED[worldId]) return Promise.resolve();
-    return new Promise(res=>{ const s=document.createElement("script"); s.src=`js/vocab/${worldId}.js?v=${VER}`; s.onload=()=>{ LOADED[worldId]=true; res(); }; s.onerror=()=>{ LOADED[worldId]=true; res(); }; document.head.appendChild(s); }); },
+  pack(worldId, topics){ Object.entries(topics).forEach(([id,d])=>register(id,d)); },
+  load(worldId){ if (LOADED[worldId]) return LOADED[worldId]===true?Promise.resolve():LOADED[worldId];
+    const w=WORLDS.find(x=>x.id===worldId); const files=(w&&w.files)||[worldId];
+    const one=f=>new Promise(res=>{ const s=document.createElement("script"); s.src=`js/vocab/${f}.js?v=${VER}`; s.onload=res; s.onerror=res; document.head.appendChild(s); });
+    const p=files.reduce((acc,f)=>acc.then(()=>one(f)),Promise.resolve()).then(()=>{ LOADED[worldId]=true; }); LOADED[worldId]=p; return p; },
   topic(id){ const m=meta(id); if(!m) return Promise.resolve(TOPICS[id]||null); return VOCAB.load(m.world.id).then(()=>TOPICS[id]||null); },
   next(){ for (const w of WORLDS) for (const [id] of w.topics){ const n=(A.state.flags.mmn||{})[id]; const d=doneN(id); if (n==null || d<n) return meta(id); } return meta(WORLDS[0].topics[0][0]); }
 };
@@ -132,7 +134,7 @@ function topicView(id, t){
   $("#learnAll",v).onclick=()=>{ const k=addWords(allWords(t),t); A.toast(k?`Đã thêm ${k} từ vào ôn tập`:"Các từ này đã có trong ôn tập"); A.go("/review"); };
   $$("[data-learn]",v).forEach(b=>b.onclick=()=>{ const k=addWords(t.branches[+b.dataset.learn].words,t); A.toast(k?`Đã thêm ${k} từ vào ôn tập`:"Các từ này đã có trong ôn tập"); A.go("/review"); });
 }
-const withTopic = (id, fn) => { const m=meta(id); if (TOPICS[id] && (!m || LOADED[m.world.id])) return fn(TOPICS[id]); const v=view(); v.innerHTML=loading(); VOCAB.topic(id).then(t=>{ if(!t) return A.go("/mindmap"); if (location.hash.startsWith("#/mindmap/"+id)) { fn(t); A.reveal&&A.reveal(view()); } }); };
+const withTopic = (id, fn) => { const m=meta(id); if (TOPICS[id] && (!m || LOADED[m.world.id]===true)) return fn(TOPICS[id]); const v=view(); v.innerHTML=loading(); VOCAB.topic(id).then(t=>{ if(!t) return A.go("/mindmap"); if (location.hash.startsWith("#/mindmap/"+id)) { fn(t); A.reveal&&A.reveal(view()); } }); };
 route(/^\/mindmap\/(\w+)$/, id=> withTopic(id, t=>topicView(id,t)));
 
 /* ---------------- PICTURE FLASHCARDS ---------------- */

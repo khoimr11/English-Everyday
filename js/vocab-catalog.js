@@ -1,9 +1,10 @@
 /* Cacao English — vocabulary worlds. Topic data lives in js/vocab/<world>.js and loads on demand.
    Word line format inside a pack:  word|pos|nghĩa|emoji|example sentence|dịch câu ví dụ|word family */
 window.VOCAB_WORLDS = [
- {id:"basics", name:"Nền tảng", en:"Foundations", e:"🌱", color:"#B8654A", level:"A1", blurb:"Những từ dùng mỗi ngày: bản thân, nhà, đồ ăn, thời gian, màu sắc.", topics:[
+ {id:"basics", name:"Nền tảng", en:"Foundations", e:"🌱", color:"#B8654A", level:"A1", files:["basics","basics2"], blurb:"Những từ dùng mỗi ngày: bản thân, nhà, đồ ăn, thời gian, màu sắc.", topics:[
   ["me","Bản thân & gia đình","🫂"],["home","Nhà cửa & sinh hoạt","🏠"],["food","Ăn uống","🍜"],["time","Số đếm, ngày giờ","⏰"],
-  ["colors","Màu sắc & hình dạng","🎨"],["clothes","Quần áo & phụ kiện","👕"],["routine","Một ngày của tôi","☀️"],["animals","Con vật quen thuộc","🐶"]]},
+  ["colors","Màu sắc & hình dạng","🎨"],["clothes","Quần áo & phụ kiện","👕"],["routine","Một ngày của tôi","☀️"],["animals","Con vật quen thuộc","🐶"],
+  ["school","Ở trường","🏫"],["jobs","Nghề nghiệp quen thuộc","👩‍🍳"],["verbs","Động từ hằng ngày","🏃"],["adjectives","Tính từ cơ bản","✨"]]},
  {id:"life", name:"Đời sống", en:"Everyday Life", e:"🏙️", color:"#C98A2E", level:"A2", blurb:"Mua sắm, sức khoẻ, thành phố, sở thích, lễ hội.", topics:[
   ["shopping","Mua sắm & tiền bạc","🛍️"],["health","Sức khoẻ & cơ thể","🩺"],["city","Thành phố & địa điểm","🏙️"],["hobbies","Sở thích","🎸"],
   ["sports","Thể thao","⚽"],["arts","Âm nhạc & nghệ thuật","🎭"],["festivals","Lễ hội & dịp đặc biệt","🎉"],["kitchen","Nấu ăn & bếp","🍳"]]},
