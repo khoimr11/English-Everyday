@@ -1,6 +1,6 @@
 /* Offline cache: app shell, network-first so updates arrive quickly */
-const CACHE = "ee-v6";
-const ASSETS = ["./","index.html","css/app.css","js/data-units.js","js/data-extra.js","js/data-vocab.js","js/data-library.js","js/config.js","js/cloud.js","js/vendor/supabase.js","js/speech.js","js/fun.js","js/app.js","js/data-chat.js","js/chat.js","js/journey.js","js/data-world.js","icon.svg","icon-192.png","icon-180.png","manifest.webmanifest"];
+const CACHE = "ee-v7";
+const ASSETS = ["./","index.html","css/app.css","js/data-units.js","js/data-extra.js","js/data-vocab.js","js/data-library.js","js/config.js","js/cloud.js","js/vendor/supabase.js","js/speech.js","js/fun.js","js/app.js","js/data-chat.js","js/chat.js","js/journey.js","js/assess.js","js/hub.js","js/skills.js","js/data-world.js","icon.svg","icon-192.png","icon-180.png","manifest.webmanifest"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS))); self.skipWaiting(); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== CACHE).map(x => caches.delete(x))))); self.clients.claim(); });
 self.addEventListener("fetch", e => {

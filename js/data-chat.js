@@ -2,7 +2,7 @@
    Each turn: b = coach says, vi = Vietnamese, s = sample answers (suggested replies), r = coach reaction after the learner answers */
 window.CHATS = [
 {id:"meet",title:"Làm quen",level:"A1",cat:"Đời sống",intro:"Coach muốn làm quen với bạn. Trả lời tự nhiên, ngắn gọn.",turns:[
-{b:"Hi there! I'm Cacao, your English coach. What's your name?",vi:"Chào bạn! Mình là Cacao, huấn luyện viên tiếng Anh. Bạn tên gì?",s:["My name is Khoi.","Hi Cacao, I'm Khoi. Nice to meet you."],r:"Nice to meet you!"},
+{b:"Hi there! I'm Cacao, your English coach. What's your name?",vi:"Chào bạn! Mình là Cacao, huấn luyện viên tiếng Anh. Bạn tên gì?",s:["My name is Minh.","Hi Cacao, I'm Minh. Nice to meet you."],r:"Nice to meet you!"},
 {b:"Where are you from, and where do you live now?",vi:"Bạn đến từ đâu, giờ đang sống ở đâu?",s:["I'm from Vietnam. I live in Hanoi.","I'm Vietnamese, and I live in Ho Chi Minh City."],r:"Oh, I'd love to visit one day."},
 {b:"What do you do for work?",vi:"Bạn làm nghề gì?",s:["I'm a team leader in e-commerce.","I work in online sales for a furniture brand."],r:"That sounds interesting and busy!"},
 {b:"Why are you learning English?",vi:"Vì sao bạn học tiếng Anh?",s:["I want to talk with foreign partners.","I need English for work and travel."],r:"That's a great reason. You'll get there."},
@@ -22,12 +22,12 @@ window.CHATS = [
 {b:"If it can't be fixed, would you like to change rooms?",vi:"Nếu không sửa được, bạn có muốn đổi phòng không?",s:["Yes, I'd like to change rooms, please.","Yes, if possible, a quiet room."],r:"Of course, I'll prepare one."},
 {b:"Is there anything else I can help you with?",vi:"Còn gì tôi giúp được không ạ?",s:["Could I get two more bottles of water?","No, that's all. Thank you very much."],r:"My pleasure. Have a good night."}]},
 {id:"supplier",title:"Gọi nhà cung cấp",level:"A2",cat:"Công việc",intro:"Bạn gọi nhà cung cấp để hỏi về lô hàng bị trễ. Cacao đóng vai nhà cung cấp.",turns:[
-{b:"Hello, this is Cacao from Golden Wood. How can I help you today?",vi:"Xin chào, Cacao từ Golden Wood. Tôi giúp gì được?",s:["Hi Cacao, this is Khoi from VHG. I'm calling about our order.","Hello, I'm calling to follow up on purchase order 2314."],r:"Sure, let me open your order."},
+{b:"Hello, this is Cacao from Golden Wood. How can I help you today?",vi:"Xin chào, Cacao từ Golden Wood. Tôi giúp gì được?",s:["Hi Cacao, this is Minh from Golden Wood. I'm calling about our order.","Hello, I'm calling to follow up on purchase order 2314."],r:"Sure, let me open your order."},
 {b:"I see it here. What would you like to know?",vi:"Tôi thấy đơn rồi. Anh muốn biết gì?",s:["Could you confirm the delivery date?","When will the goods be ready?"],r:"Let me check the schedule."},
 {b:"I'm sorry, there was a delay at the factory. The new date is January twentieth.",vi:"Xin lỗi, nhà máy bị chậm. Ngày mới là 20/1.",s:["That's too late for us. Can you speed it up?","Our stock is running low. Is there any way to ship earlier?"],r:"I understand it's urgent."},
 {b:"We could ship half of the order on January tenth. Would that work?",vi:"Chúng tôi có thể giao một nửa vào 10/1. Như vậy được không?",s:["Yes, that works. Please ship half first.","That's helpful. Please send the rest as soon as possible."],r:"Great, I'll arrange it."},
 {b:"Is there anything else you need from me?",vi:"Anh cần gì thêm không?",s:["Please send me the updated schedule by email.","Could you also send the new invoice?"],r:"Of course, I'll email it today."},
-{b:"Thanks for your patience, Khoi. Talk soon.",vi:"Cảm ơn anh đã kiên nhẫn. Hẹn sớm nói chuyện.",s:["Thank you, Cacao. Have a good day.","Thanks for your help. Bye!"],r:"Bye!"}]},
+{b:"Thanks for your patience, Minh. Talk soon.",vi:"Cảm ơn anh đã kiên nhẫn. Hẹn sớm nói chuyện.",s:["Thank you, Cacao. Have a good day.","Thanks for your help. Bye!"],r:"Bye!"}]},
 {id:"meeting",title:"Họp với đối tác",level:"B1",cat:"Công việc",intro:"Cuộc họp online với account manager. Hãy chủ động trình bày.",turns:[
 {b:"Hi! Can you hear me clearly?",vi:"Chào anh! Anh nghe rõ không?",s:["Yes, I can hear you clearly. How are you?","Yes, loud and clear. Thanks for joining."],r:"Good, thanks!"},
 {b:"Great. Shall we start with your plan for next quarter?",vi:"Tốt. Mình bắt đầu với kế hoạch quý tới nhé?",s:["Sure. Today I'd like to share three main points.","Of course. Let me start with our sales results."],r:"Perfect, go ahead."},
@@ -55,12 +55,12 @@ window.CHATS = [
 {b:"Is there anything else I can help with?",vi:"Còn gì tôi hỗ trợ được không ạ?",s:["No, that's all. Thank you for your help.","Could you send me a summary of this case?"],r:"You're welcome. Have a great day!"}]}
 ,{id:"boss_vn",title:"Ải Việt Nam: Hướng dẫn du khách ở Hồ Gươm",level:"A1",cat:"Hành trình",boss:true,intro:"Một du khách nước ngoài hỏi đường ở Hồ Gươm. Hãy giới thiệu bản thân và giúp họ thật tự tin.",turns:[
 {b:"Excuse me! Hi! Do you speak English?",vi:"Xin lỗi! Chào bạn! Bạn nói tiếng Anh được không?",s:["Yes, a little. How can I help you?","Hi! Yes, I do. Can I help you?"],r:"Oh great, thank you!"},
-{b:"I'm Anna, from Canada. What's your name?",vi:"Mình là Anna, đến từ Canada. Bạn tên gì?",s:["My name is Khoi. Nice to meet you, Anna.","I'm Khoi. Welcome to Hanoi!"],r:"Nice to meet you too!"},
+{b:"I'm Anna, from Canada. What's your name?",vi:"Mình là Anna, đến từ Canada. Bạn tên gì?",s:["My name is Minh. Nice to meet you, Anna.","I'm Minh. Welcome to Hanoi!"],r:"Nice to meet you too!"},
 {b:"Where is the Temple of Literature?",vi:"Văn Miếu ở đâu vậy?",s:["It's not far. You can take a taxi. It's about ten minutes.","Go straight, then turn left. It's about two kilometers."],r:"Okay, ten minutes. That's easy."},
 {b:"What food should I try in Hanoi?",vi:"Mình nên ăn món gì ở Hà Nội?",s:["You should try pho and egg coffee.","Try bun cha. It's delicious!"],r:"Yum! I will try it today."},
 {b:"Thank you so much! Have a nice day!",vi:"Cảm ơn bạn nhiều! Chúc một ngày tốt lành!",s:["You're welcome. Enjoy your trip!","No problem. Have a great time in Vietnam!"],r:"Bye bye!"}]}
 ,{id:"boss_jp",title:"Ải Nhật Bản: Nhận phòng ryokan dưới chân Phú Sĩ",level:"A2",cat:"Hành trình",boss:true,intro:"Bạn đến một lữ quán truyền thống ryokan. Hãy nhận phòng, hỏi về bữa tối, suối nước nóng và đường lên núi.",turns:[
-{b:"Good evening, and welcome to our ryokan. Do you have a reservation?",vi:"Chào buổi tối, chào mừng đến ryokan. Quý khách có đặt phòng trước không?",s:["Yes, I have a reservation under the name Khoi.","Good evening. Yes, I booked a room for two nights."],r:"Thank you. Let me check."},
+{b:"Good evening, and welcome to our ryokan. Do you have a reservation?",vi:"Chào buổi tối, chào mừng đến ryokan. Quý khách có đặt phòng trước không?",s:["Yes, I have a reservation under the name Minh.","Good evening. Yes, I booked a room for two nights."],r:"Thank you. Let me check."},
 {b:"Here is your room key. Please take off your shoes at the entrance.",vi:"Đây là chìa khoá phòng. Xin quý khách cởi giày ở lối vào.",s:["Of course. Where should I put my shoes?","Okay. Thank you for telling me."],r:"You can put them on the shelf, here."},
 {b:"Dinner is a traditional kaiseki meal. What time would you like to eat?",vi:"Bữa tối là set kaiseki truyền thống. Quý khách muốn dùng lúc mấy giờ?",s:["Could we have dinner at seven, please?","Seven o'clock is good for me. Thank you."],r:"Seven o'clock. Very good."},
 {b:"Do you have any food allergies?",vi:"Quý khách có dị ứng món gì không?",s:["No, I don't have any allergies.","I can't eat raw egg. Is that okay?"],r:"Thank you. I will tell the chef."},

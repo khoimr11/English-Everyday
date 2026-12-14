@@ -38,13 +38,20 @@ const VI = {
   "User already registered":"Email này đã có tài khoản. Hãy đăng nhập.",
   "Password should be at least 6 characters":"Mật khẩu cần ít nhất 6 ký tự.",
   "Failed to fetch":"Không kết nối được máy chủ đồng bộ. Kiểm tra mạng rồi thử lại.",
-  "rate limit":"Bạn thao tác quá nhanh, vui lòng thử lại sau ít phút."
+  "rate limit":"Bạn thao tác quá nhanh, vui lòng thử lại sau ít phút.",
+  "Database error saving new user":"Tên người dùng này vừa có người đăng ký. Hãy chọn tên khác."
 };
 const tr = m => { for (const k in VI) if ((m||"").includes(k)) return VI[k]; return m || "Có lỗi xảy ra, vui lòng thử lại."; };
 const redirect = () => location.origin + location.pathname;
 
-C.signUp = async (name, email, password) => {
-  const { data, error } = await sb.auth.signUp({ email, password, options:{ data:{ name }, emailRedirectTo: redirect() } });
+C.usernameFree = async (u) => {
+  if (!sb) return true;
+  const { data, error } = await sb.rpc("username_available", { u });
+  if (error) return true;
+  return !!data;
+};
+C.signUp = async (name, email, password, username) => {
+  const { data, error } = await sb.auth.signUp({ email, password, options:{ data:{ name, username }, emailRedirectTo: redirect() } });
   if (error) throw new Error(tr(error.message));
   return { needConfirm: !data.session };
 };

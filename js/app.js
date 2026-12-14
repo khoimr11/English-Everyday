@@ -54,7 +54,7 @@ App.ic = ic;
 /* ---------------- state ---------------- */
 const KEY = "english-everyday.v1";
 const DEFAULT = {
-  profile:{name:"", goalMin:90, startDate:null, startUnit:1, onboarded:false, level:"A1"},
+  profile:{name:"", goalMin:30, startDate:null, startUnit:1, onboarded:false, level:"A1"},
   settings:{voice:"", rate:.95, newPerDay:20, theme:"light", autoplay:true, sound:true, haptics:true},
   xp:0, streak:{count:0,last:null}, days:{}, cards:{}, units:{}, speakBest:{}, writing:{}, fluency:[], dialogs:{},
   industries:["ecom"], interests:[], mistakes:{}, custom:[], library:{}, tests:[], badges:{}, chats:[], flags:{}, shields:0, updatedAt:0, v:3
@@ -341,7 +341,7 @@ function updateTabbar(h){
   const tb=$(".tabbar"); if(!tb) return; tb.hidden = !st.profile.onboarded;
   const key = h==="/"?"/":"/"+(h.split("/")[1]||"");
   const map={"/":"/","/path":"/path","/unit":"/path","/review":"/vocab","/vocab":"/vocab","/deck":"/vocab","/words":"/vocab","/practice":"/vocab","/review-stats":"/vocab","/daily-words":"/vocab","/library":"/library","/read":"/library","/speak":"/speak","/sounds":"/speak","/talk":"/speak","/dialog":"/speak","/fluency":"/speak","/topic":"/speak","/travel":"/speak","/me":"/","/account":"/","/level-test":"/","/quick":"/","/badges":"/","/chat":"/speak"};
-  Object.assign(map,{"/journey":"/journey","/stop":"/journey","/album":"/journey","/path":"/journey","/unit":"/journey","/home":"/home","/shop":"/home","/wardrobe":"/home","/decorate":"/home"});
+  Object.keys(map).forEach(k=>map[k]="/train"); map["/"]="/"; Object.assign(map,{"/train":"/train","/test":"/train","/dictation":"/train","/write":"/train","/chat":"/train","/journey":"/journey","/stop":"/journey","/album":"/journey","/home":"/home","/shop":"/home","/wardrobe":"/home","/decorate":"/home","/me":"/me","/badges":"/me","/account":"/me","/results":"/me","/settings":"/me"});
   const target = map[key]||"/";
   $$("a",tb).forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+target));
   const on=$("a.on",tb), lens=$(".lens",tb); if(on&&lens){ lens.style.left=on.offsetLeft+"px"; lens.style.width=on.offsetWidth+"px"; }
@@ -354,71 +354,69 @@ const backLink = (href,label) => `<a class="btn sm ghost" href="#${href}" style=
 
 /* ======================= ONBOARDING ======================= */
 function onboarding(step=0, data={}){
-  const v=view();
+  const v=view(); data.goals=data.goals||[]; data.goal=data.goal||30;
+  const dots=n=>`<div class="ob-dots">${[0,1,2,3].map(i=>`<i class="${i<n?"done":i===n?"on":""}"></i>`).join("")}</div>`;
+  const usesCloud = window.Cloud && Cloud.enabled;
   if (step===0){
-    v.innerHTML = `<section class="hero blk c-sand reveal" style="margin-top:6vh">
-      <div class="hero-m" style="position:absolute;right:22px;top:18px">${Fun.mascot("happy",140,"float")}</div>
+    v.innerHTML = `<section class="ob-hero reveal"><div class="ob-sky">${window.Game?Game.skyline("vn",{tod:"dusk"}):""}</div>
+      <div class="ob-in"><div class="ob-cat">${Fun.mascot("happy",170,"float")}</div>
       <div class="eyebrow">Cacao English · Speak with poise</div>
-      <h1 class="display" style="margin-top:12px;padding-right:120px">Nói tiếng Anh <span class="hl">trôi chảy</span><br>sau 6–12 tháng.</h1>
-      <p class="small" style="margin:10px 0 0;font-weight:600">Chào bạn, mình là Cacao, chú mèo sẽ học cùng bạn mỗi ngày.</p>
-      <p class="sub">Mỗi ngày 60–120 phút: từ vựng ôn ngắt quãng, ngữ pháp có bài tập từ dễ đến khó, đọc, nghe, viết, và chấm điểm phát âm từng từ.</p>
-      <div class="stack" style="margin-top:26px;max-width:420px">
-        <label class="small muted">Tên của bạn</label>
-        <input class="input" id="nm" placeholder="Ví dụ: Khôi" value="${esc(st.profile.name)}">
-        <label class="small muted">Mục tiêu mỗi ngày</label>
-        <div class="seg glass" id="goal">${[30,60,90,120].map(m=>`<button class="${m===90?"on":""}" data-m="${m}">${m} phút</button>`).join("")}</div>
-        <button class="btn primary lg block" id="next">Tiếp tục</button>
-        ${window.Cloud&&Cloud.enabled?`<button class="btn ghost block" id="login">Đã có tài khoản? Đăng nhập</button>`:""}
-      </div></section><div id="obLogin" style="margin-top:16px"></div>`;
-    const seg=$("#goal"); segLens(seg); let goal=90;
-    $$("button",seg).forEach(b=>b.onclick=()=>{ $$("button",seg).forEach(x=>x.classList.remove("on")); b.classList.add("on"); goal=+b.dataset.m; segLens(seg); });
-    $("#next").onclick=()=>onboarding(1,{name:$("#nm").value.trim()||"bạn", goal});
-    const lg=$("#login"); if(lg) lg.onclick=()=>{ accountForms($("#obLogin"),"in",()=>{ const wait=setInterval(()=>{ if(!Cloud.syncing){ clearInterval(wait); if(st.profile.onboarded){ go("/"); render(); } else toast("Tài khoản chưa có tiến độ. Hãy hoàn tất các bước bên trên."); } },400); }); $("#obLogin").scrollIntoView({behavior:"smooth"}); };
+      <h1 class="display ob-title">Học tiếng Anh như<br>một chuyến <span class="hl">phiêu lưu</span>.</h1>
+      <p class="sub">Cùng chú mèo Cacao đi từ Hội An qua Nhật Bản đến London. Mỗi bài học là một chặng đường, mỗi kỹ năng đều được đo bằng kết quả thật.</p>
+      <div class="ob-feats"><span>🎧 Nghe</span><span>📖 Đọc</span><span>✍️ Viết</span><span>🎙️ Nói, chấm phát âm từng từ</span></div>
+      <div class="row wrap" style="gap:10px;margin-top:22px"><button class="btn primary lg" id="next">Bắt đầu miễn phí</button>${usesCloud?`<button class="btn lg" id="login">Tôi đã có tài khoản</button>`:""}</div>
+      <p class="small muted" style="margin-top:12px">Miễn phí hoàn toàn · Không quảng cáo · Dùng được trên điện thoại và máy tính</p></div></section><div id="obLogin" style="margin-top:16px"></div>`;
+    $("#next").onclick=()=>onboarding(1,data);
+    const lg=$("#login"); if(lg) lg.onclick=()=>{ accountForms($("#obLogin"),"in",()=>{ const wait=setInterval(()=>{ if(!Cloud.syncing){ clearInterval(wait); if(st.profile.onboarded){ go("/"); render(); } else onboarding(1,{...data,name:Cloud.name()}); } },400); }); $("#obLogin").scrollIntoView({behavior:"smooth"}); };
     reveal(v); return;
   }
   if (step===1){
-    v.innerHTML = `<section class="hero blk c-sand reveal" style="margin-top:6vh">
-      <div class="eyebrow">Bước 2 / 3</div><h1 class="display" style="font-size:clamp(32px,5vw,52px);margin-top:10px">Bạn làm ngành gì?</h1>
-      <p class="sub">App sẽ thêm từ vựng chuyên ngành vào lịch ôn mỗi ngày. Chọn một hoặc nhiều ngành, đổi lại bất cứ lúc nào.</p>
-      <div style="margin-top:18px">${industryPicker()}</div>
-      <p class="small" style="margin:22px 0 8px;font-weight:600">Bạn quan tâm chủ đề nào? (không bắt buộc)</p>
-      <div class="row wrap" style="gap:8px" id="intPick">${LIFE.map(t=>`<button class="btn sm ${st.interests.includes(t.id)?"primary":""}" data-int="${t.id}">${esc(t.name)}</button>`).join("")}</div>
-      <button class="btn primary lg" id="next" style="margin-top:24px">Tiếp tục</button></section>`;
-    bindIndustryPicker(v);
-    $$("[data-int]",v).forEach(b=>b.onclick=()=>{ const id=b.dataset.int; const on=st.interests.includes(id); st.interests=on?st.interests.filter(x=>x!==id):[...st.interests,id]; b.classList.toggle("primary",!on); save(); });
-    $("#next").onclick=()=>onboarding(2,data); reveal(v); return;
+    const GOALS=[["work","💼","Công việc","Email, họp, đàm phán, thuyết trình"],["travel","✈️","Du lịch","Sân bay, khách sạn, gọi món, hỏi đường"],["exam","🎓","Thi chứng chỉ","IELTS, TOEIC, ôn học thuật"],["daily","💬","Giao tiếp hằng ngày","Kết bạn, xem phim, đọc báo"]];
+    v.innerHTML = `<section class="glass ob-card reveal">${dots(0)}<div class="row" style="gap:14px;align-items:center">${Fun.mascot("wow",72)}<div><div class="eyebrow">Làm quen</div><h1 class="display ob-h">Cacao gọi bạn là gì?</h1></div></div>
+      <input class="input lg-in" id="nm" placeholder="Tên của bạn, ví dụ: Minh Anh" maxlength="30" value="${esc(data.name||st.profile.name||"")}" autocomplete="given-name">
+      <p class="ob-q">Bạn học tiếng Anh để làm gì? <span class="muted small">(chọn nhiều)</span></p>
+      <div class="goal-grid">${GOALS.map(([k,e,t,s])=>`<button class="goal-c ${data.goals.includes(k)?"on":""}" data-g="${k}"><span class="ge">${e}</span><b>${t}</b><small>${s}</small></button>`).join("")}</div>
+      <p class="ob-q">Mỗi ngày bạn dành bao nhiêu phút?</p>
+      <div class="ptabs" id="gm">${[[10,"Nhẹ nhàng"],[20,"Đều đặn"],[30,"Nghiêm túc"],[60,"Tăng tốc"],[90,"Toàn lực"]].map(([m,l])=>`<a href="javascript:void 0" class="${m===data.goal?"on":""}" data-m="${m}">${m} phút · ${l}</a>`).join("")}</div>
+      <div class="row between" style="margin-top:22px"><button class="btn ghost" id="back">Quay lại</button><button class="btn primary lg" id="next">Tiếp tục</button></div><div id="err"></div></section>`;
+    $$(".goal-c",v).forEach(b=>b.onclick=()=>{ const k=b.dataset.g; data.goals=data.goals.includes(k)?data.goals.filter(x=>x!==k):[...data.goals,k]; b.classList.toggle("on"); Fun.sfx("tap"); });
+    $$("#gm a",v).forEach(a=>a.onclick=()=>{ data.goal=+a.dataset.m; $$("#gm a",v).forEach(x=>x.classList.toggle("on",x===a)); Fun.sfx("tap"); });
+    $("#back").onclick=()=>onboarding(0,data);
+    $("#next").onclick=()=>{ const n=$("#nm").value.trim(); if(!n){ $("#err").innerHTML=`<div class="feedback no">Nhập tên để Cacao chào bạn nhé.</div>`; $("#nm").focus(); return; } data.name=n; if(!data.goals.length) data.goals=["daily"]; onboarding(data.goals.includes("work")?2:3,data); };
+    $("#nm").focus(); reveal(v); return;
   }
   if (step===2){
-    v.innerHTML = `<section class="hero blk c-sand reveal" style="margin-top:6vh">
-      <div class="eyebrow">Bước 3 / 3</div><h1 class="display" style="font-size:clamp(32px,5vw,52px);margin-top:10px">Kiểm tra nhanh trình độ</h1>
-      <p class="sub">12 câu, khoảng 3 phút. App sẽ chọn bài học bắt đầu phù hợp. Nếu mới bắt đầu, bạn có thể bỏ qua.</p>
-      <div class="row wrap" style="margin-top:22px"><button class="btn primary lg" id="t">Làm bài kiểm tra</button><button class="btn lg" id="s">Bắt đầu từ Bài 1</button></div></section>`;
-    $("#t").onclick=()=>placement(data); $("#s").onclick=()=>startApp(data,1,"A1"); reveal(v);
+    v.innerHTML = `<section class="glass ob-card reveal">${dots(1)}<div class="eyebrow">Từ vựng chuyên ngành</div><h1 class="display ob-h">Bạn làm trong lĩnh vực nào?</h1>
+      <p class="sub">Cacao sẽ thêm từ vựng của ngành vào lịch ôn mỗi ngày. Chọn một hoặc nhiều, đổi lại bất cứ lúc nào.</p>
+      <div style="margin-top:14px">${industryPicker()}</div>
+      <div class="row between" style="margin-top:22px"><button class="btn ghost" id="back">Quay lại</button><button class="btn primary lg" id="next">Tiếp tục</button></div></section>`;
+    bindIndustryPicker(v); $("#back").onclick=()=>onboarding(1,data); $("#next").onclick=()=>onboarding(3,data); reveal(v); return;
+  }
+  if (step===3){
+    st.profile.name=data.name; save();
+    if (!usesCloud) return onboarding(4,data);
+    v.innerHTML = `<section class="glass ob-card reveal">${dots(2)}<div class="row" style="gap:14px;align-items:center">${Fun.mascot("love",72)}<div><div class="eyebrow">Tài khoản</div><h1 class="display ob-h">Giữ tiến độ của ${esc(data.name)} an toàn</h1></div></div>
+      <p class="sub">Tạo tài khoản để học trên nhiều thiết bị, không mất tiến độ khi đổi máy, và kết bạn để cùng đua bảng xếp hạng. Mỗi người có một <b>@tên người dùng</b> riêng nên không bao giờ bị trùng.</p>
+      <div id="acc"></div>
+      <div class="row between" style="margin-top:16px"><button class="btn ghost" id="back">Quay lại</button><button class="btn" id="skip">Để sau, dùng thử trên máy này</button></div></section>`;
+    if (!Cloud.ready){ $("#acc").innerHTML=`<p class="muted">Đang kết nối…</p>`; Cloud.on(()=>{ if(Cloud.ready && $("#acc") && !$("#af")) accountForms($("#acc"),"up",()=>onboarding(4,data)); }); }
+    else accountForms($("#acc"),"up",()=>onboarding(4,data));
+    $("#back").onclick=()=>onboarding(data.goals.includes("work")?2:1,data); $("#skip").onclick=()=>onboarding(4,data); reveal(v); return;
+  }
+  if (step===4){
+    v.innerHTML = `<section class="glass ob-card reveal" style="text-align:center">${dots(3)}<div class="ov-cat">${Fun.mascot("think",120,"float")}</div><div class="eyebrow">Kiểm tra đầu vào</div>
+      <h1 class="display ob-h">Đo trình độ 4 kỹ năng</h1><p class="sub">Khoảng 10–12 phút. Câu hỏi tự khó dần hoặc dễ lại theo câu trả lời của bạn, để biết chính xác bạn đang ở mức nào trong khung CEFR (A1 → C1) cho từng kỹ năng.</p>
+      <div class="sk-row">${["L","R","W","S"].map(k=>`<span style="--c:${App.SK[k].col}">${ic(App.SK[k].ic,'width="22" height="22"')}<b>${App.SK[k].name}</b></span>`).join("")}</div>
+      <p class="small muted">Phần Nói cần micro. Nên làm ở nơi yên tĩnh.</p>
+      <div class="row wrap" style="justify-content:center;gap:10px;margin-top:18px"><button class="btn primary lg" id="t">Làm bài kiểm tra</button><button class="btn lg" id="s">Tôi mới bắt đầu, bỏ qua</button></div></section>`;
+    $("#t").onclick=()=>App.runTest(rec=>{ const lv=App.lvName(rec.overall); const unit=(UNITS.find(u=>u.level.startsWith(lv))||UNITS.find(u=>u.level>=lv)||UNITS[UNITS.length-1]).id; startApp(data, lv==="A1"?1:unit, lv); },{cta:"Bắt đầu hành trình cùng Cacao"});
+    $("#s").onclick=()=>startApp(data,1,"A1"); reveal(v);
   }
 }
-function placement(data){
-  const v=view(); let i=0, score=0; const Q=PLACEMENT;
-  function show(){
-    const q=Q[i];
-    v.innerHTML = `<section class="glass card" style="margin-top:4vh;max-width:640px;margin-inline:auto">
-      <div class="progress-dots">${Q.map((_,k)=>`<i class="${k<i?"ok":k===i?"cur":""}"></i>`).join("")}</div>
-      <p class="muted small" style="margin-top:18px">Câu ${i+1} / ${Q.length}</p><div class="q">${esc(q.q)}</div>
-      <div class="opts">${q.o.map((o,k)=>`<button class="opt" data-k="${k}">${esc(o)}</button>`).join("")}</div></section>`;
-    $$(".opt",v).forEach(b=>b.onclick=()=>{ if(+b.dataset.k===q.a) score++; i++; i<Q.length?show():done(); });
-  }
-  function done(){
-    const unit = score<=4?1 : score<=7?5 : score<=9?9 : 13; const lvl = score<=4?"A1":score<=7?"A2":score<=9?"A2+":"B1";
-    v.innerHTML = `<section class="hero blk c-sand" style="margin-top:6vh;text-align:center">
-      <div class="eyebrow">Kết quả</div><div class="display" style="margin-top:10px">${score}/12</div>
-      <p class="sub">Trình độ ước tính: <b>${lvl}</b>. App đề xuất bắt đầu từ <b>Bài ${unit}</b>. Các bài trước vẫn mở để bạn ôn khi cần.</p>
-      <div class="row wrap" style="justify-content:center;margin-top:20px"><button class="btn primary lg" id="a">Bắt đầu từ Bài ${unit}</button><button class="btn lg" id="b">Học từ Bài 1</button></div></section>`;
-    $("#a").onclick=()=>startApp(data,unit,lvl); $("#b").onclick=()=>startApp(data,1,lvl);
-  }
-  show();
-}
+function placement(data){ onboarding(4,data); }
 function startApp(data, unit, lvl){
-  Object.assign(st.profile,{name:data.name,goalMin:data.goal,startDate:ymd(),startUnit:unit,onboarded:true,level:lvl});
-  save(); confetti(); renderChips(); go("/"); render();
+  Object.assign(st.profile,{name:data.name||st.profile.name,goalMin:data.goal||st.profile.goalMin,goals:data.goals||[],startDate:ymd(),startUnit:unit,onboarded:true,level:lvl});
+  save(); confetti(); renderChips(); go("/journey"); render();
 }
 
 /* ======================= HOME ======================= */
@@ -1011,7 +1009,7 @@ route(/^\/read\/(\w+)$/, id=>{
 });
 
 /* ======================= LEVEL TEST (milestones) ======================= */
-route(/^\/level-test$/, ()=>{
+route(/^\/level-test-old$/, ()=>{
   const v=view(); const Q=PLACEMENT; let i=0, score=0;
   function show(){ const q=Q[i];
     v.innerHTML=`${backLink("/me","Tôi")}<section class="glass card" style="max-width:640px;margin:0 auto"><div class="eyebrow">Kiểm tra trình độ</div>
@@ -1149,7 +1147,10 @@ route(/^\/me$/, ()=>{
   const unitsDone=UNITS.filter(u=>unitDone(u.id)).length;
   const heat=[...Array(56)].map((_,i)=>{ const d=ymd(new Date(Date.now()-(55-i)*DAY)); const m=(st.days[d]?.sec||0)/60; return m===0?"":m<20?"l1":m<st.profile.goalMin?"l2":"l3"; });
   const voices=Speech.voices();
-  v.innerHTML=`<div class="reveal"><div class="eyebrow">Tiến độ</div><h1 class="display" style="font-size:clamp(34px,6vw,56px);margin-top:8px">${esc(st.profile.name)}</h1><p class="sub">Bắt đầu ${st.profile.startDate||""} · Trình độ đầu vào ${esc(st.profile.level)}</p></div>
+  v.innerHTML=`<div class="reveal"><div class="eyebrow">Tiến độ</div><h1 class="display" style="font-size:clamp(34px,6vw,56px);margin-top:8px">${esc(st.profile.name)}</h1><p class="sub">${st.profile.username?`@${esc(st.profile.username)} · `:""}Bắt đầu ${st.profile.startDate||""} · Trình độ ${esc(st.profile.level)}</p></div>
+  <div class="grid g3 section reveal"><a class="glass task" href="#/results"><span class="tile-ic blk c-terra">${ic("star",'width="22" height="22"')}</span><span class="t"><b>Kết quả học tập</b><span>Biểu đồ 4 kỹ năng, tiến bộ qua từng lần đo</span></span></a>
+    <a class="glass task" href="#/badges"><span class="tile-ic blk c-sand">${ic("check",'width="22" height="22"')}</span><span class="t"><b>Huy hiệu và cấp độ</b><span>Thành tích đã mở khoá</span></span></a>
+    <a class="glass task" href="#/account"><span class="tile-ic blk c-olive-d">${ic("user",'width="22" height="22"')}</span><span class="t"><b>Tài khoản</b><span>${window.Cloud&&Cloud.user?"Đã đăng nhập, đang đồng bộ":"Đăng ký để học trên nhiều máy"}</span></span></a></div>
    <div class="grid g4 section">${[[st.streak.count,"ngày liên tiếp"],[SRS.learnedCount(),"từ đã học"],[`${unitsDone}/24`,"bài hoàn thành"],[totalMin,"phút đã học"],[st.xp,"XP"],[avgSp||"–","điểm nói trung bình"],[st.fluency.length,"lượt Fluency Lab"],[Object.keys(st.dialogs).length+"/"+DIALOGUES.length,"hội thoại đã làm"]].map(([n,l],k)=>`<div class="card stat ${blk(k)} reveal" style="border-radius:var(--r-lg)"><b>${n}</b><span>${l}</span></div>`).join("")}</div>
    <section class="section"><div class="section-head reveal"><h2>8 tuần gần nhất</h2><span class="muted small">Đậm = đạt mục tiêu ngày</span></div><div class="glass card reveal"><div class="heat">${heat.map(c=>`<i class="${c}"></i>`).join("")}</div></div></section>
    <section class="section"><a class="glass task reveal" href="#/badges"><span class="tile-ic blk c-terra">${ic("star",'width="22" height="22"')}</span><span class="t"><b>Cấp ${Fun.level(st.xp).lv} · ${esc(Fun.title(Fun.level(st.xp).lv))}</b><span>${Object.keys(st.badges||{}).length}/${Fun.BADGES.length} huy hiệu · ${st.shields||0} khiên chuỗi</span></span><span class="go">${ic("chev",'width="18" height="18"')}</span></a></section>
@@ -1209,23 +1210,29 @@ function accountForms(v, mode="in", afterLogin){
     v.innerHTML=`<div class="glass card" style="max-width:520px;margin:0 auto">
       <div class="seg glass" id="am" style="margin-bottom:18px"><button data-m="in" class="${mode==="in"?"on":""}">Đăng nhập</button><button data-m="up" class="${mode==="up"?"on":""}">Tạo tài khoản</button><button data-m="reset" class="${mode==="reset"?"on":""}">Quên mật khẩu</button></div>
       <form id="af" class="stack" novalidate>
-        ${mode==="up"?`<label class="small muted" for="an">Tên hiển thị</label><input class="input" id="an" autocomplete="name" required placeholder="Ví dụ: Khôi Bùi" value="${esc(st.profile.name)}">`:""}
+        ${mode==="up"?`<label class="small muted" for="an">Tên hiển thị</label><input class="input" id="an" autocomplete="name" required placeholder="Ví dụ: Minh Anh" value="${esc(st.profile.name)}">
+        <label class="small muted" for="au">Tên người dùng (duy nhất, để bạn bè tìm bạn)</label><div class="uname"><span>@</span><input class="input" id="au" autocomplete="username" required placeholder="minhanh" maxlength="20" value="${esc(st.profile.username||"")}"></div><div class="small" id="aum"></div>`:""}
         <label class="small muted" for="ae">Email</label><input class="input" id="ae" type="email" autocomplete="email" inputmode="email" required placeholder="ban@email.com">
         ${mode!=="reset"?`<label class="small muted" for="ap">Mật khẩu</label><input class="input" id="ap" type="password" autocomplete="${mode==="up"?"new-password":"current-password"}" minlength="6" required placeholder="Ít nhất 6 ký tự">`:""}
         <button class="btn primary lg block" type="submit">${mode==="in"?"Đăng nhập":mode==="up"?"Tạo tài khoản":"Gửi link đặt lại mật khẩu"}</button>
         <div id="amsg" aria-live="polite"></div>
       </form>
       <p class="small muted" style="margin-top:12px">${mode==="up"?"Tiến độ đang có trên máy này sẽ được gộp vào tài khoản mới, không mất gì.":"Đăng nhập để tiếp tục đúng chỗ đang học trên mọi thiết bị."}</p></div>`;
+    const au=$("#au",v); if (au){ let t; au.oninput=()=>{ au.value=au.value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/[^a-z0-9_.]/g,""); clearTimeout(t); const m=$("#aum",v); if(au.value.length<3){ m.textContent=""; return; } t=setTimeout(async()=>{ const ok=await Cloud.usernameFree(au.value); m.innerHTML=ok?`<span style="color:#4F7A3A">✓ @${esc(au.value)} còn trống</span>`:`<span style="color:#B23A48">✗ @${esc(au.value)} đã có người dùng</span>`; },350); };
+      const an=$("#an",v); if (an && !au.value) an.addEventListener("change",()=>{ if(!au.value){ au.value=an.value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/[^a-z0-9]/g,""); au.oninput(); } }); }
     const seg=$("#am",v); requestAnimationFrame(()=>segLens(seg)); $$("button",seg).forEach(b=>b.onclick=e=>{ e.preventDefault(); mode=b.dataset.m; draw(); });
     $("#af",v).onsubmit=async e=>{ e.preventDefault(); const msg=$("#amsg",v); const btn=$("button[type=submit]",v);
       const email=$("#ae",v).value.trim(), pw=$("#ap",v)?$("#ap",v).value:"", name=$("#an",v)?$("#an",v).value.trim():"";
       if(!/^\S+@\S+\.\S+$/.test(email)){ msg.innerHTML=`<div class="feedback no">Email chưa đúng định dạng.</div>`; return; }
       if(mode!=="reset" && pw.length<6){ msg.innerHTML=`<div class="feedback no">Mật khẩu cần ít nhất 6 ký tự.</div>`; return; }
       if(mode==="up" && !name){ msg.innerHTML=`<div class="feedback no">Hãy nhập tên hiển thị.</div>`; return; }
+      const uname=$("#au",v)?$("#au",v).value.trim().toLowerCase():"";
+      if(mode==="up" && !/^[a-z0-9_.]{3,20}$/.test(uname)){ msg.innerHTML=`<div class="feedback no">Tên người dùng gồm 3–20 ký tự: chữ thường không dấu, số, dấu chấm hoặc gạch dưới.</div>`; return; }
+      if(mode==="up" && !(await Cloud.usernameFree(uname))){ msg.innerHTML=`<div class="feedback no">@${esc(uname)} đã có người dùng. Hãy chọn tên khác.</div>`; return; }
       btn.disabled=true; msg.innerHTML=`<div class="small muted">Đang xử lý…</div>`;
       try{
         if(mode==="in"){ await Cloud.signIn(email,pw); msg.innerHTML=`<div class="feedback ok">Đăng nhập thành công. Đang đồng bộ tiến độ…</div>`; afterLogin&&afterLogin(); }
-        else if(mode==="up"){ if(name) st.profile.name=name; save(); const r=await Cloud.signUp(name,email,pw);
+        else if(mode==="up"){ if(name) st.profile.name=name; save(); st.profile.username=uname; save(); const r=await Cloud.signUp(name,email,pw,uname);
           msg.innerHTML = r.needConfirm?`<div class="feedback ok">Đã tạo tài khoản. Hãy mở email <b>${esc(email)}</b> và bấm link xác nhận, sau đó quay lại đăng nhập.</div>`:`<div class="feedback ok">Tạo tài khoản thành công!</div>`; if(!r.needConfirm) afterLogin&&afterLogin(); }
         else { await Cloud.reset(email); msg.innerHTML=`<div class="feedback ok">Đã gửi link đặt lại mật khẩu tới ${esc(email)}.</div>`; }
       }catch(err){ msg.innerHTML=`<div class="feedback no">${esc(err.message)}</div>`; }

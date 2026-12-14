@@ -5,7 +5,7 @@ const ic = A.ic;
 const cfg = window.EE_CONFIG || {};
 const aiOn = () => !!(cfg.aiEndpoint && window.Cloud && Cloud.user);
 const nameAscii = () => (Fun.name()||"").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/đ/g,"d").replace(/Đ/g,"D");
-const personal = s => s.replace(/\bKhoi\b/g, nameAscii()||"Khoi");
+const personal = s => s.replace(/\bMinh\b/g, nameAscii()||"Minh");
 
 /* ---------------- list ---------------- */
 route(/^\/chat$/, ()=>{

@@ -138,7 +138,7 @@ window.DECKS = {
 "escalate|ˈeskəleɪt|chuyển lên cấp cao hơn|Please escalate this case to your manager.",
 "inconvenience|ˌɪnkənˈviːniəns|sự bất tiện|We apologize for the inconvenience.",
 "A-to-z claim|ˌeɪ tə ˈziː kleɪm|khiếu nại A-to-z|An A-to-z claim hurts account health."],
-"Máy ảnh Nikon":[
+"Máy ảnh Lumio":[
 "mirrorless camera|ˈmɪrərləs ˈkæmərə|máy ảnh không gương lật|The Z series are mirrorless cameras.",
 "full-frame|ˌfʊl ˈfreɪm|cảm biến full-frame|Full-frame cameras work better in low light.",
 "aperture|ˈæpərtʃər|khẩu độ|A wide aperture blurs the background.",
@@ -150,7 +150,7 @@ window.DECKS = {
 "zoom lens|ˈzuːm lenz|ống kính zoom|A zoom lens is better for travel.",
 "memory card|ˈmeməri kɑːrd|thẻ nhớ|Each camera comes with a free memory card.",
 "tripod|ˈtraɪpɑːd|chân máy|Bring a tripod for night photos.",
-"authorized distributor|ˈɔːθəraɪzd dɪˈstrɪbjətər|nhà phân phối chính hãng|VHG is the authorized distributor of Nikon in Vietnam.",
+"authorized distributor|ˈɔːθəraɪzd dɪˈstrɪbjətər|nhà phân phối chính hãng|Golden Wood is the authorized distributor of Lumio in Vietnam.",
 "serial number|ˈsɪriəl ˌnʌmbər|số seri|Check the serial number for warranty."],
 "Social commerce":[
 "livestream|ˈlaɪvstriːm|phát trực tiếp|Our livestream sold 40 cameras.",
@@ -228,7 +228,7 @@ window.DIALOGUES = [
 {w:"you",en:"Great. Can I get a tax refund?",vi:"Tuyệt. Tôi có được hoàn thuế không?"}]},
 {id:"supplier",cat:"Công việc",title:"Gọi cho nhà cung cấp",scene:"Bạn gọi nhà cung cấp để hỏi về đơn hàng bị trễ.",lines:[
 {w:"them",en:"Hello, this is Linda from Golden Wood. How can I help?",vi:"Xin chào, Linda từ Golden Wood nghe."},
-{w:"you",en:"Hi Linda, this is Khoi from VHG. I'm calling about PO 2314.",vi:"Chào Linda, tôi là Khôi từ VHG. Tôi gọi về PO 2314."},
+{w:"you",en:"Hi Linda, this is Minh from Golden Wood. I'm calling about PO 2314.",vi:"Chào Linda, tôi là Minh từ Golden Wood. Tôi gọi về PO 2314."},
 {w:"them",en:"Sure. What would you like to know?",vi:"Vâng, anh muốn biết gì ạ?"},
 {w:"you",en:"Could you confirm the new delivery date?",vi:"Chị xác nhận giúp ngày giao mới được không?"},
 {w:"them",en:"I'm sorry, there was a delay at the factory. The new date is January twentieth.",vi:"Xin lỗi, nhà máy bị chậm. Ngày mới là 20/1."},
@@ -245,7 +245,7 @@ window.DIALOGUES = [
 {w:"them",en:"The background must be pure white, without any text.",vi:"Nền phải trắng hoàn toàn, không có chữ."},
 {w:"you",en:"Got it. We will update the image today. Thank you for your help.",vi:"Rõ rồi. Hôm nay chúng tôi sẽ cập nhật ảnh. Cảm ơn anh."}]},
 {id:"meeting",cat:"Công việc",title:"Mở đầu cuộc họp với đối tác",scene:"Cuộc họp online với account manager của Wayfair.",lines:[
-{w:"them",en:"Hi Khoi, can you hear me okay?",vi:"Chào Khôi, anh nghe rõ không?"},
+{w:"them",en:"Hi Minh, can you hear me okay?",vi:"Chào Minh, anh nghe rõ không?"},
 {w:"you",en:"Yes, I can hear you clearly. How are you?",vi:"Vâng, tôi nghe rõ. Chị khỏe không?"},
 {w:"them",en:"Good, thanks. Busy with the holiday season. How about you?",vi:"Khỏe, mùa lễ bận lắm. Anh thì sao?"},
 {w:"you",en:"Same here. Black Friday was very busy for us.",vi:"Tôi cũng vậy. Black Friday rất bận."},

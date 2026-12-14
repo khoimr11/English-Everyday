@@ -3,7 +3,7 @@
 
 /* Industries: the user picks one or more. "ecom" reuses the e-commerce decks in data-extra.js */
 window.INDUSTRIES = [
-{id:"ecom",name:"Thương mại điện tử",en:"E-commerce",decks:["Amazon & Wayfair","Quảng cáo & chỉ số","Nội thất & listing","Logistics","Chăm sóc khách hàng","Máy ảnh Nikon","Social commerce"]},
+{id:"ecom",name:"Thương mại điện tử",en:"E-commerce",decks:["Amazon & Wayfair","Quảng cáo & chỉ số","Nội thất & listing","Logistics","Chăm sóc khách hàng","Máy ảnh Lumio","Social commerce"]},
 {id:"marketing",name:"Marketing & Truyền thông",en:"Marketing",words:[
 "target audience|ˈtɑːrɡɪt ˈɔːdiəns|khách hàng mục tiêu|Our target audience is young parents.",
 "brand awareness|brænd əˈwernəs|độ nhận biết thương hiệu|The campaign raised brand awareness.",

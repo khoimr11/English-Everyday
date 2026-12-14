@@ -1,8 +1,7 @@
-/* Cloud sync settings (Supabase).
-   Leave empty to run the app offline only (progress stays in this browser).
-   Setup guide: see SETUP-SYNC.md in this repository. */
+/* Cloud sync settings (Supabase, free tier). The anon key is meant to be public;
+   data is protected by Row Level Security (see supabase/schema.sql). Never put the service_role key here. */
 window.EE_CONFIG = {
-  supabaseUrl: "",      // e.g. "https://abcdefgh.supabase.co"
-  supabaseAnonKey: "",  // the "anon public" key from Project Settings → API
-  aiEndpoint: ""        // optional AI conversation: "https://<project>.supabase.co/functions/v1/coach"
+  supabaseUrl: "https://emedsmruvgkwsmiswuaz.supabase.co",
+  supabaseAnonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVtZWRzbXJ1dmdrd3NtaXN3dWF6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyMjgwNjAsImV4cCI6MjExMjgwNDA2MH0.0vrtNM1LWlN5IMdlDwDhfzNBEVloI---NRfHJEsd9Cs",
+  aiEndpoint: ""
 };
