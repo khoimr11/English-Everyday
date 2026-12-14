@@ -4,6 +4,7 @@ const A = window.App, {route,view,$,$$,esc} = A, ic = A.ic;
 const WORLDS = window.VOCAB_WORLDS || [];
 const POS = {n:["Danh từ","#5B7FA6"],v:["Động từ","#B8654A"],adj:["Tính từ","#5E8A5A"],adv:["Trạng từ","#8C6BA8"],phr:["Cụm từ","#A88A5C"],prep:["Giới từ","#3E6E8E"],conj:["Liên từ","#6B5BA8"],idiom:["Thành ngữ","#C2566E"],exc:["Cảm thán","#C98A2E"]};
 const allWords = t => t.branches.flatMap(b=>b.words);
+const IPA = w => (window.IPA||{})[String(w).toLowerCase()]||"";
 const TOPICS = {};           // id -> {id,name,en,level,e,color,world,branches:[{n,en,e,words:[[w,pos,vi,fam,e,ex,exvi]]}]}
 const LOADED = {};
 const VER = (()=>{ const s=document.querySelector('script[src*="js/vocab.js"]'); const m=s&&s.src.match(/v=(\w+)/); return m?m[1]:"1"; })();
@@ -16,7 +17,7 @@ function register(id, data){
     branches:data.branches.map(b=>Array.isArray(b)?{n:b[0],en:b[1],e:b[2],words:typeof b[3]==="string"?parse(b[3]):b[3]}:b)};
   TOPICS[id]=t;
   t.branches.forEach(b=>b.words.forEach(w=>{ const k=w[0].toLowerCase(); const d=A.DICT[k];
-    if (!d || !d.e) A.DICT[k]={...(d||{}), w:w[0], ipa:(d&&d.ipa)||"", vi:(d&&d.vi)||w[2], ex:(d&&d.ex)||w[5], exvi:w[6], e:w[4]||b.e, src:"Từ vựng · "+t.name}; }));
+    if (!d || !d.e) A.DICT[k]={...(d||{}), w:w[0], ipa:(d&&d.ipa)||IPA(w[0]), vi:(d&&d.vi)||w[2], ex:(d&&d.ex)||w[5], exvi:w[6], e:w[4]||b.e, src:"Từ vựng · "+t.name}; }));
   const f=A.state.flags; f.mmn=f.mmn||{}; f.mmn[id]=allWords(t).length;
 }
 const VOCAB = window.VOCAB = {
@@ -39,7 +40,7 @@ const ready = id => !!TOPICS[id] || ((A.state.flags.mmn||{})[id]>0);
 const avail = w => w.topics.filter(([id])=>ready(id)||LOADED[w.id]===undefined).length;
 const pic = (e,size,cls) => window.Art ? Art.img(e,size,cls) : `<span style="font-size:${size*.8}px">${e}</span>`;
 const wpic = (w,size,cls,fb) => window.Art ? Art.word(w[0], w[4], fb, size, cls) : `<span style="font-size:${size*.8}px">${w[4]||fb||""}</span>`;
-function remember(w, t){ const k=w[0].toLowerCase(); A.state.vdict=A.state.vdict||{}; A.state.vdict[k]={w:w[0],ipa:"",vi:w[2],ex:w[5],exvi:w[6],e:w[4]||"",src:"Từ vựng · "+t.name}; }
+function remember(w, t){ const k=w[0].toLowerCase(); A.state.vdict=A.state.vdict||{}; A.state.vdict[k]={w:w[0],ipa:IPA(w[0]),vi:w[2],ex:w[5],exvi:w[6],e:w[4]||"",src:"Từ vựng · "+t.name}; }
 function addWords(ws, t){ let n=0; ws.forEach(w=>{ remember(w,t); if (A.SRS.add(w[0],"mm-"+t.id,false)) n++; }); const r=A.todayRec(); r.extras=r.extras||[]; if(!r.extras.includes("mm")) r.extras.push("mm"); A.save(); return n; }
 const ring = (pct,c) => `<svg viewBox="0 0 36 36" class="vw-ring"><circle cx="18" cy="18" r="16" class="bg"/><circle cx="18" cy="18" r="16" pathLength="100" stroke-dasharray="${pct} 100" style="stroke:${c}"/></svg>`;
 const loading = () => `<div class="vw-loading"><div class="dots"><i></i><i></i><i></i></div><p class="muted small">Đang mở chủ đề…</p></div>`;
@@ -127,7 +128,7 @@ function sheet(t,w){
   const forms=(fam||"").split(/,\s*(?![^()]*\))/).filter(Boolean).map(f=>{ const m=f.match(/^(.*?)\s*\(([^)]*)\)$/); return m?[m[1],m[2]]:[f,""]; });
   const el=document.createElement("div"); el.className="overlay in"; el.id="gameOv";
   el.innerHTML=`<div class="ov-back"></div><div class="ov-card mm-sheet" style="--c:${t.color}"><div class="ws-art">${wpic(w,132,"pop-in",br&&br.e)}</div><span class="skt" style="--c:${P[1]}">${P[0]}</span>
-    <h2 class="display ws-word">${esc(word)}</h2><p class="ws-vi">${esc(vi)}</p>
+    <h2 class="display ws-word">${esc(word)}</h2>${IPA(word)?`<p class="ws-ipa">/${esc(IPA(word))}/</p>`:""}<p class="ws-vi">${esc(vi)}</p>
     <div class="row" style="justify-content:center;gap:8px;margin:10px 0">${A.speakBtn(word,"btn sm","&nbsp;Nghe")}<button class="btn sm" data-say="${esc(word)}" data-slow>${ic("turtle")} Chậm</button></div>
     ${ex?`<div class="ws-ex"><button class="ws-play" data-say="${esc(ex)}" aria-label="Nghe câu ví dụ">${ic("play")}</button><div><p>${esc(ex).replace(new RegExp("\\b("+word.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\w*)","i"),"<mark>$1</mark>")}</p>${exvi?`<small>${esc(exvi)}</small>`:""}</div></div>`:""}
     ${forms.length?`<div class="fam"><b class="small">Họ từ</b>${forms.map(([f,p])=>`<button class="fam-i" data-say="${esc(f)}"><span>${esc(f)}</span>${p?p.split(/,\s*/).map(x=>`<i class="skt" style="--c:${(POS[x.trim()]||["","#A88A5C"])[1]}">${esc(x.trim())}</i>`).join(""):""}</button>`).join("")}</div>`:""}
@@ -161,7 +162,7 @@ route(/^\/mindmap\/(\w+)\/learn$/, id=> withTopic(id, t=>{
   const br=w=>(t.branches.find(b=>b.words.includes(w))||{}).e;
   function draw(){ if (i>=deck.length) return end(); const w=deck[i]; const P=POS[w[1]]||[w[1],t.color];
     v.innerHTML=`${A.backLink("/mindmap/"+id,t.name)}<div class="lc-top"><span class="badge">Thẻ ${i+1}/${deck.length}</span><div class="bar" style="flex:1"><i style="width:${i/deck.length*100}%;background:${t.color}"></i></div></div>
-      <div class="lc-stage"><div class="lc" id="lc" style="--c:${t.color}"><div class="lc-f front"><div class="lc-art">${wpic(w,180,"floaty",br(w))}</div><div class="lc-word">${esc(w[0])}</div><span class="skt" style="--c:${P[1]}">${P[0]}</span><div class="row" style="gap:8px;justify-content:center">${A.speakBtn(w[0],"btn sm","&nbsp;Nghe")}<button class="btn sm" data-say="${esc(w[0])}" data-slow>${ic("turtle")} Chậm</button></div><p class="muted small">Chạm vào thẻ để lật</p></div>
+      <div class="lc-stage"><div class="lc" id="lc" style="--c:${t.color}"><div class="lc-f front"><div class="lc-art">${wpic(w,180,"floaty",br(w))}</div><div class="lc-word">${esc(w[0])}</div>${IPA(w[0])?`<div class="lc-ipa">/${esc(IPA(w[0]))}/</div>`:""}<span class="skt" style="--c:${P[1]}">${P[0]}</span><div class="row" style="gap:8px;justify-content:center">${A.speakBtn(w[0],"btn sm","&nbsp;Nghe")}<button class="btn sm" data-say="${esc(w[0])}" data-slow>${ic("turtle")} Chậm</button></div><p class="muted small">Chạm vào thẻ để lật</p></div>
         <div class="lc-f back"><div class="lc-art sm">${wpic(w,88,"",br(w))}</div><div class="lc-vi">${esc(w[2])}</div><div class="lc-word sm">${esc(w[0])}</div>${w[5]?`<p class="lc-ex">“${esc(w[5])}” <button class="btn sm icon" data-say="${esc(w[5])}" aria-label="Nghe câu">${ic("speaker")}</button></p>${w[6]?`<p class="lc-exvi">${esc(w[6])}</p>`:""}`:""}${w[3]?`<p class="small muted">Họ từ: ${esc(w[3])}</p>`:""}</div></div></div>
       <div class="lc-act"><button class="btn lg" id="k">${ic("check")} Đã biết</button><button class="btn primary lg" id="l">${ic("plus")} Học từ này</button></div>`;
     const lc=$("#lc",v); lc.onclick=e=>{ if (e.target.closest("button")) return; lc.classList.toggle("flip"); if (lc.classList.contains("flip")&&w[5]) Speech.speak(w[5]); };

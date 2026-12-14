@@ -110,7 +110,7 @@ function todayRec(){ const t=ymd(); return st.days[t] || (st.days[t]={xp:0,sec:0
 const DICT = {};
 function addDict(s, src){ const [w,ipa,vi,ex] = s.split("|"); const k=w.toLowerCase(); if (!DICT[k]) DICT[k]={w,ipa,vi,ex,src}; return DICT[k]; }
 UNITS.forEach(u=>u.vocab.forEach(v=>addDict(v,"Bài "+u.id)));
-Object.entries(st.vdict||{}).forEach(([k,d])=>{ if(!DICT[k]||!DICT[k].e) DICT[k]={...(DICT[k]||{}),...d}; });
+Object.entries(st.vdict||{}).forEach(([k,d])=>{ if(!d.ipa&&window.IPA&&IPA[k]) d.ipa=IPA[k]; if(!DICT[k]||!DICT[k].e) DICT[k]={...(DICT[k]||{}),...d}; });
 const U1_WORK = UNITS[0] && {title:UNITS[0].title, vi:UNITS[0].vi, read:UNITS[0].read, listen:UNITS[0].listen, write:UNITS[0].write};
 function applyUnitVariant(){ const u=UNITS[0]; if (!u||!window.UNIT1_ALT) return; const work=!(st.profile.goals||[]).length||(st.profile.goals||[]).includes("work"); Object.assign(u, work?U1_WORK:UNIT1_ALT); }
 App.applyUnitVariant = applyUnitVariant; applyUnitVariant();

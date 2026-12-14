@@ -95,7 +95,7 @@ function run(t){
     }
     else if (e.type==="speak"){
       const target = x.w[0];
-      frame(`<div class="ls-pic sm">${pic(x.w,110,x.b.e)}</div><div class="ls-target">${esc(target)}</div><p class="ls-hint">${esc(x.w[2])}</p><div class="ls-say"><button class="ls-spk sm" id="spk" aria-label="Nghe mẫu">🔊</button><button class="ls-mic" id="mic" aria-label="Bấm để nói">🎙️</button></div><p class="small muted" id="heard" style="text-align:center;min-height:20px"></p><button class="btn ghost sm" id="skip" style="margin:6px auto 0;display:block">Không nói được lúc này</button>`, "Bấm mic và đọc to");
+      frame(`<div class="ls-pic sm">${pic(x.w,110,x.b.e)}</div><div class="ls-target">${esc(target)}</div>${(window.IPA||{})[target.toLowerCase()]?`<p class="ls-hint" style="font-family:ui-serif,Georgia,serif">/${esc(window.IPA[target.toLowerCase()])}/</p>`:""}<p class="ls-hint">${esc(x.w[2])}</p><div class="ls-say"><button class="ls-spk sm" id="spk" aria-label="Nghe mẫu">🔊</button><button class="ls-mic" id="mic" aria-label="Bấm để nói">🎙️</button></div><p class="small muted" id="heard" style="text-align:center;min-height:20px"></p><button class="btn ghost sm" id="skip" style="margin:6px auto 0;display:block">Không nói được lúc này</button>`, "Bấm mic và đọc to");
       $("#spk",v).onclick=()=>Speech.speak(target); setTimeout(()=>Speech.speak(target),250);
       let busy=false;
       $("#mic",v).onclick=async()=>{ if(busy) return; busy=true; const m=$("#mic",v); m.classList.add("rec"); const h=Speech.listen({}); const tm=setTimeout(()=>h.stop(),Math.max(3000,target.split(" ").length*900)); const r=await h.promise; clearTimeout(tm); m.classList.remove("rec"); busy=false;
