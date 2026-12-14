@@ -8,7 +8,7 @@ const GROUPS = [
  {k:"L", name:"Nghe", e:"🎧", col:"#5B7FA6", why:"Quen tai với giọng và tốc độ nói thật",
   items:[["/dictation","Nghe chép chính tả","Nghe câu, gõ lại, chấm từng từ","ear"],["/library","Nghe bài đọc","Bật “Nghe trước, ẩn chữ” trong mỗi bài","speaker"],["/travel","Mẫu câu du lịch","Nghe và nhắc lại theo tình huống","plane"]]},
  {k:"S", name:"Nói", e:"🎙️", col:"#5E8A5A", why:"Chấm phát âm từng từ và sửa ngay",
-  items:[["/chat","Trò chuyện với Cacao","14 tình huống, sửa lỗi tức thì","chat"],["/sounds","Phát âm 44 âm IPA","Khẩu hình, cặp âm dễ nhầm","sound"],["/talk","Hội thoại nhập vai","Chấm điểm từng lượt nói","mic"],["/fluency","Nói tự do 2 phút","Đo tốc độ, từ đệm, độ trôi chảy","timer"]]},
+  items:[["/chat","Trò chuyện với Cacao","17 tình huống, sửa lỗi tức thì","chat"],["/sounds","Phát âm 44 âm IPA","Khẩu hình, cặp âm dễ nhầm","sound"],["/talk","Hội thoại nhập vai","Chấm điểm từng lượt nói","mic"],["/fluency","Nói tự do 2 phút","Đo tốc độ, từ đệm, độ trôi chảy","timer"]]},
  {k:"R", name:"Đọc", e:"📖", col:"#B8654A", why:"Đọc hiểu nhanh, học từ trong ngữ cảnh",
   items:[["/library","Thư viện đọc","Truyện, bản tin, tạp chí theo trình độ","book"],["/album","Bưu thiếp lịch sử","Chuyện của từng điểm đến trong Hành trình","globe"]]},
  {k:"W", name:"Viết", e:"✍️", col:"#8C6BA8", why:"Viết đúng, viết hay, có nhận xét chi tiết",
