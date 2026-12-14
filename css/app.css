@@ -938,3 +938,4 @@ header.top,.topbar,#chips{view-transition-name:none}
 [data-theme="dark"] .stamp{background:rgba(0,0,0,.2)}
 [data-theme="dark"] .diary{background:repeating-linear-gradient(180deg,transparent 0 31px,rgba(255,235,210,.1) 31px 32px),#3A2E26}
 [data-theme="dark"] :is(.chap-t h2,.node .lbl b,.node,.jcard,.jc-city){color:#F3E9DC}[data-theme="dark"] .node .lbl small{color:#CBB9A6}
+.j-sky .skyline,.jc-sky .skyline,.ob-sky .skyline,.room .win .skyline{will-change:transform;transition:transform .15s linear}

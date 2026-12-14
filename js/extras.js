@@ -87,3 +87,13 @@ A.strayVisit = function(root){
     $(".ov-back",box).onclick=()=>box.remove(); };
 };
 })();
+/* parallax: hero skylines drift with scroll and pointer */
+(function(){
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  let raf=0, px=0, py=0;
+  const apply=()=>{ raf=0; const y=scrollY; document.querySelectorAll(".j-sky .skyline,.jc-sky .skyline,.ob-sky .skyline").forEach(s=>{ s.style.transform=`translate3d(${px*-8}px,${y*.25+py*-4}px,0) scale(1.08)`; }); document.querySelectorAll(".room .win .skyline").forEach(s=>{ s.style.transform=`translate3d(${px*-10}px,${py*-6}px,0) scale(1.12)`; }); };
+  const req=()=>{ if(!raf) raf=requestAnimationFrame(apply); };
+  addEventListener("scroll",req,{passive:true});
+  addEventListener("pointermove",e=>{ px=e.clientX/innerWidth-.5; py=e.clientY/innerHeight-.5; req(); },{passive:true});
+  addEventListener("hashchange",()=>setTimeout(req,60));
+})();
