@@ -154,4 +154,55 @@ window.MINDMAPS = [
   ["crash","v","bị treo, sập","crash (n)"],["freeze","v","đơ máy","frozen (adj)"],["restart","v","khởi động lại","restart (n)"],["virus","n","vi-rút máy tính",""],
   ["back up","v","sao lưu","backup (n)"],["delete","v","xoá","deletion (n)"],["secure","adj","an toàn, bảo mật","security (n), securely (adv)"],["fix","v","sửa","fix (n)"]]}
 ]}
+,{id:"nature", name:"Môi trường & thời tiết", en:"Nature & Weather", level:"B1", e:"🌿", color:"#4E8A63", branches:[
+ {n:"Thời tiết", en:"Weather", e:"🌦️", words:[
+  ["sunny","adj","nắng","sun (n)"],["cloudy","adj","nhiều mây","cloud (n)"],["humid","adj","nồm, ẩm","humidity (n)"],["storm","n","bão","stormy (adj)"],
+  ["temperature","n","nhiệt độ",""],["forecast","n","dự báo thời tiết","forecast (v)"],["freezing","adj","lạnh cóng","freeze (v)"],["rainy season","n","mùa mưa","rain (n, v)"]]},
+ {n:"Thiên nhiên", en:"Nature", e:"🏞️", words:[
+  ["mountain","n","núi","mountainous (adj)"],["river","n","sông",""],["forest","n","rừng",""],["coast","n","bờ biển","coastal (adj)"],
+  ["island","n","hòn đảo",""],["valley","n","thung lũng",""],["wildlife","n","động vật hoang dã","wild (adj)"],["landscape","n","phong cảnh",""]]},
+ {n:"Ô nhiễm", en:"Pollution", e:"🏭", words:[
+  ["pollution","n","sự ô nhiễm","pollute (v), polluted (adj)"],["waste","n","rác thải","waste (v)"],["plastic","n","nhựa",""],["traffic jam","n","kẹt xe",""],
+  ["smoke","n","khói","smoky (adj)"],["flood","n","lũ lụt","flood (v)"],["damage","v","gây hại","damage (n)"],["harmful","adj","có hại","harm (n, v), harmless (adj)"]]},
+ {n:"Khí hậu", en:"Climate", e:"🌍", words:[
+  ["climate","n","khí hậu",""],["global warming","n","nóng lên toàn cầu",""],["drought","n","hạn hán",""],["environment","n","môi trường","environmental (adj)"],
+  ["energy","n","năng lượng","energetic (adj)"],["solar","adj","thuộc mặt trời",""],["extreme","adj","cực đoan, khắc nghiệt","extremely (adv)"],["disaster","n","thảm hoạ","disastrous (adj)"]]},
+ {n:"Bảo vệ", en:"Protect", e:"♻️", words:[
+  ["recycle","v","tái chế","recycling (n), recyclable (adj)"],["reduce","v","giảm bớt","reduction (n)"],["reuse","v","tái sử dụng","reusable (adj)"],["protect","v","bảo vệ","protection (n), protective (adj)"],
+  ["plant","v","trồng cây","plant (n)"],["save energy","v","tiết kiệm năng lượng",""],["sustainable","adj","bền vững","sustainability (n)"],["eco-friendly","adj","thân thiện môi trường",""]]}
+]}
+,{id:"study", name:"Giáo dục & học tập", en:"Education & Study", level:"B2", e:"🎓", color:"#6B5BA8", branches:[
+ {n:"Trường lớp", en:"School", e:"🏫", words:[
+  ["university","n","đại học",""],["degree","n","bằng cấp",""],["major","n","chuyên ngành","major (v)"],["lecture","n","bài giảng","lecturer (n)"],
+  ["semester","n","học kỳ",""],["tuition","n","học phí",""],["scholarship","n","học bổng","scholar (n)"],["graduate","v","tốt nghiệp","graduation (n), graduate (n)"]]},
+ {n:"Thi cử", en:"Exams", e:"📝", words:[
+  ["exam","n","kỳ thi","examine (v), examiner (n)"],["revise","v","ôn bài","revision (n)"],["pass","v","đỗ, qua",""],["fail","v","trượt","failure (n)"],
+  ["score","n","điểm số","score (v)"],["certificate","n","chứng chỉ","certify (v)"],["cheat","v","gian lận","cheater (n)"],["deadline","n","hạn nộp",""]]},
+ {n:"Cách học", en:"Methods", e:"🧩", words:[
+  ["memorize","v","ghi nhớ","memory (n), memorable (adj)"],["practise","v","luyện tập","practice (n), practical (adj)"],["review","v","ôn lại","review (n)"],["take notes","v","ghi chép","note (n)"],
+  ["summarize","v","tóm tắt","summary (n)"],["research","n","nghiên cứu","research (v), researcher (n)"],["focus","v","tập trung","focus (n)"],["self-study","n","tự học",""]]},
+ {n:"Năng lực", en:"Ability", e:"💡", words:[
+  ["knowledge","n","kiến thức","know (v), knowledgeable (adj)"],["skill","n","kỹ năng","skilled (adj), skillful (adj)"],["fluent","adj","trôi chảy","fluency (n), fluently (adv)"],["improve","v","tiến bộ, cải thiện","improvement (n)"],
+  ["understand","v","hiểu","understanding (n)"],["intelligent","adj","thông minh","intelligence (n)"],["talented","adj","có năng khiếu","talent (n)"],["curious","adj","tò mò ham học","curiosity (n)"]]},
+ {n:"Người học", en:"People", e:"🧑‍🏫", words:[
+  ["teacher","n","giáo viên","teach (v), teaching (n)"],["tutor","n","gia sư","tutoring (n)"],["classmate","n","bạn cùng lớp",""],["professor","n","giáo sư",""],
+  ["student","n","sinh viên, học sinh",""],["mentor","n","người hướng dẫn","mentoring (n)"],["learner","n","người học","learn (v)"],["principal","n","hiệu trưởng",""]]}
+]}
+,{id:"economy", name:"Kinh doanh & kinh tế", en:"Business & Economy", level:"B2", e:"📈", color:"#2F6F6A", branches:[
+ {n:"Doanh nghiệp", en:"Company", e:"🏢", words:[
+  ["company","n","công ty",""],["startup","n","công ty khởi nghiệp","start up (v)"],["founder","n","nhà sáng lập","found (v), foundation (n)"],["headquarters","n","trụ sở chính",""],
+  ["branch","n","chi nhánh",""],["partner","n","đối tác","partnership (n)"],["supplier","n","nhà cung cấp","supply (v, n)"],["competitor","n","đối thủ","compete (v), competition (n), competitive (adj)"]]},
+ {n:"Thị trường", en:"Market", e:"🛒", words:[
+  ["market","n","thị trường","market (v), marketing (n)"],["demand","n","nhu cầu","demand (v)"],["supply","n","nguồn cung","supply (v)"],["consumer","n","người tiêu dùng","consume (v), consumption (n)"],
+  ["trend","n","xu hướng","trendy (adj)"],["launch","v","ra mắt","launch (n)"],["advertise","v","quảng cáo","advertisement (n), advertising (n)"],["brand","n","thương hiệu","branding (n)"]]},
+ {n:"Tài chính", en:"Finance", e:"💵", words:[
+  ["revenue","n","doanh thu",""],["profit","n","lợi nhuận","profitable (adj), profit (v)"],["loss","n","khoản lỗ","lose (v)"],["invest","v","đầu tư","investment (n), investor (n)"],
+  ["tax","n","thuế","tax (v)"],["loan","n","khoản vay","loan (v)"],["interest rate","n","lãi suất",""],["cost","n","chi phí","costly (adj)"]]},
+ {n:"Kinh tế", en:"Economy", e:"🌐", words:[
+  ["economy","n","nền kinh tế","economic (adj), economical (adj), economist (n)"],["growth","n","sự tăng trưởng","grow (v)"],["inflation","n","lạm phát","inflate (v)"],["unemployment","n","thất nghiệp","unemployed (adj)"],
+  ["export","v","xuất khẩu","export (n), exporter (n)"],["import","v","nhập khẩu","import (n), importer (n)"],["recession","n","suy thoái","recede (v)"],["crisis","n","khủng hoảng",""]]},
+ {n:"Đàm phán", en:"Deals", e:"🤝", words:[
+  ["negotiate","v","đàm phán","negotiation (n)"],["contract","n","hợp đồng","contract (v)"],["agree","v","đồng ý","agreement (n)"],["deal","n","thoả thuận","deal (v)"],
+  ["offer","n","lời đề nghị","offer (v)"],["proposal","n","đề xuất","propose (v)"],["sign","v","ký","signature (n)"],["discount","n","chiết khấu","discount (v)"]]}
+]}
 ];
