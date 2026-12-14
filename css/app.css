@@ -947,3 +947,9 @@ header.top,.topbar,#chips{view-transition-name:none}
 [data-theme="dark"] .emo{background:rgba(58,46,38,.82);color:#F3E9DC}
 .say-line .w.ok{color:#3E6B2E}.say-line .w.bad{color:#A0322F;text-decoration:underline wavy}
 @media (max-width:640px){.section-head h2{font-size:22px}.section-head>span{white-space:nowrap;flex:none}.section-head{gap:10px}}
+@media (max-width:640px){
+ .hero .display,.j-hero-in .display,.j-hero-in .eyebrow{padding-right:78px}
+ .wardrobe{flex-direction:column;align-items:center}
+ .wardrobe>div:last-child{width:100%}
+ .mirror .mascot{width:160px;height:160px}
+}
