@@ -107,6 +107,9 @@ function todayRec(){ const t=ymd(); return st.days[t] || (st.days[t]={xp:0,sec:0
 const DICT = {};
 function addDict(s, src){ const [w,ipa,vi,ex] = s.split("|"); const k=w.toLowerCase(); if (!DICT[k]) DICT[k]={w,ipa,vi,ex,src}; return DICT[k]; }
 UNITS.forEach(u=>u.vocab.forEach(v=>addDict(v,"Bài "+u.id)));
+const U1_WORK = UNITS[0] && {title:UNITS[0].title, vi:UNITS[0].vi, read:UNITS[0].read, listen:UNITS[0].listen, write:UNITS[0].write};
+function applyUnitVariant(){ const u=UNITS[0]; if (!u||!window.UNIT1_ALT) return; const work=!(st.profile.goals||[]).length||(st.profile.goals||[]).includes("work"); Object.assign(u, work?U1_WORK:UNIT1_ALT); }
+App.applyUnitVariant = applyUnitVariant; applyUnitVariant();
 Object.entries(DECKS).forEach(([d,list])=>list.forEach(v=>addDict(v,d)));
 INDUSTRIES.forEach(ind=>(ind.words||[]).forEach(v=>addDict(v,ind.name)));
 LIFE.forEach(t=>t.words.forEach(v=>addDict(v,t.name)));
@@ -340,7 +343,7 @@ const routes = [];
 function route(re, fn){ routes.push([re,fn]); }
 function go(hash){ location.hash = hash; }
 App.go = go;
-function render(){
+function render(){ try{ applyUnitVariant(); }catch(e){}
   Speech.stop(); $$(".pop").forEach(p=>p.remove()); $$("body > .composer").forEach(c=>c.remove());
   if (!st.profile.onboarded){ onboarding(); updateTabbar(""); return; }
   const h = location.hash.slice(1) || "/";
@@ -434,7 +437,7 @@ function onboarding(step=0, data={}){
 }
 function placement(data){ onboarding(4,data); }
 function startApp(data, unit, lvl){
-  Object.assign(st.profile,{name:data.name||st.profile.name,goalMin:data.goal||st.profile.goalMin,goals:data.goals||[],startDate:ymd(),startUnit:unit,onboarded:true,level:lvl});
+  Object.assign(st.profile,{name:data.name||st.profile.name,goalMin:data.goal||st.profile.goalMin,goals:data.goals||[],startDate:ymd(),startUnit:unit,onboarded:true,level:lvl}); applyUnitVariant();
   save(); confetti(); renderChips(); go("/journey"); render();
 }
 
@@ -1225,7 +1228,7 @@ route(/^\/me$/, ()=>{
   $("#tv",v).onclick=()=>Speech.speak("Could you please confirm the delivery date?");
   $("#ex",v).onclick=()=>{ const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([JSON.stringify(st)],{type:"application/json"})); a.download=`cacao-english-${ymd()}.json`; a.click(); };
   const sn=$("#syncNow",v); if (sn) sn.onclick=async()=>{ sn.disabled=true; await Cloud.sync(); sn.disabled=false; toast(Cloud.error?"Chưa đồng bộ được: "+Cloud.error:"Đã đồng bộ tiến độ"); };
-  $$("[data-goal]",v).forEach(b=>b.onclick=()=>{ const k=b.dataset.goal; const g=st.profile.goals||[]; st.profile.goals=g.includes(k)?g.filter(x=>x!==k):[...g,k]; if(k==="exam"&&st.profile.goals.includes("exam")&&!st.industries.includes("academic")) st.industries.push("academic"); b.classList.toggle("primary"); save(); });
+  $$("[data-goal]",v).forEach(b=>b.onclick=()=>{ const k=b.dataset.goal; const g=st.profile.goals||[]; st.profile.goals=g.includes(k)?g.filter(x=>x!==k):[...g,k]; applyUnitVariant(); if(k==="exam"&&st.profile.goals.includes("exam")&&!st.industries.includes("academic")) st.industries.push("academic"); b.classList.toggle("primary"); save(); });
   $("#im",v).onchange=e=>{ const f=e.target.files[0]; if(!f) return; f.text().then(t=>{ try{ const d=JSON.parse(t); App.mergeState(d); toast("Đã gộp dữ liệu từ file"); render(); }catch(err){ toast("File không hợp lệ"); } }); };
   $("#rs",v).onclick=()=>{ const b=$("#rs",v); if(b.dataset.c){ localStorage.removeItem(KEY); location.hash=""; location.reload(); } else { b.dataset.c=1; b.textContent="Bấm lần nữa để xác nhận xóa"; } };
 });

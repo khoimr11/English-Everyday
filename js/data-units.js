@@ -819,3 +819,12 @@ window.UNITS = [
  speak:["Today I'd like to talk about our results.","As you can see on this slide, revenue grew.","I'll look into it and get back to you.","Could you hold on a second?","To sum up, the trend is positive."]
 }
 ];
+
+/* Unit 1 for learners who did not pick "work": same words and exercises, everyday framing */
+window.UNIT1_ALT = {
+ title:"Hello, nice to meet you", vi:"Giới thiệu bản thân",
+ read:{title:"Meet Lan",text:"Hello! My name is Lan. I am from Da Nang, but I live in Ho Chi Minh City now. I have a small family: my husband, my son and me. My son is seven. He is funny and very fast. I have a job at a small company, and my manager is kind. On weekends, I cook with my family and we go to the park. My friend Anna is from Australia. She is learning Vietnamese, and I am learning English. We meet every Saturday. Nice to meet you!",
+  qs:[{q:"Where does Lan live now?",o:["Da Nang","Ho Chi Minh City","Australia"],a:1},{q:"Who is Anna?",o:["Lan's manager","Lan's friend","Lan's son"],a:1},{q:"What does Lan do on weekends?",o:["She works late","She cooks and goes to the park","She studies Vietnamese"],a:1}]},
+ listen:["My name is Lan and I live in Ho Chi Minh City.","My son is seven.","My manager is kind.","Nice to meet you, Anna."],
+ write:{prompt:"Viết 5–6 câu giới thiệu bản thân: tên, quê và nơi sống, gia đình, công việc hoặc việc học, và điều bạn thích làm cuối tuần.",min:40,use:["name","live","family","job","friend"],model:"Hello, my name is Lan. I am from Da Nang, and I live in Ho Chi Minh City. I have a small family. I have a job at a small company, and my manager is kind. On weekends, I cook and go to the park with my family."}
+};
