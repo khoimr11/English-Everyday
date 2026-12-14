@@ -312,7 +312,7 @@ route(/^\/stop\/(\w+)\/listen$/, id=>{
   function draw(){ if(i>=W.length) return end(); const [en,vi,e]=W[i]; const opts=A.shuffle(s.words.filter(w=>w[0]!==en)).slice(0,3).concat([W[i]]); const sh=A.shuffle(opts);
     v.innerHTML=`${backLink("/stop/"+id,s.city)}<div class="hunt reveal"><div class="row between"><span class="badge">Nghe và chọn · ${i+1}/${W.length}</span><span class="badge">${ok} ✓</span></div>
       <div class="bar" style="margin:10px 0 18px"><i style="width:${i/W.length*100}%;background:#5B7FA6"></i></div>
-      <div class="hunt-card glass"><button class="play-big" id="pl" style="--c:#5B7FA6">${ic("speaker",'width="40" height="40"')}</button><p class="muted small">Nghe từ tiếng Anh rồi chạm vào hình đúng</p></div>
+      <div class="hunt-card glass"><button class="play-big" id="pl" aria-label="Nghe" style="--c:#5B7FA6">${ic("speaker",'width="40" height="40"')}</button><p class="muted small">Nghe từ tiếng Anh rồi chạm vào hình đúng</p></div>
       <div class="emo-grid">${sh.map(w=>`<button class="emo" data-w="${esc(w[0])}"><span>${w[2]}</span><small>${esc(w[1])}</small></button>`).join("")}</div></div>`;
     const say=()=>Speech.speak(en); $("#pl",v).onclick=say; setTimeout(say,350);
     $$(".emo",v).forEach(b=>b.onclick=()=>{ const good=b.dataset.w===en; b.classList.add(good?"right":"wrong"); Fun.sfx(good?"right":"wrong"); if(good){ ok++; $$(".emo",v).forEach(x=>x.disabled=true); setTimeout(()=>{ i++; draw(); },650); } else { $$(".emo",v).forEach(x=>{ if(x.dataset.w===en) x.classList.add("right"); x.disabled=true; }); setTimeout(()=>{ i++; draw(); },1200); } }); }
@@ -348,7 +348,7 @@ route(/^\/stop\/(\w+)\/speak$/, id=>{
     v.innerHTML=`${backLink("/stop/"+id,s.city)}<div class="hunt reveal"><div class="row between"><span class="badge">Đọc to · ${i+1}/${sents.length}</span><span class="badge">${s.friend.name} đang nghe</span></div>
       <div class="bar" style="margin:10px 0 18px"><i style="width:${i/sents.length*100}%;background:#5E8A5A"></i></div>
       <div class="hunt-card glass"><div class="say-line">${A.wordSpans(t)}</div><button class="btn sm ghost" data-say="${esc(t)}">${ic("speaker")} Nghe mẫu</button>
-      ${srOK?`<button class="mic-big" id="mic" style="--c:#5E8A5A">${ic("mic",'width="34" height="34"')}</button><div class="small muted" id="msg">Chạm micro, đọc to cả câu</div>`:`<p class="small muted">Trình duyệt này chưa hỗ trợ chấm nói. Hãy dùng Chrome hoặc Safari bản mới.</p>`}</div>
+      ${srOK?`<button class="mic-big" id="mic" aria-label="Bấm để nói" style="--c:#5E8A5A">${ic("mic",'width="34" height="34"')}</button><div class="small muted" id="msg">Chạm micro, đọc to cả câu</div>`:`<p class="small muted">Trình duyệt này chưa hỗ trợ chấm nói. Hãy dùng Chrome hoặc Safari bản mới.</p>`}</div>
       <div class="row" style="justify-content:center;margin-top:10px"><button class="btn ghost sm" id="sk">Bỏ qua câu này</button></div></div>`;
     $("#sk",v).onclick=()=>{ i++; draw(); };
     const m=$("#mic",v); if(m) m.onclick=async()=>{ if(m.classList.contains("rec")) return; m.classList.add("rec"); $("#msg",v).textContent="Đang nghe...";

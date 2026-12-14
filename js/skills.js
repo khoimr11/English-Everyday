@@ -20,7 +20,7 @@ route(/^\/dictation$/, ()=>{
     const t=items[i];
     v.innerHTML=`${A.backLink("/train","Luyện tập")}<section class="dict glass reveal" style="--c:#5B7FA6"><div class="row between"><span class="badge">Chép chính tả · ${i+1}/${items.length}</span><span class="badge">${total?Math.round(right/total*100):0}% đúng</span></div>
       <div class="bar" style="margin:10px 0 18px"><i style="width:${i/items.length*100}%;background:#5B7FA6"></i></div>
-      <div class="row" style="justify-content:center;gap:12px"><button class="play-big" id="p" style="--c:#5B7FA6">${ic("speaker",'width="40" height="40"')}</button><button class="btn" id="ps">${ic("turtle")} Chậm</button></div>
+      <div class="row" style="justify-content:center;gap:12px"><button class="play-big" id="p" aria-label="Nghe" style="--c:#5B7FA6">${ic("speaker",'width="40" height="40"')}</button><button class="btn" id="ps">${ic("turtle")} Chậm</button></div>
       <p class="small muted" style="text-align:center">Nghe rồi gõ lại đúng câu bạn nghe được. Không cần dấu câu.</p>
       <textarea class="input" id="in" rows="3" placeholder="Gõ câu bạn nghe được..." autocapitalize="off" autocomplete="off" spellcheck="false"></textarea>
       <div id="out"></div><div class="row" style="justify-content:flex-end;gap:8px;margin-top:10px"><button class="btn ghost" id="sk">Bỏ qua</button><button class="btn primary" id="ck">Kiểm tra</button></div></section>`;

@@ -143,7 +143,7 @@ function runTest(onDone, opts={}){
       const it=s.next(); plays=0; const num=s.log.length+1; const pct=(si+num/7)/4*100;
       const sh=it.o.map((o,i)=>({o,i})).sort(()=>Math.random()-.5);
       let body="";
-      if (k==="L") body=`<button class="play-big" id="play" style="--c:${SK.L.col}">${ic("speaker",'width="40" height="40"')}</button><p class="small muted" id="pl">Chạm để nghe (còn 3 lần)</p><div class="q">${esc(it.q)}</div>`;
+      if (k==="L") body=`<button class="play-big" id="play" aria-label="Nghe" style="--c:${SK.L.col}">${ic("speaker",'width="40" height="40"')}</button><p class="small muted" id="pl">Chạm để nghe (còn 3 lần)</p><div class="q">${esc(it.q)}</div>`;
       if (k==="R") body=`<div class="read-box">${esc(it.t).replace(/\n/g,"<br>")}</div><div class="q">${esc(it.q)}</div>`;
       if (k==="W") body=`<div class="q gap">${esc(it.t).replace("___",'<span class="blank">_____</span>')}</div><p class="small muted">Chọn từ đúng điền vào chỗ trống</p>`;
       v.innerHTML=shell(k,`<section class="test-card glass" style="--c:${SK[k].col}"><div class="row between"><span class="badge">${SK[k].name} · câu ${num}/6</span><span class="badge" style="opacity:.7">Độ khó ${"●".repeat(it.lv)}${"○".repeat(5-it.lv)}</span></div>${body}
@@ -169,7 +169,7 @@ function runTest(onDone, opts={}){
       const it=s.next(); const num=s.log.length+1; let tries=0;
       v.innerHTML=shell("S",`<section class="test-card glass" style="--c:${SK.S.col}"><span class="badge">Nói · đọc to ${num}/3</span>
         <div class="say-line">${esc(it.t)}</div><button class="btn sm ghost" data-say="${esc(it.t)}">${ic("speaker")} Nghe mẫu</button>
-        <button class="mic-big" id="mic" style="--c:${SK.S.col}">${ic("mic",'width="34" height="34"')}</button><div class="small muted" id="msg">Chạm micro, đọc to cả câu, rồi chờ vài giây</div><button class="btn ghost sm" id="skS" style="margin-top:10px">Không dùng được micro? Bỏ qua phần Nói</button></section>`,(si+num/5)/4*100);
+        <button class="mic-big" id="mic" aria-label="Bấm để nói" style="--c:${SK.S.col}">${ic("mic",'width="34" height="34"')}</button><div class="small muted" id="msg">Chạm micro, đọc to cả câu, rồi chờ vài giây</div><button class="btn ghost sm" id="skS" style="margin-top:10px">Không dùng được micro? Bỏ qua phần Nói</button></section>`,(si+num/5)/4*100);
       $("#skS",v).onclick=()=>{ res.S=null; si++; intro(); };
       $("#mic",v).onclick=async()=>{ const m=$("#mic",v); if (m.classList.contains("rec")) return; m.classList.add("rec"); $("#msg",v).textContent="Đang nghe...";
         const h=Speech.listen({}); const tm=setTimeout(()=>h.stop(),Math.max(3500,it.t.split(" ").length*600)); const r=await h.promise; clearTimeout(tm); m.classList.remove("rec");
@@ -181,7 +181,7 @@ function runTest(onDone, opts={}){
       let sec=30, timer=null, h=null;
       v.innerHTML=shell("S",`<section class="test-card glass" style="--c:${SK.S.col}"><span class="badge">Nói tự do · 30 giây</span>
         <h2 style="margin:12px 0 6px">Kể về ngày hôm qua của bạn</h2><p class="muted">Bạn đã làm gì, ở đâu, với ai, cảm thấy thế nào? Nói liên tục, sai cũng không sao.</p>
-        <button class="mic-big" id="mic" style="--c:${SK.S.col}">${ic("mic",'width="34" height="34"')}</button><div class="display" id="tm" style="font-size:34px">30</div><div class="small muted" id="msg">Chạm micro để bắt đầu</div>
+        <button class="mic-big" id="mic" aria-label="Bấm để nói" style="--c:${SK.S.col}">${ic("mic",'width="34" height="34"')}</button><div class="display" id="tm" style="font-size:34px">30</div><div class="small muted" id="msg">Chạm micro để bắt đầu</div>
         <button class="btn ghost sm" id="fs">Bỏ qua phần này</button></section>`,(si+.85)/4*100);
       $("#fs",v).onclick=()=>{ if(h) h.stop(); clearInterval(timer); done(null); };
       $("#mic",v).onclick=async()=>{ const m=$("#mic",v); if (h){ h.stop(); return; } m.classList.add("rec"); $("#msg",v).textContent="Đang nghe... chạm lại để dừng sớm";
