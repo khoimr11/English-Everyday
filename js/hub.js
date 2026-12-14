@@ -29,6 +29,22 @@ route(/^\/train$/, ()=>{
   $$(".legend a",v).forEach(a=>a.onclick=e=>{ e.preventDefault(); const t=document.getElementById(a.getAttribute("href").slice(1)); t&&t.scrollIntoView({behavior:"smooth",block:"start"}); });
 });
 
+/* ---------------- install + invite ---------------- */
+let deferred=null; addEventListener("beforeinstallprompt",e=>{ e.preventDefault(); deferred=e; });
+const standalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+A.installCard = function(){
+  if (standalone() || (A.state.flags&&A.state.flags.noInstall)) return "";
+  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+  return `<div class="glass task reveal inst" style="margin-top:14px"><span class="tile-ic blk c-olive-d">📲</span><span class="t"><b>Cài Cacao lên màn hình chính</b><span>${ios?"Trên Safari: bấm nút Chia sẻ ⬆️ rồi chọn “Thêm vào MH chính”.":"Mở nhanh như một app, dùng được cả khi mạng yếu."}</span></span>${ios?"":`<button class="btn sm primary" onclick="App.install()">Cài đặt</button>`}<button class="btn sm ghost" onclick="App.state.flags.noInstall=1;App.save();this.closest('.inst').remove()">Ẩn</button></div>`;
+};
+A.install = async function(){ if (!deferred){ A.toast("Mở menu trình duyệt và chọn “Cài đặt ứng dụng” hoặc “Thêm vào màn hình chính”."); return; } deferred.prompt(); await deferred.userChoice; deferred=null; };
+A.invite = async function(){
+  const url="https://khoimr11.github.io/English-Everyday/"; const u=A.state.profile.username;
+  const text=`Mình đang học tiếng Anh cùng chú mèo Cacao, đi từ Hội An qua Nhật Bản đến London. Miễn phí, có chấm phát âm. Học cùng mình nhé${u?`, tìm @${u} trên bảng xếp hạng`:""}!`;
+  if (navigator.share){ try{ await navigator.share({title:"Cacao English", text, url}); }catch(e){} }
+  else { try{ await navigator.clipboard.writeText(text+" "+url); A.toast("Đã chép lời mời và đường link. Dán gửi bạn bè nhé!"); }catch(e){ prompt("Chép đường link này:", url); } }
+};
+
 route(/^\/leaderboard$/, async ()=>{
   const v=view(); v.innerHTML=`${A.backLink("/me","Tôi")}<div class="eyebrow reveal">Bảng xếp hạng tuần</div><h1 class="display reveal" style="margin:4px 0 14px">Ai chăm nhất tuần này?</h1><div id="lb" class="glass card">Đang tải…</div>`;
   const box=$("#lb",v);
@@ -36,6 +52,6 @@ route(/^\/leaderboard$/, async ()=>{
   if (!Cloud.user){ box.innerHTML=`<p>Đăng nhập để thi đua cùng bạn bè và đồng nghiệp. Điểm xếp hạng là XP kiếm được từ thứ Hai tuần này.</p><a class="btn primary" href="#/account">Đăng nhập hoặc tạo tài khoản</a>`; return; }
   await Cloud.push(); const rows=await Cloud.leaderboard(); const me=Cloud.user.id;
   box.innerHTML = rows.length ? `<ol class="lb">${rows.map((r,i)=>`<li class="${r.id===me?"me":""}"><span class="rk">${i<3?["🥇","🥈","🥉"][i]:i+1}</span><span class="nm"><b>${esc(r.display_name||r.username)}</b><small>@${esc(r.username)} · ${esc(r.level||"A1")} · 🔥 ${r.streak||0}</small></span><span class="xp">${r.xp_week} XP</span></li>`).join("")}</ol>
-    <p class="small muted" style="margin-top:12px">Mời bạn bè cài app và tạo tài khoản để cùng lên bảng. Bảng làm mới mỗi thứ Hai.</p>` : `<p class="muted">Chưa có ai trên bảng tuần này.</p>`;
+    <div class="row between" style="margin-top:12px;gap:10px;flex-wrap:wrap"><p class="small muted" style="margin:0">Bảng làm mới mỗi thứ Hai.</p><button class="btn primary sm" onclick="App.invite()">Mời bạn bè</button></div>` : `<p class="muted">Chưa có ai trên bảng tuần này.</p>`;
 });
 })();

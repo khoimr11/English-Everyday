@@ -167,6 +167,8 @@ const SFX = {
   tap:()=>tone(1200,0,.05,"sine",.06),
   badge:()=>{ tone(988,0,.15,"sine",.12); tone(1480,.1,.4,"sine",.12); }
 };
+const MOTIF={vn:[[523,0],[587,.18],[698,.36],[784,.54],[880,.9]],jp:[[587,0],[622,.22],[784,.44],[880,.66],[932,.88],[880,1.2]],sg:[[659,0],[784,.15],[988,.3],[1175,.45]],au:[[523,0],[659,.16],[784,.32],[1047,.6]],us:[[392,0],[523,.18],[659,.36],[784,.54],[1047,.8]],uk:[[784,0],[659,.25],[698,.5],[523,.75],[523,1.1],[698,1.35],[784,1.6],[659,1.85]]};
+F.motif = ch => { const s=st().settings; if (s.sound===false) return; try{ ac = ac || new (window.AudioContext||window.webkitAudioContext)(); if (ac.state==="suspended") ac.resume(); (MOTIF[ch]||MOTIF.vn).forEach(([f,t])=>tone(f,t,.6,"sine",.09)); }catch(e){} };
 F.sfx = name => { const s=st().settings; if (s.sound===false || !SFX[name]) return; try{ ac = ac || new (window.AudioContext||window.webkitAudioContext)(); if (ac.state==="suspended") ac.resume(); SFX[name](); }catch(e){} };
 F.buzz = pattern => { const s=st().settings; if (s.haptics===false) return; try{ navigator.vibrate && navigator.vibrate(pattern); }catch(e){} };
 

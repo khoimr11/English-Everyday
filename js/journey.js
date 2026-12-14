@@ -151,7 +151,7 @@ function chapterIntro(ch, after, onClose){
   const el=showOverlay(`<div class="ov-card cine"><div class="cine-sky">${skyline(ch.id)}</div><div class="ov-cat">${Fun.mascot("cheer",120,"bounce")}</div>
    <div class="eyebrow">Chương mới · ${esc(ch.level)}</div><h2 class="display" style="font-size:34px;margin:6px 0">${ch.flag} ${esc(ch.name)}</h2><p>${esc(ch.intro)}</p>
    <p class="muted small">${ch.stops.length} điểm đến: ${ch.stops.map(s=>esc(SP(s).city)).join(" → ")}</p>
-   <button class="btn primary lg" id="chGo">Khám phá</button></div>`);
+   <button class="btn primary lg" id="chGo">Khám phá</button></div>`); Fun.motif(ch.id);
   $("#chGo",el).onclick=()=>{ closeOverlay(); onClose&&setTimeout(onClose,280); };
   after&&after();
 }
@@ -173,7 +173,7 @@ function arrivalScene(id, after){
     <div class="vn-cast"><div class="vn-f">${Fun.cat("happy",170,{fur:s.friend.fur,wear:fw})}</div><div class="vn-c">${Fun.cat("happy",170,{})}</div></div>
     <div class="vn-box"><div class="vn-name" id="vnN"></div><div class="vn-en" id="vnE"></div><div class="vn-vi" id="vnV"></div>
       <div class="vn-ctl"><button class="btn sm ghost" id="vnS">Bỏ qua</button><button class="btn sm primary" id="vnX">Tiếp ▸</button></div></div></div>`);
-  el.classList.add("vn-ov");
+  el.classList.add("vn-ov"); Fun.motif(s.ch);
   const draw=()=>{ const [who,en,vi]=L[i]; $(".vn-f",el).classList.toggle("talk",who==="f"); $(".vn-c",el).classList.toggle("talk",who==="c");
     $("#vnN",el).textContent= who==="f"? s.friend.name : "Cacao"; $("#vnN",el).className="vn-name "+who; $("#vnV",el).textContent=vi;
     const E=$("#vnE",el); E.textContent=""; let k=0; clearInterval(typing); typing=setInterval(()=>{ E.textContent=en.slice(0,++k); if(k>=en.length) clearInterval(typing); },22);
