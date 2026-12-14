@@ -460,7 +460,7 @@ route(/^\/quick$/, ()=>{
 });
 function sayHello(){ const h=new Date().getHours(); return h<11?"Chào buổi sáng":h<14?"Chào buổi trưa":h<18?"Chào buổi chiều":"Chào buổi tối"; }
 const SKC={V:["Từ vựng","#6B7152"],L:["Nghe","#5B7FA6"],S:["Nói","#5E8A5A"],R:["Đọc","#B8654A"],W:["Viết","#8C6BA8"],G:["Ngữ pháp","#A88A5C"]};
-function skOf(x){ const h=x.href||""; if (/review|daily-words|vocab/.test(h)) return "V"; if (/dictation/.test(h)) return "L"; if (/write/.test(h)) return "W"; if (/read\//.test(h)) return "R"; if (/sounds|topic|dialog|chat|fluency/.test(h)) return "S"; if (/unit\/\d+\/(listen)/.test(h)) return "L"; if (/unit\/\d+\/(read)/.test(h)) return "R"; if (/unit\/\d+\/(write)/.test(h)) return "W"; if (/unit\/\d+\/(speak)/.test(h)) return "S"; return "G"; }
+function skOf(x){ const h=x.href||""; if (/review|daily-words|vocab|mindmap/.test(h)) return "V"; if (/dictation/.test(h)) return "L"; if (/write/.test(h)) return "W"; if (/read\//.test(h)) return "R"; if (/sounds|topic|dialog|chat|fluency|travel/.test(h)) return "S"; if (/unit\/\d+\/(listen)/.test(h)) return "L"; if (/unit\/\d+\/(read)/.test(h)) return "R"; if (/unit\/\d+\/(write)/.test(h)) return "W"; if (/unit\/\d+\/(speak)/.test(h)) return "S"; return "G"; }
 function skTag(x){ const k=skOf(x); const [n,c]=SKC[k]; return `<i class="skt" style="--c:${c}">${n}</i>`; }
 function todayTasks(){
   const t=todayRec(); const tasks=[]; const dayN = daysBetween(st.profile.startDate||ymd(), ymd());
@@ -475,8 +475,11 @@ function todayTasks(){
     todo.slice(0,want).forEach(([p,l])=>tasks.push({ic:"book",title:`Bài ${cu.id} · ${l}`,sub:cu.title,href:`/unit/${cu.id}/${p}`,done:false}));
   }
   if ((st.profile.goals||[]).includes("travel")){ const cats=Object.keys(TRAVEL); const c=cats[dayN%cats.length]; tasks.push({ic:"plane",title:`Du lịch: ${c}`,sub:"Mẫu câu cho chuyến đi sắp tới",href:`/travel/${dayN%cats.length}`,done:t.extras.includes("travel")}); }
-  const pool = dailyWordPool();
-  if (pool.length || t.extras.includes("words")) tasks.push({ic:"grid",title:"Từ vựng ngành & chủ đề: 5 từ mới",sub:st.industries.map(indName).slice(0,2).join(", ")+(st.industries.length>2?"…":""),href:"/daily-words",done:t.extras.includes("words")});
+  const pool = dailyWordPool(); const gl=st.profile.goals||[];
+  const useMM = window.MINDMAPS && !gl.includes("work") && !gl.includes("exam") && !t.extras.includes("words");
+  if (useMM){ const mt=MINDMAPS.find(m=>m.branches.some(b=>b.words.some(w=>!st.cards[w[0].toLowerCase()])))||MINDMAPS[0];
+    tasks.push({ic:"grid",title:`Sơ đồ từ vựng: ${mt.name}`,sub:"Học theo nhánh, mỗi từ kèm họ từ",href:`/mindmap/${mt.id}`,done:t.extras.includes("mm")}); }
+  else if (pool.length || t.extras.includes("words")) tasks.push({ic:"grid",title:"Từ vựng ngành & chủ đề: 5 từ mới",sub:st.industries.map(indName).slice(0,2).join(", ")+(st.industries.length>2?"…":""),href:"/daily-words",done:t.extras.includes("words")});
   const mist=Object.keys(st.mistakes).length;
   if (mist>=3 || t.extras.includes("practice")) tasks.push({ic:"repeat",title:"Luyện lại lỗi sai",sub:`${mist} câu trong sổ lỗi sai`,href:"/practice",done:t.extras.includes("practice")});
   if (dayN%2===0 || t.extras.includes("read")){ const lv=(cu&&cu.id>12)||!cu?["B1","B2"]:["A2","B1"]; const next=LIBRARY.find(r=>st.library[r.id]==null&&lv.includes(r.level))||LIBRARY.find(r=>st.library[r.id]==null)||LIBRARY[dayN%LIBRARY.length];
@@ -490,6 +493,8 @@ function todayTasks(){
   if (!cu || rot===6){ const tp = Math.floor(dayN/7)%TOPICS.length; tasks.push({ic:"timer",title:"Fluency Lab: nói 2 phút",sub:TOPICS[tp].t,href:`/topic/${tp}`,done:t.extras.includes("fluency")}); }
   else if (rot%2===1){ const d=DIALOGUES[Math.floor(dayN/2)%DIALOGUES.length]; tasks.push({ic:"chat",title:`Hội thoại: ${d.title}`,sub:d.scene,href:`/dialog/${d.id}`,done:t.extras.includes("dialog")}); }
   else if (!(st.profile.goals||[]).includes("travel")) { const cats=Object.keys(TRAVEL); const c=cats[dayN%cats.length]; tasks.push({ic:"plane",title:`Du lịch: ${c}`,sub:"Nghe và nói 5–8 mẫu câu",href:`/travel/${dayN%cats.length}`,done:t.extras.includes("travel")}); }
+  const cap = st.profile.goalMin<=10?3 : st.profile.goalMin<=20?4 : st.profile.goalMin<=30?5 : 99;
+  if (tasks.length>cap){ const dn=tasks.filter(x=>x.done).length; let room=Math.max(0,cap-dn); return tasks.filter(x=>x.done||(room-->0)); }
   return tasks;
 }
 function dailyWordPool(){

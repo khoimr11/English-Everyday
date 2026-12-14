@@ -79,7 +79,8 @@ route(/^\/mindmap\/(\w+)$/, id=>{
   const wrap=$(".mm-wrap",v); requestAnimationFrame(()=>{ wrap.scrollLeft=(wrap.scrollWidth-wrap.clientWidth)/2; });
   const find=w=>allWords(t).find(x=>x[0]===w);
   $$("[data-w]",v).forEach(e=>e.addEventListener("click",()=>sheet(t,find(e.dataset.w))));
-  const learn=ws=>{ let n=0; ws.forEach(w=>{ if(A.SRS.add(w[0],"mm-"+t.id,false)) n++; }); A.save(); A.toast(n?`Đã thêm ${n} từ vào flashcard. Bắt đầu học nhé!`:"Các từ này đã có trong flashcard."); A.go("/review"); };
+  const markToday=()=>{ const r=A.todayRec(); r.extras=r.extras||[]; if(!r.extras.includes("mm")) r.extras.push("mm"); };
+  const learn=ws=>{ markToday(); let n=0; ws.forEach(w=>{ if(A.SRS.add(w[0],"mm-"+t.id,false)) n++; }); A.save(); A.toast(n?`Đã thêm ${n} từ vào flashcard. Bắt đầu học nhé!`:"Các từ này đã có trong flashcard."); A.go("/review"); };
   $("#learnAll",v).onclick=()=>learn(allWords(t));
   $$("[data-learn]",v).forEach(b=>b.onclick=()=>learn(t.branches[+b.dataset.learn].words));
 });
