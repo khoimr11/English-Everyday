@@ -2,10 +2,10 @@
 (function(){
 const A = window.App, {route,view,$,$$,esc} = A, ic = A.ic;
 const GROUPS = [
- {k:"V", name:"Từ vựng", e:"📚", col:"#6B7152", why:"Nhớ từ lâu bằng ôn ngắt quãng, đúng lúc sắp quên",
+ {k:"V", name:"Từ vựng", e:"📚", col:"#6B7152", why:"Ôn đúng lúc sắp quên để nhớ lâu",
   items:[["/review","Ôn flashcard hôm nay","Thẻ đến hạn và từ mới","cards", ()=>{ const n=A.SRS.due().length; return n?`${n} thẻ đến hạn`:""; }],
          ["/vocab","Từ vựng theo ngành và chủ đề","13 ngành, 16 chủ đề đời sống","grid"],["/cards","Album thẻ từ","Thẻ lên hạng Hiếm, Huyền thoại khi nhớ lâu","star"],["/words","Sổ từ của tôi","Tra nghĩa, thêm từ riêng","book"],["/daily-words","Từ mới mỗi ngày","5 từ chọn sẵn cho hôm nay","star"]]},
- {k:"L", name:"Nghe", e:"🎧", col:"#5B7FA6", why:"Quen tai với tốc độ và giọng thật",
+ {k:"L", name:"Nghe", e:"🎧", col:"#5B7FA6", why:"Quen tai với giọng và tốc độ nói thật",
   items:[["/dictation","Nghe chép chính tả","Nghe câu, gõ lại, chấm từng từ","ear"],["/library","Nghe bài đọc","Bật “Nghe trước, ẩn chữ” trong mỗi bài","speaker"],["/travel","Mẫu câu du lịch","Nghe và nhắc lại theo tình huống","plane"]]},
  {k:"S", name:"Nói", e:"🎙️", col:"#5E8A5A", why:"Chấm phát âm từng từ và sửa ngay",
   items:[["/chat","Trò chuyện với Cacao","8 tình huống, sửa lỗi tức thì","chat"],["/sounds","Phát âm 44 âm IPA","Khẩu hình, cặp âm dễ nhầm","sound"],["/talk","Hội thoại nhập vai","Chấm điểm từng lượt nói","mic"],["/fluency","Nói tự do 2 phút","Đo tốc độ, từ đệm, độ trôi chảy","timer"]]},
@@ -21,7 +21,7 @@ route(/^\/train$/, ()=>{
   const weak = last ? ["L","R","W","S"].filter(k=>last[k]!=null).sort((a,b)=>last[a]-last[b])[0] : null;
   const order = weak ? [...GROUPS].sort((a,b)=>(b.k===weak)-(a.k===weak)) : GROUPS;
   v.innerHTML=`<section class="train-hero reveal"><div><div class="eyebrow">Luyện tập</div><h1 class="display" style="margin:6px 0">Hôm nay luyện gì?</h1>
-    <p class="sub">Mọi bài luyện được xếp theo kỹ năng. Mỗi màu là một kỹ năng, dùng thống nhất khắp app.</p>
+    <p class="sub">Bài luyện được xếp theo kỹ năng. Mỗi kỹ năng một màu, giống nhau ở mọi nơi trong app.</p>
     <div class="legend">${GROUPS.map(g=>`<a href="#g-${g.k}" style="--c:${g.col}"><i></i>${g.name}</a>`).join("")}</div></div>
     ${last?`<a class="glass tr-result" href="#/results"><span class="small muted">Trình độ gần nhất</span><b class="cefr-mid">${A.lvName(last.overall)}</b>${weak?`<span class="small">Nên ưu tiên: <b style="color:${A.SK[weak].col}">${A.SK[weak].name}</b></span>`:""}</a>`:`<a class="glass tr-result" href="#/test"><span class="small muted">Chưa đo trình độ</span><b>Kiểm tra 4 kỹ năng</b><span class="small">10–12 phút</span></a>`}</section>
   ${order.map(g=>`<section class="skill-sec reveal" id="g-${g.k}" style="--c:${g.col}"><div class="skill-head"><span class="sk-e">${g.e}</span><div><h2>${g.name}${weak===g.k?' <span class="badge">Ưu tiên cho bạn</span>':""}</h2><p class="muted small">${g.why}</p></div></div>

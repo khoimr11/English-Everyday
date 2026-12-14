@@ -404,7 +404,7 @@ route(/^\/home$/, ()=>{
   <section class="reveal" style="margin-top:14px">${roomHTML()}</section>
   <section class="grid g3 reveal" style="margin-top:14px">
     <div class="glass card">${bar("🍙 Độ no",g.full,"warm")}${bar("💛 Niềm vui",g.joy,"gold")}<div class="gstat"><div class="row between small"><b>🤝 Tình thân cấp ${b.lv}</b><span>${b.pct}%</span></div><div class="bar"><i style="width:${b.pct}%"></i></div></div>
-      <p class="muted small" style="margin-top:8px">${g.full<35?"Cacao đang đói, cho ăn một bữa nhé.":g.joy<35?"Cacao hơi buồn. Học một bài hoặc vuốt ve Cacao nhé.":"Cacao đang rất ổn. Chạm để vuốt ve!"}</p></div>
+      <p class="muted small" style="margin-top:8px">${g.full<35?"Cacao đang đói, cho ăn một bữa nhé.":g.joy<35?"Cacao hơi buồn. Học một bài hoặc vuốt ve một chút là vui lại ngay.":"Cacao đang vui. Chạm vào để vuốt ve nhé!"}</p></div>
     <div class="glass card col" style="gap:10px"><b>Cho Cacao ăn</b>
       <div class="food-row">${foods.length?foods.map(k=>`<button class="food" data-f="${k}" title="${esc(IT[k].n)}">${IT[k].e}<i>${g.inv[k]}</i></button>`).join(""):`<span class="muted small">Hết đồ ăn rồi, ghé cửa hàng nhé.</span>`}</div>
       <div class="row wrap" style="gap:8px"><a class="btn sm" href="#/shop">🛍️ Cửa hàng</a><a class="btn sm" href="#/wardrobe">👘 Tủ đồ</a><a class="btn sm" href="#/decorate">🪴 Trang trí</a></div></div>

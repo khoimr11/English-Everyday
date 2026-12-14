@@ -946,3 +946,4 @@ header.top,.topbar,#chips{view-transition-name:none}
 .built{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;min-height:48px;padding:10px;border-radius:14px;border:2px dashed rgba(94,74,60,.2);margin-top:8px}
 [data-theme="dark"] .emo{background:rgba(58,46,38,.82);color:#F3E9DC}
 .say-line .w.ok{color:#3E6B2E}.say-line .w.bad{color:#A0322F;text-decoration:underline wavy}
+@media (max-width:640px){.section-head h2{font-size:22px}.section-head>span{white-space:nowrap;flex:none}.section-head{gap:10px}}
