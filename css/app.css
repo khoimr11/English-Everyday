@@ -1272,3 +1272,16 @@ body.lesson-mode .tabbar,body.lesson-mode .topbar{visibility:hidden!important}
 .mn{display:flex;gap:8px;text-align:left;background:#FFF6D8;border:1px dashed #E2B54A;border-radius:16px;padding:10px 12px;margin:8px 0;font-size:14.5px;line-height:1.4}
 .mn b{white-space:nowrap;color:#9A6A00}.mn.dark{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.35);color:#fff}.mn.dark b{color:#FFE27A}
 [data-theme="dark"] .mn:not(.dark){background:#3a3018;color:var(--ink)}
+.hf{max-width:520px;margin:0 auto;text-align:center}
+.hf-card{min-height:380px;margin:16px 0 10px;padding:22px;border-radius:34px;display:grid;justify-items:center;align-content:center;gap:6px;background:radial-gradient(120% 90% at 50% 0%,color-mix(in oklab,var(--c) 22%,#FFFBF4),#FFFBF4 70%);box-shadow:0 30px 60px -34px color-mix(in oklab,var(--c) 70%,#000)}
+.hf-w{font-size:42px;font-weight:800;letter-spacing:-.02em}
+.hf-vi,.hf-ex{opacity:0;transform:translateY(8px);transition:.4s}.hf-vi.on,.hf-ex.on{opacity:1;transform:none}
+.hf-vi{font-size:24px;font-weight:700;color:var(--c)}.hf-ex{font-size:18px;line-height:1.4;max-width:420px}.hf-ex small{display:block;opacity:.7;font-size:14px;margin-top:4px}
+.hf-rep{font-weight:800;color:#58A700;animation:pulse 1s infinite}
+.hf-bar{height:6px;border-radius:99px;background:rgba(120,80,50,.14);overflow:hidden}.hf-bar i{display:block;height:100%;background:var(--c);transition:width .4s}
+.hf-ctl{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:16px}
+.hf-b{width:58px;height:58px;border-radius:50%;border:0;font-size:22px;background:var(--surface,#FFFBF4);box-shadow:0 6px 16px -8px rgba(0,0,0,.3);cursor:pointer}
+.hf-b.big{width:84px;height:84px;font-size:32px;background:linear-gradient(135deg,var(--c),color-mix(in oklab,var(--c) 60%,#000));color:#fff}
+.chip.on{background:var(--ink);color:var(--bg,#fff)}
+[data-theme="dark"] .hf-card{background:radial-gradient(120% 90% at 50% 0%,color-mix(in oklab,var(--c) 30%,#2a211b),#2a211b 70%)}
+@media (max-width:560px){.hf .sub{display:none}.hf-card{min-height:300px;padding:16px}.hf-art .e3d{width:120px;height:120px}.hf-w{font-size:36px}}

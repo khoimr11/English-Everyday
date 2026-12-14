@@ -166,3 +166,36 @@ route(/^\/speedmatch$/, ()=>{
   window.VOCAB.load("basics").then(()=>{ const t=Object.values(window.VOCAB.TOPICS).filter(x=>x.world==="basics"); const ws=t.flatMap(x=>x.branches.flatMap(b=>b.words)).filter(w=>w[0].length<=14).map(w=>[w[0],w[2].split(",")[0]]); start(A.shuffle(ws).slice(0,40)); });
 });
 })();
+
+/* ---------- Hands-free listening (Pimsleur-style): word → pause → example → pause to repeat ---------- */
+(function(){
+const A = window.App, {route,view,$,$$,esc} = A;
+route(/^\/mindmap\/(\w+)\/audio$/, id=>{
+  const v=view(); const V=window.VOCAB;
+  const go=t=>{ if(!t) return A.go("/mindmap");
+    const words=t.branches.flatMap(b=>b.words.map(w=>({w,b}))); let i=0, playing=false, stopFlag=false, gap=1.6;
+    v.innerHTML=`${A.backLink("/mindmap/"+id,t.name)}<div class="hf" style="--c:${t.color}"><div class="eyebrow">Nghe rảnh tay · ${words.length} từ</div><h1 class="display" style="margin:4px 0 2px">${esc(t.name)}</h1><p class="sub">Bật lên khi đi xe, nấu ăn hay tập thể dục. Nghe từ, đoán nghĩa, rồi nói lại theo câu ví dụ trong khoảng lặng.</p>
+      <div class="hf-card" id="card"></div><div class="hf-bar"><i id="pb"></i></div>
+      <div class="hf-ctl"><button class="hf-b" id="prev" aria-label="Từ trước">⏮</button><button class="hf-b big" id="pp" aria-label="Phát hoặc tạm dừng">▶</button><button class="hf-b" id="nxt" aria-label="Từ sau">⏭</button></div>
+      <div class="row" style="justify-content:center;gap:8px;margin-top:10px"><span class="small muted">Khoảng lặng</span>${[1.2,1.6,2.5].map(g=>`<button class="chip ${g===gap?"on":""}" data-g="${g}">${g===1.2?"Ngắn":g===1.6?"Vừa":"Dài"}</button>`).join("")}</div></div>`;
+    const card=$("#card",v), pp=$("#pp",v);
+    const show=(phase)=>{ const {w,b}=words[i]; card.innerHTML=`<div class="hf-art">${Art.word(w[0],w[4],b.e,150,"pop-in")}</div><div class="hf-w">${esc(w[0])}</div>${(window.IPA||{})[w[0].toLowerCase()]?`<div class="lc-ipa">/${esc(IPA[w[0].toLowerCase()])}/</div>`:""}<div class="hf-vi ${phase>=1?"on":""}">${esc(w[2])}</div>${w[5]?`<div class="hf-ex ${phase>=2?"on":""}">“${esc(w[5])}”<small>${esc(w[6]||"")}</small></div>`:""}${phase===3?'<div class="hf-rep">🎙️ Nói lại theo nhé…</div>':""}`; $("#pb",v).style.width=((i+1)/words.length*100)+"%"; };
+    const wait=s=>new Promise(r=>setTimeout(r,s*1000));
+    async function loop(){ while(playing && i<words.length){ const {w}=words[i]; const me=i;
+        show(0); await Speech.speak(w[0]); if(!playing||me!==i) continue; await wait(gap);
+        show(1); await Speech.speak(w[0],{slow:true}); if(!playing||me!==i) continue; await wait(.6);
+        if (w[5]){ show(2); await Speech.speak(w[5]); if(!playing||me!==i) continue; show(3); await wait(gap+w[5].split(" ").length*.35); if(!playing||me!==i) continue; }
+        i++; }
+      if (i>=words.length){ playing=false; pp.textContent="▶"; i=0; A.addXP(15); A.toast("Xong cả chủ đề! +15 XP"); } }
+    const setMS=()=>{ if("mediaSession" in navigator){ try{ navigator.mediaSession.metadata=new MediaMetadata({title:t.name,artist:"Cacao English · Nghe rảnh tay"}); navigator.mediaSession.setActionHandler("play",()=>toggle(true)); navigator.mediaSession.setActionHandler("pause",()=>toggle(false)); navigator.mediaSession.setActionHandler("nexttrack",()=>{ i=Math.min(words.length-1,i+1); Speech.stop(); }); navigator.mediaSession.setActionHandler("previoustrack",()=>{ i=Math.max(0,i-1); Speech.stop(); }); }catch(e){} } };
+    function toggle(on){ playing=on; pp.textContent=on?"⏸":"▶"; if(on){ setMS(); loop(); } else Speech.stop(); }
+    pp.onclick=()=>toggle(!playing);
+    $("#nxt",v).onclick=()=>{ i=Math.min(words.length-1,i+1); Speech.stop(); show(0); };
+    $("#prev",v).onclick=()=>{ i=Math.max(0,i-1); Speech.stop(); show(0); };
+    $$("[data-g]",v).forEach(b=>b.onclick=()=>{ gap=+b.dataset.g; $$("[data-g]",v).forEach(x=>x.classList.toggle("on",x===b)); });
+    addEventListener("hashchange",()=>{ playing=false; Speech.stop(); },{once:true});
+    show(0);
+  };
+  if (V.TOPICS[id]) go(V.TOPICS[id]); else V.topic(id).then(t=>{ if(location.hash==="#/mindmap/"+id+"/audio") go(t); });
+});
+})();
