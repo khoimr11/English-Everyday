@@ -81,8 +81,8 @@ route(/^\/write(?:\/(\d+))?$/, k=>{
 
 /* ---------------- RESULTS ---------------- */
 function lineChart(pts){ if(pts.length<2) return ""; const W=520,H=160,P=28; const xs=pts.map((_,i)=>P+i*(W-2*P)/(pts.length-1)); const y=v=>H-P-(v-1)/4*(H-2*P);
-  return `<svg viewBox="0 0 ${W} ${H}" class="lchart">${[1,2,3,4,5].map(l=>`<line x1="${P}" x2="${W-P}" y1="${y(l)}" y2="${y(l)}" stroke="rgba(94,74,60,.1)"/><text x="4" y="${y(l)+4}" font-size="10" fill="rgba(94,74,60,.6)">${A.CEFR[l-1]}</text>`).join("")}
-   <polyline points="${pts.map((p,i)=>xs[i]+","+y(p.overall)).join(" ")}" fill="none" stroke="#B8654A" stroke-width="3" stroke-linejoin="round"/>${pts.map((p,i)=>`<circle cx="${xs[i]}" cy="${y(p.overall)}" r="5" fill="#B8654A"/><text x="${xs[i]}" y="${H-6}" font-size="10" text-anchor="middle" fill="rgba(94,74,60,.7)">${p.d.slice(5)}</text>`).join("")}</svg>`; }
+  return `<svg viewBox="0 0 ${W} ${H}" class="lchart">${[1,2,3,4,5].map(l=>`<line x1="${P}" x2="${W-P}" y1="${y(l)}" y2="${y(l)}" stroke="rgba(94,74,60,.1)"/><text x="4" y="${y(l)+4}" font-size="12" fill="rgba(94,74,60,.7)">${A.CEFR[l-1]}</text>`).join("")}
+   <polyline points="${pts.map((p,i)=>xs[i]+","+y(p.overall)).join(" ")}" fill="none" stroke="#B8654A" stroke-width="3" stroke-linejoin="round"/>${pts.map((p,i)=>`<circle cx="${xs[i]}" cy="${y(p.overall)}" r="5" fill="#B8654A"/><text x="${xs[i]}" y="${H-6}" font-size="12" text-anchor="middle" fill="rgba(94,74,60,.8)">${p.d.slice(5)}</text>`).join("")}</svg>`; }
 route(/^\/results$/, ()=>{
   const v=view(); const s=A.state; const tests=(s.tests||[]).filter(t=>t.type==="4skill"); const last=tests.slice(-1)[0];
   const cards=Object.values(s.cards||{}); const learned=cards.filter(c=>c.reps>=1).length, mastered=cards.filter(c=>c.ivl>=21).length;
@@ -92,7 +92,7 @@ route(/^\/results$/, ()=>{
   v.innerHTML=`${A.backLink("/me","Tôi")}<div class="eyebrow reveal">Kết quả học tập</div><h1 class="display reveal" style="margin:4px 0 14px">Bạn đã tiến bộ thế nào?</h1>
   ${last?`<section class="result-hero glass reveal"><div class="rh-l"><span class="small muted">Trình độ hiện tại (đo ngày ${last.d})</span><div class="cefr-big">${A.lvName(last.overall)}</div>
      ${tests.length>1?`<p>Lần đầu: <b>${A.lvName(tests[0].overall)}</b> → hiện tại <b>${A.lvName(last.overall)}</b></p>`:`<p class="muted">Làm lại bài kiểm tra sau 14 ngày để thấy tiến bộ.</p>`}
-     <a class="btn ${since>=14?"primary":""}" href="#/test">${since>=14?"Đã đến lúc kiểm tra lại":"Kiểm tra lại"} (${since} ngày trước)</a></div><div class="rh-r">${A.radar({L:last.L,R:last.R,W:last.W,S:last.S})}</div></section>
+     <a class="btn ${since>=14?"primary":""}" href="#/test">${since>=14?`Đã ${since} ngày, kiểm tra lại ngay`:since===0?"Làm lại bài kiểm tra":`Làm lại bài kiểm tra (nên đợi thêm ${14-since} ngày)`}</a></div><div class="rh-r">${A.radar({L:last.L,R:last.R,W:last.W,S:last.S})}</div></section>
      ${tests.length>1?`<section class="glass card section reveal"><b>Trình độ tổng qua các lần kiểm tra</b>${lineChart(tests)}</section>`:""}`
    :`<section class="glass card reveal" style="text-align:center">${Fun.mascot("think",110)}<h2>Chưa có kết quả kiểm tra</h2><p class="muted">Làm bài kiểm tra 4 kỹ năng (10–12 phút) để biết trình độ và theo dõi tiến bộ.</p><a class="btn primary lg" href="#/test">Làm bài kiểm tra</a></section>`}
   <section class="grid g4 section">

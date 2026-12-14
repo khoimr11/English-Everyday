@@ -202,6 +202,16 @@ F.BADGES = [
  ["early","Chim sớm","Học trước 7 giờ sáng","sun", s=>!!(s.flags&&s.flags.early)],
  ["owl","Cú đêm","Học sau 10 giờ tối","moon", s=>!!(s.flags&&s.flags.owl)],
  ["petter","Bạn thân của Cacao","Vuốt ve Cacao 20 lần","star", s=>(s.flags&&s.flags.pets||0)>=20],
+ ["traveler","Lữ khách","Hoàn thành điểm đến đầu tiên trên Hành trình","star", s=>s.game&&Object.keys(s.game.cleared||{}).length>=1],
+ ["samurai","Lữ khách Nhật Bản","Hoàn thành cả 7 điểm đến ở Nhật Bản","star", s=>s.game&&["osaka","wakayama","nara","kyoto","hiroshima","tokyo","fuji"].every(k=>(s.game.cleared||{})[k])],
+ ["gentlecat","Quý ông mèo London","Hoàn thành toàn bộ hành trình","star", s=>s.game&&(s.game.cleared||{}).westminster],
+ ["sidequest","Nhà thám hiểm","Hoàn thành 5 thử thách phụ","star", s=>s.game&&Object.values(s.game.side||{}).reduce((a,o)=>a+Object.values(o).filter(v=>v>=60).length,0)>=5],
+ ["ears","Đôi tai thính","Chép chính tả 5 lượt","star", s=>(s.dict||[]).length>=5],
+ ["writer","Cây bút","Viết và chấm 5 bài","star", s=>(s.essays||[]).length>=5],
+ ["tested","Biết mình biết ta","Làm bài kiểm tra 4 kỹ năng","star", s=>(s.tests||[]).some(t=>t.type==="4skill")],
+ ["levelup","Lên trình","Tăng trình độ tổng giữa hai lần kiểm tra","star", s=>{ const t=(s.tests||[]).filter(x=>x.type==="4skill"); return t.length>=2 && Math.round(t[t.length-1].overall)>Math.round(t[0].overall); }],
+ ["collector","Nhà sưu tầm","Có 10 thẻ từ hạng Huyền thoại","star", s=>Object.values(s.cards||{}).filter(c=>c.ivl>=21).length>=10],
+ ["questday","Chăm chỉ","Mở rương nhiệm vụ ngày 7 lần","star", s=>s.game&&Object.values(s.game.q||{}).filter(x=>x.chest).length>=7],
  ["fixer","Sửa là nhớ","Dọn sạch 10 câu khỏi sổ lỗi sai","repeat", s=>(s.flags&&s.flags.fixed||0)>=10]
 ];
 function doneUnits(s){ return window.UNITS.filter(u=>{ const x=s.units[u.id]; return x && ["vocab","grammar","ex","read","listen","speak","write"].every(p=>x[p]!=null); }).length; }
