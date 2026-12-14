@@ -28,4 +28,14 @@ route(/^\/train$/, ()=>{
     <div class="skill-items">${g.items.map(([h,t,s,i,f])=>{ const extra=f?f():""; return `<a class="sk-item" href="#${h}"><span class="sk-ic">${ic(i,'width="22" height="22"')}</span><span class="t"><b>${t}</b><span>${s}</span></span>${extra?`<span class="badge">${extra}</span>`:""}<span class="go">${ic("chev",'width="18" height="18"')}</span></a>`; }).join("")}</div></section>`).join("")}`;
   $$(".legend a",v).forEach(a=>a.onclick=e=>{ e.preventDefault(); const t=document.getElementById(a.getAttribute("href").slice(1)); t&&t.scrollIntoView({behavior:"smooth",block:"start"}); });
 });
+
+route(/^\/leaderboard$/, async ()=>{
+  const v=view(); v.innerHTML=`${A.backLink("/me","Tôi")}<div class="eyebrow reveal">Bảng xếp hạng tuần</div><h1 class="display reveal" style="margin:4px 0 14px">Ai chăm nhất tuần này?</h1><div id="lb" class="glass card">Đang tải…</div>`;
+  const box=$("#lb",v);
+  if (!(window.Cloud&&Cloud.enabled)) { box.innerHTML=`<p class="muted">Bảng xếp hạng cần bật đồng bộ đám mây.</p>`; return; }
+  if (!Cloud.user){ box.innerHTML=`<p>Đăng nhập để thi đua cùng bạn bè và đồng nghiệp. Điểm xếp hạng là XP kiếm được từ thứ Hai tuần này.</p><a class="btn primary" href="#/account">Đăng nhập hoặc tạo tài khoản</a>`; return; }
+  await Cloud.push(); const rows=await Cloud.leaderboard(); const me=Cloud.user.id;
+  box.innerHTML = rows.length ? `<ol class="lb">${rows.map((r,i)=>`<li class="${r.id===me?"me":""}"><span class="rk">${i<3?["🥇","🥈","🥉"][i]:i+1}</span><span class="nm"><b>${esc(r.display_name||r.username)}</b><small>@${esc(r.username)} · ${esc(r.level||"A1")} · 🔥 ${r.streak||0}</small></span><span class="xp">${r.xp_week} XP</span></li>`).join("")}</ol>
+    <p class="small muted" style="margin-top:12px">Mời bạn bè cài app và tạo tài khoản để cùng lên bảng. Bảng làm mới mỗi thứ Hai.</p>` : `<p class="muted">Chưa có ai trên bảng tuần này.</p>`;
+});
 })();

@@ -67,6 +67,12 @@ C.updatePassword = async password => {
   const { error } = await sb.auth.updateUser({ password });
   if (error) throw new Error(tr(error.message));
 };
+C.leaderboard = async () => {
+  if (!sb || !C.user) return [];
+  const now=new Date(); now.setHours(0,0,0,0); now.setDate(now.getDate()-((now.getDay()+6)%7)); const wk=now.toISOString().slice(0,10);
+  const { data } = await sb.from("profiles").select("id,username,display_name,level,xp,xp_week,week,streak,stop").order("xp_week",{ascending:false}).limit(50);
+  return (data||[]).map(r=>({...r, xp_week: r.week===wk ? r.xp_week : 0})).sort((a,b)=>b.xp_week-a.xp_week);
+};
 C.signOut = async () => { await C.push(); await sb.auth.signOut(); C.user = null; emit(); };
 
 C.pull = async () => {
@@ -79,6 +85,11 @@ C.push = async () => {
   clearTimeout(pushT);
   const { error } = await sb.from("progress").upsert({ user_id:C.user.id, data:App.exportState(), updated_at:new Date().toISOString() });
   if (error){ C.error = error.message; emit(); return; }
+  try{
+    const s=App.state, now=new Date(), mon=new Date(now); mon.setHours(0,0,0,0); mon.setDate(mon.getDate()-((mon.getDay()+6)%7));
+    const wk=mon.toISOString().slice(0,10); const xpw=Object.entries(s.days||{}).filter(([d])=>d>=wk).reduce((a,[,x])=>a+(x.xp||0),0);
+    await sb.from("profiles").update({display_name:s.profile.name||C.name(), level:s.profile.level||"A1", xp:s.xp||0, xp_week:xpw, week:wk, streak:(s.streak&&s.streak.count)||0, stop:(s.game&&s.game.stop)||"hoian", updated_at:now.toISOString()}).eq("id", C.user.id);
+  }catch(e){}
   C.lastSync = new Date(); C.error = null; emit();
 };
 C.schedulePush = () => { if (!C.enabled || !C.user) return; clearTimeout(pushT); pushT = setTimeout(C.push, 4000); };
