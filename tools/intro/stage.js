@@ -7,7 +7,7 @@ const SUB=[
  ["Meet Cacao. A little cat with a big dream: London.","Đây là Cacao, chú mèo nhỏ với giấc mơ lớn: London."],
  ["Sixteen stops. Six countries. One journey, from Hoi An to London.","16 điểm dừng, 6 quốc gia, một hành trình từ Hội An tới London."],
  ["In Japan, every stop has a real story. Nara, Kyoto, and a cat who ran a train station.","Ở Nhật, mỗi điểm dừng là một câu chuyện có thật: Nara, Kyoto và chú mèo làm trưởng ga."],
- ["Twelve worlds. Ninety-six topics. Every word comes with a picture, an example, and a voice.","12 vùng đất, 96 chủ đề. Mỗi từ có hình, câu ví dụ và giọng đọc."],
+ ["Twelve worlds. A hundred and forty-four topics. Over three thousand words, each with a picture, an example, and a voice.","12 vùng đất, 144 chủ đề, hơn 3.000 từ. Mỗi từ có hình, câu ví dụ và giọng đọc."],
  ["Speak, and Cacao listens. Every word gets a score, so you know exactly what to fix.","Bạn nói, Cacao lắng nghe. Từng từ được chấm điểm để bạn biết cần sửa gì."],
  ["The more you learn, the more Cacao grows. New outfits, a cosy home, and friends along the way.","Càng học, Cacao càng lớn: trang phục mới, ngôi nhà ấm cúng và bạn bè dọc đường."],
  ["Cacao English. Free, every day. Start your journey today.","Cacao English. Miễn phí mỗi ngày. Bắt đầu hành trình ngay hôm nay."]];
@@ -30,7 +30,7 @@ function build(root){
     <image id="pl" href="${Art.url("✈️")}" width="64" height="64"/></svg></div>
   <div class="iv-l" id="L4"><div class="iv-sky">${sky("jp","day")}</div><div class="iv-k" id="k4" style="color:#7B2F3A">CHƯƠNG LỚN · NHẬT BẢN</div><div class="iv-h sm" id="h4">Lịch sử thật ở từng điểm dừng</div>
     ${[["⛩️","710","Nara","Kinh đô cố định đầu tiên"],["🏯","794","Kyoto","Hơn 1.000 năm làm kinh đô"],["🚉","2007","Wakayama","Mèo Tama làm trưởng ga"]].map(([e,y,c,d],i)=>`<div class="iv-card" id="jc${i}"><div class="iv-card-a">${A3(e,140)}</div><b>${y}</b><span>${c}</span><small>${d}</small></div>`).join("")}</div>
-  <div class="iv-l" id="L5"><div class="iv-k" id="k5">THẾ GIỚI TỪ VỰNG</div><div class="iv-h sm" id="h5">12 vùng đất · 96 chủ đề</div>
+  <div class="iv-l" id="L5"><div class="iv-k" id="k5">THẾ GIỚI TỪ VỰNG</div><div class="iv-h sm" id="h5">12 vùng đất · 144 chủ đề<br><small style="font-size:4.6cqw;color:#8A5A40">hơn 3.000 từ có hình</small></div>
     <div class="iv-grid" id="wg">${WORLDS.map((w,i)=>`<div class="iv-w" id="w${i}" style="--c:${w.color}">${A3(w.e,120)}<span>${w.name}</span></div>`).join("")}</div>
     <div class="iv-fc" id="fc"><div class="iv-fcf">${A3("🍚",260)}<b>rice</b><small>Danh từ</small></div><div class="iv-fcb"><b>gạo, cơm</b><p>“We eat rice every day.”</p><small>Ngày nào chúng tôi cũng ăn cơm.</small></div></div></div>
   <div class="iv-l" id="L6"><div class="iv-k" id="k6">LUYỆN NÓI</div><div class="iv-mic" id="mic"><i></i><i></i>${A3("🎙️",230)}</div>

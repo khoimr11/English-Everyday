@@ -1189,3 +1189,5 @@ body.intro-open{overflow:hidden}
 .task:hover .ic3,.sk-item:hover .ic3{transform:scale(1.12) rotate(-6deg)}
 .tile-ic:has(.ic3),.sk-ic:has(.ic3){background:radial-gradient(circle at 35% 30%,#fff,color-mix(in oklab,var(--c,#C8714F) 18%,#F7EBDA))!important;}
 .sk-e .e3d{display:block}
+.e3d-in{display:inline-block;width:1.22em;height:1.22em;vertical-align:-.24em;object-fit:contain;margin:0 .04em;filter:drop-shadow(0 2px 3px rgba(60,30,15,.18))}
+button .e3d-in,.btn .e3d-in{width:1.3em;height:1.3em}
