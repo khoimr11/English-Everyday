@@ -9,6 +9,8 @@ const clean = s => String(s||"").toLowerCase().replace(/[’']/g,"'").replace(/[
 const crowns = id => ((A.state.flags.crowns||{})[id]||0);
 A.crowns = crowns;
 
+function tipFor(t){ const W=(window.VOCAB_WORLDS||[]); const w=W.find(x=>x.topics.some(tp=>tp[0]===t.id)); const tips=w&&(window.GRAMMAR_TIPS||{})[w.id]; if(!tips) return null;
+  const k=w.topics.findIndex(tp=>tp[0]===t.id); return tips[(k+crowns(t.id))%tips.length]; }
 function buildExercises(t){
   const all = t.branches.flatMap(b=>b.words.map(w=>({w,b})));
   const level = crowns(t.id);
@@ -30,7 +32,8 @@ function buildExercises(t){
   // keep pictures/listening early, harder production later
   const order = {pic:0,listen:0,vi:1,match:2,build:3,type:4,speak:5};
   const first = ex.filter(e=>order[e.type]<=1), rest = ex.filter(e=>order[e.type]>1);
-  return {list: A.shuffle(first).concat(rest.sort((a,b)=>order[a.type]-order[b.type])), target, all};
+  const tip = tipFor(t); const lst = A.shuffle(first).concat(tip?[{type:"tip",tip}]:[]).concat(rest.sort((a,b)=>order[a.type]-order[b.type]));
+  return {list: lst, target, all};
 }
 
 function run(t){
@@ -60,6 +63,10 @@ function run(t){
     if (hearts<=0) return out();
     if (i>=list.length) return finish();
     const e=list[i]; const x=e.x;
+    if (e.type==="tip"){ const [ti,ex,e1,e2]=e.tip;
+      frame(`<div class="ls-tip"><div class="ls-tip-h">${window.Art?Art.img("💡",54):"💡"}<div><small>Mẹo ngữ pháp</small><b>${esc(ti)}</b></div></div><p>${esc(ex)}</p>${[e1,e2].map(([en,vi])=>`<button class="ls-tip-ex" data-say="${esc(en)}"><span>🔊</span><span><b>${esc(en)}</b><small>${esc(vi)}</small></span></button>`).join("")}</div>`, "Ghi nhớ nhanh");
+      $$(".ls-tip-ex",v).forEach(b=>b.onclick=()=>Speech.speak(b.dataset.say)); setTimeout(()=>Speech.speak(e1[0]),400);
+      const c=$("#chk",v); c.disabled=false; c.textContent="Hiểu rồi"; c.classList.add("primary"); c.onclick=()=>{ Speech.stop(); i++; next(); }; return; }
     if (e.type==="pic" || e.type==="listen" || e.type==="vi"){
       const prompt = e.type==="pic" ? "Hình này là từ nào?" : e.type==="listen" ? "Nghe và chọn từ đúng" : `Chọn từ tiếng Anh nghĩa là “${esc(x.w[2])}”`;
       const head = e.type==="pic" ? `<div class="ls-pic">${pic(x.w,150,x.b.e)}</div>` : e.type==="listen" ? `<div class="ls-say"><button class="ls-spk" id="spk" aria-label="Nghe lại">🔊</button><button class="ls-spk sm" id="spk2" aria-label="Nghe chậm">🐢</button></div>` : "";

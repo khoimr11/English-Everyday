@@ -1357,3 +1357,9 @@ body.lesson-mode .tabbar,body.lesson-mode .topbar{visibility:hidden!important}
 [data-theme="dark"] .sc{background:linear-gradient(160deg,#2c241f,#221b17)}
 [data-theme="dark"] .sc.r1,[data-theme="dark"] .sc.r2{background:linear-gradient(160deg,color-mix(in oklab,var(--c) 30%,#241b16),#241b16 70%)}
 [data-theme="dark"] .sc.r3{background:linear-gradient(160deg,#4a3c14,#4a2234 50%,#1e3247)}
+.ls-tip{max-width:520px;margin:0 auto;padding:18px;border-radius:24px;background:linear-gradient(135deg,#FFF6D8,#FFFBF4);border:2px solid #F2D27A;text-align:left}
+.ls-tip-h{display:flex;gap:10px;align-items:center}.ls-tip-h small{display:block;font-size:12px;font-weight:800;color:#B88600;text-transform:uppercase;letter-spacing:.06em}.ls-tip-h b{font-size:20px}
+.ls-tip>p{font-size:16px;line-height:1.55;margin:12px 0}
+.ls-tip-ex{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;font:inherit;padding:10px 12px;margin-top:8px;border-radius:16px;border:0;background:#fff;box-shadow:0 4px 0 #EADFC8;cursor:pointer;color:var(--ink)}
+.ls-tip-ex b{display:block;font-size:16px}.ls-tip-ex small{font-size:13.5px;color:var(--muted,#6B5444)}
+[data-theme="dark"] .ls-tip{background:linear-gradient(135deg,#3a3016,#241b16);border-color:#6b5520}[data-theme="dark"] .ls-tip-ex{background:#2c231d;box-shadow:0 4px 0 #1a1410}
