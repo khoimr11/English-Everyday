@@ -1,0 +1,14 @@
+{
+  "name": "English Everyday",
+  "short_name": "English",
+  "description": "Lộ trình 12 tháng học tiếng Anh giao tiếp: từ vựng, ngữ pháp, nghe, nói, đọc, viết.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ECE3D4",
+  "theme_color": "#ECE3D4",
+  "lang": "vi",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
