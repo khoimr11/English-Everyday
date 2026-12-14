@@ -17,6 +17,7 @@ const PARTS = [["vocab","Từ vựng"],["grammar","Ngữ pháp"],["ex","Bài t�
 const I = {
  home:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
  path:'<path d="M5 19c4 0 4-6 7-6s3 6 7 6M5 5c4 0 4 6 7 6s3-6 7-6"/><circle cx="5" cy="5" r="1.6"/><circle cx="19" cy="19" r="1.6"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',
  cards:'<rect x="3" y="6" width="14" height="14" rx="3"/><path d="M7 3h11a3 3 0 0 1 3 3v11"/>',
  mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
@@ -107,6 +108,7 @@ function todayRec(){ const t=ymd(); return st.days[t] || (st.days[t]={xp:0,sec:0
 const DICT = {};
 function addDict(s, src){ const [w,ipa,vi,ex] = s.split("|"); const k=w.toLowerCase(); if (!DICT[k]) DICT[k]={w,ipa,vi,ex,src}; return DICT[k]; }
 UNITS.forEach(u=>u.vocab.forEach(v=>addDict(v,"Bài "+u.id)));
+Object.entries(st.vdict||{}).forEach(([k,d])=>{ if(!DICT[k]||!DICT[k].e) DICT[k]={...(DICT[k]||{}),...d}; });
 const U1_WORK = UNITS[0] && {title:UNITS[0].title, vi:UNITS[0].vi, read:UNITS[0].read, listen:UNITS[0].listen, write:UNITS[0].write};
 function applyUnitVariant(){ const u=UNITS[0]; if (!u||!window.UNIT1_ALT) return; const work=!(st.profile.goals||[]).length||(st.profile.goals||[]).includes("work"); Object.assign(u, work?U1_WORK:UNIT1_ALT); }
 App.applyUnitVariant = applyUnitVariant; applyUnitVariant();
@@ -479,9 +481,9 @@ function todayTasks(){
   }
   if ((st.profile.goals||[]).includes("travel")){ const cats=Object.keys(TRAVEL); const c=cats[dayN%cats.length]; tasks.push({ic:"plane",title:`Du lịch: ${c}`,sub:"Mẫu câu cho chuyến đi sắp tới",href:`/travel/${dayN%cats.length}`,done:t.extras.includes("travel")}); }
   const pool = dailyWordPool(); const gl=st.profile.goals||[];
-  const useMM = window.MINDMAPS && !gl.includes("work") && !gl.includes("exam") && !t.extras.includes("words");
-  if (useMM){ const mt=MINDMAPS.find(m=>m.branches.some(b=>b.words.some(w=>!st.cards[w[0].toLowerCase()])))||MINDMAPS[0];
-    tasks.push({ic:"grid",title:`Sơ đồ từ vựng: ${mt.name}`,sub:"Học theo nhánh, mỗi từ kèm họ từ",href:`/mindmap/${mt.id}`,done:t.extras.includes("mm")}); }
+  const useMM = window.VOCAB && !gl.includes("work") && !gl.includes("exam") && !t.extras.includes("words");
+  if (useMM){ const mt=VOCAB.next();
+    tasks.push({ic:"grid",title:`Từ vựng có hình: ${mt.name}`,sub:`${mt.world.name} · học bằng thẻ hình và sơ đồ`,href:`/mindmap/${mt.id}/learn`,done:t.extras.includes("mm")}); }
   else if (pool.length || t.extras.includes("words")) tasks.push({ic:"grid",title:"Từ vựng ngành & chủ đề: 5 từ mới",sub:st.industries.map(indName).slice(0,2).join(", ")+(st.industries.length>2?"…":""),href:"/daily-words",done:t.extras.includes("words")});
   const mist=Object.keys(st.mistakes).length;
   if (mist>=3 || t.extras.includes("practice")) tasks.push({ic:"repeat",title:"Luyện lại lỗi sai",sub:`${mist} câu trong sổ lỗi sai`,href:"/practice",done:t.extras.includes("practice")});
@@ -897,8 +899,8 @@ function session(queue){
     v.innerHTML=`<div class="row between" style="max-width:560px;margin:0 auto 14px"><a class="btn sm ghost" href="#/review">${ic("back",'width="18" height="18"')} Thoát</a><span class="muted small">${done}/${total}${c.isNew?' · <span class="badge blue">Mới</span>':""}</span></div>
      <div class="bar" style="max-width:560px;margin:0 auto 18px"><i style="width:${done/total*100}%"></i></div>
      ${typing?typingCard(d):`<div class="fc-wrap"><div class="fc" id="fc">
-       <div class="face front blk c-sand" style="border-radius:var(--r-xl)"><div class="word">${esc(d.w)}</div><div class="ipa">/${esc(d.ipa)}/</div><div class="row" style="margin-top:18px">${speakBtn(d.w,"btn")}<button class="btn" id="sayit">${ic("mic")} Nói thử</button></div><div class="small muted" style="margin-top:22px">Chạm để lật thẻ <span class="kbd">Space</span></div></div>
-       <div class="face back blk c-olive-d" style="border-radius:var(--r-xl)"><div class="mean">${esc(d.vi)}</div><div class="ipa" style="font-size:16px">${esc(d.w)} · /${esc(d.ipa)}/</div><div class="ex">${esc(d.ex)}</div><div style="margin-top:12px">${speakBtn(d.ex,"btn sm"," Nghe câu")}</div></div>
+       <div class="face front blk c-sand" style="border-radius:var(--r-xl)">${window.Art&&(d.e||(window.ART_MAP&&ART_MAP.w[d.w.toLowerCase()]))?`<div class="fc-art">${Art.word(d.w,d.e,"📘",104,"floaty")}</div>`:""}<div class="word">${esc(d.w)}</div>${d.ipa?`<div class="ipa">/${esc(d.ipa)}/</div>`:""}<div class="row" style="margin-top:18px">${speakBtn(d.w,"btn")}<button class="btn" id="sayit">${ic("mic")} Nói thử</button></div><div class="small muted" style="margin-top:22px">Chạm để lật thẻ <span class="kbd">Space</span></div></div>
+       <div class="face back blk c-olive-d" style="border-radius:var(--r-xl)"><div class="mean">${esc(d.vi)}</div><div class="ipa" style="font-size:16px">${esc(d.w)} · /${esc(d.ipa)}/</div><div class="ex">${esc(d.ex||"")}</div>${d.exvi?`<div class="ex" style="opacity:.75;font-size:14px">${esc(d.exvi)}</div>`:""}<div style="margin-top:12px">${speakBtn(d.ex,"btn sm"," Nghe câu")}</div></div>
      </div></div><div id="sayout" style="max-width:560px;margin:12px auto 0"></div>
      <div class="grades" id="gr" style="visibility:hidden">${["Quên","Khó","Nhớ","Dễ"].map((l,g)=>`<button class="btn ${g===0?"bad":g===3?"good":g===2?"primary":""}" data-g="${g}">${l}<small>${SRS.preview(c,g)}</small></button>`).join("")}</div>`}`;
     if (typing){ bindTyping(c,d); return; }
