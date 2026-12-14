@@ -945,3 +945,4 @@ header.top,.topbar,#chips{view-transition-name:none}
 .emo.right{border-color:#5E8A5A;background:#E3EFD9;transform:scale(1.04)}.emo.wrong{border-color:#B23A48;background:#F6D9D9;animation:shake .4s}
 .built{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;min-height:48px;padding:10px;border-radius:14px;border:2px dashed rgba(94,74,60,.2);margin-top:8px}
 [data-theme="dark"] .emo{background:rgba(58,46,38,.82);color:#F3E9DC}
+.say-line .w.ok{color:#3E6B2E}.say-line .w.bad{color:#A0322F;text-decoration:underline wavy}

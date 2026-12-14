@@ -249,7 +249,8 @@ route(/^\/stop\/(\w+)$/, id=>{
   </section>
   <section class="section"><div class="section-head reveal"><h2>⭐ Thử thách phụ</h2><span class="muted small">Không bắt buộc · lần đầu đạt từ 60% được +2 🫘</span></div><div class="grid g2">
     <a class="glass task reveal" href="#/stop/${id}/listen"><span class="tile-ic" style="background:#5B7FA6;color:#fff">${ic("ear",'width="22" height="22"')}</span><span class="t"><b>Nghe và chọn</b><span>Nghe từ, chạm hình đúng</span></span>${sideDone(id,"listen")?'<span class="badge green">✓</span>':""}</a>
-    <a class="glass task reveal" href="#/stop/${id}/build"><span class="tile-ic" style="background:#A88A5C;color:#fff">${ic("grid",'width="22" height="22"')}</span><span class="t"><b>Ghép câu</b><span>Xếp lại câu trong bưu thiếp</span></span>${sideDone(id,"build")?'<span class="badge green">✓</span>':""}</a></div></section>
+    <a class="glass task reveal" href="#/stop/${id}/build"><span class="tile-ic" style="background:#A88A5C;color:#fff">${ic("grid",'width="22" height="22"')}</span><span class="t"><b>Ghép câu</b><span>Xếp lại câu trong bưu thiếp</span></span>${sideDone(id,"build")?'<span class="badge green">✓</span>':""}</a>
+    <a class="glass task reveal" href="#/stop/${id}/speak"><span class="tile-ic" style="background:#5E8A5A;color:#fff">${ic("mic",'width="22" height="22"')}</span><span class="t"><b>Đọc to cùng ${esc(s.friend.name)}</b><span>Chấm phát âm từng từ trong bưu thiếp</span></span>${sideDone(id,"speak")?'<span class="badge green">✓</span>':""}</a></div></section>
   <section class="section"><div class="section-head reveal"><h2>🍽️ Đặc sản và quà lưu niệm</h2></div><div class="shop-grid">
     ${[s.food,s.food2,s.souvenir].filter(Boolean).map(f=>{ const it=IT[f]; return `<a class="item glass reveal" href="#/shop/${it.t==="food"?"food":"decor"}"><div class="prev e">${it.e}</div><b>${esc(it.n)}</b><span class="small muted en-line">${esc(it.en)}</span><span class="badge">${it.t==="food"?price(it.p):"Quà khi hoàn thành"}</span></a>`; }).join("")}
   </div></section>`;
@@ -335,6 +336,30 @@ route(/^\/stop\/(\w+)\/build$/, id=>{
       $("#res",v).innerHTML=good?`<b style="color:#4F7A3A">Chính xác!</b>`:`Câu đúng: <b>${esc(target)}</b>`; $("#ck",v).textContent="Câu tiếp"; $("#ck",v).onclick=()=>{ i++; draw(); }; };
   }
   function end(){ const sc=Math.round(ok/Math.max(1,sents.length)*100); const first=sideReward(id,"build",sc); v.innerHTML=backLink("/stop/"+id,s.city)+Fun.result(sc,`<p class="muted small">${first?"Lần đầu hoàn thành: +2 🫘 +15 🐟":"Tốt lắm!"}</p><div class="row wrap" style="justify-content:center;margin-top:14px"><a class="btn primary" href="#/stop/${id}">Về ${esc(s.city)}</a></div>`,"Ghép câu"); }
+  draw();
+});
+
+
+route(/^\/stop\/(\w+)\/speak$/, id=>{
+  const s=SP(id); if(!s||!reached(id)) return A.go("/journey"); const v=view();
+  const sents=s.story.en.split(/[.!?]\s+/).map(x=>x.trim().replace(/[.!?]$/,"")).filter(x=>{ const n=x.split(" ").length; return n>=4&&n<=12; }).slice(0,3);
+  let i=0; const scores=[]; const srOK=window.Speech&&Speech.srOK;
+  function draw(){ if(i>=sents.length) return end(); const t=sents[i]+"."; let tries=0;
+    v.innerHTML=`${backLink("/stop/"+id,s.city)}<div class="hunt reveal"><div class="row between"><span class="badge">Đọc to · ${i+1}/${sents.length}</span><span class="badge">${s.friend.name} đang nghe</span></div>
+      <div class="bar" style="margin:10px 0 18px"><i style="width:${i/sents.length*100}%;background:#5E8A5A"></i></div>
+      <div class="hunt-card glass"><div class="say-line">${A.wordSpans(t)}</div><button class="btn sm ghost" data-say="${esc(t)}">${ic("speaker")} Nghe mẫu</button>
+      ${srOK?`<button class="mic-big" id="mic" style="--c:#5E8A5A">${ic("mic",'width="34" height="34"')}</button><div class="small muted" id="msg">Chạm micro, đọc to cả câu</div>`:`<p class="small muted">Trình duyệt này chưa hỗ trợ chấm nói. Hãy dùng Chrome hoặc Safari bản mới.</p>`}</div>
+      <div class="row" style="justify-content:center;margin-top:10px"><button class="btn ghost sm" id="sk">Bỏ qua câu này</button></div></div>`;
+    $("#sk",v).onclick=()=>{ i++; draw(); };
+    const m=$("#mic",v); if(m) m.onclick=async()=>{ if(m.classList.contains("rec")) return; m.classList.add("rec"); $("#msg",v).textContent="Đang nghe...";
+      const h=Speech.listen({}); const tm=setTimeout(()=>h.stop(),Math.max(3500,t.split(" ").length*650)); const r=await h.promise; clearTimeout(tm); m.classList.remove("rec");
+      const sc=Speech.score(t,r); tries++;
+      const words=$$(".say-line .w",v); (sc.perWord||[]).forEach((pw,k)=>{ if(words[k]) words[k].classList.add(pw.s==="ok"?"ok":"bad"); });
+      if (sc.total>=70 || tries>=3){ scores.push(sc.total); Fun.sfx(sc.total>=70?"right":"wrong"); $("#msg",v).innerHTML=`<b>${sc.total}/100</b> ${sc.total>=85?"Tuyệt vời!":sc.total>=70?"Tốt lắm!":"Mình sang câu tiếp nhé."}`; setTimeout(()=>{ i++; draw(); },1300); }
+      else { Fun.sfx("wrong"); $("#msg",v).innerHTML=`<b>${sc.total}/100</b> · ${sc.problems&&sc.problems[0]?sc.problems[0].tip:"Nghe mẫu rồi thử lại."}`; } };
+  }
+  function end(){ const sc=scores.length?Math.round(scores.reduce((a,b)=>a+b,0)/scores.length):0; const first=sideReward(id,"speak",sc); const t=A.todayRec(); if(!t.extras.includes("sound")) t.extras.push("sound");
+    v.innerHTML=backLink("/stop/"+id,s.city)+Fun.result(sc,`<p class="muted small">${scores.length} câu đã chấm. ${first?"Lần đầu hoàn thành: +2 🫘 +15 🐟":""}</p><div class="row wrap" style="justify-content:center;margin-top:14px"><a class="btn primary" href="#/stop/${id}">Về ${esc(s.city)}</a><a class="btn" href="#/stop/${id}/speak">Đọc lại</a></div>`,"Đọc to cùng "+s.friend.name); }
   draw();
 });
 
