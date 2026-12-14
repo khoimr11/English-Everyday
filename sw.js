@@ -1,9 +1,9 @@
 /* Offline cache: app shell, network-first so updates arrive quickly */
-const CACHE = "ee-v7";
+const CACHE = "ee-v9";
 const ASSETS = ["./","index.html","css/app.css","js/data-units.js","js/data-extra.js","js/data-vocab.js","js/data-library.js","js/config.js","js/cloud.js","js/vendor/supabase.js","js/speech.js","js/fun.js","js/app.js","js/data-chat.js","js/chat.js","js/journey.js","js/assess.js","js/hub.js","js/skills.js","js/data-world.js","icon.svg","icon-192.png","icon-180.png","manifest.webmanifest"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS))); self.skipWaiting(); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== CACHE).map(x => caches.delete(x))))); self.clients.claim(); });
 self.addEventListener("fetch", e => {
   if (e.request.method !== "GET" || new URL(e.request.url).origin !== location.origin) return;
-  e.respondWith(fetch(e.request).then(r => { const copy = r.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); return r; }).catch(() => caches.match(e.request).then(r => r || caches.match("index.html"))));
+  e.respondWith(fetch(e.request,{cache:"no-cache"}).then(r => { const copy = r.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); return r; }).catch(() => caches.match(e.request,{ignoreSearch:true}).then(r => r || caches.match("index.html"))));
 });
