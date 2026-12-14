@@ -52,4 +52,38 @@ window.MINDMAPS = [
   ["coffee","n","cà phê",""],["tea","n","trà",""],["juice","n","nước ép","juicy (adj)"],["smoothie","n","sinh tố",""],
   ["soft drink","n","nước ngọt",""],["thirsty","adj","khát","thirst (n)"],["sip","v","nhấp, uống từng ngụm","sip (n)"]]}
 ]}
+,{id:"shopping", name:"Mua sắm & tiền bạc", en:"Shopping & Money", level:"A2", e:"🛍️", color:"#C98A2E", branches:[
+ {n:"Cửa hàng", en:"Places to shop", e:"🏬", words:[
+  ["supermarket","n","siêu thị",""],["mall","n","trung tâm thương mại",""],["market","n","chợ","marketing (n)"],["convenience store","n","cửa hàng tiện lợi","convenient (adj)"],
+  ["pharmacy","n","nhà thuốc","pharmacist (n)"],["bakery","n","tiệm bánh","bake (v), baker (n)"],["online store","n","cửa hàng trực tuyến",""],["shop assistant","n","nhân viên bán hàng","assist (v), assistance (n)"]]},
+ {n:"Giá cả", en:"Prices", e:"🏷️", words:[
+  ["price","n","giá","pricey (adj), priceless (adj)"],["cheap","adj","rẻ","cheaply (adv)"],["expensive","adj","đắt","expense (n), expensively (adv)"],["discount","n","giảm giá","discount (v)"],
+  ["on sale","adj","đang giảm giá","sale (n), sell (v)"],["bargain","n","món hời; mặc cả","bargain (v)"],["afford","v","đủ tiền mua","affordable (adj)"],["cost","v","có giá, tốn","cost (n), costly (adj)"]]},
+ {n:"Thanh toán", en:"Paying", e:"💳", words:[
+  ["cash","n","tiền mặt",""],["credit card","n","thẻ tín dụng","credit (n)"],["receipt","n","hoá đơn, biên lai","receive (v)"],["change","n","tiền thối lại","change (v)"],
+  ["pay","v","trả tiền","payment (n), payable (adj)"],["checkout","n","quầy thanh toán","check out (v)"],["refund","n","hoàn tiền","refund (v), refundable (adj)"],["queue","n","hàng người xếp","queue (v)"]]},
+ {n:"Hàng hoá", en:"Products", e:"📦", words:[
+  ["size","n","kích cỡ",""],["try on","v","mặc thử",""],["fit","v","vừa (kích cỡ)","fit (adj), fitting (n)"],["brand","n","thương hiệu","branding (n)"],
+  ["quality","n","chất lượng","qualify (v)"],["return","v","trả lại hàng","return (n)"],["exchange","v","đổi hàng","exchange (n)"],["deliver","v","giao hàng","delivery (n)"]]},
+ {n:"Tiền bạc", en:"Money", e:"💰", words:[
+  ["save","v","tiết kiệm","savings (n)"],["spend","v","tiêu tiền","spending (n)"],["budget","n","ngân sách","budget (v)"],["waste","v","lãng phí","waste (n), wasteful (adj)"],
+  ["borrow","v","vay, mượn","borrower (n)"],["lend","v","cho vay, cho mượn","lender (n)"],["wallet","n","ví",""],["worth","adj","đáng giá","worthy (adj), worthless (adj)"]]}
+]}
+,{id:"travel", name:"Đi lại & du lịch", en:"Travel & Transport", level:"A2", e:"✈️", color:"#5B7FA6", branches:[
+ {n:"Sân bay", en:"At the airport", e:"🛫", words:[
+  ["passport","n","hộ chiếu",""],["boarding pass","n","thẻ lên máy bay","board (v)"],["check in","v","làm thủ tục","check-in (n)"],["luggage","n","hành lý",""],
+  ["gate","n","cổng ra máy bay",""],["delay","n","sự chậm trễ","delay (v), delayed (adj)"],["departure","n","sự khởi hành","depart (v)"],["arrival","n","sự đến nơi","arrive (v)"]]},
+ {n:"Phương tiện", en:"Getting around", e:"🚆", words:[
+  ["train","n","tàu hoả","train station (n)"],["subway","n","tàu điện ngầm",""],["taxi","n","taxi",""],["ferry","n","phà",""],
+  ["ticket","n","vé",""],["platform","n","sân ga",""],["transfer","v","đổi chuyến","transfer (n)"],["commute","v","đi lại hằng ngày","commuter (n)"]]},
+ {n:"Chỗ ở", en:"Accommodation", e:"🏨", words:[
+  ["hotel","n","khách sạn",""],["hostel","n","nhà nghỉ giá rẻ",""],["reservation","n","sự đặt chỗ","reserve (v)"],["book","v","đặt (phòng, vé)","booking (n)"],
+  ["reception","n","quầy lễ tân","receptionist (n)"],["single room","n","phòng đơn",""],["facilities","n","tiện nghi","facilitate (v)"],["check out","v","trả phòng","checkout (n)"]]},
+ {n:"Hỏi đường", en:"Directions", e:"🧭", words:[
+  ["turn left","v","rẽ trái",""],["straight ahead","adv","đi thẳng",""],["corner","n","góc đường",""],["opposite","prep","đối diện","opposite (adj)"],
+  ["next to","prep","bên cạnh",""],["far","adj","xa","distance (n), distant (adj)"],["map","n","bản đồ",""],["lost","adj","bị lạc","lose (v), loss (n)"]]},
+ {n:"Tham quan", en:"Sightseeing", e:"📸", words:[
+  ["tourist","n","khách du lịch","tourism (n), tour (n)"],["sightseeing","n","việc tham quan","sight (n)"],["guide","n","hướng dẫn viên","guide (v), guidance (n)"],["souvenir","n","quà lưu niệm",""],
+  ["local","adj","thuộc địa phương","locally (adv), local (n)"],["famous","adj","nổi tiếng","fame (n)"],["explore","v","khám phá","exploration (n), explorer (n)"],["journey","n","hành trình",""]]}
+]}
 ];

@@ -97,3 +97,47 @@ A.strayVisit = function(root){
   addEventListener("pointermove",e=>{ px=e.clientX/innerWidth-.5; py=e.clientY/innerHeight-.5; req(); },{passive:true});
   addEventListener("hashchange",()=>setTimeout(req,60));
 })();
+
+/* Lời nhắn của Cacao: once a day, on the Today screen */
+(function(){
+const A=window.App;
+const NOTES=[["Small steps every day add up to big changes.","Mỗi ngày một bước nhỏ, cộng lại thành thay đổi lớn."],
+["Mistakes are proof that you are trying.","Mắc lỗi là bằng chứng bạn đang cố gắng."],
+["Speak slowly. Clear beats fast.","Nói chậm thôi. Rõ ràng quan trọng hơn nhanh."],
+["Today is a good day to learn one new word.","Hôm nay là ngày đẹp để học thêm một từ mới."],
+["You don't have to be perfect to be understood.","Bạn không cần hoàn hảo mới được người khác hiểu."],
+["Read it, say it, use it.","Đọc nó, nói nó, dùng nó."],
+["Confidence comes from practice, not from waiting.","Tự tin đến từ luyện tập, không phải từ chờ đợi."],
+["Every expert was once a beginner.","Chuyên gia nào cũng từng là người mới bắt đầu."],
+["Ten minutes is better than zero minutes.","Mười phút vẫn hơn không phút nào."],
+["Ask questions. That's how we learn.","Cứ hỏi đi. Đó là cách chúng ta học."],
+["Your voice deserves to be heard.","Giọng nói của bạn xứng đáng được lắng nghe."],
+["Keep going. London is waiting for us.","Đi tiếp nào. London đang đợi chúng ta."],
+["A cup of tea and a little English, please.","Cho mình một tách trà và chút tiếng Anh nhé."],
+["Learning a language opens a new window on the world.","Học một ngôn ngữ là mở thêm một ô cửa nhìn ra thế giới."],
+["Don't translate every word. Feel the sentence.","Đừng dịch từng chữ. Hãy cảm câu."],
+["Practice makes progress.","Luyện tập tạo nên tiến bộ."],
+["Be proud of how far you have come.","Hãy tự hào vì bạn đã đi được xa thế này."],
+["Listen first, then speak.","Nghe trước, rồi hãy nói."],
+["Rest if you need to, but don't quit.","Mệt thì nghỉ, nhưng đừng bỏ cuộc."],
+["Every conversation is a little adventure.","Mỗi cuộc trò chuyện là một chuyến phiêu lưu nhỏ."],
+["Good things take time.","Điều tốt đẹp cần có thời gian."]];
+function maybe(){
+  const st=A.state; if (!st||!st.profile||!st.profile.onboarded) return;
+  const h=location.hash||"#/"; if (h!=="#/" && h!=="" && h!=="#") return;
+  const today=A.ymd(); st.flags=st.flags||{}; if (st.flags.note===today) return;
+  if (document.querySelector(".overlay,.celebrate,.tr-wrap,.travel,.cutscene,.vn")) return setTimeout(maybe,4000);
+  const day=Math.floor(Date.now()/864e5), [en,vi]=NOTES[day%NOTES.length];
+  st.flags.note=today; const g=st.game; if (g) g.fish=(g.fish||0)+5; A.save();
+  const el=document.createElement("div"); el.className="overlay"; el.id="noteOv";
+  el.innerHTML=`<div class="ov-card note-card" role="dialog" aria-label="Lời nhắn của Cacao"><div class="note-cat">${Fun.cat("love",110,{})}</div>
+   <div class="eyebrow">Lời nhắn của Cacao hôm nay</div><p class="note-en">${A.esc(en)}</p><p class="note-vi">${A.esc(vi)}</p>
+   <div class="row" style="gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn" id="noteListen">🔊 Nghe</button><button class="btn primary" id="noteOk">Nhận 5 🐟 và học tiếp</button></div></div>`;
+  document.body.appendChild(el); requestAnimationFrame(()=>el.classList.add("in"));
+  const close=()=>{ el.classList.remove("in"); setTimeout(()=>el.remove(),260); };
+  el.querySelector("#noteListen").onclick=()=>{ try{ Speech.speak(en,{}); }catch(e){} };
+  el.querySelector("#noteOk").onclick=close; el.addEventListener("click",e=>{ if(e.target===el) close(); });
+}
+addEventListener("hashchange",()=>setTimeout(maybe,1200));
+addEventListener("DOMContentLoaded",()=>setTimeout(maybe,1800));
+})();
