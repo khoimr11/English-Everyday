@@ -83,7 +83,17 @@ App.mergeState = function(r){
   for (const [k,v] of Object.entries(r.library||{})) st.library[k]=max(st.library[k],v);
   const uniq=(a,b,key)=>{ const m=new Map(); [...(a||[]),...(b||[])].forEach(x=>m.set(key(x),x)); return [...m.values()]; };
   st.fluency=uniq(st.fluency,r.fluency,f=>f.k+"|"+f.d+"|"+f.words);
-  st.tests=uniq(st.tests,r.tests,t=>t.d+"|"+t.score);
+  st.tests=uniq(st.tests,r.tests,t=>t.t||(t.d+"|"+t.score));
+  st.chats=uniq(st.chats,r.chats,c=>c.d+"|"+c.id+"|"+c.turns+"|"+c.avg);
+  st.essays=uniq(st.essays,r.essays,e=>e.d+"|"+e.title+"|"+e.n);
+  st.dict=uniq(st.dict,r.dict,e=>e.d+"|"+e.sc+"|"+e.n);
+  st.badges={...(r.badges||{}),...(st.badges||{})};
+  for (const [k,v] of Object.entries(r.flags||{})) if (st.flags[k]==null || (typeof v==="number" && v>st.flags[k])) st.flags[k]=v;
+  st.shields=max(st.shields,r.shields);
+  if (r.profile){ if(!st.profile.username && r.profile.username) st.profile.username=r.profile.username; if(!(st.profile.goals||[]).length && r.profile.goals) st.profile.goals=r.profile.goals; }
+  if (r.game){ const sc=g=>g?Object.keys(g.cleared||{}).length*1000+Object.keys(g.stamps||{}).length*50+(g.fish||0)/100:0;
+    if (!st.game || sc(r.game)>sc(st.game)) st.game=JSON.parse(JSON.stringify(r.game));
+    else { st.game.seen={...(r.game.seen||{}),...(st.game.seen||{})}; st.game.side={...(r.game.side||{}),...(st.game.side||{})}; } }
   st.custom=uniq(st.custom,r.custom,c=>c.w.toLowerCase()); st.custom.forEach(c=>addDict(`${c.w}|${c.ipa||""}|${c.vi}|${c.ex||""}`,"Từ của tôi"));
   for (const [k,v] of Object.entries(r.mistakes||{})) if(!st.mistakes[k] || v.t>st.mistakes[k].t) st.mistakes[k]=v;
   st.industries=[...new Set([...(st.industries||[]),...(r.industries||[])])]; st.interests=[...new Set([...(st.interests||[]),...(r.interests||[])])];
@@ -1176,10 +1186,11 @@ route(/^\/me$/, ()=>{
    <section class="section"><a class="glass task reveal" href="#/badges"><span class="tile-ic blk c-terra">${ic("star",'width="22" height="22"')}</span><span class="t"><b>Cấp ${Fun.level(st.xp).lv} · ${esc(Fun.title(Fun.level(st.xp).lv))}</b><span>${Object.keys(st.badges||{}).length}/${Fun.BADGES.length} huy hiệu · ${st.shields||0} khiên chuỗi</span></span><span class="go">${ic("chev",'width="18" height="18"')}</span></a></section>
    <section class="section"><div class="section-head reveal"><h2>Tài khoản</h2></div>
      <a class="glass task reveal" href="#/account"><span class="tile-ic blk c-olive-d">${ic("user",'width="22" height="22"')}</span><span class="t"><b>${window.Cloud&&Cloud.user?esc(Cloud.user.email):"Đăng nhập / Tạo tài khoản"}</b><span>${esc(syncStatus())}</span></span><span class="go">${ic("chev",'width="18" height="18"')}</span></a></section>
+   <section class="section"><div class="section-head reveal"><h2>Mục tiêu học</h2></div><div class="glass card reveal"><div class="row wrap" style="gap:8px" id="goalEd">${[["work","💼 Công việc"],["travel","✈️ Du lịch"],["exam","🎓 Thi chứng chỉ"],["daily","💬 Giao tiếp"]].map(([k,l])=>`<button class="btn sm ${(st.profile.goals||[]).includes(k)?"primary":""}" data-goal="${k}">${l}</button>`).join("")}</div><p class="small muted" style="margin:10px 0 0">Kế hoạch hôm nay và từ vựng gợi ý thay đổi theo mục tiêu bạn chọn.</p></div></section>
    <section class="section"><div class="section-head reveal"><h2>Ngành & chủ đề của bạn</h2></div><div class="glass card reveal">${industryPicker()}
      <p class="small" style="margin:16px 0 8px;font-weight:600">Chủ đề đời sống ưu tiên</p><div class="row wrap" style="gap:8px">${LIFE.map(t=>`<button class="btn sm ${st.interests.includes(t.id)?"primary":""}" data-int="${t.id}">${esc(t.name)}</button>`).join("")}</div></div></section>
-   <section class="section"><div class="section-head reveal"><h2>Kiểm tra trình độ</h2><a class="small" href="#/level-test">Làm bài mới</a></div><div class="glass card reveal">
-     ${st.tests.length?`<table class="table"><tr><th>Ngày</th><th>Điểm</th><th>Trình độ</th></tr>${[...st.tests].reverse().slice(0,8).map(t=>`<tr><td>${t.d}</td><td>${t.score}/12</td><td>${t.lvl}</td></tr>`).join("")}</table>`:`<p class="muted" style="margin:0">Làm lại bài kiểm tra ở tuần 4, 12 và 24 để thấy rõ tiến bộ.</p>`}</div></section>
+   <section class="section"><div class="section-head reveal"><h2>Kiểm tra trình độ</h2><a class="small" href="#/results">Xem tiến bộ</a></div><div class="glass card reveal">
+     ${st.tests.length?`<table class="table"><tr><th>Ngày</th><th>Bài</th><th>Trình độ</th></tr>${[...st.tests].reverse().slice(0,8).map(t=>t.type==="4skill"?`<tr><td>${t.d}</td><td>4 kỹ năng</td><td>${App.lvName(t.overall)}</td></tr>`:`<tr><td>${t.d}</td><td>${t.score}/12</td><td>${t.lvl}</td></tr>`).join("")}</table>`:`<p class="muted" style="margin:0">Làm bài kiểm tra 4 kỹ năng, rồi làm lại sau mỗi 14 ngày để thấy rõ tiến bộ.</p>`}</div></section>
    <section class="section"><div class="section-head reveal"><h2>Cài đặt</h2></div><div class="glass card reveal stack">
      <div class="row between wrap"><span>Tên</span><input class="input" id="nm" style="max-width:240px" value="${esc(st.profile.name)}"></div>
      <div class="row between wrap"><span>Mục tiêu mỗi ngày</span><select class="select" id="gl">${[30,60,90,120].map(m=>`<option ${m===st.profile.goalMin?"selected":""} value="${m}">${m} phút</option>`).join("")}</select></div>
@@ -1206,6 +1217,7 @@ route(/^\/me$/, ()=>{
   $("#hap",v).onclick=e=>{ st.settings.haptics=st.settings.haptics===false; e.target.classList.toggle("on",st.settings.haptics); save(); Fun.buzz(30); };
   $("#tv",v).onclick=()=>Speech.speak("Could you please confirm the delivery date?");
   $("#ex",v).onclick=()=>{ const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([JSON.stringify(st)],{type:"application/json"})); a.download=`cacao-english-${ymd()}.json`; a.click(); };
+  $$("[data-goal]",v).forEach(b=>b.onclick=()=>{ const k=b.dataset.goal; const g=st.profile.goals||[]; st.profile.goals=g.includes(k)?g.filter(x=>x!==k):[...g,k]; if(k==="exam"&&st.profile.goals.includes("exam")&&!st.industries.includes("academic")) st.industries.push("academic"); b.classList.toggle("primary"); save(); });
   $("#im",v).onchange=e=>{ const f=e.target.files[0]; if(!f) return; f.text().then(t=>{ try{ const d=JSON.parse(t); App.mergeState(d); toast("Đã gộp dữ liệu từ file"); render(); }catch(err){ toast("File không hợp lệ"); } }); };
   $("#rs",v).onclick=()=>{ const b=$("#rs",v); if(b.dataset.c){ localStorage.removeItem(KEY); location.hash=""; location.reload(); } else { b.dataset.c=1; b.textContent="Bấm lần nữa để xác nhận xóa"; } };
 });
