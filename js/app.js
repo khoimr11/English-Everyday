@@ -731,7 +731,7 @@ function paneTest(p,u){
 function readingView(p, r, opts={}){
   const tokHTML = s => s.split(/(\s+)/).map(t=>/^\s+$/.test(t)?t:`<span class="tok${lookup(t)?" known":""}">${esc(t)}</span>`).join("");
   const paras = r.text.split(/\n\s*\n|\n(?=[A-Z•0-9])/).map(x=>x.trim()).filter(Boolean);
-  let sk=0; const paraHTML = paras.map(pp=>`<p>${(pp.match(/[^.!?:]+(?:[.!?:]+["”]?|$)/g)||[pp]).map(x=>x.trim()).filter(Boolean).map(se=>`<span class="sent" data-s="${sk++}">${tokHTML(se)}</span>`).join(" ")}</p>`).join("");
+  let sk=0; const paraHTML = paras.map(pp=>`<p>${pp.replace(/\b(Mr|Mrs|Ms|Dr|St)\.\s/g,"$1\u0002").replace(/([.!?:]["”]?)\s+(?=[A-Z"“0-9•])/g,"$1\u0001").split("\u0001").map(x=>x.replace(/\u0002/g,". ")).map(se=>`<span class="sent" data-s="${sk++}">${tokHTML(se)}</span>`).join(" ")}</p>`).join("");
   const words=(r.text.match(/[A-Za-z']+/g)||[]).length;
   p.innerHTML=`<div class="grid read-grid">
    <article class="glass card reveal"><div class="row between wrap"><div>${opts.kicker?`<div class="eyebrow">${opts.kicker}</div>`:""}<h3 style="font-family:var(--serif);font-size:28px;font-weight:700;letter-spacing:-.03em;margin-top:4px">${esc(r.title)}</h3><p class="small muted" style="margin:2px 0 0">${words} từ · khoảng ${Math.max(1,Math.round(words/120))} phút đọc</p></div>
