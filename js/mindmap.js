@@ -32,16 +32,25 @@ function mapSVG(t){
   const W=1100,H=860,cx=W/2,cy=H/2,B=t.branches.length,R1=230,R2=120;
   let out=`<svg class="mmsvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Sơ đồ tư duy ${esc(t.name)}">`;
   let lines="", nodes="";
+  const leaves=[], brs=[];
   t.branches.forEach((b,bi)=>{
-    const a=-Math.PI/2+bi*2*Math.PI/B; const bx=cx+Math.cos(a)*R1, by=cy+Math.sin(a)*R1*0.82;
+    const a=-Math.PI/2+bi*2*Math.PI/B; const bx=cx+Math.cos(a)*R1, by=cy+Math.sin(a)*R1*0.82; brs.push({b,bi,a,bx,by});
     lines+=`<path d="M${cx} ${cy} Q${(cx+bx)/2+Math.sin(a)*30} ${(cy+by)/2-Math.cos(a)*30} ${bx} ${by}" stroke="${t.color}" stroke-width="7" fill="none" stroke-linecap="round" opacity=".55"/>`;
     const n=b.words.length, spread=Math.min(Math.PI*1.25, n*0.3);
-    b.words.forEach((w,wi)=>{ const la=a-spread/2+spread*(wi/(Math.max(1,n-1))); const rr=R2+(wi%2?42:0); const lx=bx+Math.cos(la)*rr, ly=by+Math.sin(la)*rr*0.78; const s=st(w[0]);
-      lines+=`<path d="M${bx} ${by} L${lx} ${ly}" stroke="${t.color}" stroke-width="2" opacity=".35"/>`;
-      const anchor = Math.cos(la)>=0?"start":"end"; const dx=anchor==="start"?10:-10, dy=5;
-      nodes+=`<g class="leaf ${s}" data-w="${esc(w[0])}" tabindex="0"><circle cx="${lx}" cy="${ly}" r="7" fill="${s==="none"?"#fff":s==="master"?"#E2B54A":t.color}" stroke="${t.color}" stroke-width="2.5"/><text x="${lx+dx}" y="${ly+dy}" text-anchor="${anchor}" font-size="16" font-weight="600">${esc(w[0])}</text></g>`; });
-    nodes+=`<g class="br" data-b="${bi}"><circle cx="${bx}" cy="${by}" r="44" fill="#FFFBF4" stroke="${t.color}" stroke-width="4"/><text x="${bx}" y="${by-4}" text-anchor="middle" font-size="26">${b.e}</text><text x="${bx}" y="${by+20}" text-anchor="middle" font-size="13" font-weight="800" fill="${t.color}">${esc(b.en)}</text></g>`;
+    b.words.forEach((w,wi)=>{ const la=a-spread/2+spread*(wi/(Math.max(1,n-1))); leaves.push({w,bx,by,la,rr:R2+(wi%2?42:0)}); });
   });
+  const box=L=>{ L.lx=L.bx+Math.cos(L.la)*L.rr; L.ly=L.by+Math.sin(L.la)*L.rr*0.78; L.anchor=Math.cos(L.la)>=0?"start":"end"; const tw=L.w[0].length*8.4+4;
+    const x0=L.anchor==="start"?L.lx-8:L.lx-14-tw; return {x0,x1:x0+tw+22,y0:L.ly-11,y1:L.ly+11}; };
+  const hit=(p,q)=>p.x0<q.x1&&q.x0<p.x1&&p.y0<q.y1&&q.y0<p.y1;
+  const brHit=r=>brs.some(B2=>r.x1>B2.bx-48&&r.x0<B2.bx+48&&r.y1>B2.by-48&&r.y0<B2.by+48)||(r.x1>cx-78&&r.x0<cx+78&&r.y1>cy-78&&r.y0<cy+78);
+  for (let it=0; it<40; it++){ let moved=false; const bx=leaves.map(box);
+    for (let i=0;i<leaves.length;i++){ let bad=brHit(bx[i]); for (let j=0;j<i&&!bad;j++) if (hit(bx[i],bx[j])) bad=true;
+      if (bad && leaves[i].rr<R2+150){ leaves[i].rr+=14; moved=true; bx[i]=box(leaves[i]); } }
+    if (!moved) break; }
+  leaves.forEach(L=>{ box(L); const {w,lx,ly,anchor}=L; const s=st(w[0]); const dx=anchor==="start"?10:-10, dy=5;
+    lines+=`<path d="M${L.bx} ${L.by} L${lx} ${ly}" stroke="${t.color}" stroke-width="2" opacity=".35"/>`;
+    nodes+=`<g class="leaf ${s}" data-w="${esc(w[0])}" tabindex="0"><circle cx="${lx}" cy="${ly}" r="7" fill="${s==="none"?"#fff":s==="master"?"#E2B54A":t.color}" stroke="${t.color}" stroke-width="2.5"/><text x="${lx+dx}" y="${ly+dy}" text-anchor="${anchor}" font-size="16" font-weight="600">${esc(w[0])}</text></g>`; });
+  brs.forEach(({b,bi,bx,by})=>{ nodes+=`<g class="br" data-b="${bi}"><circle cx="${bx}" cy="${by}" r="44" fill="#FFFBF4" stroke="${t.color}" stroke-width="4"/><text x="${bx}" y="${by-4}" text-anchor="middle" font-size="26">${b.e}</text><text x="${bx}" y="${by+20}" text-anchor="middle" font-size="13" font-weight="800" fill="${t.color}">${esc(b.en)}</text></g>`; });
   out+=lines+`<circle cx="${cx}" cy="${cy}" r="74" fill="${t.color}"/><circle cx="${cx}" cy="${cy}" r="74" fill="url(#mmg)" opacity=".35"/><defs><radialGradient id="mmg" cx=".35" cy=".3"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
     <text x="${cx}" y="${cy-8}" text-anchor="middle" font-size="40">${t.e}</text><text x="${cx}" y="${cy+30}" text-anchor="middle" font-size="18" font-weight="800" fill="#fff">${esc(t.en)}</text>`+nodes+`</svg>`;
   return out;

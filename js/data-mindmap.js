@@ -86,4 +86,38 @@ window.MINDMAPS = [
   ["tourist","n","khách du lịch","tourism (n), tour (n)"],["sightseeing","n","việc tham quan","sight (n)"],["guide","n","hướng dẫn viên","guide (v), guidance (n)"],["souvenir","n","quà lưu niệm",""],
   ["local","adj","thuộc địa phương","locally (adv), local (n)"],["famous","adj","nổi tiếng","fame (n)"],["explore","v","khám phá","exploration (n), explorer (n)"],["journey","n","hành trình",""]]}
 ]}
+,{id:"health", name:"Sức khoẻ & cơ thể", en:"Health & Body", level:"A2", e:"🩺", color:"#5E8A5A", branches:[
+ {n:"Cơ thể", en:"The body", e:"🧍", words:[
+  ["head","n","đầu",""],["shoulder","n","vai",""],["back","n","lưng",""],["stomach","n","bụng, dạ dày",""],
+  ["knee","n","đầu gối",""],["throat","n","cổ họng",""],["tooth","n","răng","teeth (n, số nhiều)"],["skin","n","da",""]]},
+ {n:"Triệu chứng", en:"Symptoms", e:"🤒", words:[
+  ["headache","n","đau đầu",""],["fever","n","sốt","feverish (adj)"],["cough","n","ho","cough (v)"],["sore","adj","đau, rát","soreness (n)"],
+  ["dizzy","adj","chóng mặt","dizziness (n)"],["tired","adj","mệt","tiredness (n), tire (v)"],["hurt","v","đau, làm đau","hurt (adj)"],["sneeze","v","hắt hơi","sneeze (n)"]]},
+ {n:"Khám bệnh", en:"At the doctor's", e:"🏥", words:[
+  ["appointment","n","lịch hẹn","appoint (v)"],["patient","n","bệnh nhân","patient (adj), patience (n)"],["nurse","n","y tá","nursing (n)"],["check-up","n","khám tổng quát","check up (v)"],
+  ["prescription","n","đơn thuốc","prescribe (v)"],["medicine","n","thuốc","medical (adj)"],["injury","n","chấn thương","injure (v), injured (adj)"],["recover","v","hồi phục","recovery (n)"]]},
+ {n:"Sống khoẻ", en:"Healthy habits", e:"🥗", words:[
+  ["exercise","v","tập thể dục","exercise (n)"],["diet","n","chế độ ăn",""],["sleep","v","ngủ","sleep (n), sleepy (adj)"],["healthy","adj","khoẻ mạnh, lành mạnh","health (n), healthily (adv), unhealthy (adj)"],
+  ["fit","adj","cân đối, khoẻ","fitness (n)"],["relax","v","thư giãn","relaxation (n), relaxed (adj)"],["balance","n","sự cân bằng","balance (v), balanced (adj)"],["hydrated","adj","đủ nước","hydrate (v), hydration (n)"]]},
+ {n:"Cảm thấy", en:"How you feel", e:"💬", words:[
+  ["feel better","v","thấy đỡ hơn",""],["get sick","v","bị ốm","sickness (n)"],["catch a cold","v","bị cảm lạnh",""],["take a rest","v","nghỉ ngơi",""],
+  ["painful","adj","đau đớn","pain (n), painfully (adv)"],["serious","adj","nghiêm trọng","seriously (adv)"],["stress","n","căng thẳng","stressful (adj), stressed (adj)"],["well","adj","khoẻ","wellness (n)"]]}
+]}
+,{id:"work", name:"Công việc & văn phòng", en:"Work & Office", level:"B1", e:"💼", color:"#7B5E3A", branches:[
+ {n:"Nghề nghiệp", en:"Jobs", e:"👔", words:[
+  ["employee","n","nhân viên","employ (v), employment (n), employer (n)"],["manager","n","quản lý","manage (v), management (n)"],["colleague","n","đồng nghiệp",""],["customer","n","khách hàng",""],
+  ["career","n","sự nghiệp",""],["position","n","vị trí công việc",""],["intern","n","thực tập sinh","internship (n)"],["freelancer","n","người làm tự do","freelance (adj)"]]},
+ {n:"Văn phòng", en:"In the office", e:"🖥️", words:[
+  ["meeting","n","cuộc họp","meet (v)"],["deadline","n","hạn chót",""],["schedule","n","lịch trình","schedule (v)"],["report","n","báo cáo","report (v), reporter (n)"],
+  ["email","n","thư điện tử","email (v)"],["printer","n","máy in","print (v)"],["desk","n","bàn làm việc",""],["task","n","nhiệm vụ",""]]},
+ {n:"Kỹ năng", en:"Skills", e:"🧠", words:[
+  ["teamwork","n","làm việc nhóm",""],["communicate","v","giao tiếp","communication (n), communicative (adj)"],["organize","v","sắp xếp, tổ chức","organization (n), organized (adj)"],["solve","v","giải quyết","solution (n)"],
+  ["lead","v","dẫn dắt","leader (n), leadership (n)"],["creative","adj","sáng tạo","create (v), creativity (n)"],["responsible","adj","có trách nhiệm","responsibility (n)"],["reliable","adj","đáng tin cậy","rely (v), reliability (n)"]]},
+ {n:"Tuyển dụng", en:"Hiring", e:"📝", words:[
+  ["apply","v","ứng tuyển","application (n), applicant (n)"],["interview","n","phỏng vấn","interview (v), interviewer (n)"],["CV","n","sơ yếu lý lịch",""],["experience","n","kinh nghiệm","experienced (adj)"],
+  ["salary","n","lương",""],["hire","v","tuyển dụng",""],["promote","v","thăng chức","promotion (n)"],["resign","v","nghỉ việc","resignation (n)"]]},
+ {n:"Hiệu suất", en:"Productivity", e:"📈", words:[
+  ["goal","n","mục tiêu",""],["progress","n","tiến độ","progress (v)"],["feedback","n","góp ý, phản hồi",""],["improve","v","cải thiện","improvement (n)"],
+  ["priority","n","việc ưu tiên","prioritize (v)"],["efficient","adj","hiệu quả","efficiency (n), efficiently (adv)"],["result","n","kết quả","result (v)"],["achieve","v","đạt được","achievement (n)"]]}
+]}
 ];
