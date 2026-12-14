@@ -135,4 +135,14 @@ window.CHATS = [
 {b:"Should I also explain why I applied for this job?",vi:"Tôi có nên nói luôn lý do ứng tuyển vị trí này không?",s:["Yes, please. What attracted you to this position?","Sure. And what do you know about our company so far?"],r:"I love your products, and I want to grow in an international team."},
 {b:"Could you tell me more about the team and the working hours?",vi:"Chị nói thêm về đội ngũ và giờ làm được không?",s:["It's a team of eight people. We work from nine to six, with two days from home.","You'll report to the marketing manager, and the hours are flexible."],r:"That sounds great."},
 {b:"What are the next steps?",vi:"Bước tiếp theo là gì?",s:["We'll get back to you within a week, and there may be a second interview.","You'll receive a short task by email, and then we'll decide."],r:"Thank you. I look forward to hearing from you."}]}
+,{id:"tokyo_station",title:"Hỏi đường ở ga Tokyo",level:"A2",cat:"Du lịch",intro:"Bạn lạc ở ga Shinjuku, nhà ga đông nhất thế giới. Hỏi nhân viên cách đi đến Asakusa.",turns:[
+{b:"Hello. Can I help you? You look a little lost.",vi:"Xin chào. Tôi giúp gì được không? Trông bạn hơi bị lạc.",s:["Yes, please. How do I get to Asakusa?","Thank you. I'm looking for the train to Asakusa."],r:"Asakusa? No problem."},
+{b:"Take the Chuo Line to Kanda, then change to the Ginza Line.",vi:"Đi tuyến Chuo đến Kanda, rồi đổi sang tuyến Ginza.",s:["Sorry, could you say that again more slowly?","Which platform is the Chuo Line?"],r:"Of course. The Chuo Line is on platform eight."},
+{b:"Do you have an IC card, like Suica?",vi:"Bạn có thẻ IC như Suica không?",s:["No, I don't. Where can I buy one?","Yes, I do. Can I use it on both lines?"],r:"You can buy and top it up at the machine over there."},
+{b:"It takes about thirty minutes. Have a nice trip!",vi:"Mất khoảng ba mươi phút. Chúc chuyến đi vui vẻ!",s:["Thank you so much for your help!","Arigato! You're very kind."],r:"You're welcome!"}]}
+,{id:"ramen",title:"Gọi món ở quán ramen",level:"A2",cat:"Du lịch",intro:"Bạn vào một quán ramen nhỏ ở Tokyo. Gọi món, chọn độ cứng của mì và hỏi về món ăn.",turns:[
+{b:"Irasshaimase! Please buy a ticket from the machine first.",vi:"Xin mời! Bạn vui lòng mua vé ở máy trước.",s:["Oh, I see. Which button is the most popular ramen?","Sorry, is there an English menu?"],r:"The top left button is our special tonkotsu ramen."},
+{b:"How would you like your noodles? Soft, normal or firm?",vi:"Bạn muốn sợi mì mềm, vừa hay dai?",s:["Firm, please.","Normal is fine, thank you."],r:"Got it."},
+{b:"Would you like to add an egg or extra pork?",vi:"Bạn có muốn thêm trứng hay thêm thịt không?",s:["Yes, one egg, please.","No, thank you. That's enough."],r:"Coming right up!"},
+{b:"Here you are. It's very hot, so be careful.",vi:"Của bạn đây. Rất nóng, cẩn thận nhé.",s:["Thank you! It smells delicious.","Itadakimasu! Is it okay to slurp the noodles?"],r:"Of course! Slurping means you enjoy it."}]}
 ];
