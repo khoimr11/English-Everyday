@@ -22,7 +22,8 @@ S.pickVoice = function(name){
 let unlocked = false;
 function unlock(){ if (unlocked) return; unlocked = true;
   try{ if (S.ttsOK){ const u=new SpeechSynthesisUtterance(" "); u.volume=0; speechSynthesis.speak(u); } }catch(e){}
-  try{ window.Fun && Fun.audioUnlock && Fun.audioUnlock(); }catch(e){} }
+  try{ window.Fun && Fun.audioUnlock && Fun.audioUnlock(); }catch(e){}
+  try{ if(!player){ player=new Audio(); player.preload="auto"; } player.src="audio/silence.mp3"; const p=player.play(); if(p&&p.catch) p.catch(()=>{}); }catch(e){} }
 ["pointerdown","touchend","keydown"].forEach(ev=>addEventListener(ev, unlock, {once:false, passive:true, capture:true}));
 
 function say(text, opts, voice, res, attempt){
@@ -44,16 +45,29 @@ function say(text, opts, voice, res, attempt){
   // Chrome sometimes never starts an utterance queued right after cancel(): nudge it once
   setTimeout(()=>{ if (!started && lastU===u && !speechSynthesis.speaking && attempt<2){ speechSynthesis.cancel(); say(text, opts, attempt===0?null:voice, res, attempt+1); } }, 1200);
 }
+/* Pre-recorded clips (audio/<hash>.mp3) for every word and example: work in every browser, even where speech synthesis is silent */
+const norm = t => String(t).trim().replace(/\s+/g," ").toLowerCase();
+const fnv = t => { let h=0x811c9dc5; for (let i=0;i<t.length;i++){ h^=t.charCodeAt(i); h=Math.imul(h,0x01000193)>>>0; } return h.toString(16); };
+const AUD = new Set(window.AUDIO_INDEX||[]); let player=null, ttsWorks=null;
+S.hasClip = t => AUD.has(fnv(norm(t)));
+function playClip(text, opts){ return new Promise((res,rej)=>{ const h=fnv(norm(text)); if(!AUD.has(h)) return rej();
+  try{ if(!player){ player=new Audio(); player.preload="auto"; } player.pause(); player.src=`audio/${h}.mp3`; player.playbackRate=opts.slow?0.75:1; player.defaultPlaybackRate=player.playbackRate;
+    player.onended=()=>res(); player.onerror=()=>rej(); const p=player.play(); if(p&&p.catch) p.catch(rej); }catch(e){ rej(e); } }); }
 S.speak = function(text, opts={}){
   return new Promise(res=>{
-    if (!S.ttsOK || !text){ res(); return; }
+    if (!text){ res(); return; }
+    if (S.hasClip(text) && !opts.onboundary){ try{ if (S.ttsOK && (speechSynthesis.speaking||speechSynthesis.pending)) speechSynthesis.cancel(); }catch(e){} playClip(text,opts).then(res,()=>ttsSpeak(text,opts,res)); return; }
+    ttsSpeak(text,opts,res);
+  });
+};
+function ttsSpeak(text, opts, res){
+    if (!S.ttsOK){ res(); return; }
     const busy = speechSynthesis.speaking || speechSynthesis.pending;
     if (busy) speechSynthesis.cancel();
     const go = ()=>say(String(text), opts, S.pickVoice(((window.App&&App.state.settings)||{}).voice), res, 0);
     busy ? setTimeout(go, 80) : go();
-  });
-};
-S.stop = ()=>{ if (S.ttsOK && (speechSynthesis.speaking||speechSynthesis.pending)) speechSynthesis.cancel(); };
+}
+S.stop = ()=>{ try{ if(player) player.pause(); }catch(e){} if (S.ttsOK && (speechSynthesis.speaking||speechSynthesis.pending)) speechSynthesis.cancel(); };
 
 /* ---------- recognition ---------- */
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
