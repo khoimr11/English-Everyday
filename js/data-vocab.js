@@ -438,3 +438,39 @@ window.LIFE = [
 "expert|ˈekspɜːrt|chuyên gia|Experts warn about the risks.",
 "increase sharply|ɪnˌkriːs ˈʃɑːrpli|tăng mạnh|Rents increased sharply last year."]}
 ];
+
+/* Academic English for students and IELTS candidates */
+window.INDUSTRIES.push({id:"academic",name:"Sinh viên & IELTS học thuật",en:"Academic English",words:[
+"analyse|ˈænəlaɪz|phân tích|We need to analyse the data carefully.",
+"approach|əˈproʊtʃ|cách tiếp cận|This approach saves a lot of time.",
+"argument|ˈɑːrɡjumənt|lập luận|Her argument is clear and convincing.",
+"assess|əˈses|đánh giá|Teachers assess students in many ways.",
+"assume|əˈsuːm|cho rằng, giả định|Many people assume that it is expensive.",
+"benefit|ˈbenɪfɪt|lợi ích|Regular exercise has many benefits.",
+"challenge|ˈtʃælɪndʒ|thách thức|Learning a language is a big challenge.",
+"conclude|kənˈkluːd|kết luận|The study concludes that sleep is important.",
+"consequence|ˈkɑːnsəkwens|hậu quả|Pollution has serious consequences.",
+"contrast|ˈkɑːntræst|sự tương phản|In contrast, rural areas are quieter.",
+"crucial|ˈkruːʃl|cực kỳ quan trọng|Practice is crucial for fluency.",
+"data|ˈdeɪtə|dữ liệu|The data shows a clear trend.",
+"decline|dɪˈklaɪn|giảm, sụt giảm|Sales declined in the second quarter.",
+"define|dɪˈfaɪn|định nghĩa|It is hard to define success.",
+"evidence|ˈevɪdəns|bằng chứng|There is strong evidence for this idea.",
+"factor|ˈfæktər|yếu tố|Cost is an important factor.",
+"furthermore|ˌfɜːrðərˈmɔːr|hơn nữa|Furthermore, it is good for the environment.",
+"however|haʊˈevər|tuy nhiên|However, not everyone agrees.",
+"impact|ˈɪmpækt|tác động|Technology has a huge impact on education.",
+"increase|ɪnˈkriːs|tăng|The number of students increased sharply.",
+"issue|ˈɪʃuː|vấn đề|Traffic is a major issue in big cities.",
+"majority|məˈdʒɔːrəti|đa số|The majority of people use smartphones.",
+"method|ˈmeθəd|phương pháp|This method is simple and effective.",
+"opinion|əˈpɪnjən|ý kiến|In my opinion, both sides have a point.",
+"overall|ˌoʊvərˈɔːl|nhìn chung|Overall, the results were positive.",
+"proportion|prəˈpɔːrʃn|tỉ lệ|A large proportion of young people live online.",
+"research|rɪˈsɜːrtʃ|nghiên cứu|Recent research supports this view.",
+"significant|sɪɡˈnɪfɪkənt|đáng kể|There was a significant change.",
+"solution|səˈluːʃn|giải pháp|We need a long-term solution.",
+"trend|trend|xu hướng|The graph shows an upward trend.",
+"whereas|werˈæz|trong khi (đối lập)|Some prefer cities, whereas others like the countryside.",
+"thesis|ˈθiːsɪs|luận văn|She is writing her thesis on climate change."
+]});
