@@ -213,9 +213,9 @@ route(/^\/journey$/, ()=>{
   v.innerHTML=`
   <section class="j-hero reveal"><div class="j-sky">${skyline(ch.id,{tod:tod()})}</div>
     <div class="j-hero-in"><div style="flex:1;min-width:0"><div class="eyebrow">Hành trình của Cacao · ${done}/${total} điểm đến</div>
-      <h1 class="display" style="margin:8px 0 4px">Cacao đi London</h1><p class="sub">Đang ở <b>${esc(cs.city)}</b> ${ch.flag} · ${esc(cs.place)}</p>
+      <h1 class="display" style="margin:8px 0 4px">${done===total?"Đã về đích London 👑":"Cacao đi London"}</h1><p class="sub">${done===total?"Cacao đã trở thành quý ông mèo. Bạn vẫn có thể ghé lại mọi điểm đến để luyện thử thách phụ.":`Đang ở <b>${esc(cs.city)}</b> ${ch.flag} · ${esc(cs.place)}`}</p>
       <div class="bar big" style="margin:14px 0;max-width:420px"><i style="width:${Math.round(done/total*100)}%"></i></div>
-      <div class="row wrap" style="gap:10px"><a class="btn primary lg" href="#/stop/${cur}">${ic("play")} Tiếp tục ở ${esc(cs.city)}</a><a class="btn lg" href="#/home">Nhà Cacao</a></div></div>
+      <div class="row wrap" style="gap:10px">${done===total?`<button class="btn primary lg" onclick="Game.ending()">${ic("star")} Xem lại hồi kết</button>`:`<a class="btn primary lg" href="#/stop/${cur}">${ic("play")} Tiếp tục ở ${esc(cs.city)}</a>`}<a class="btn lg" href="#/home">Nhà Cacao</a></div></div>
       <div class="hero-m">${Fun.mascot(catMood(),140,"float")}</div></div></section>
   ${wallet("reveal")}
   ${W.chapters.map((c,ci)=>{ const open = c.stops.some(s=>reached(s)); return `
@@ -398,7 +398,7 @@ function roomHTML(){
   const tree = lv>=2 ? '<svg class="cattree" viewBox="0 0 60 160"><rect x="26" y="20" width="8" height="140" fill="#C9A77E"/><rect x="26" y="20" width="8" height="140" fill="url(#rope)"/><rect x="4" y="14" width="52" height="10" rx="5" fill="#B0605A"/><rect x="8" y="80" width="44" height="9" rx="4.5" fill="#B0605A"/><rect x="0" y="150" width="60" height="10" rx="5" fill="#8C5A3C"/><defs><pattern id="rope" width="8" height="6" patternUnits="userSpaceOnUse"><path d="M0 5l8-4" stroke="#A9865C" stroke-width="1.4"/></pattern></defs></svg>' : "";
   const shelf = '<span class="shelf"></span>';
   return `<div class="room lv${lv} ${t}" style="--ink:${ch.ink}">
-    <div class="wall"></div><div class="win">${skyline(ch.id,{tod:t})}<i class="mullion"></i><span class="win-lbl">${ch.flag} ${esc(s.city)}</span></div>
+    <div class="wall"></div><div class="win">${skyline(ch.id,{tod:t})}${g.stop==="fuji"?'<i class="wx snow"></i>':ch.id==="uk"?'<i class="wx rain"></i>':(g.stop==="kyoto"||g.stop==="tokyo")?petals(10):""}<i class="mullion"></i><span class="win-lbl">${ch.flag} ${esc(s.city)}</span></div>
     ${shelf}<div class="floor"></div>${tree}
     ${decor}
     <div class="cat-spot">${bed}<div class="room-cat">${Fun.mascot(catMood(),148,"float")}</div></div>

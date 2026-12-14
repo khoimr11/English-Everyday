@@ -965,3 +965,10 @@ header.top,.topbar,#chips{view-transition-name:none}
 @keyframes petal{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(var(--dx),720px) rotate(540deg)}}
 .cine>*:not(.petals){position:relative;z-index:1}
 @media (prefers-reduced-motion:reduce){.petals{display:none}}
+.win .wx{position:absolute;inset:0;pointer-events:none}
+.win .wx.rain{background-image:repeating-linear-gradient(105deg,transparent 0 9px,rgba(220,230,255,.55) 9px 10px,transparent 10px 22px);background-size:60px 60px;animation:rain .45s linear infinite;opacity:.7}
+.win .wx.snow{background-image:radial-gradient(circle,#fff 1.4px,transparent 2px),radial-gradient(circle,#fff 1px,transparent 1.6px);background-size:34px 34px,22px 22px;animation:snow 6s linear infinite;opacity:.9}
+@keyframes rain{to{background-position:-20px 60px}}
+@keyframes snow{to{background-position:20px 120px,-10px 120px}}
+.win .petals i{width:7px;height:6px}
+@media (prefers-reduced-motion:reduce){.win .wx{animation:none}}

@@ -75,7 +75,7 @@ const VISIT = [
 A.strayVisit = function(root){
   if (!window.Game) return; const g=Game.G(); const d=A.ymd(); if (g.visit===d || g.visitSeen===d) return;
   const n=+d.replace(/-/g,""); if (n%3===1) { g.visitSeen=d; return; }
-  const q=VISIT[n%VISIT.length]; const room=$(".room",root); if(!room) return;
+  const q=VISIT[n%VISIT.length]; const room=$(".room",root); if(!room || document.querySelector(".stray")) return;
   const el=document.createElement("button"); el.className="stray"; el.innerHTML=`${Fun.cat("wow",80,{fur:q.cat})}<span class="stray-b">Psst!</span>`; el.title="Một vị khách ghé thăm!"; room.appendChild(el);
   el.onclick=()=>{ const opts=q.o.map((o,i)=>({o,i})).sort(()=>Math.random()-.5);
     const box=document.createElement("div"); box.className="overlay in"; box.id="gameOv";
