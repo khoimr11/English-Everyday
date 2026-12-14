@@ -7,14 +7,21 @@ Web app học tiếng Anh giao tiếp theo lộ trình 12 tháng, đủ 4 kỹ n
 ## Tính năng
 | Nhóm | Nội dung |
 | --- | --- |
-| Lộ trình | 24 bài (A1 → B1+), mỗi bài 7 phần: từ vựng, ngữ pháp, bài tập 3 cấp độ, đọc, nghe, nói, viết, thêm bài kiểm tra cuối bài. Tháng 7–12: Fluency Lab 24 chủ đề nói tự do |
-| Từ vựng | Flashcard ôn ngắt quãng; 13 ngành chọn được (TMĐT, Marketing, Agency, Sales, Tài chính, Ngân hàng & Đầu tư, Nhân sự, IT, Sản xuất, Nhà hàng–Khách sạn, Thiết kế, Bất động sản, Y tế, Giáo dục); 16 chủ đề đời sống; từ điển tra Anh–Việt; tự thêm từ của mình |
-| Đọc & nghe | Thư viện 18 bài viết riêng cho app: truyện ngắn, bản tin, tạp chí (A2–B2). Chạm từ để tra, đọc to theo từng câu, chế độ “nghe trước, ẩn chữ” |
-| Nói | Chấm phát âm từng từ, chẩn đoán lỗi người Việt hay mắc, bảng 44 âm IPA, 20 cặp âm, 8 hội thoại nhập vai, nghe lại giọng mình |
-| Ôn tập | Sổ lỗi sai (câu sai tự quay lại cho đến khi đúng 2 lần), luyện trộn từ các bài đã học, kiểm tra trình độ định kỳ |
-| Trò chuyện | Phòng trò chuyện với linh vật Cacao và coach Cacao: nói qua lại bằng giọng nói, gợi ý câu trả lời, dịch, sửa phát âm từng từ ngay lập tức (nghe chậm → nói lại đến khi đúng), sửa lỗi ngữ pháp; 8 tình huống offline và chế độ AI tự do (tùy chọn) |
-| Động lực | Lời chào theo ngữ cảnh (chào theo tên, vượt chỉ tiêu, lâu ngày không học, sắp mất chuỗi), linh vật có 9 cảm xúc, combo, âm thanh và rung phản hồi, sao và XP sau mỗi bài, cấp độ và danh hiệu, 21 huy hiệu, khiên chuỗi, chỉ tiêu XP hằng ngày, chế độ “Học nhanh 3 phút” cho lúc rảnh |
-| Tài khoản | Đăng ký bằng tên và email, đồng bộ tiến độ trên nhiều thiết bị (xem [SETUP-SYNC.md](SETUP-SYNC.md)) |
+| Hành trình "Cacao đi London" | 16 điểm đến qua 6 quốc gia (Việt Nam, Nhật Bản 7 điểm, Singapore, Úc, Mỹ, Anh). Mỗi điểm có bưu thiếp lịch sử, săn từ, bạn mèo địa phương, cảnh gặp gỡ lồng tiếng; ải cuối mỗi chương là hội thoại nói thật |
+| Nhà Cacao | Cho ăn món đặc sản, trang phục hiện trên linh vật, trang trí phòng, nâng cấp nhà 5 cấp, hộp quà, nhật ký tiếng Anh, mèo lạ ghé thăm hỏi câu đố |
+| Kiểm tra 4 kỹ năng | Nghe, Đọc, Viết (trắc nghiệm + tự luận chấm tự động), Nói (đọc to + nói tự do); câu hỏi tự điều chỉnh độ khó; ra CEFR từng kỹ năng, biểu đồ radar, nhắc đo lại sau 14 ngày |
+| Luyện tập | Gom theo kỹ năng, mỗi kỹ năng một màu: Từ vựng, Nghe (chép chính tả), Nói (trò chuyện với Cacao, 44 âm IPA, nhập vai, nói tự do), Đọc (thư viện, bưu thiếp), Viết (9 đề có chấm điểm), Ngữ pháp (24 bài A1 → B1+) |
+| Kết quả | Trang kết quả học tập, báo cáo tuần, thẻ khoe thành tích, album thẻ từ lên hạng khi nhớ lâu |
+| Động lực | 3 nhiệm vụ mỗi ngày + rương, chuỗi ngày học có khiên, cấp độ, huy hiệu, bảng xếp hạng tuần với bạn bè |
+| Tài khoản | Email + mật khẩu + @username không trùng; đồng bộ nhiều thiết bị; dùng thử không cần tài khoản |
+
+Miễn phí hoàn toàn: chấm phát âm và đọc mẫu dùng giọng nói có sẵn của trình duyệt, tài khoản dùng gói miễn phí của Supabase.
+
+## Gửi cho bạn bè
+1. Gửi link https://khoimr11.github.io/English-Everyday/ (hoặc trong app: Tôi → Mời bạn bè).
+2. Nên mở bằng Chrome (Android, máy tính) hoặc Safari (iPhone) để dùng được micro.
+3. Cài lên màn hình chính: Android/Chrome bấm "Cài đặt" trên thẻ ở trang Hôm nay; iPhone bấm Chia sẻ → Thêm vào MH chính.
+4. Lần đầu: tạo tài khoản → làm bài kiểm tra 4 kỹ năng → bắt đầu hành trình.
 
 ## Cấu trúc mã
 ```
