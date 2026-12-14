@@ -218,6 +218,7 @@ route(/^\/journey$/, ()=>{
       <div class="row wrap" style="gap:10px">${done===total?`<button class="btn primary lg" onclick="Game.ending()">${ic("star")} Xem lại hồi kết</button>`:`<a class="btn primary lg" href="#/stop/${cur}">${ic("play")} Tiếp tục ở ${esc(cs.city)}</a>`}<a class="btn lg" href="#/home">Nhà Cacao</a></div></div>
       <div class="hero-m">${Fun.mascot(catMood(),140,"float")}</div></div></section>
   <a class="j-trailer reveal" href="#/trailer"><span class="pl"><img src="assets/intro-poster.jpg" alt=""><i>▶</i></span><span><b>Phim giới thiệu hành trình · 72 giây</b><small>Có giọng đọc tiếng Anh và phụ đề tiếng Việt</small></span></a>
+  <a class="rm-cta reveal" href="#/roadmap">🗺️ <b>Bản đồ học A1 → B2</b><small>Xem bạn đang ở đâu trên con đường tới B2</small></a>
   ${wallet("reveal")}
   ${W.chapters.map((c,ci)=>{ const open = c.stops.some(s=>reached(s)); return `
   <section class="chap reveal ${open?"":"locked"}" style="--ink:${c.ink}">

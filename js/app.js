@@ -366,7 +366,7 @@ addEventListener("hashchange", render);
 function updateTabbar(h){
   const tb=$(".tabbar"); if(!tb) return; tb.hidden = !st.profile.onboarded;
   const key = h==="/"?"/":"/"+(h.split("/")[1]||"");
-  const map={"/":"/","/path":"/path","/unit":"/path","/review":"/vocab","/vocab":"/vocab","/deck":"/vocab","/words":"/vocab","/practice":"/vocab","/review-stats":"/vocab","/daily-words":"/vocab","/library":"/library","/read":"/library","/speak":"/speak","/sounds":"/speak","/talk":"/speak","/dialog":"/speak","/fluency":"/speak","/topic":"/speak","/travel":"/speak","/me":"/","/account":"/","/level-test":"/","/quick":"/","/badges":"/","/chat":"/speak"};
+  const map={"/":"/","/path":"/path","/roadmap":"/path","/unit":"/path","/review":"/vocab","/vocab":"/vocab","/deck":"/vocab","/words":"/vocab","/practice":"/vocab","/review-stats":"/vocab","/daily-words":"/vocab","/library":"/library","/read":"/library","/speak":"/speak","/sounds":"/speak","/talk":"/speak","/dialog":"/speak","/fluency":"/speak","/topic":"/speak","/travel":"/speak","/me":"/","/account":"/","/level-test":"/","/quick":"/","/badges":"/","/chat":"/speak"};
   Object.keys(map).forEach(k=>map[k]="/train"); map["/"]="/"; Object.assign(map,{"/train":"/train","/test":"/train","/dictation":"/train","/write":"/train","/chat":"/train","/journey":"/journey","/stop":"/journey","/album":"/journey","/home":"/home","/shop":"/home","/wardrobe":"/home","/decorate":"/home","/me":"/me","/badges":"/me","/account":"/me","/results":"/me","/settings":"/me","/leaderboard":"/me","/report":"/me","/cards":"/train","/mindmap":"/train"});
   const target = map[key]||"/";
   $$("a",tb).forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+target));
@@ -568,7 +568,7 @@ route(/^\/$/, ()=>{
 route(/^\/path$/, ()=>{
   const v=view(); const cu=currentUnit();
   v.innerHTML = `<div class="reveal"><div class="eyebrow">Lộ trình 12 tháng</div><h1 class="display" style="font-size:clamp(34px,6vw,60px);margin-top:8px">Từng bước, <span class="hl">mỗi ngày.</span></h1>
-    <p class="sub">Mỗi bài gồm 7 phần: từ vựng, ngữ pháp, bài tập 3 cấp độ, đọc, nghe, nói, viết. Nhịp khuyến nghị: 1 bài mỗi tuần.</p>
+    <a class="rm-cta" href="#/roadmap">🗺️ <b>Xem bản đồ A1 → B2</b><small>Bài học, từ vựng, bài đọc và hội thoại trên một con đường</small></a><p class="sub">Mỗi bài gồm 7 phần: từ vựng, ngữ pháp, bài tập 3 cấp độ, đọc, nghe, nói, viết. Nhịp khuyến nghị: 1 bài mỗi tuần.</p>
     <div class="glass story-note"><span style="font-size:28px">📖</span><div><b>Câu chuyện xuyên suốt khoá học</b><p class="small" style="margin:4px 0 0">Các bài đọc và hội thoại kể về Minh, trưởng nhóm ở công ty nội thất Golden Wood bán hàng online cho khách nước ngoài. Ngữ pháp và mẫu câu dùng được cho mọi nghề: bạn làm văn phòng, đi học hay kinh doanh đều học được. Phần viết luôn cho phép bạn viết về chính cuộc sống của mình.</p></div></div></div>
   ${PHASES.map(ph=>`<section class="phase">
     <div class="phase-head reveal"><h3>Giai đoạn ${ph.n}: ${esc(ph.name)}</h3><span class="badge blue">${ph.months}</span><span class="badge">${ph.level}</span></div>
@@ -1324,7 +1324,7 @@ route(/^\/account$/, ()=>{
 App.afterSync = () => { applyTheme(); renderChips(); const h=location.hash; if (!st.profile.onboarded) return; if (/^#\/?$|^#\/me|^#\/account/.test(h) || !h) render(); };
 
 /* expose helpers for feature modules (chat.js) */
-Object.assign(App,{ic3,route,view,$,$$,esc,shuffle,backLink,reveal,popWord,COMMON,todayRec,ymd,speakBtn,wordSpans,DICT,render});
+Object.assign(App,{unitDone,currentUnit,ic3,route,view,$,$$,esc,shuffle,backLink,reveal,popWord,COMMON,todayRec,ymd,speakBtn,wordSpans,DICT,render});
 
 /* ======================= BOOT ======================= */
 function brandLogo(){ const l=$("#brandLogo"); if(l && !l.firstChild) l.innerHTML=Fun.logo(42); }
