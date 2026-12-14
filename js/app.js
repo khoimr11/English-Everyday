@@ -1313,7 +1313,7 @@ function boot(){
   addEventListener("scroll",()=>{ const y=scrollY; const tb=$(".topbar"); if(tb) tb.classList.toggle("scrolled",y>12); $$(".blob").forEach((b,i)=>b.style.translate=`0 ${y*(i+1)*-.06}px`); },{passive:true});
   render();
   if (window.Cloud){ let wasReady=false, wasUser=null; Cloud.on(()=>{ renderChips(); const ss=$("#ss"); if(ss) ss.textContent=syncStatus(); const h=location.hash.slice(1); if ((Cloud.ready&&!wasReady || (Cloud.user&&Cloud.user.id)!==wasUser) && h==="/account") render(); wasReady=Cloud.ready; wasUser=Cloud.user&&Cloud.user.id; }); Cloud.init(); }
-  if ("serviceWorker" in navigator && location.protocol==="https:") navigator.serviceWorker.register("sw.js").catch(()=>{});
+  if ("serviceWorker" in navigator && (location.protocol==="https:"||location.hostname==="localhost")) navigator.serviceWorker.register("sw.js").catch(()=>{});
 }
 document.readyState==="loading"?addEventListener("DOMContentLoaded",boot):boot();
 })();
