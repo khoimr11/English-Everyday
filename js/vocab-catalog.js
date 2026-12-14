@@ -45,7 +45,8 @@ window.VOCAB_WORLDS = [
   ["chores","Việc nhà","🧹"],["parenting","Nuôi dạy con","🧸"],["pets","Thú cưng","🐱"],["repair","Sửa chữa trong nhà","🔧"],
   ["furniture","Nội thất","🛋️"],["moving","Thuê & chuyển nhà","📦"],["garden","Làm vườn","🪴"],["neighbors","Hàng xóm & khu phố","🏘️"],
   ["bathroom","Phòng tắm & phòng ngủ","🛁"],["kitchen2","Đồ dùng nhà bếp","🔌"],["safety_home","An toàn trong nhà","🧯"],["family_time","Thời gian bên gia đình","🧺"]]},
- {id:"speak", name:"Nói tự nhiên", en:"Natural English", e:"🗣️", color:"#5E8A5A", level:"B1", blurb:"Cụm động từ, thành ngữ, kết hợp từ, small talk, câu lịch sự.", topics:[
+ {id:"speak", name:"Nói tự nhiên", en:"Natural English", e:"🗣️", color:"#5E8A5A", level:"B1", files:["speak","speak2"], blurb:"Cụm động từ, thành ngữ, kết hợp từ, small talk, câu lịch sự.", topics:[
   ["phrasal","Cụm động từ thông dụng","🧩"],["idioms","Thành ngữ hay dùng","💡"],["collocations","Kết hợp từ","🔗"],["smalltalk","Small talk","☕"],
-  ["polite","Nói lịch sự","🙏"],["reactions","Phản ứng & cảm thán","😮"],["prepositions","Giới từ","📍"],["irregular","Động từ bất quy tắc","🔁"]]}
+  ["polite","Nói lịch sự","🙏"],["reactions","Phản ứng & cảm thán","😮"],["prepositions","Giới từ","📍"],["irregular","Động từ bất quy tắc","🔁"],
+  ["questions","Đặt câu hỏi","❓"],["fillers","Nói tự nhiên như người bản xứ","💬"],["phrasal2","Cụm động từ nâng cao","🧩"],["slang","Tiếng lóng thông dụng","😎"]]}
 ];

@@ -3,7 +3,7 @@
 const A = window.App, {route,view,$,$$,esc} = A, ic = A.ic, ic3 = (n,sz)=>A.ic3?A.ic3(n,sz):ic(n);
 const GROUPS = [
  {k:"V", name:"Từ vựng", e:"📚", col:"#6B7152", why:"Ôn đúng lúc sắp quên để nhớ lâu",
-  items:[["/mindmap","Thế giới từ vựng có hình","12 vùng đất · 96 chủ đề · 2.200+ từ có hình 3D, câu ví dụ, sơ đồ tư duy","grid"],["/review","Ôn flashcard hôm nay","Thẻ đến hạn và từ mới","cards", ()=>{ const n=A.SRS.due().length; return n?`${n} thẻ đến hạn`:""; }],
+  items:[["/mindmap","Thế giới từ vựng có hình","12 vùng đất · 144 chủ đề · 3.000+ từ có hình 3D, câu ví dụ, sơ đồ tư duy","grid"],["/review","Ôn flashcard hôm nay","Thẻ đến hạn và từ mới","cards", ()=>{ const n=A.SRS.due().length; return n?`${n} thẻ đến hạn`:""; }],
          ["/vocab","Từ vựng theo ngành và chủ đề","15 ngành, 16 chủ đề đời sống","grid"],["/cards","Album thẻ từ","Thẻ lên hạng Hiếm, Huyền thoại khi nhớ lâu","star"],["/words","Sổ từ của tôi","Tra nghĩa, thêm từ riêng","book"],["/daily-words","Từ mới mỗi ngày","5 từ chọn sẵn cho hôm nay","star"]]},
  {k:"L", name:"Nghe", e:"🎧", col:"#5B7FA6", why:"Quen tai với giọng và tốc độ nói thật",
   items:[["/dictation","Nghe chép chính tả","Nghe câu, gõ lại, chấm từng từ","ear"],["/library","Nghe bài đọc","Bật “Nghe trước, ẩn chữ” trong mỗi bài","speaker"],["/travel","Mẫu câu du lịch","Nghe và nhắc lại theo tình huống","plane"]]},
