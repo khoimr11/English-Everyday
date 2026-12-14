@@ -64,7 +64,7 @@ function sheet(t,w){
     <div class="row" style="justify-content:center;gap:8px;margin:12px 0">${A.speakBtn(word,"btn sm","&nbsp;Nghe")}<button class="btn sm" data-say="${esc(word)}" data-slow>${ic("turtle")} Chậm</button></div>
     ${forms.length?`<div class="fam"><b class="small">Họ từ</b>${forms.map(([f,p])=>`<button class="fam-i" data-say="${esc(f)}"><span>${esc(f)}</span>${p?p.split(/,\s*/).map(x=>`<i class="skt" style="--c:${(POS[x.trim()]||["","#A88A5C"])[1]}">${esc(x.trim())}</i>`).join(""):""}</button>`).join("")}</div>`:""}
     <div class="row wrap" style="justify-content:center;gap:8px;margin-top:14px">${s==="none"?`<button class="btn primary" id="addW">Thêm vào flashcard</button>`:`<span class="badge green">${s==="master"?"Đã nhớ lâu ✨":"Đã có trong flashcard"}</span>`}<button class="btn ghost" id="cls">Đóng</button></div></div>`;
-  document.body.appendChild(el); Speech.speak(word);
+  document.body.appendChild(el); addEventListener("hashchange",()=>el.remove(),{once:true}); Speech.speak(word);
   el.querySelector(".ov-back").onclick=()=>el.remove(); $("#cls",el).onclick=()=>el.remove();
   const ad=$("#addW",el); if(ad) ad.onclick=()=>{ A.SRS.add(word,"mm-"+t.id,false); A.save(); Fun.sfx("right"); el.remove(); A.toast(`Đã thêm “${word}” vào flashcard`); A.render(); };
 }

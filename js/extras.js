@@ -136,7 +136,7 @@ function maybe(){
   document.body.appendChild(el); requestAnimationFrame(()=>el.classList.add("in"));
   const close=()=>{ el.classList.remove("in"); setTimeout(()=>el.remove(),260); };
   el.querySelector("#noteListen").onclick=()=>{ try{ Speech.speak(en,{}); }catch(e){} };
-  el.querySelector("#noteOk").onclick=close; el.addEventListener("click",e=>{ if(e.target===el) close(); });
+  el.querySelector("#noteOk").onclick=close; addEventListener("hashchange",()=>el.remove(),{once:true}); el.addEventListener("click",e=>{ if(e.target===el) close(); });
 }
 addEventListener("hashchange",()=>setTimeout(maybe,1200));
 addEventListener("DOMContentLoaded",()=>setTimeout(maybe,1800));
