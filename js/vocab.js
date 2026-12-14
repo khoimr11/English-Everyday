@@ -50,7 +50,7 @@ route(/^\/mindmap$/, ()=>{
   v.innerHTML=`${A.backLink("/train","Luyện tập")}
   <section class="vw-hero reveal"><div class="vw-hero-t"><div class="eyebrow">Thế giới từ vựng</div><h1 class="display">Mỗi chủ đề là<br>một hòn đảo nhỏ</h1>
     <p class="sub">${WORLDS.length} vùng đất, ${totalTopics} chủ đề, từ A1 tới B2. Mỗi từ có hình minh hoạ, câu ví dụ, họ từ và giọng đọc.</p>
-    <div class="vw-stats"><span><b>${learned}</b> từ đã học</span><span><b>${totalTopics}</b> chủ đề</span><span><b>${knownTotal||"4.000+"}</b> từ đã mở</span></div></div>
+    <div class="vw-stats"><span><b>${learned}</b> từ đã học</span><span><b>${totalTopics}</b> chủ đề</span><span><b>2.200+</b> từ có hình</span></div></div>
     <div class="vw-hero-art"><div class="orb">${pic("🗺️",150,"floaty")}</div>${pic("📚",70,"floaty d1 sat a")}${pic("✨",46,"floaty d2 sat b")}${pic("🌏",62,"floaty d3 sat c")}</div></section>
   <div class="vw-grid">${WORLDS.map((w,i)=>{ const ids=w.topics.map(t=>t[0]); const d=ids.reduce((a,id)=>a+doneN(id),0); const n=ids.reduce((a,id)=>a+((A.state.flags.mmn||{})[id]||0),0);
     return `<a class="vw-card reveal" href="#/mindmap/w/${w.id}" style="--c:${w.color};--i:${i}">
