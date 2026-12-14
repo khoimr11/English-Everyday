@@ -403,7 +403,7 @@ function onboarding(step=0, data={}){
     v.innerHTML = `<section class="glass ob-card reveal">${dots(2)}<div class="row" style="gap:14px;align-items:center">${Fun.mascot("love",72)}<div><div class="eyebrow">Tài khoản</div><h1 class="display ob-h">Giữ tiến độ của ${esc(data.name)} an toàn</h1></div></div>
       <p class="sub">Tạo tài khoản để học trên nhiều thiết bị, không mất tiến độ khi đổi máy, và kết bạn để cùng đua bảng xếp hạng. Mỗi người có một <b>@tên người dùng</b> riêng nên không bao giờ bị trùng.</p>
       <div id="acc"></div>
-      <div class="row between" style="margin-top:16px"><button class="btn ghost" id="back">Quay lại</button><button class="btn" id="skip">Để sau, dùng thử trên máy này</button></div></section>`;
+      <div class="row between" style="margin-top:16px"><button class="btn ghost" id="back">Quay lại</button><button class="btn" id="skip">Dùng thử, đăng ký sau</button></div></section>`;
     if (!Cloud.ready){ $("#acc").innerHTML=`<p class="muted">Đang kết nối…</p>`; Cloud.on(()=>{ if(Cloud.ready && $("#acc") && !$("#af")) accountForms($("#acc"),"up",()=>onboarding(4,data)); }); }
     else accountForms($("#acc"),"up",()=>onboarding(4,data));
     $("#back").onclick=()=>onboarding(data.goals.includes("work")?2:1,data); $("#skip").onclick=()=>onboarding(4,data); reveal(v); return;
@@ -451,7 +451,7 @@ function skTag(x){ const k=skOf(x); const [n,c]=SKC[k]; return `<i class="skt" s
 function todayTasks(){
   const t=todayRec(); const tasks=[]; const dayN = daysBetween(st.profile.startDate||ymd(), ymd());
   const due=SRS.due().length, fresh=SRS.fresh().length;
-  tasks.push({ic:"cards",title:"Ôn tập từ vựng",sub: due+fresh ? `${due} thẻ đến hạn · ${fresh} từ mới` : "Không còn thẻ nào hôm nay", href:"/review", done: t.reviewed>0 && due===0});
+  if (Object.keys(st.cards).length) tasks.push({ic:"cards",title:"Ôn tập từ vựng",sub: due+fresh ? `${due} thẻ đến hạn · ${fresh} từ mới` : "Không còn thẻ nào hôm nay", href:"/review", done: t.reviewed>0 && due===0});
   const cu=currentUnit();
   if (cu){
     const todo = PARTS.filter(([p])=>unitState(cu.id)[p]==null);

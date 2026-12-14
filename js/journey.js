@@ -526,7 +526,7 @@ const QPOOL = {
   stamp:{t:"Đóng 1 dấu mộc trên hành trình", e:"🏮", href:"#/journey", prog:()=>{ const d0=new Date(); d0.setHours(0,0,0,0); return [Object.values(G().stamps).some(o=>Object.values(o).some(ts=>ts>=+d0))?1:0,1]; }}
 };
 function questsToday(){
-  const d=A.ymd(); const n=+d.replace(/-/g,""); const keys=Object.keys(QPOOL); const goal=Math.max(20,Math.round(Fun.goalXP()*.8));
+  const d=A.ymd(); const n=+d.replace(/-/g,""); const keys=Object.keys(QPOOL).filter(k=>k!=="review"||Object.keys(A.state.cards||{}).length>=15); const goal=Math.max(20,Math.round(Fun.goalXP()*.8));
   const a=keys[n%keys.length], b=keys[(n*7+3)%keys.length]===a?keys[(n+1)%keys.length]:keys[(n*7+3)%keys.length];
   return [{id:"xp",t:`Kiếm ${goal} XP`,e:"⚡",href:"#/quick",prog:t=>[Math.min(goal,t.xp),goal]}, {id:a,...QPOOL[a]}, {id:b,...QPOOL[b]}];
 }

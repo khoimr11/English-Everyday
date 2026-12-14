@@ -7,12 +7,12 @@ Web app học tiếng Anh giao tiếp theo lộ trình 12 tháng, đủ 4 kỹ n
 ## Tính năng
 | Nhóm | Nội dung |
 | --- | --- |
-| Hành trình "Cacao đi London" | 16 điểm đến qua 6 quốc gia (Việt Nam, Nhật Bản 7 điểm, Singapore, Úc, Mỹ, Anh). Mỗi điểm có bưu thiếp lịch sử, săn từ, bạn mèo địa phương, cảnh gặp gỡ lồng tiếng; ải cuối mỗi chương là hội thoại nói thật |
+| Hành trình "Cacao đi London" | 16 điểm đến qua 6 quốc gia (Việt Nam, Nhật Bản 7 điểm, Singapore, Úc, Mỹ, Anh). Mỗi điểm có bưu thiếp lịch sử, săn từ, bạn mèo địa phương, cảnh gặp gỡ lồng tiếng và 3 thử thách phụ (nghe và chọn, ghép câu, đọc to); ải cuối mỗi chương là hội thoại nói thật |
 | Nhà Cacao | Cho ăn món đặc sản, trang phục hiện trên linh vật, trang trí phòng, nâng cấp nhà 5 cấp, hộp quà, nhật ký tiếng Anh, mèo lạ ghé thăm hỏi câu đố |
 | Kiểm tra 4 kỹ năng | Nghe, Đọc, Viết (trắc nghiệm + tự luận chấm tự động), Nói (đọc to + nói tự do); câu hỏi tự điều chỉnh độ khó; ra CEFR từng kỹ năng, biểu đồ radar, nhắc đo lại sau 14 ngày |
-| Luyện tập | Gom theo kỹ năng, mỗi kỹ năng một màu: Từ vựng, Nghe (chép chính tả), Nói (trò chuyện với Cacao, 44 âm IPA, nhập vai, nói tự do), Đọc (thư viện, bưu thiếp), Viết (9 đề có chấm điểm), Ngữ pháp (24 bài A1 → B1+) |
+| Luyện tập | Gom theo kỹ năng, mỗi kỹ năng một màu: Từ vựng, Nghe (chép chính tả), Nói (19 tình huống trò chuyện với Cacao theo ngành và du lịch, 44 âm IPA, nhập vai, nói tự do), Đọc (thư viện 23 bài, bưu thiếp), Viết (9 đề có chấm điểm), Ngữ pháp (24 bài A1 → B1+) |
 | Kết quả | Trang kết quả học tập, báo cáo tuần, thẻ khoe thành tích, album thẻ từ lên hạng khi nhớ lâu |
-| Động lực | 3 nhiệm vụ mỗi ngày + rương, chuỗi ngày học có khiên, cấp độ, huy hiệu, bảng xếp hạng tuần với bạn bè |
+| Động lực | 3 nhiệm vụ mỗi ngày + rương, chuỗi ngày học có khiên, cấp độ, 32 huy hiệu, bảng xếp hạng tuần với bạn bè |
 | Tài khoản | Email + mật khẩu + @username không trùng; đồng bộ nhiều thiết bị; dùng thử không cần tài khoản |
 
 Miễn phí hoàn toàn: chấm phát âm và đọc mẫu dùng giọng nói có sẵn của trình duyệt, tài khoản dùng gói miễn phí của Supabase.
