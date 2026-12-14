@@ -140,7 +140,9 @@ function lookup(word){
 let badgeT;
 function addXP(n){
   const t = todayRec(); const lvBefore = Fun.level(st.xp).lv; const goal = Fun.goalXP(); const before = t.xp;
+  const gold = (st.flags.goldUntil||0) > Date.now(); if (gold) n *= 2;
   t.xp += n; st.xp += n; Fun.addSession(n);
+  if (before < goal && t.xp >= goal && st.flags.goldDay !== ymd()){ st.flags.goldDay = ymd(); st.flags.goldUntil = Date.now()+15*60e3; setTimeout(()=>{ Fun.celebrate({mood:"cheer",title:"Giờ vàng! x2 XP trong 15 phút",sub:"Bạn vừa đạt mục tiêu hôm nay. Học thêm ngay bây giờ để nhận gấp đôi XP.",sfx:"level"}); renderChips(); },900); }
   const today = ymd(), h = new Date().getHours();
   if (h<7) st.flags.early = true; if (h>=22) st.flags.owl = true;
   if (st.streak.last !== today){
@@ -150,6 +152,7 @@ function addXP(n){
     else st.streak.count = 1;
     st.streak.last = today;
     if (st.streak.count>1 && st.streak.count%7===0 && st.shields<2){ st.shields++; setTimeout(()=>Fun.celebrate({mood:"love",title:`${st.streak.count} ngày liên tiếp!`,sub:"Bạn nhận được 1 khiên chuỗi: nếu lỡ vắng một ngày, chuỗi vẫn được giữ.",small:true}),900); }
+    if ([30,50,100,200,365].includes(st.streak.count)){ const n0=st.streak.count; setTimeout(()=>{ confetti(); Fun.celebrate({mood:"proud",title:`🔥 ${n0} ngày liên tiếp!`,sub:n0>=100?"Bạn thuộc nhóm người học kiên trì nhất. Cacao ngả mũ!":"Một cột mốc đáng nhớ. Tiếp tục giữ lửa nhé!",sfx:"badge"}); },1200); if(st.game){ st.game.fish=(st.game.fish||0)+n0; } }
     else if (st.streak.count>1) toast(`Chuỗi ${st.streak.count} ngày liên tiếp`);
   }
   if (before < goal && t.xp >= goal) setTimeout(()=>Fun.celebrate({mood:"cheer",title:`Đạt chỉ tiêu hôm nay rồi, ${Fun.name()}!`,sub:`${t.xp} XP — học thêm là vượt chỉ tiêu đấy.`}),700);
@@ -370,8 +373,9 @@ function updateTabbar(h){
   const on=$("a.on",tb), lens=$(".lens",tb); if(on&&lens){ lens.style.left=on.offsetLeft+"px"; lens.style.width=on.offsetWidth+"px"; }
 }
 addEventListener("resize",()=>updateTabbar(location.hash.slice(1)||"/"));
+setInterval(()=>{ if((st.flags.goldUntil||0)>Date.now()-60e3) renderChips(); },30e3);
 function renderChips(){ const c=$("#chips"); if(!c) return; const nm=(window.Cloud&&Cloud.user?Cloud.name():st.profile.name)||"?";
-  c.innerHTML = `<span class="chip glass" title="Chuỗi ngày học">${ic("flame",'width="16" height="16" style="color:#B8654A"')} ${st.streak.count}</span><span class="chip glass" title="Điểm kinh nghiệm">${ic("bolt",'width="16" height="16" style="color:#A87422"')} ${st.xp}</span>${st.game?`<a class="chip glass" href="#/home" title="Cá của Cacao">🐟 ${st.game.fish}</a>`:""}
+  const gl=(st.flags.goldUntil||0)-Date.now(); c.innerHTML = `${gl>0?`<span class="chip gold-chip" title="Giờ vàng: gấp đôi XP">⚡ x2 · ${Math.ceil(gl/60e3)}′</span>`:""}<span class="chip glass" title="Chuỗi ngày học">${ic("flame",'width="16" height="16" style="color:#B8654A"')} ${st.streak.count}</span><span class="chip glass" title="Điểm kinh nghiệm">${ic("bolt",'width="16" height="16" style="color:#A87422"')} ${st.xp}</span>${st.game?`<a class="chip glass" href="#/home" title="Cá của Cacao">🐟 ${st.game.fish}</a>`:""}
   <a class="avatar blk c-olive-d" href="#/me" aria-label="Trang cá nhân và cài đặt">${esc(nm[0].toUpperCase())}${window.Cloud&&Cloud.enabled?`<i class="dot ${Cloud.user?(Cloud.error?"err":"on"):""}"></i>`:""}</a>`; }
 const backLink = (href,label) => `<a class="btn sm ghost" href="#${href}" style="margin:-6px 0 8px -10px">${ic("back",'width="18" height="18"')} ${label}</a>`;
 
