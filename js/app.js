@@ -386,8 +386,11 @@ function onboarding(step=0, data={}){
       <p class="sub">Cùng chú mèo Cacao đi từ Hội An qua Nhật Bản đến London. Mỗi bài học là một chặng đường, mỗi kỹ năng đều được đo bằng kết quả thật.</p>
       <div class="ob-feats"><span>🎧 Nghe</span><span>📖 Đọc</span><span>✍️ Viết</span><span>🎙️ Nói, chấm phát âm từng từ</span></div>
       <div class="row wrap" style="gap:10px;margin-top:22px"><button class="btn primary lg" id="next">Bắt đầu miễn phí</button>${usesCloud?`<button class="btn lg" id="login">Tôi đã có tài khoản</button>`:""}</div>
+      <button class="ob-film" id="film"><span class="ob-film-p"><img src="assets/intro-poster.jpg" alt="" loading="lazy"><i>▶</i></span><span><b>Xem phim giới thiệu</b><small>72 giây · Cacao đi từ Hội An tới London</small></span></button>
       <p class="small muted" style="margin-top:12px">Miễn phí hoàn toàn · Không quảng cáo · Dùng được trên điện thoại và máy tính</p></div></section><div id="obLogin" style="margin-top:16px"></div>`;
     $("#next").onclick=()=>onboarding(1,data);
+    $("#film").onclick=()=>App.playIntro&&App.playIntro({autoplay:true});
+    if (App.introSeen && !App.introSeen()) setTimeout(()=>{ if(!st.profile.onboarded && document.getElementById("film")) App.playIntro({}); },700);
     const lg=$("#login"); if(lg) lg.onclick=()=>{ accountForms($("#obLogin"),"in",()=>{ const wait=setInterval(()=>{ if(!Cloud.syncing){ clearInterval(wait); if(st.profile.onboarded){ go("/"); render(); } else onboarding(1,{...data,name:Cloud.name()}); } },400); }); $("#obLogin").scrollIntoView({behavior:"smooth"}); };
     reveal(v); return;
   }
