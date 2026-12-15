@@ -260,7 +260,7 @@ L.B1.push(
 [KH,"Đơn hàng của anh đã được giao hôm qua.",["Your order was delivered yesterday.","Your order was delivered to you yesterday."],["order","was delivered","yesterday"],"Bị động quá khứ: was + V3."],
 [CS,"Tôi chưa kịp đọc email của anh.",["I haven't had a chance to read your email yet.","I haven't read your email yet."],["haven't","read your email","yet"],"“Yet” đứng cuối câu phủ định của hiện tại hoàn thành."],
 [EM,"Vui lòng xác nhận khi anh nhận được thanh toán.",["Please confirm when you receive the payment.","Please let me know when you've received the payment."],["please confirm","receive the payment"],"Mệnh đề “when” chỉ tương lai dùng hiện tại đơn."],
-[CS,"Ai phụ trách dự án này?",["Who is in charge of this project?","Who is responsible for this project?"],["in charge of","this project"],"“In charge of” = phụ trách."],
+[CS,"Ai sẽ trình bày trong cuộc họp ngày mai?",["Who's presenting at tomorrow's meeting?","Who will present at the meeting tomorrow?","Who is giving the presentation tomorrow?"],["who","present","tomorrow"],"Tương lai đã sắp xếp dùng hiện tại tiếp diễn: Who's presenting…?"],
 [KH,"Chúng tôi có thể giao hàng trong vòng ba ngày.",["We can deliver within three days.","We can ship it within three days."],["deliver","within three days"],"“Within” = trong vòng (không quá)."],
 [CS,"Hạn chót là thứ Sáu tuần sau.",["The deadline is next Friday.","The deadline is Friday next week."],["deadline","next Friday"],"“Next Friday” không cần giới từ “on”."]);
 L.B2.push(
@@ -280,7 +280,7 @@ L.A2.push(
 [NH,"Cho tôi xin hoá đơn.",["Can I have the bill, please?","Could we have the check, please?","The bill, please."],["the bill"],"Anh-Anh: bill; Anh-Mỹ hay nói check."],
 [NH,"Món này có cay không?",["Is this dish spicy?","Is this spicy?","Is it spicy?"],["spicy"],"Cay: spicy (không dùng hot nếu muốn tránh nhầm với nóng)."],
 [MS,"Cái này còn size nhỏ hơn không?",["Do you have this in a smaller size?","Is there a smaller size?","Do you have a smaller size?"],["smaller size"],"Hỏi size: Do you have this in + size?"],
-[MS,"Tôi chỉ xem thôi, cảm ơn.",["I'm just looking, thanks.","Just looking, thank you.","I'm only looking, thanks."],["just looking"],"Câu quen thuộc khi nhân viên hỏi May I help you?"],
+[MS,"Cửa hàng mở cửa đến mấy giờ?",["What time does the shop close?","How late are you open?","What time do you close?"],["what time","close"],"Hỏi giờ đóng cửa: What time do you close?"],
 [GG,"Rất vui được gặp lại bạn.",["It's great to see you again.","Nice to see you again.","Good to see you again."],["see you again"],"Lần đầu: meet; gặp lại: see."],
 [DS,"Tôi đang học tiếng Anh mỗi ngày.",["I'm learning English every day.","I study English every day.","I practice English every day."],["English","every day"],"Thói quen: hiện tại đơn; đang trong giai đoạn: hiện tại tiếp diễn đều được."],
 [CS,"Tôi sẽ gọi lại cho anh sau mười phút.",["I'll call you back in ten minutes.","I'll get back to you in ten minutes.","Let me call you back in ten minutes."],["call you back","in ten minutes"],"Sau X phút nữa: in + thời gian (không dùng after)."],
@@ -319,6 +319,30 @@ L.B2.push(
 [DS,"Càng luyện nhiều, bạn nói càng tự nhiên.",["The more you practice, the more naturally you'll speak.","The more you practise, the more natural you'll sound.","The more you practice, the more fluent you become."],["the more","the more"],"Cấu trúc so sánh kép: The more…, the more…"],
 [DS,"Dù bận đến đâu, tôi vẫn dành mười phút mỗi ngày để học.",["No matter how busy I am, I still spend ten minutes a day studying.","However busy I am, I always find ten minutes a day to study.","Even when I'm busy, I still study for ten minutes every day."],["no matter how","ten minutes"],"No matter how/However + tính từ: dù… đến đâu."],
 [CS,"Lẽ ra chúng ta nên báo cho khách sớm hơn.",["We should have told the client earlier.","We ought to have informed the client sooner.","We should have let the client know earlier."],["should have","earlier"],"should have + V3: lẽ ra đã nên (nhưng không làm)."]
+);
+L.A1.push(
+[DS,"Tôi thích uống trà xanh.",["I like green tea.","I like drinking green tea.","I love green tea."],["like","green tea"],"like + danh từ / V-ing."],
+[DS,"Nhà tôi gần công viên.",["My house is near the park.","I live near the park.","My home is close to the park."],["near","the park"],"near / close to = gần."],
+[DS,"Bây giờ là mấy giờ?",["What time is it?","What's the time?","Do you know what time it is?"],["what time"],"Hỏi giờ: What time is it?"],
+[DS,"Tôi có một con mèo.",["I have a cat.","I've got a cat."],["have","a cat"],"Danh từ số ít đếm được cần a/an."],
+[MS,"Cái này bao nhiêu tiền?",["How much is this?","How much does this cost?","What's the price of this?"],["how much"],"Hỏi giá: How much is…?"],
+[NH,"Cho tôi một ly nước cam.",["An orange juice, please.","Can I have an orange juice, please?","I'd like an orange juice."],["orange juice","please"],"Gọi đồ: Can I have… / I'd like…"],
+[GG,"Bạn sống ở đây bao lâu rồi?",["How long have you lived here?","How long have you been living here?"],["how long","lived here"],"How long + hiện tại hoàn thành: hỏi khoảng thời gian đến nay."],
+[DS,"Hôm nay tôi rất mệt.",["I'm very tired today.","I'm really tired today.","I feel very tired today."],["tired","today"],"Cảm xúc dùng to be + tính từ."],
+[DL,"Ga tàu có xa không?",["Is the train station far?","Is the station far from here?","How far is the train station?"],["station","far"],"far dùng trong câu hỏi/phủ định; câu khẳng định hay dùng a long way."],
+[CS,"Tôi làm việc từ thứ Hai đến thứ Sáu.",["I work from Monday to Friday.","I work Monday to Friday.","I work Monday through Friday."],["from Monday","to Friday"],"from… to… / through (Anh-Mỹ)."]
+);
+L.A2.push(
+[CS,"Tôi đến muộn vì kẹt xe.",["I was late because of the traffic.","I'm late because of traffic.","I was late because there was a traffic jam."],["late","because of"],"because + mệnh đề; because of + danh từ."],
+[DS,"Cuối tuần trước tôi đã đi thăm bố mẹ.",["I visited my parents last weekend.","Last weekend I went to see my parents."],["visited","last weekend"],"Quá khứ đơn với mốc last weekend."],
+[NH,"Chúng tôi muốn đặt bàn cho bốn người.",["We'd like to book a table for four.","We want to reserve a table for four people.","Can we book a table for four?"],["book a table","for four"],"book/reserve a table for + số người."],
+[MS,"Tôi muốn đổi cái này lấy size lớn hơn.",["I'd like to exchange this for a bigger size.","Can I change this for a larger size?","Could I swap this for a bigger size?"],["exchange","bigger size"],"exchange A for B: đổi A lấy B."],
+[DL,"Tôi cần đến sân bay trước bảy giờ.",["I need to get to the airport before seven.","I have to be at the airport by seven."],["airport","before seven"],"get to + nơi chốn = đến."],
+[DS,"Tôi chưa bao giờ ăn món này.",["I've never eaten this dish.","I have never tried this before.","I've never had this."],["never","eaten"],"Trải nghiệm: hiện tại hoàn thành + never."],
+[GG,"Bạn có muốn đi uống cà phê không?",["Would you like to get a coffee?","Do you want to grab a coffee?","Would you like to go for a coffee?"],["would you like","coffee"],"Mời lịch sự: Would you like to…?"],
+[KS,"Wifi trong phòng không hoạt động.",["The wifi in my room isn't working.","The wifi doesn't work in my room."],["wifi","isn't working"],"isn't working = đang không hoạt động."],
+[CS,"Anh ấy đang nghỉ phép đến thứ Hai.",["He's on leave until Monday.","He's on holiday until Monday.","He's off until Monday."],["on leave","until Monday"],"on leave = nghỉ phép; until = đến (kéo dài)."],
+[DS,"Trời có thể mưa chiều nay.",["It might rain this afternoon.","It may rain this afternoon.","It could rain this afternoon."],["might rain","this afternoon"],"might/may + V: có thể (không chắc)."]
 );
 const out=[];
 Object.entries(L).forEach(([level,rows])=>rows.forEach((r,i)=>out.push({id:level.toLowerCase()+"-"+String(i+1).padStart(2,"0"), level, topic:r[0], vi:r[1], en:r[2], key:r[3], tip:r[4]})));

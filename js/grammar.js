@@ -53,7 +53,7 @@ route(/^\/grammar$/, ()=>{
     <a class="gr-tool glass" href="#/prepositions" style="--c:#2F6F6A">${art("📍",52)}<div><b>Giới từ in · on · at</b><small>Mẹo tam giác ngược</small></div></a>
     <a class="gr-tool glass" href="#/word-formation" style="--c:#5E8A5A">${art("🧱",52)}<div><b>Cấu tạo từ</b><small>un-, re-, -tion, -ful, -less…</small></div></a>
     <a class="gr-tool glass" href="#/speech-flow" style="--c:#8B5CA8">${art("🔗",52)}<div><b>Nối âm & nói nhanh</b><small>gonna, wanna, nối âm, T kiểu Mỹ</small></div></a>
-    <a class="gr-tool glass" href="#/translate" style="--c:#8B5CA8">${art("✍️",52)}<div><b>Dịch câu Việt → Anh</b><small>300 câu công sở, du lịch</small></div></a>
+    <a class="gr-tool glass" href="#/translate" style="--c:#8B5CA8">${art("✍️",52)}<div><b>Dịch câu Việt → Anh</b><small>320 câu công sở, du lịch</small></div></a>
   </div>
   ${mixHub()}
   <div class="gr-filter">
