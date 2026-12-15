@@ -50,7 +50,17 @@ The price of this phone is very expensive.|This phone is very expensive.|Giá th
 Who is the person call me?|Who is the person who called me?|Mệnh đề quan hệ cần who/that và động từ chia đúng.
 I'm boring, let's go out.|I'm bored, let's go out.|Mình thấy chán: bored. Nói “I'm boring” là “tôi là người nhạt nhẽo”.
 Sorry, I'm late. The traffic is so jam.|Sorry I'm late. There was a traffic jam.|“Jam” là danh từ: a traffic jam.
-I'm not sure. Maybe yes, maybe no.|I'm not sure. Maybe, maybe not.|Cách nói tự nhiên: maybe, maybe not.`;
+I'm not sure. Maybe yes, maybe no.|I'm not sure. Maybe, maybe not.|Cách nói tự nhiên: maybe, maybe not.
+I'm agree that.|I agree with that.|Agree là động từ, không dùng am; agree with something.
+She is very beautiful girl.|She is a very beautiful girl.|Danh từ đếm được số ít cần a/an.
+I am working here for two years.|I have been working here for two years.|“For + khoảng thời gian” kéo dài đến nay dùng hiện tại hoàn thành (tiếp diễn).
+We will discuss it on next week.|We will discuss it next week.|Next/last/this + thời gian không dùng giới từ.
+Can you borrow me your pen?|Can you lend me your pen?|Borrow = mượn (của ai), lend = cho mượn.
+I'm very exciting about the trip.|I'm very excited about the trip.|Cảm xúc của mình: excited; thứ gây hứng thú: exciting.
+This is the most cheapest option.|This is the cheapest option.|Không dùng “most” với tính từ đã thêm -est.
+Please contact with me by email.|Please contact me by email.|“Contact” không đi với “with”.
+I have finished the report yesterday.|I finished the report yesterday.|Có “yesterday” dùng quá khứ đơn.
+Do you mind if I open the window? – Yes, go ahead.|Do you mind if I open the window? – No, go ahead.|“Do you mind…?” trả lời “No” nghĩa là không phiền, cứ làm.`;
 const D=M.trim().split("\n").map(l=>l.split("|"));
 window.MISTAKES_TEXT=D.map(x=>x[1]);
 route(/^\/mistakes$/, ()=>{ const v=view();

@@ -48,7 +48,7 @@ route(/^\/grammar$/, ()=>{
     <a class="gr-tool glass" href="#/grammar/wordclass" style="--c:#5E8A5A">${art("🧩",52)}<div><b>Đoán từ loại</b><small>Danh, động, tính hay trạng từ?</small></div></a>
     <a class="gr-tool glass" href="#/irregular" style="--c:#B8654A">${art("🔁",52)}<div><b>Động từ bất quy tắc</b><small>134 động từ · go – went – gone</small></div></a>
     <a class="gr-tool glass" href="#/phrases" style="--c:#5B7FA6">${art("🧲",52)}<div><b>Cụm động từ & kết hợp từ</b><small>look after, make a decision…</small></div></a>
-    <a class="gr-tool glass" href="#/mistakes" style="--c:#C2566E">${art("🕵️",52)}<div><b>50 lỗi người Việt hay mắc</b><small>I very like… → I really like…</small></div></a>
+    <a class="gr-tool glass" href="#/mistakes" style="--c:#C2566E">${art("🕵️",52)}<div><b>60 lỗi người Việt hay mắc</b><small>I very like… → I really like…</small></div></a>
     <a class="gr-tool glass" href="#/tenses" style="--c:#5B7FA6">${art("⏳",52)}<div><b>12 thì trên trục thời gian</b><small>Công thức, sơ đồ, câu mẫu</small></div></a>
     <a class="gr-tool glass" href="#/prepositions" style="--c:#2F6F6A">${art("📍",52)}<div><b>Giới từ in · on · at</b><small>Mẹo tam giác ngược</small></div></a>
     <a class="gr-tool glass" href="#/word-formation" style="--c:#5E8A5A">${art("🧱",52)}<div><b>Cấu tạo từ</b><small>un-, re-, -tion, -ful, -less…</small></div></a>

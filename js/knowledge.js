@@ -76,7 +76,7 @@ route(/^\/word-formation\/quiz$/, ()=>{ const v=view(); const items=WF.flatMap(w
 route(/^\/knowledge$/, ()=>{ const v=view(); const f=A.state.flags||{};
   const G=[
    ["Từ vựng",[["#/mindmap","Thế giới từ vựng","5.072 từ · 144 chủ đề"],["#/words","Từ điển","tra mọi từ"],["#/smart","Ôn tập thông minh","từ sắp quên"],["#/phrases","Cụm động từ & kết hợp từ","100 cụm"],["#/word-formation","Cấu tạo từ","15 tiền tố, hậu tố"]]],
-   ["Ngữ pháp",[["#/tenses","12 thì","trục thời gian"],["#/grammar","70 chủ điểm A1 → C1","có bài luyện"],["#/irregular","Động từ bất quy tắc","134 động từ"],["#/mistakes","50 lỗi hay mắc","câu sai → câu đúng"],["#/prepositions","Giới từ in/on/at","mẹo tam giác"],["#/grammar/wordclass","Từ loại","danh, động, tính, trạng"]]],
+   ["Ngữ pháp",[["#/tenses","12 thì","trục thời gian"],["#/grammar","70 chủ điểm A1 → C1","có bài luyện"],["#/irregular","Động từ bất quy tắc","134 động từ"],["#/mistakes","60 lỗi hay mắc","câu sai → câu đúng"],["#/prepositions","Giới từ in/on/at","mẹo tam giác"],["#/grammar/wordclass","Từ loại","danh, động, tính, trạng"]]],
    ["Phát âm",[["#/clinic","Phòng khám phát âm","10 lỗi người Việt"],["#/grammar/endings","Đuôi -s / -ed","/s/ /z/ /ɪz/ · /t/ /d/ /ɪd/"],["#/speech-flow","Nối âm & nói nhanh","gonna, wanna, nối âm"],["#/sounds","44 âm IPA","bảng âm"]]],
    ["Nghe",[["#/podcast","Nghe như podcast","81 bài"],["#/numbers","Số, giá, giờ","120 câu"],["#/dictation","Nghe chép chính tả",""]]],
    ["Nói",[["#/chat","Trò chuyện với Cacao","40 tình huống"],["#/reflex","Phản xạ nói","6 giây"],["#/ielts","IELTS Speaking","Part 1 & 2"],["#/patterns","40 mẫu câu","nói tự nhiên"],["#/travel-kit","Câu sinh tồn du lịch","60 câu"]]],
@@ -137,7 +137,7 @@ const A=window.App, {route,view,esc}=A;
 const N=[["15/12/2026",[
  ["🎧","Giọng đọc Mỹ mới cho toàn bộ app","19.800 câu và từ được thu sẵn, iPhone nghe được cả khi không có mạng.","#/clinic"],
  ["📚","5.072 từ vựng, hack não cho mọi từ","144 chủ đề, có IPA, từ loại, chế độ Hack não 3 bước.","#/mindmap"],
- ["🧠","70 chủ điểm ngữ pháp A1 → C1","Kèm bài luyện, 12 thì trên trục thời gian, động từ bất quy tắc, 50 lỗi hay mắc.","#/grammar"],
+ ["🧠","70 chủ điểm ngữ pháp A1 → C1","Kèm bài luyện, 12 thì trên trục thời gian, động từ bất quy tắc, 60 lỗi hay mắc.","#/grammar"],
  ["💼","Bộ công cụ công sở","15 mẫu email, 40 mẫu câu, 5 hội thoại công việc, dịch câu Việt → Anh.","#/emails"],
  ["🧳","Bộ câu sinh tồn du lịch","60 câu cho sân bay, khách sạn, nhà hàng, khẩn cấp.","#/travel-kit"],
  ["✈️","Học offline","Tải trước giọng đọc và hình để học trên máy bay.","#/offline"],
