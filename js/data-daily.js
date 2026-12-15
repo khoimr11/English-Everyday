@@ -49,5 +49,15 @@ window.DAILY_PHRASES = [
 ["cost an arm and a leg","đắt cắt cổ","That bag cost an arm and a leg.","Cái túi đó đắt cắt cổ."],
 ["piece of advice","một lời khuyên","Can I give you a piece of advice?","Cho mình khuyên bạn một câu nhé?"],
 ["no pain, no gain","có khổ mới có thành công","Practice every day. No pain, no gain!","Luyện mỗi ngày đi. Có khổ mới có thành công!"],
-["you've got this","bạn làm được mà","Big presentation today? You've got this!","Hôm nay thuyết trình lớn hả? Bạn làm được mà!"]
+["you've got this","bạn làm được mà","Big presentation today? You've got this!","Hôm nay thuyết trình lớn hả? Bạn làm được mà!"],
+["break a leg","chúc may mắn (trước khi biểu diễn, thuyết trình)","Your interview is at ten? Break a leg!","Phỏng vấn lúc mười giờ hả? Chúc may mắn nhé!"],
+["the bottom line","điều quan trọng nhất, kết luận chính","The bottom line is that we need more customers.","Điều quan trọng nhất là chúng ta cần thêm khách hàng."],
+["get back to you","phản hồi lại sau","Let me check the numbers and get back to you.","Để tôi kiểm tra số liệu rồi phản hồi anh sau."],
+["in the long run","về lâu dài","Learning a little every day pays off in the long run.","Học một chút mỗi ngày sẽ có kết quả về lâu dài."],
+["go the extra mile","cố gắng hơn mức cần thiết","She always goes the extra mile for her customers.","Cô ấy luôn tận tâm hơn mức cần thiết với khách hàng."],
+["on the dot","đúng giờ chính xác","The meeting starts at nine on the dot.","Cuộc họp bắt đầu đúng chín giờ."],
+["take it easy","thư giãn, đừng căng thẳng","You worked hard this week. Take it easy this weekend.","Tuần này bạn làm vất vả rồi. Cuối tuần thư giãn đi."],
+["learn the ropes","làm quen với công việc mới","It took me a month to learn the ropes.","Tôi mất một tháng để quen việc."],
+["a heads-up","lời báo trước","Thanks for the heads-up about the deadline.","Cảm ơn đã báo trước về hạn chót."],
+["time flies","thời gian trôi nhanh quá","It's already December. Time flies!","Đã tháng Mười Hai rồi. Thời gian trôi nhanh quá!"]
 ];
