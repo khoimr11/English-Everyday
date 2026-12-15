@@ -27,7 +27,7 @@
 }
 [data-theme="dark"]{
   --bg:#2A201A; --bg2:#1F1813;
-  --ink:#F3E9DC; --ink2:rgba(243,233,220,.76); --ink3:rgba(243,233,220,.52);
+  --ink:#F3E9DC; --ink2:rgba(243,233,220,.78); --ink3:rgba(243,233,220,.62); --muted:rgba(243,233,220,.7);
   --accent:#D07A5C; --accent2:#E3A07F; --accent-ink:#2a1a12;
   --good:#A8BB8C; --warn:#DDB06A; --bad:#E08A72;
   --surface:#3A2E25; --surface-hi:#46382D; --surface-lo:#30261F;
