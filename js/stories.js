@@ -69,7 +69,7 @@ window.Story = { panel(wid){ const f=byW[wid]; if(!f) return ""; const p=prog(wi
   card, rarity, FRIENDS:F };
 route(/^\/friends$/, ()=>{ const v=view(); const got=F.filter(f=>rarity(f[0])>0).length;
   v.innerHTML=`${A.backLink("/mindmap","Thế giới từ vựng")}<div class="reveal"><div class="eyebrow">Bộ sưu tập · ${got}/${F.length} bạn</div><h1 class="display" style="font-size:clamp(30px,6vw,52px);margin:6px 0">Những người bạn <span class="hl">của Cacao</span></h1><p class="sub">Mỗi vùng từ vựng có một người bạn và một câu chuyện 3 chương. Đọc hết truyện để thẻ lên Hiếm, đạt 5 vương miện ở cả 12 chủ đề để thẻ thành Huyền thoại.</p></div>
-  <div class="sc-grid">${F.map(f=>card(f)).join("")}</div>`; });
+  <div class="sc-grid">${F.map(f=>card(f)).join("")}</div>${A.eventCards?A.eventCards():""}`; });
 route(/^\/friends\/(\w+)(?:\/(\d))?$/, (wid,ch)=>{ const f=byW[wid]; if(!f) return A.go("/friends"); const v=view(); const p=prog(wid);
   const w=(window.VOCAB_WORLDS||[]).find(x=>x.id===wid);
   if(!ch){ v.innerHTML=`${A.backLink("/friends","Bộ sưu tập")}<div class="sc-one">${card(f,true)}</div>${Story.panel(wid)}<a class="btn primary lg" style="display:flex;justify-content:center;margin:14px auto;max-width:320px" href="#/mindmap/w/${wid}">Vào vùng ${esc(w.name)}</a>`; return; }

@@ -117,7 +117,7 @@ function run(t){
   function finish(){
     document.body.classList.remove("lesson-mode");
     const acc=Math.round(ok/Math.max(1,done)*100), secs=Math.round((Date.now()-t0)/1000); const xp=10+ok*2+(acc===100?10:0)+(best>=5?5:0);
-    A.addXP(xp); const f=A.state.flags; f.crowns=f.crowns||{}; const before=f.crowns[t.id]||0; f.crowns[t.id]=Math.min(5,before+1);
+    A.addXP(xp); const f=A.state.flags; f.crowns=f.crowns||{}; const before=f.crowns[t.id]||0; f.crowns[t.id]=Math.min(5,before+1); A.weekBump&&A.weekBump("lesson");
     const r=A.todayRec(); r.extras=r.extras||[]; if(!r.extras.includes("mm")) r.extras.push("mm");
     target.forEach(o=>{ const k=o.w[0].toLowerCase(); A.state.vdict=A.state.vdict||{}; A.state.vdict[k]={w:o.w[0],ipa:"",vi:o.w[2],ex:o.w[5],exvi:o.w[6],e:o.w[4]||"",src:"Từ vựng · "+t.name}; A.SRS.add(o.w[0],"mm-"+t.id,!mistakes.includes(o)); });
     A.save(); const lvl=f.crowns[t.id]; const up=lvl>before;

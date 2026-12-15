@@ -43,6 +43,6 @@ route(/^\/clinic\/(\w+)$/, id=>{
     ${Speech.srOK?"":`<p class="small muted">Trình duyệt này chưa hỗ trợ nhận giọng nói. Hãy nghe và nhắc lại theo mẫu.</p>`}</div>`;
   $$("[data-rec]",v).forEach(b=>b.onclick=async()=>{ const k=+b.dataset.rec, target=c.drill[k]; b.classList.add("rec"); b.textContent="⏺ Đang nghe…"; const h=Speech.listen({}); const tm=setTimeout(()=>h.stop(),Math.max(3500,target.split(" ").length*700)); const r=await h.promise; clearTimeout(tm); b.classList.remove("rec"); b.textContent="🎙️ Nói lại";
     const sc=Speech.score(target,r); const box=$("#r"+k,v); box.innerHTML=sc.heard?`<div class="cl-score" style="--s:${sc.total}">${sc.total}</div><div class="cl-words">${(sc.perWord||[]).map(p=>`<span class="${p.s==="ok"?"ok":"bad"}">${esc(p.w)}</span>`).join(" ")}</div>`:`<p class="small muted">Chưa nghe rõ, thử lại nhé.</p>`;
-    if(sc.heard){ const f=A.state.flags; f.clinic=f.clinic||{}; f.clinic[id]=Math.max(f.clinic[id]||0,sc.total); A.addXP(5); A.save(); Fun.sfx(sc.total>=80?"right":"tap"); } });
+    if(sc.heard){ const f=A.state.flags; f.clinic=f.clinic||{}; f.clinic[id]=Math.max(f.clinic[id]||0,sc.total); A.weekBump&&A.weekBump("clinic"); A.addXP(5); A.save(); Fun.sfx(sc.total>=80?"right":"tap"); } });
 });
 })();

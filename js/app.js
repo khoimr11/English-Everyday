@@ -554,7 +554,7 @@ route(/^\/$/, ()=>{
       <div class="row between"><span class="badge blue">Bài ${cu.id} · ${cu.level}</span><span class="muted small">${unitPct(cu.id)}%</span></div>
       <h3 style="font-size:26px;margin-top:14px">${esc(cu.title)}</h3><p style="font-size:15px">${esc(cu.vi)}</p>
       <div class="bar"><i style="width:${unitPct(cu.id)}%"></i></div></a></section>`:""}
-  ${window.Game?Game.questCard():""}${App.featureStrip?App.featureStrip("Có gì hay hôm nay"):""}${window.Game?Game.homeCard():""}${App.leagueCard?App.leagueCard():""}
+  ${App.weeklyCard?App.weeklyCard():""}${window.Game?Game.questCard():""}${App.featureStrip?App.featureStrip("Có gì hay hôm nay"):""}${window.Game?Game.homeCard():""}${App.leagueCard?App.leagueCard():""}
   ${App.installCard?App.installCard():""}
   ${window.Cloud&&Cloud.enabled&&!Cloud.user?`<a class="glass task reveal" href="#/account" style="margin-top:14px"><span class="tile-ic blk c-olive-d">${ic3("user")}</span><span class="t"><b>Đăng nhập để giữ tiến độ</b><span>Học tiếp trên điện thoại, máy tính bảng hay máy tính mà không phải bắt đầu lại</span></span><span class="go">${ic("chev",'width="18" height="18"')}</span></a>`:""}
   ${(()=>{ const lt=(st.tests||[]).filter(x=>x.type==="4skill").slice(-1)[0]; const ago=lt?Math.round((Date.now()-lt.t)/DAY):null;
@@ -1050,7 +1050,7 @@ route(/^\/read\/(\w+)$/, id=>{
   const r=LIBRARY.find(x=>x.id===id); if(!r) return go("/library"); const v=view();
   const idx=LIBRARY.indexOf(r); const nx=LIBRARY[idx+1];
   v.innerHTML=`${backLink("/library","Thư viện")}<div id="rp"></div>`;
-  readingView($("#rp",v), r, {kicker:`${LIBTYPE[r.type][0]} · ${r.level}`, onDone:sc=>{ st.library[r.id]=Math.max(st.library[r.id]||0,sc); const t=todayRec(); if(!t.extras.includes("read")) t.extras.push("read"); addXP(15); save(); },
+  readingView($("#rp",v), r, {kicker:`${LIBTYPE[r.type][0]} · ${r.level}`, onDone:sc=>{ st.library[r.id]=Math.max(st.library[r.id]||0,sc); App.weekBump&&App.weekBump("read"); const t=todayRec(); if(!t.extras.includes("read")) t.extras.push("read"); addXP(15); save(); },
     after:()=>`<div class="row wrap">${nx?`<a class="btn primary" href="#/read/${nx.id}">Bài tiếp: ${esc(nx.title)}</a>`:""}<a class="btn" href="#/library">Thư viện</a></div>`});
   reveal(v);
 });

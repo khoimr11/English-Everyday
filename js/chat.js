@@ -191,7 +191,7 @@ route(/^\/chat\/(\w+)$/, id=>{
     if (ended && $(".chat-sum",v)) return; ended=true; if (waiter){ const w=waiter; waiter=null; }
     const avg=scores.length?Math.round(scores.reduce((a,b)=>a+b,0)/scores.length):null;
     const rec={id:isAI?"ai":sc.id,title:isAI?"Trò chuyện tự do với AI":sc.title,d:A.ymd(),turns:spoken,avg,fixed:fixed.length};
-    A.state.chats=[...(A.state.chats||[]),rec]; const t=A.todayRec(); if(!t.extras.includes("chat")) t.extras.push("chat"); A.addXP(20); A.save(); const gb = window.Game ? Game.onChat(rec) : "";
+    A.state.chats=[...(A.state.chats||[]),rec]; A.weekBump&&A.weekBump("chat"); const t=A.todayRec(); if(!t.extras.includes("chat")) t.extras.push("chat"); A.addXP(20); A.save(); const gb = window.Game ? Game.onChat(rec) : "";
     const cp=$("#comp"); if(cp) cp.remove();
     const box=document.createElement("div"); box.className="chat-sum"; log.appendChild(box);
     box.innerHTML=Fun.result(avg??80,`<p class="muted small">${spoken} lượt nói${avg!=null?` · phát âm trung bình ${avg}`:""}${fixed.length?` · đã sửa: ${fixed.map(esc).join(", ")}`:""}</p>

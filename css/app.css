@@ -1389,3 +1389,18 @@ body.lesson-mode .tabbar,body.lesson-mode .topbar{visibility:hidden!important}
 .rm-cat{left:auto!important;right:-10px!important;top:-46px!important}
 [data-theme="dark"] .vw-card p,[data-theme="dark"] .vp-t small{color:rgba(255,240,225,.7)}
 [data-theme="dark"] .blk:not(.tile-ic):not(.num):not(.sk-ic){background-blend-mode:multiply,overlay,normal,normal}
+/* weekly challenge */
+.wk{margin:16px 0;padding:16px;border-radius:26px;color:#fff;background:radial-gradient(120% 120% at 100% 0%,color-mix(in oklab,var(--c) 70%,#fff) 0%,var(--c) 45%,color-mix(in oklab,var(--c) 55%,#140c08) 100%);box-shadow:0 18px 34px -22px var(--c);position:relative;overflow:hidden}
+.wk:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.06) 0 14px,transparent 14px 28px);pointer-events:none}
+.wk-h{display:flex;justify-content:space-between;align-items:center;position:relative}.wk-h small{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;opacity:.9}.wk-h h3{margin:2px 0 0;font-size:22px;color:#fff}
+.wk-card{width:72px;height:92px;border-radius:14px;display:grid;place-items:center;background:rgba(255,255,255,.18);border:2px dashed rgba(255,255,255,.6);transform:rotate(6deg)}
+.wk-card.got{border-style:solid;background:linear-gradient(160deg,#FFF3C9,#FFE3EC);box-shadow:0 0 0 3px #F8E6B4}
+.wk-goals{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 10px;position:relative}
+.wk-g{display:flex;gap:8px;align-items:center;padding:8px;border-radius:14px;background:rgba(0,0,0,.16);color:#fff;text-decoration:none;font-size:13px;font-weight:600;line-height:1.25}
+.wk-g.ok{background:rgba(255,255,255,.24)}
+.wk-ring{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:11.5px;font-weight:900;background:conic-gradient(#fff calc(var(--p)*1%),rgba(255,255,255,.25) 0);color:var(--c);position:relative}
+.wk-ring:before{content:"";position:absolute;inset:4px;border-radius:50%;background:color-mix(in oklab,var(--c) 85%,#000)}
+.wk-ring{color:#fff}.wk-ring{isolation:isolate}.wk-ring:before{z-index:-1}
+.wk-msg{margin:0;font-size:13.5px;position:relative;opacity:.95}
+.wk-claim{position:relative;width:100%;justify-content:center;background:#fff!important;color:var(--c)!important;font-weight:800;animation:pulse 1.4s infinite}
+.sc.ev{background:linear-gradient(160deg,color-mix(in oklab,var(--c) 30%,#FFF3C9),#FFE3EC 60%,#E1F0FF)}
