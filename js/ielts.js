@@ -19,6 +19,10 @@ const P2=[
  ["Describe a place in your city you enjoy visiting.",["where it is","how often you go there","what you do there","and explain why you like it"]],
  ["Describe a person who has influenced you.",["who the person is","how you know them","what they did","and explain how they influenced you"]],
  ["Describe a product you bought recently.",["what it was","where you bought it","why you bought it","and explain whether you are happy with it"]],
+ ["Describe a memorable trip you have taken.",["where you went","who you went with","what you did there","and explain why it was memorable"]],
+ ["Describe a difficult decision you made.",["what the decision was","when you made it","how you decided","and explain how you feel about it now"]],
+ ["Describe an app or website you use often.",["what it is","how you found it","what you use it for","and explain why it is useful to you"]],
+ ["Describe a time you had to work in a team.",["what the task was","who was in the team","what your role was","and explain whether the teamwork was successful"]],
  ["Describe a goal you want to achieve in the next five years.",["what the goal is","why it is important to you","what you are doing to achieve it","and explain how you will feel when you achieve it"]]
 ];
 window.IELTS_TEXT=[...Object.values(P1).flat(),...P2.map(x=>x[0])];
