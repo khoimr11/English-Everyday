@@ -1441,3 +1441,6 @@ body.lesson-mode .tabbar,body.lesson-mode .topbar{visibility:hidden!important}
 .pc-list{display:grid;gap:6px;margin-top:16px;text-align:left}.pc-it{display:grid;font:inherit;text-align:left;padding:10px 14px;border-radius:14px;border:0;background:rgba(120,80,50,.07);cursor:pointer;color:var(--ink)}.pc-it small{color:var(--muted,#6B5444)}.pc-it.on{background:color-mix(in oklab,#8B5CA8 18%,transparent);outline:2px solid #8B5CA8}
 .ie-ul{margin:4px 0 6px 18px;padding:0}.ie-ul li{margin:2px 0}
 .pos-f{margin:12px 0 4px;display:grid;gap:6px}.pos-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin-right:5px;vertical-align:middle}
+.iv-t{display:grid;gap:4px;margin-top:6px}.iv-r{display:grid;grid-template-columns:1fr 1fr 1fr 1.2fr;gap:6px;align-items:center;text-align:left;font:inherit;padding:10px 12px;border-radius:12px;border:0;background:var(--surface,#FFFBF4);cursor:pointer;color:var(--ink)}
+.iv-r small{color:var(--muted,#6B5444);font-size:12.5px}.iv-h{background:transparent;font-size:12px;font-weight:800;color:var(--muted,#6B5444);text-transform:uppercase;cursor:default}
+[data-theme="dark"] .iv-r:not(.iv-h){background:#2c231d}
