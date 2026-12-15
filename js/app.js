@@ -1000,6 +1000,7 @@ route(/^\/words$/, ()=>{
      <input class="input" id="ne" placeholder="Câu ví dụ (không bắt buộc)" style="margin-top:10px" aria-label="Câu ví dụ">
      <div class="row" style="margin-top:12px"><button class="btn primary" id="addw">+ Thêm vào lịch ôn</button><span class="small muted">${st.custom.length} từ đã thêm</span></div></div>`;
   const q=$("#q",v), res=$("#res",v);
+  if (window.VOCAB&&!App._allLoaded){ (window.VOCAB_WORLDS||[]).reduce((p,w)=>p.then(()=>VOCAB.load(w.id)),Promise.resolve()).then(()=>{ App._allLoaded=1; Object.values(VOCAB.TOPICS).forEach(t=>t.branches.forEach(b=>b.words.forEach(w=>{ const k=w[0].toLowerCase(); if(!DICT[k]||!DICT[k].vi) DICT[k]={...(DICT[k]||{}),w:w[0],vi:w[2],ex:w[5],exvi:w[6],e:w[4]||b.e,ipa:(window.IPA||{})[k],src:"Từ vựng · "+t.name}; }))); const h=$("h1",v); if(h&&location.hash==="#/words"){ const p=h.nextElementSibling; if(p) p.innerHTML=p.innerHTML.replace(/Tìm trong \d+ từ/,"Tìm trong "+Object.keys(DICT).length+" từ"); } if(q.value) q.oninput(); }); }
   const norm=x=>x.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/đ/g,"d");
   q.oninput=()=>{ const t=norm(q.value.trim()); if(t.length<2){ res.innerHTML=""; return; }
     const hits=Object.values(DICT).filter(d=>norm(d.w).includes(t)||norm(d.vi).includes(t)).sort((a,b)=>(norm(a.w).startsWith(t)?0:1)-(norm(b.w).startsWith(t)?0:1)).slice(0,30);
