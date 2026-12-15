@@ -1423,3 +1423,6 @@ body.lesson-mode .tabbar,body.lesson-mode .topbar{visibility:hidden!important}
 [data-theme="dark"] .ws-n small{color:rgba(255,240,225,.65)}
 .st-q{text-align:left;margin:4px 0 6px}.st-q b{display:block;margin-bottom:8px}.st-qo{display:grid;gap:8px}
 .shc{max-width:520px;margin:0 auto;text-align:center}.shc canvas{width:100%;border-radius:24px;box-shadow:0 24px 50px -28px rgba(60,40,20,.8);margin-top:10px}
+.rf-t{justify-self:center;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:24px;font-weight:900;color:#fff;background:linear-gradient(135deg,#E8833A,#C2566E);box-shadow:0 8px 18px -8px #C2566E}
+.rf-en{font-size:21px;font-weight:700;color:#3E7A00;margin:6px 0}[data-theme="dark"] .rf-en{color:#9BD66A}
+.rf-w{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:18px}

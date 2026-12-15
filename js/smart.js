@@ -75,3 +75,33 @@ route(/^\/shadow\/(\w+)$/, id=>{
   ui("pause");
 });
 })();
+
+/* Phản xạ nói: see the Vietnamese, say it in English before time runs out */
+(function(){
+const A=window.App, {route,view,$,$$,esc}=A;
+route(/^\/reflex(?:\/(\w+))?$/, wid=>{
+  const v=view(); const W=window.VOCAB_WORLDS||[]; const lvl=(A.state.profile.level||"A1").slice(0,2);
+  const world = wid ? W.find(w=>w.id===wid) : (W.find(w=>w.level===lvl)||W[0]);
+  v.innerHTML=`<div class="vw-loading"><div class="dots"><i></i><i></i><i></i></div></div>`;
+  window.VOCAB.load(world.id).then(()=>{
+    const T=window.VOCAB.TOPICS; const items=[];
+    world.topics.forEach(([id])=>{ const t=T[id]; if(!t) return; t.branches.forEach(b=>b.words.forEach(w=>{ if(w[5]&&w[6]&&w[5].split(" ").length<=9&&w[5].split(" ").length>=3) items.push({en:w[5],vi:w[6],w:w[0],e:w[4]||b.e}); })); });
+    const qs=A.shuffle(items).slice(0,8); let i=0, ok=0, timer=null;
+    document.body.classList.add("lesson-mode"); addEventListener("hashchange",()=>{ document.body.classList.remove("lesson-mode"); clearInterval(timer); Speech.stop(); },{once:true});
+    const show=()=>{ if(i>=qs.length) return end(); const q=qs[i]; let left=Math.max(6,q.en.split(" ").length+3);
+      v.innerHTML=`<div class="sh"><div class="ls-top"><a class="ls-x" href="#/train">✕</a><div class="ls-bar"><i style="width:${i/qs.length*100}%"></i></div><span class="small">${i+1}/${qs.length}</span></div>
+      <div class="eyebrow" style="text-align:center;margin-top:8px">Phản xạ nói · ${esc(world.name)}</div>
+      <div class="sh-card"><div class="rf-t" id="tm">${left}</div><div>${window.Art?Art.img(q.e,64):""}</div><p class="sh-en" style="font-size:21px">${esc(q.vi)}</p><small class="muted">Gợi ý: dùng từ <b>${esc(q.w)}</b></small><div id="ans"></div></div>
+      <div class="row wrap" style="justify-content:center;gap:8px">${Speech.srOK?`<button class="btn primary lg" id="say">🎙️ Nói ngay</button>`:""}<button class="btn lg" id="rv">👀 Xem đáp án</button></div></div>`;
+      const reveal=(sc)=>{ clearInterval(timer); $("#tm",v).textContent="✓"; $("#ans",v).innerHTML=`<p class="rf-en">${esc(q.en)}</p>${sc?`<div class="cl-res" style="justify-content:center"><div class="cl-score" style="--s:${sc.total}">${sc.total}</div><div class="cl-words">${(sc.perWord||[]).map(p=>`<span class="${p.s==="ok"?"ok":"bad"}">${esc(p.w)}</span>`).join(" ")}</div></div>`:""}`; Speech.speak(q.en);
+        const row=v.querySelector(".row"); row.innerHTML=`<button class="btn lg" id="again">🔊 Nghe lại</button><button class="btn primary lg" id="nx">Tiếp</button>`; $("#again",v).onclick=()=>Speech.speak(q.en); $("#nx",v).onclick=()=>{ i++; show(); }; };
+      timer=setInterval(()=>{ left--; const t=$("#tm",v); if(t) t.textContent=Math.max(0,left); if(left<=0){ clearInterval(timer); reveal(null); } },1000);
+      $("#rv",v).onclick=()=>reveal(null);
+      const s=$("#say",v); if(s) s.onclick=async()=>{ clearInterval(timer); s.textContent="⏺ Đang nghe…"; const h=Speech.listen({}); const tm=setTimeout(()=>h.stop(),Math.max(3500,q.en.split(" ").length*700)); const r=await h.promise; clearTimeout(tm); const sc=Speech.score(q.en,r); if(sc.heard&&sc.total>=70) ok++; Fun.sfx(sc.heard&&sc.total>=70?"right":"wrong"); reveal(sc.heard?sc:null); };
+    };
+    const end=()=>{ document.body.classList.remove("lesson-mode"); A.addXP(10+ok*2); A.save(); Fun.sfx("level");
+      v.innerHTML=`<div class="ls-end">${Fun.mascot("cheer",120,"bounce")}<h1 class="display">Phản xạ tốt lắm!</h1><p class="sub">${qs.length} câu${Speech.srOK?` · nói đạt ${ok}`:""} · +${10+ok*2} XP</p><div class="row wrap" style="justify-content:center;gap:8px;margin-top:16px"><a class="btn primary lg" href="#/reflex/${world.id}">Làm lượt nữa</a><a class="btn lg" href="#/train">Luyện tập</a></div><div class="rf-w">${W.map(w=>`<a class="chip ${w.id===world.id?"on":""}" href="#/reflex/${w.id}">${esc(w.name)}</a>`).join("")}</div></div>`; };
+    show();
+  });
+});
+})();
