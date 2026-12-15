@@ -546,7 +546,7 @@ route(/^\/$/, ()=>{
     <a class="glass card dash-c col" href="#/badges"><div class="row between"><b>Cấp ${L.lv} · ${esc(Fun.title(L.lv))}</b><span class="badge">${st.streak.count} ngày ${st.shields?`· ${st.shields} khiên`:""}</span></div><div class="bar big"><i style="width:${L.pct}%"></i></div><span class="muted small">${L.cur}/${L.next} XP lên cấp ${L.lv+1} · ${Object.keys(st.badges||{}).length}/${Fun.BADGES.length} huy hiệu</span></a>
   </section>`; })()}
   <section class="section">
-    <div class="section-head reveal"><h2>Kế hoạch hôm nay</h2><span class="muted small">${doneN}/${tasks.length} xong</span></div>
+    <div class="section-head reveal" id="tourPlan"><h2>Kế hoạch hôm nay</h2><span class="muted small">${doneN}/${tasks.length} xong</span></div>
     <div class="glass reveal" style="padding:6px">${tasks.map(x=>`<a class="task ${x.done?"done":""}" href="#${x.href}"><span class="check"></span><span class="tile-ic ${blk(tasks.indexOf(x))}">${ic3(x.ic)}</span><span class="t"><b>${esc(x.title)}</b><span>${skTag(x)}${esc(x.sub)}</span></span><span class="go">${ic("chev",'width="18" height="18"')}</span></a>`).join("")}</div>
   </section>
   ${cu?`<section class="section"><div class="section-head reveal"><h2>Đang học</h2><a href="#/path" class="small">Xem lộ trình</a></div>
@@ -561,7 +561,7 @@ route(/^\/$/, ()=>{
     return !lt ? `<a class="glass task reveal" href="#/test" style="margin-top:14px"><span class="tile-ic blk c-terra">${ic3("check")}</span><span class="t"><b>Đo trình độ 4 kỹ năng</b><span>10–12 phút · Biết chính xác mình đang ở đâu để học đúng chỗ</span></span><span class="go">${ic("chev",'width="18" height="18"')}</span></a>`
       : ago>=14 ? `<a class="glass task reveal" href="#/test" style="margin-top:14px"><span class="tile-ic blk c-terra">${ic3("star")}</span><span class="t"><b>Đã ${ago} ngày từ lần đo trước</b><span>Kiểm tra lại để xem bạn tiến bộ bao nhiêu (lần trước: ${App.lvName(lt.overall)})</span></span><span class="go">${ic("chev",'width="18" height="18"')}</span></a>` : ""; })()}
   <section class="section"><a class="train-cta reveal" href="#/train"><div><b>Muốn luyện thêm?</b><span>Tất cả bài luyện Nghe, Nói, Đọc, Viết, Từ vựng được xếp gọn theo kỹ năng</span></div><div class="dots4"><i style="--c:#5B7FA6"></i><i style="--c:#5E8A5A"></i><i style="--c:#B8654A"></i><i style="--c:#8C6BA8"></i><i style="--c:#6B7152"></i></div>${ic("chev",'width="20" height="20"')}</a></section>`;
-  updateRing($("#goalRing")); window.Game&&Game.bindQuests(v);
+  updateRing($("#goalRing")); window.Game&&Game.bindQuests(v); if(App.tour) setTimeout(App.tour,900);
 });
 
 /* ======================= PATH ======================= */

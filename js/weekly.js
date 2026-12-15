@@ -31,3 +31,27 @@ A.eventCards = function(){ const got=Object.keys(A.state.flags.evCards||{}).sort
   return `<h2 style="margin:22px 0 4px">Thẻ sự kiện</h2><p class="small muted" style="margin:0 0 10px">Mỗi tuần một thẻ, chỉ nhận được trong tuần đó.</p><div class="sc-grid">${list.map(wk=>{ const th=themeOf(wk), has=got.includes(wk);
     return `<div class="sc ${has?"r3 ev":""}" style="--c:${th[3]}"><span class="sc-shine"></span><span class="sc-art">${Art.img(has?th[1]:"🔒",has?76:48)}</span><b>${has?esc(th[2]):"Thẻ tuần này"}</b><small>${has?esc(th[4]):esc(th[0])+": hoàn thành thử thách tuần để nhận"}</small><i class="sc-r">${wk.replace("-W"," · tuần ")}</i></div>`; }).join("")}</div>`; };
 })();
+
+/* First-run tour: 3 coach marks on Today */
+(function(){
+const A=window.App;
+const STEPS=[
+ ["#tourPlan","Mỗi ngày Cacao xếp sẵn vài việc nhỏ cho bạn. Làm lần lượt từ trên xuống là đủ chỉ tiêu hôm nay."],
+ [".wk","Đây là Thử thách tuần. Xong 4 mục trước Chủ nhật để nhận thẻ sự kiện chỉ có trong tuần này."],
+ [".fs-card","Vuốt dải này để khám phá: bản đồ A1 → B2, bạn bè của Cacao, phòng khám phát âm, nghe rảnh tay…"]
+];
+A.tour=function(){
+  const f=A.state.flags; if(f.tour||navigator.webdriver||location.hash.replace("#","")>"/"||!document.querySelector("#tourPlan")) return;
+  let i=0; const ov=document.createElement("div"); ov.className="tour"; ov.innerHTML=`<div class="tour-hole"></div><div class="tour-bub"><div class="tour-cat">${Fun.mascot("happy",64,"bounce")}</div><p></p><div class="row between" style="margin-top:10px"><button class="btn ghost sm" data-x>Bỏ qua</button><button class="btn primary sm" data-n>Tiếp</button></div><div class="tour-dots"></div></div>`;
+  document.body.appendChild(ov);
+  const end=()=>{ f.tour=1; A.save(); ov.remove(); };
+  function show(){ const [sel,txt]=STEPS[i]; let el=document.querySelector(sel); if(el&&sel==="#tourPlan") el=el.closest("section")||el; if(!el){ if(++i<STEPS.length) return show(); return end(); }
+    el.scrollIntoView({block:"center"}); setTimeout(()=>{ const r=el.getBoundingClientRect(); const h=ov.querySelector(".tour-hole"); const pad=8;
+      Object.assign(h.style,{left:(r.left-pad)+"px",top:(r.top-pad)+"px",width:(r.width+pad*2)+"px",height:(Math.min(r.height,320)+pad*2)+"px"});
+      const b=ov.querySelector(".tour-bub"); b.querySelector("p").textContent=txt; const below=r.top<innerHeight/2; b.style.top=below?Math.min(innerHeight-230,r.top+Math.min(r.height,320)+20)+"px":"auto"; b.style.bottom=below?"auto":(innerHeight-r.top+20)+"px";
+      ov.querySelector(".tour-dots").innerHTML=STEPS.map((_,k)=>`<i class="${k===i?"on":""}"></i>`).join(""); ov.querySelector("[data-n]").textContent=i===STEPS.length-1?"Bắt đầu học":"Tiếp"; },350); }
+  ov.querySelector("[data-x]").onclick=end; ov.querySelector("[data-n]").onclick=()=>{ if(++i>=STEPS.length) end(); else show(); };
+  addEventListener("hashchange",()=>ov.isConnected&&ov.remove(),{once:true});
+  show();
+};
+})();
