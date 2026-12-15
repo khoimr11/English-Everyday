@@ -56,3 +56,13 @@ A.featureStrip=function(title){
   return `<section class="fs reveal"><div class="fs-h"><h2>${title||"Khám phá"}</h2><span class="small muted">Vuốt để xem thêm →</span></div><div class="fs-row">${items.map(([h,e,t,s,c],k)=>`<a class="fs-card" href="${h}" style="--c:${c};--k:${k}"><span class="fs-art">${window.Art?Art.img(e,64,"floaty"):e}</span><b>${t}</b><small>${s}</small></a>`).join("")}</div></section>`;
 };
 })();
+
+/* Me tab: progress per vocabulary world + light haptics on buttons */
+(function(){
+const A=window.App;
+A.worldStats=function(){ const W=window.VOCAB_WORLDS||[]; const cards=Object.values(A.state.cards||{});
+  const rows=W.map(w=>{ const ids=w.topics.map(t=>t[0]); const learned=cards.filter(c=>ids.some(id=>c.deck==="mm-"+id)&&c.reps>=1).length; const cr=ids.reduce((a,id)=>a+(A.crowns?A.crowns(id):0),0); return {w,learned,cr,max:ids.length*5}; });
+  const top=Math.max(1,...rows.map(r=>r.learned));
+  return `<section class="section"><div class="section-head reveal"><h2>Tiến độ 12 vùng từ vựng</h2><a class="small" href="#/mindmap">Mở bản đồ</a></div><div class="glass card reveal ws-box">${rows.map(r=>`<a class="ws-row" href="#/mindmap/w/${r.w.id}" style="--c:${r.w.color}"><span class="ws-e">${window.Art?Art.img(r.w.e,30):r.w.e}</span><span class="ws-n"><b>${r.w.name}</b><small>${r.learned} từ · ${r.cr}/${r.max} 👑</small></span><span class="ws-bar"><i style="width:${Math.max(r.learned?4:0,r.learned/top*100)}%"></i><i class="cr" style="width:${r.cr/r.max*100}%"></i></span></a>`).join("")}</div></section>`; };
+document.addEventListener("pointerdown",e=>{ const b=e.target.closest&&e.target.closest(".btn,.ls-opt,.fs-card,.chip,.hf-b,.tabbar a"); if(b&&navigator.vibrate&&((A.state.settings||{}).haptics!==false)) try{navigator.vibrate(6)}catch(_){} },{passive:true});
+})();
