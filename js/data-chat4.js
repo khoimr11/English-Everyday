@@ -12,7 +12,7 @@
 {b:"Are you taking any medicine at the moment?",vi:"Hiện bạn có đang uống thuốc gì không?",s:["Just some paracetamol.","No, nothing."],r:"Good to know."},
 {b:"Are you allergic to anything?",vi:"Bạn có dị ứng gì không?",s:["Yes, I'm allergic to penicillin.","No, I'm not allergic to anything."],r:"Thank you."},
 {b:"It looks like a throat infection. Take this medicine twice a day after meals and rest for three days.",vi:"Có vẻ là viêm họng. Uống thuốc này ngày hai lần sau bữa ăn và nghỉ ngơi ba ngày.",s:["Thank you, doctor. Do I need to come back?","Okay. Can I go to work tomorrow?"],r:"Come back if it isn't better in three days."}]},
-{id:"bank",title:"Mở tài khoản ngân hàng",level:"B1",cat:"Đời sống",world:"life",intro:"Bạn mới chuyển công tác ra nước ngoài và cần mở tài khoản. Cacao là nhân viên ngân hàng.",turns:[
+{id:"bank_open",title:"Mở tài khoản ngân hàng",level:"B1",cat:"Đời sống",world:"life",intro:"Bạn mới chuyển công tác ra nước ngoài và cần mở tài khoản. Cacao là nhân viên ngân hàng.",turns:[
 {b:"Good morning. How can I help you today?",vi:"Chào buổi sáng. Hôm nay tôi giúp gì được cho bạn?",s:["I'd like to open a bank account.","Hi, I've just moved here and I need an account."],r:"Of course."},
 {b:"Do you have your passport and proof of address with you?",vi:"Bạn có mang hộ chiếu và giấy tờ chứng minh địa chỉ không?",s:["Yes, here's my passport and my rental contract.","I have my passport. Is a work contract okay?"],r:"Let me check."},
 {b:"Would you like a debit card and online banking?",vi:"Bạn có muốn làm thẻ ghi nợ và ngân hàng điện tử không?",s:["Yes, both please.","Just online banking for now."],r:"No problem."},
