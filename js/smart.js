@@ -183,6 +183,7 @@ route(/^\/mindmap\/(\w+)\/hacknao$/, id=>{
     const end=()=>{ document.body.classList.remove("lesson-mode"); A.addXP(10+got); A.save(); A.confetti&&A.confetti(); Fun.sfx("level");
       v.innerHTML=`<div class="ls-end">${Fun.mascot("cheer",120,"bounce")}<h1 class="display">Đã nạp ${got} từ vào não!</h1><p class="sub">Các từ “Nhớ rồi” đã vào lịch ôn tập để không quên.</p><div class="row wrap" style="justify-content:center;gap:8px;margin-top:14px"><a class="btn primary lg" href="#/mindmap/${id}/lesson">Làm bài học ngay</a><a class="btn lg" href="#/mindmap/${id}">Về chủ đề</a></div></div>`; };
     show(); };
-  if (V.TOPICS[id]) go(V.TOPICS[id]); else V.topic(id).then(t=>{ if(location.hash==="#/mindmap/"+id+"/hacknao") go(t); });
+  const ready=()=>new Promise(r=>{ let n=0; const tk=()=>{ if(Object.keys(window.MNEMO||{}).length>1000||n++>40) r(); else setTimeout(tk,100); }; tk(); });
+  ready().then(()=>{ if (V.TOPICS[id]) go(V.TOPICS[id]); else V.topic(id).then(t=>{ if(location.hash==="#/mindmap/"+id+"/hacknao") go(t); }); });
 });
 })();
