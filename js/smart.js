@@ -132,3 +132,28 @@ route(/^\/numbers(?:\/(\w+))?$/, kind=>{
   show();
 });
 })();
+
+/* Podcast mode: readings played back to back, paragraph by paragraph, hands-free */
+(function(){
+const A=window.App, {route,view,$,$$,esc}=A;
+route(/^\/podcast(?:\/(\w+))?$/, lv=>{
+  const v=view(); const L=(window.LIBRARY||[]); const lvl=lv||((A.state.profile.level||"A2").slice(0,2)); const list=L.filter(r=>r.level.slice(0,2)===lvl);
+  let i=0, p=0, playing=false, tok=0;
+  const paras=r=>r.text.split(/\n\s*\n/).map(s=>s.trim()).filter(Boolean);
+  v.innerHTML=`${A.backLink("/library","Thư viện")}<div class="hf" style="--c:#8B5CA8"><div class="eyebrow">Podcast · ${list.length} bài · ${lvl}</div><h1 class="display" style="margin:4px 0">Nghe như podcast</h1><p class="sub">Các bài đọc được phát liền mạch, từng đoạn một. Khóa màn hình vẫn điều khiển được.</p>
+    <div class="row wrap" style="justify-content:center;gap:6px;margin:8px 0">${["A1","A2","B1","B2"].map(l=>`<a class="chip ${l===lvl?"on":""}" href="#/podcast/${l}">${l}</a>`).join("")}</div>
+    <div class="hf-card" id="pc"></div><div class="hf-bar"><i id="pb"></i></div>
+    <div class="hf-ctl"><button class="hf-b" id="pv">⏮</button><button class="hf-b big" id="pp">▶</button><button class="hf-b" id="nx">⏭</button></div>
+    <div class="pc-list">${list.map((r,k)=>`<button class="pc-it" data-k="${k}"><b>${esc(r.title)}</b><small>${esc(r.level)} · ${(r.text.match(/[A-Za-z']+/g)||[]).length} từ</small></button>`).join("")}</div></div>`;
+  const ui=()=>{ const r=list[i]; if(!r) return; const ps=paras(r); $("#pc",v).innerHTML=`<div class="eyebrow">Bài ${i+1}/${list.length} · đoạn ${p+1}/${ps.length}</div><h2 style="margin:4px 0 8px">${esc(r.title)}</h2><p class="pc-p">${esc(ps[p]||"")}</p>`; $("#pb",v).style.width=((i+p/ps.length)/list.length*100)+"%"; $("#pp",v).textContent=playing?"⏸":"▶"; $$(".pc-it",v).forEach(b=>b.classList.toggle("on",+b.dataset.k===i));
+    if("mediaSession" in navigator) try{ navigator.mediaSession.metadata=new MediaMetadata({title:r.title,artist:"Cacao English · Podcast "+lvl}); }catch(e){} };
+  async function loop(){ const my=++tok; while(playing&&my===tok&&i<list.length){ const ps=paras(list[i]); ui(); await Speech.speak(ps[p]); if(my!==tok||!playing) return; await new Promise(r=>setTimeout(r,700)); p++; if(p>=ps.length){ p=0; i++; A.addXP(5); } }
+    if(i>=list.length){ playing=false; i=0; p=0; ui(); A.toast("Đã nghe hết danh sách 🎧"); } }
+  const go=(ni)=>{ tok++; Speech.stop(); i=Math.max(0,Math.min(list.length-1,ni)); p=0; playing?loop():ui(); };
+  $("#pp",v).onclick=()=>{ playing=!playing; if(playing) loop(); else { tok++; Speech.stop(); ui(); } };
+  $("#nx",v).onclick=()=>go(i+1); $("#pv",v).onclick=()=>go(i-1); $$(".pc-it",v).forEach(b=>b.onclick=()=>{ playing=true; go(+b.dataset.k); });
+  if("mediaSession" in navigator) try{ navigator.mediaSession.setActionHandler("play",()=>{ if(!playing) $("#pp",v).click(); }); navigator.mediaSession.setActionHandler("pause",()=>{ if(playing) $("#pp",v).click(); }); navigator.mediaSession.setActionHandler("nexttrack",()=>go(i+1)); navigator.mediaSession.setActionHandler("previoustrack",()=>go(i-1)); }catch(e){}
+  addEventListener("hashchange",()=>{ tok++; playing=false; Speech.stop(); },{once:true});
+  ui();
+});
+})();

@@ -1037,7 +1037,7 @@ const LIBTYPE={story:["Truyện ngắn","c-rose"],news:["Bản tin","c-olive-d"]
 route(/^\/library$/, ()=>{
   const v=view(); let fType="all", fLvl="all";
   v.innerHTML=`<div class="reveal"><div class="eyebrow">Thư viện đọc</div><h1 class="display" style="font-size:clamp(34px,6vw,60px);margin-top:8px">Đọc mỗi ngày, <span class="hl">hiểu từng chữ.</span></h1>
-    <p class="sub">${LIBRARY.length} bài viết riêng cho app: truyện ngắn, bản tin và tạp chí, chia theo trình độ A2 → B2. Chạm vào từ để tra, bấm đọc to để luyện nghe theo.</p></div>
+    <p class="sub">${LIBRARY.length} bài viết riêng cho app: truyện ngắn, bản tin và tạp chí, chia theo trình độ A2 → B2. Chạm vào từ để tra, bấm đọc to để luyện nghe theo.</p><a class="sh-cta" href="#/podcast" style="background:linear-gradient(120deg,#8B5CA8,#5B7FA6)">🎧 <b>Nghe như podcast</b><span>Phát liền mạch các bài theo trình độ, rảnh tay</span></a></div>
    <div class="row wrap reveal section" style="gap:10px"><div class="seg glass" id="ft">${[["all","Tất cả"],...Object.entries(LIBTYPE).map(([k,[n]])=>[k,n])].map(([k,n])=>`<button data-t="${k}" class="${k==="all"?"on":""}">${n}</button>`).join("")}</div>
      <div class="seg glass" id="fl">${["all","A2","B1","B2"].map(k=>`<button data-l="${k}" class="${k==="all"?"on":""}">${k==="all"?"Mọi trình độ":k}</button>`).join("")}</div></div>
    <div class="grid g3" id="lib" style="margin-top:16px"></div>
