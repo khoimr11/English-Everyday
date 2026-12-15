@@ -78,10 +78,12 @@ route(/^\/friends\/(\w+)(?:\/(\d))?$/, (wid,ch)=>{ const f=byW[wid]; if(!f) retu
   v.innerHTML=`${A.backLink("/mindmap/w/"+wid,w.name)}<article class="st reveal" style="--c:${w.color}"><div class="st-scene"><span class="st-bg"></span>${Art.img(f[2],150,"floaty")}<span class="st-cacao">${Fun.mascot("happy",86,"float")}</span></div>
     <div class="eyebrow">Chương ${i+1}/3 · ${esc(f[1])}</div><div class="st-bubble"><p class="st-en">${A.wordSpans?A.wordSpans(en):esc(en)}</p><p class="st-vi" hidden>${esc(vi)}</p></div>
     <div class="row wrap" style="gap:8px;justify-content:center"><button class="btn" id="stPlay">🔊 Nghe</button><button class="btn" id="stSlow">🐢 Chậm</button><button class="btn ghost" id="stVi">Xem nghĩa</button></div>
+    ${(window.STORY_Q&&STORY_Q[wid])?(([q,o,c])=>`<div class="st-q"><b>❓ ${esc(q)}</b><div class="st-qo">${o.map((x,k)=>`<button class="ls-opt" data-k="${k}" data-c="${c}">${esc(x)}</button>`).join("")}</div></div>`)(STORY_Q[wid][i]):""}
     <button class="btn primary lg" id="stDone" style="display:flex;margin:18px auto 0;min-width:240px;justify-content:center">${i<2?"Xong chương "+(i+1):"Kết thúc câu chuyện"}</button></article>`;
   $("#stPlay",v).onclick=()=>Speech.speak(en); $("#stSlow",v).onclick=()=>Speech.speak(en,{slow:true});
   $("#stVi",v).onclick=e=>{ const h=$(".st-vi",v); h.hidden=!h.hidden; e.target.textContent=h.hidden?"Xem nghĩa":"Ẩn nghĩa"; };
   setTimeout(()=>Speech.speak(en),500);
+  const qd=$(".st-q",v); if(qd){ const dn=$("#stDone",v); dn.disabled=true; $$(".st-qo .ls-opt",v).forEach(b=>b.onclick=()=>{ const good=b.dataset.k===b.dataset.c; Fun.sfx(good?"right":"wrong"); if(good){ $$(".st-qo .ls-opt",v).forEach(x=>{ x.disabled=true; if(x.dataset.k===x.dataset.c) x.classList.add("right"); }); dn.disabled=false; A.addXP(3); } else { b.classList.add("wrong"); b.disabled=true; } }); }
   $("#stDone",v).onclick=()=>{ const r=read(); const before=rarity(wid); if((r[wid]||0)<i+1){ r[wid]=i+1; A.addXP(10); } A.save(); const after=rarity(wid);
     if(after>before){ A.confetti&&A.confetti(); A.toast(after===1?`Đã gặp ${f[1]}! Thẻ mới vào bộ sưu tập`:`Thẻ ${f[1]} lên ${RAR[after]}!`); A.go("/friends/"+wid); }
     else A.go("/mindmap/w/"+wid); };
