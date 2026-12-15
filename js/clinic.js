@@ -33,7 +33,7 @@ const CLINIC = [
   drill:["She sells seashells by the seashore.","Show me the shop on Sunday.","Sorry, she should sit here."]},
  {id:"stress", e:"🎯", name:"Trọng âm từ", why:"Tiếng Việt mỗi chữ một thanh, tiếng Anh thì nhấn mạnh một âm tiết. Đặt sai trọng âm, người nghe dễ không hiểu.",
   how:"Âm tiết được nhấn đọc to hơn, dài hơn, cao hơn; các âm còn lại đọc lướt nhẹ. Danh từ hai âm tiết thường nhấn âm đầu, động từ thường nhấn âm sau.",
-  pairs:[["record","record"],["present","present"],["desert","dessert"],["photograph","photography"],["economy","economic"],["comfortable","vegetable"]],
+  pairs:[["desert","dessert"],["photograph","photographer"],["economy","economic"],["history","historic"],["Japan","Japanese"],["China","Chinese"]],
   drill:["I want to record a new record.","Let me present your birthday present.","Photography is my favourite hobby."]},
  {id:"r", e:"🐯", name:"Âm R kiểu Mỹ", why:"Người Việt hay đọc R như “r” rung hoặc như “z”, hoặc bỏ hẳn R ở cuối từ (car nghe như “ca”).",
   how:"Cong đầu lưỡi lên và lùi về sau, KHÔNG chạm vào đâu, môi hơi tròn. Ở cuối từ (car, water) vẫn giữ lưỡi cong một chút.",
