@@ -70,3 +70,25 @@ route(/^\/cert\/(\w+)$/, async wid=>{ const w=(window.VOCAB_WORLDS||[]).find(x=>
   $("#sh",v).onclick=async()=>{ const b=await blob(); const f=new File([b],"cacao-certificate.png",{type:"image/png"}); if(navigator.canShare&&navigator.canShare({files:[f]})){ try{ await navigator.share({files:[f],text:"Mình vừa chinh phục vùng "+w.name+" trên Cacao English!"}); }catch(e){} } else $("#dl",v).click(); };
 });
 })();
+
+/* Offline download manager */
+(function(){
+const A=window.App, {route,view,$,$$,esc}=A;
+async function pull(urls,onp){ const c=await caches.open("ee-media"); let done=0, i=0; const N=urls.length;
+  const worker=async()=>{ while(i<N){ const u=urls[i++]; try{ if(!(await c.match(u))){ const r=await fetch(u); if(r.ok) await c.put(u,r); } }catch(e){} done++; onp(done,N); } };
+  await Promise.all([...Array(6)].map(worker)); }
+route(/^\/offline$/, ()=>{ const v=view(); const W=window.VOCAB_WORLDS||[]; const f=A.state.flags; f.off=f.off||{};
+  const extra=[["travel","🧳 Bộ câu du lịch",()=>window.TRAVEL_TEXT||[]],["library","📚 71 bài đọc",()=>(window.LIBRARY||[]).flatMap(r=>[r.title,...r.text.split(/\n\s*\n/).map(x=>x.trim())])],["chats","💬 35 hội thoại",()=>(window.CHATS||[]).flatMap(c=>c.turns.flatMap(t=>[t.b,...t.s,t.r]))]];
+  v.innerHTML=`${A.backLink("/me","Tôi")}<section class="reveal"><div class="eyebrow">Học không cần mạng</div><h1 class="display kn-h">Tải về để học offline</h1><p class="sub">Chọn phần muốn mang theo. Giọng đọc và hình sẽ lưu trong máy, lên máy bay vẫn nghe được.</p></section>
+   <div class="kn-card"><div class="of-l">${W.map(w=>`<label class="of-it"><input type="checkbox" value="w:${w.id}"> ${Art.img(w.e,28)} <span>${esc(w.name)}</span>${f.off["w:"+w.id]?'<small>✓ đã tải</small>':""}</label>`).join("")}${extra.map(([id,n])=>`<label class="of-it"><input type="checkbox" value="x:${id}"> <span>${n}</span>${f.off["x:"+id]?'<small>✓ đã tải</small>':""}</label>`).join("")}</div>
+   <button class="btn primary lg" id="go" style="margin-top:12px;width:100%">⬇️ Tải phần đã chọn</button><div class="hf-bar" style="margin-top:12px"><i id="pb" style="width:0;background:#5E8A5A"></i></div><p class="small muted" id="st"></p></div>`;
+  $("#go",v).onclick=async()=>{ const sel=$$("input:checked",v).map(x=>x.value); if(!sel.length) return A.toast("Chọn ít nhất một phần"); if(!("caches" in window)) return A.toast("Trình duyệt không hỗ trợ lưu offline");
+    const b=$("#go",v); b.disabled=true; const st=$("#st",v); let texts=[], imgs=[];
+    for(const s of sel){ const [k,id]=s.split(":");
+      if(k==="w"){ st.textContent="Đang chuẩn bị "+id+"…"; await window.VOCAB.load(id); const w=W.find(x=>x.id===id); w.topics.forEach(([tid])=>{ const t=window.VOCAB.TOPICS[tid]; if(!t) return; t.branches.forEach(br=>br.words.forEach(x=>{ texts.push(x[0]); if(x[5]) texts.push(x[5]); const u=window.Art&&Art.url&&Art.url(x[4]||br.e); if(u) imgs.push(u); })); }); }
+      else { const e=extra.find(x=>x[0]===id); texts=texts.concat(e[2]()); } }
+    const urls=[...new Set(texts.map(t=>Speech.clipUrl(t)).filter(Boolean).concat(imgs))];
+    await pull(urls,(d,n)=>{ $("#pb",v).style.width=(d/n*100)+"%"; st.textContent=`Đã tải ${d}/${n} tệp`; });
+    sel.forEach(s=>f.off[s]=1); A.save(); st.textContent=`Xong! ${urls.length} tệp đã sẵn sàng offline.`; b.disabled=false; A.toast("Đã tải xong để học offline"); };
+});
+})();

@@ -50,6 +50,7 @@ const norm = t => String(t).trim().replace(/\s+/g," ").toLowerCase();
 const fnv = t => { let h=0x811c9dc5; for (let i=0;i<t.length;i++){ h^=t.charCodeAt(i); h=Math.imul(h,0x01000193)>>>0; } return h.toString(16); };
 const AUD = new Set(window.AUDIO_INDEX||[]); let player=null, ttsWorks=null;
 S.hasClip = t => AUD.has(fnv(norm(t)));
+S.clipUrl = t => { const h=fnv(norm(t)); return AUD.has(h)?`audio/${h}.mp3`:null; };
 const IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform==="MacIntel" && navigator.maxTouchPoints>1);
 let seq = 0;
 function stitch(text){ const out=[]; let hit=0, all=0;
