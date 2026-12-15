@@ -14,7 +14,7 @@ function distract(x, n=3){ const D=A.DICT; const ks=Object.keys(D).filter(k=>k!=
 function build(){
   const p=pool().slice(0,10); const qs=[];
   p.forEach((x,i)=>qs.push({t:i%2?"mean":"listen",x,opts:A.shuffle(distract(x).concat([x]))}));
-  const C=window.CLINIC||[]; A.shuffle(C.slice()).slice(0,2).forEach(c=>{ const pr=c.pairs[Math.floor(Math.random()*c.pairs.length)]; const ans=pr[Math.random()<.5?0:1]; qs.push({t:"pair",c,pr,ans}); });
+  const C=(window.CLINIC||[]).filter(c=>c.id!=="silent"); A.shuffle(C.slice()).slice(0,2).forEach(c=>{ const pr=c.pairs[Math.floor(Math.random()*c.pairs.length)]; const ans=pr[Math.random()<.5?0:1]; qs.push({t:"pair",c,pr,ans}); });
   return {qs:A.shuffle(qs.slice(0,Math.min(qs.length,4))).concat(qs.slice(4)), n:p.length};
 }
 const pic = x => x.e&&window.Art ? Art.img(x.e,44) : "";

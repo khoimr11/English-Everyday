@@ -50,7 +50,7 @@ A.featureStrip=function(title){
     ["#/grammar","📐","Ngữ pháp A1 → C1","70 bài + phát âm đuôi -s/-ed","#6B5BA8"],
     ["#/roadmap","🗺️","Bản đồ A1 → B2","Xem bạn đang ở đâu","#5B7FA6"],
     ["#/friends","🃏","Bạn bè của Cacao",fr+"/12 thẻ · truyện 3 chương","#C2566E"],
-    ["#/clinic","👄","Phòng khám phát âm","9 lỗi: th, s cuối, -ed, trọng âm…","#5E8A5A"],
+    ["#/clinic","👄","Phòng khám phát âm","10 lỗi: th, s cuối, -ed, chữ câm…","#5E8A5A"],
     [nid?`#/mindmap/${nid}/audio`:"#/mindmap","🎧","Nghe rảnh tay","Học khi đi xe, nấu ăn","#8B5CA8"],
     ["#/reflex","🗣️","Phản xạ nói","Nói câu tiếng Anh trong 6 giây","#E8833A"],
     ["#/speedmatch","⚡","Đấu nhanh 60 giây","Kỷ lục: "+((A.state.flags||{}).speedBest||0)+" cặp","#D49A2E"],

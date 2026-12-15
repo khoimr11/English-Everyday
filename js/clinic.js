@@ -39,12 +39,17 @@ const CLINIC = [
   how:"Cong đầu lưỡi lên và lùi về sau, KHÔNG chạm vào đâu, môi hơi tròn. Ở cuối từ (car, water) vẫn giữ lưỡi cong một chút.",
   pairs:[["right","light"],["rice","lice"],["road","load"],["wrong","long"],["pray","play"],["red","led"]],
   drill:["The red car is right there.","Read the report before Friday.","Our water is very hard here."]}
+,
+ {id:"silent", e:"🤐", name:"Chữ câm (silent letters)", why:"Người Việt hay đọc theo mặt chữ: “know” thành “k-nâu”, “hour” thành “h-ao”.",
+  how:"Nhiều chữ cái viết ra nhưng không đọc: k trong kn-, w trong wr-, h trong hour/honest, b sau m (climb), l trong talk/walk. Mỗi cặp dưới đây đọc GIỐNG HỆT nhau.",
+  pairs:[["know","no"],["knight","night"],["write","right"],["hour","our"],["whole","hole"],["wrap","rap"]],
+  drill:["I know the knight wrote the right answer.","We walked and talked for an hour.","My honest friend climbed the hill."]}
 ];
 window.CLINIC = CLINIC;
 const done = id => ((A.state.flags.clinic||{})[id]||0);
 route(/^\/clinic$/, ()=>{
   const v=view();
-  v.innerHTML=`${A.backLink("/train","Luyện tập")}<section class="tp-hero reveal" style="--c:#5E8A5A"><div class="tp-art">${Art.img("👄",110,"floaty")}</div><div class="tp-t"><div class="eyebrow">Phòng khám phát âm</div><h1 class="display">Sửa 9 lỗi phát âm người Việt hay mắc</h1><p class="muted">Nghe cặp từ dễ nhầm, xem cách đặt lưỡi, rồi đọc to để Cacao chấm.</p></div></section>
+  v.innerHTML=`${A.backLink("/train","Luyện tập")}<section class="tp-hero reveal" style="--c:#5E8A5A"><div class="tp-art">${Art.img("👄",110,"floaty")}</div><div class="tp-t"><div class="eyebrow">Phòng khám phát âm</div><h1 class="display">Sửa 10 lỗi phát âm người Việt hay mắc</h1><p class="muted">Nghe cặp từ dễ nhầm, xem cách đặt lưỡi, rồi đọc to để Cacao chấm.</p></div></section>
     <div class="wc-grid" style="grid-template-columns:repeat(auto-fill,minmax(160px,1fr))">${CLINIC.map((c,k)=>`<a class="wc reveal" href="#/clinic/${c.id}" style="--k:${k};--c:#5E8A5A;text-decoration:none"><span class="wc-art">${Art.img(c.e,64)}</span><b>${esc(c.name)}</b><small>${done(c.id)?`Điểm cao nhất ${done(c.id)}`:"Chưa luyện"}</small></a>`).join("")}</div>`;
 });
 route(/^\/clinic\/(\w+)$/, id=>{
