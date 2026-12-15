@@ -45,3 +45,33 @@ route(/^\/smart$/, ()=>{
   draw();
 });
 })();
+
+/* Shadowing: listen to each sentence of a reading, then repeat it in the pause */
+(function(){
+const A=window.App, {route,view,$,$$,esc}=A;
+route(/^\/shadow\/(\w+)$/, id=>{
+  const r=(window.LIBRARY||[]).find(x=>x.id===id); if(!r) return A.go("/library"); const v=view();
+  const S=(r.text.match(/[^.!?]+[.!?]+["”]?/g)||[r.text]).map(s=>s.trim()).filter(s=>s.split(" ").length>=2);
+  let i=0, playing=false, scores=[], token=0;
+  document.body.classList.add("lesson-mode"); addEventListener("hashchange",()=>{ document.body.classList.remove("lesson-mode"); token++; Speech.stop(); },{once:true});
+  v.innerHTML=`<div class="sh"><div class="ls-top"><a class="ls-x" href="#/read/${id}">✕</a><div class="ls-bar"><i id="shb"></i></div><span class="small" id="shn"></span></div>
+    <div class="eyebrow" style="text-align:center;margin-top:8px">Shadowing · ${esc(r.title)}</div>
+    <div class="sh-card"><div class="sh-state" id="sst"></div><p class="sh-en" id="sen"></p><div id="sres"></div></div>
+    <div class="hf-ctl"><button class="hf-b" id="pv" aria-label="Câu trước">⏮</button><button class="hf-b big" id="pp" style="--c:#B8654A" aria-label="Phát">▶</button><button class="hf-b" id="nx" aria-label="Câu sau">⏭</button></div>
+    <div class="row" style="justify-content:center;gap:8px;margin-top:12px"><button class="chip" id="rep">🔁 Nghe lại câu này</button>${Speech.srOK?`<button class="chip" id="mic">🎙️ Chấm điểm câu này</button>`:""}</div>
+    <p class="small muted" style="text-align:center;margin-top:14px">Nghe câu mẫu, rồi nói theo trong khoảng lặng. Bắt chước cả nhịp và ngữ điệu, không chỉ từ ngữ.</p></div>`;
+  const ui=(state)=>{ $("#shb",v).style.width=(i/S.length*100)+"%"; $("#shn",v).textContent=`${Math.min(i+1,S.length)}/${S.length}`; $("#sen",v).textContent=S[i]||""; $("#sst",v).innerHTML=state==="listen"?"🔊 Nghe…":state==="you"?'<b class="sh-you">🎙️ Đến lượt bạn nói</b>':"⏸ Tạm dừng"; $("#pp",v).textContent=playing?"⏸":"▶"; };
+  const wait=ms=>new Promise(res=>setTimeout(res,ms));
+  async function loop(){ const my=++token; while(playing && i<S.length && my===token){ $("#sres",v).innerHTML=""; ui("listen"); await Speech.speak(S[i]); if(my!==token||!playing) return; ui("you"); await wait(900+S[i].split(" ").length*420); if(my!==token||!playing) return; i++; }
+    if(i>=S.length) finish(); }
+  function finish(){ playing=false; document.body.classList.remove("lesson-mode"); A.addXP(15); A.weekBump&&A.weekBump("read"); A.save(); A.confetti&&A.confetti(); Fun.sfx("level"); const avg=scores.length?Math.round(scores.reduce((a,b)=>a+b,0)/scores.length):null;
+    v.innerHTML=`<div class="ls-end">${Fun.mascot("cheer",120,"bounce")}<h1 class="display">Shadowing xong!</h1><p class="sub">${S.length} câu · +15 XP${avg!=null?` · phát âm trung bình ${avg}`:""}</p><div class="row wrap" style="justify-content:center;gap:8px;margin-top:18px"><a class="btn primary lg" href="#/shadow/${id}">Làm lại</a><a class="btn lg" href="#/read/${id}">Về bài đọc</a></div></div>`; }
+  $("#pp",v).onclick=()=>{ playing=!playing; if(playing) loop(); else { token++; Speech.stop(); ui("pause"); } };
+  $("#nx",v).onclick=()=>{ token++; Speech.stop(); i=Math.min(S.length-1,i+1); playing?loop():ui("pause"); };
+  $("#pv",v).onclick=()=>{ token++; Speech.stop(); i=Math.max(0,i-1); playing?loop():ui("pause"); };
+  $("#rep",v).onclick=()=>{ token++; playing=false; Speech.speak(S[i]); ui("pause"); };
+  const mic=$("#mic",v); if(mic) mic.onclick=async()=>{ token++; playing=false; Speech.stop(); ui("you"); mic.textContent="⏺ Đang nghe…"; const h=Speech.listen({}); const tm=setTimeout(()=>h.stop(),Math.max(3000,S[i].split(" ").length*650)); const res=await h.promise; clearTimeout(tm); mic.textContent="🎙️ Chấm điểm câu này";
+    const sc=Speech.score(S[i],res); if(sc.heard){ scores.push(sc.total); $("#sres",v).innerHTML=`<div class="cl-res"><div class="cl-score" style="--s:${sc.total}">${sc.total}</div><div class="cl-words">${(sc.perWord||[]).map(p=>`<span class="${p.s==="ok"?"ok":"bad"}">${esc(p.w)}</span>`).join(" ")}</div></div>`; Fun.sfx(sc.total>=80?"right":"tap"); } else $("#sres",v).innerHTML='<p class="small muted">Chưa nghe rõ, thử lại nhé.</p>'; ui("pause"); };
+  ui("pause");
+});
+})();
