@@ -1444,3 +1444,5 @@ body.lesson-mode .tabbar,body.lesson-mode .topbar{visibility:hidden!important}
 .iv-t{display:grid;gap:4px;margin-top:6px}.iv-r{display:grid;grid-template-columns:1fr 1fr 1fr 1.2fr;gap:6px;align-items:center;text-align:left;font:inherit;padding:10px 12px;border-radius:12px;border:0;background:var(--surface,#FFFBF4);cursor:pointer;color:var(--ink)}
 .iv-r small{color:var(--muted,#6B5444);font-size:12.5px}.iv-h{background:transparent;font-size:12px;font-weight:800;color:var(--muted,#6B5444);text-transform:uppercase;cursor:default}
 [data-theme="dark"] .iv-r:not(.iv-h){background:#2c231d}
+.ph-l{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}.ph-it{display:grid;gap:2px;text-align:left;font:inherit;padding:12px 14px;border-radius:16px;border:0;border-left:5px solid var(--c);background:var(--surface,#FFFBF4);cursor:pointer;color:var(--ink)}
+.ph-it b{font-size:17px}.ph-it span{color:var(--c);font-weight:700;font-size:14px}.ph-it small{color:var(--muted,#6B5444);font-size:13px}[data-theme="dark"] .ph-it{background:#2c231d}

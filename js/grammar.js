@@ -47,6 +47,7 @@ route(/^\/grammar$/, ()=>{
     <a class="gr-tool glass" href="#/grammar/endings" style="--c:#3F86A8">${art("👂",52)}<div><b>Luyện đọc đuôi -s / -ed</b><small>/s/ /z/ /ɪz/ · /t/ /d/ /ɪd/</small></div></a>
     <a class="gr-tool glass" href="#/grammar/wordclass" style="--c:#5E8A5A">${art("🧩",52)}<div><b>Đoán từ loại</b><small>Danh, động, tính hay trạng từ?</small></div></a>
     <a class="gr-tool glass" href="#/irregular" style="--c:#B8654A">${art("🔁",52)}<div><b>Động từ bất quy tắc</b><small>134 động từ · go – went – gone</small></div></a>
+    <a class="gr-tool glass" href="#/phrases" style="--c:#5B7FA6">${art("🧲",52)}<div><b>Cụm động từ & kết hợp từ</b><small>look after, make a decision…</small></div></a>
     <a class="gr-tool glass" href="#/translate" style="--c:#8B5CA8">${art("✍️",52)}<div><b>Dịch câu Việt → Anh</b><small>240 câu công sở, du lịch</small></div></a>
   </div>
   ${mixHub()}
