@@ -80,7 +80,7 @@ route(/^\/knowledge$/, ()=>{ const v=view(); const f=A.state.flags||{};
    ["Phát âm",[["#/clinic","Phòng khám phát âm","10 lỗi người Việt"],["#/grammar/endings","Đuôi -s / -ed","/s/ /z/ /ɪz/ · /t/ /d/ /ɪd/"],["#/speech-flow","Nối âm & nói nhanh","gonna, wanna, nối âm"],["#/sounds","44 âm IPA","bảng âm"]]],
    ["Nghe",[["#/podcast","Nghe như podcast","81 bài"],["#/numbers","Số, giá, giờ","120 câu"],["#/dictation","Nghe chép chính tả",""]]],
    ["Nói",[["#/chat","Trò chuyện với Cacao","40 tình huống"],["#/reflex","Phản xạ nói","6 giây"],["#/ielts","IELTS Speaking","Part 1 & 2"],["#/patterns","40 mẫu câu","nói tự nhiên"],["#/travel-kit","Câu sinh tồn du lịch","60 câu"]]],
-   ["Đọc & viết",[["#/library","Thư viện đọc","81 bài"],["#/translate","Dịch câu Việt → Anh","240 câu"],["#/emails","Mẫu email công việc","15 mẫu"],["#/write","Luyện viết",""]]]];
+   ["Đọc & viết",[["#/library","Thư viện đọc","81 bài"],["#/translate","Dịch câu Việt → Anh","260 câu"],["#/emails","Mẫu email công việc","15 mẫu"],["#/write","Luyện viết",""]]]];
   v.innerHTML=`${A.backLink("/train","Luyện tập")}<section class="reveal"><div class="eyebrow">Bản đồ kiến thức</div><h1 class="display kn-h">Mọi thứ Cacao dạy, trên một trang</h1><p class="sub">Từ cơ bản đến nâng cao, chia theo kỹ năng. Chọn mục bạn đang yếu nhất để bắt đầu.</p></section>
   <a class="sh-cta reveal" href="#/plan30" style="background:linear-gradient(120deg,#B8654A,#8B5CA8)">📅 <b>Lộ trình 30 ngày tiếng Anh công sở</b><span>Mỗi ngày 2 việc, 15–20 phút</span></a>
   ${G.map(([g,it])=>`<section class="kn-card reveal"><h2>${esc(g)}</h2><div class="kn-mods">${it.map(([h,n,s])=>`<a class="kn-mod" href="${h}"><b>${esc(n)}</b>${s?`<small>${esc(s)}</small>`:""}</a>`).join("")}</div></section>`).join("")}`; });

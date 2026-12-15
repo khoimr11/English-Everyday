@@ -252,6 +252,28 @@ B2:[
 [DS,"Công việc nhiều áp lực nên tôi cố giữ cân bằng cuộc sống.",["My job is quite stressful, so I try to keep a good work-life balance.","My work is very demanding, so I try to maintain a healthy work-life balance.","My job is stressful, so I try to keep a good work-life balance."],["stressful","work-life balance"],"“Work-life balance” = cân bằng công việc và cuộc sống. “Demanding” = đòi hỏi cao."],
 [DS,"Lẽ ra anh ấy phải được thăng chức từ lâu rồi.",["He should have been promoted a long time ago.","He ought to have been promoted long ago.","He should have been promoted ages ago."],["should have been promoted","a long time ago"],"Bị động với “should have”: should have been + V3."]
 ]};
+L.B1.push(
+[EM,"Tôi gửi kèm báo cáo tháng này để anh xem.",["I've attached this month's report for your review.","Please find this month's report attached for your review."],["attached","report","for your review"],"Email công việc: “I've attached…” hoặc “Please find … attached”."],
+[CS,"Chúng ta có thể dời cuộc họp sang chiều thứ Năm không?",["Can we move the meeting to Thursday afternoon?","Could we reschedule the meeting to Thursday afternoon?"],["move the meeting","Thursday afternoon"],"Dời lịch: move / reschedule … to …"],
+[KH,"Cảm ơn anh đã kiên nhẫn chờ đợi.",["Thank you for your patience.","Thanks for your patience."],["thank you","patience"],"Cụm lịch sự cố định khi khách phải chờ."],
+[CS,"Tôi sẽ cập nhật cho chị trước cuối ngày.",["I'll update you before the end of the day.","I'll get back to you by the end of the day."],["update you","end of the day"],"“By the end of the day” = trước khi hết ngày làm việc."],
+[KH,"Đơn hàng của anh đã được giao hôm qua.",["Your order was delivered yesterday.","Your order was delivered to you yesterday."],["order","was delivered","yesterday"],"Bị động quá khứ: was + V3."],
+[CS,"Tôi chưa kịp đọc email của anh.",["I haven't had a chance to read your email yet.","I haven't read your email yet."],["haven't","read your email","yet"],"“Yet” đứng cuối câu phủ định của hiện tại hoàn thành."],
+[EM,"Vui lòng xác nhận khi anh nhận được thanh toán.",["Please confirm when you receive the payment.","Please let me know when you've received the payment."],["please confirm","receive the payment"],"Mệnh đề “when” chỉ tương lai dùng hiện tại đơn."],
+[CS,"Ai phụ trách dự án này?",["Who is in charge of this project?","Who is responsible for this project?"],["in charge of","this project"],"“In charge of” = phụ trách."],
+[KH,"Chúng tôi có thể giao hàng trong vòng ba ngày.",["We can deliver within three days.","We can ship it within three days."],["deliver","within three days"],"“Within” = trong vòng (không quá)."],
+[CS,"Hạn chót là thứ Sáu tuần sau.",["The deadline is next Friday.","The deadline is Friday next week."],["deadline","next Friday"],"“Next Friday” không cần giới từ “on”."]);
+L.B2.push(
+[CS,"Nếu được duyệt ngân sách, chúng tôi sẽ triển khai trong quý tới.",["If the budget is approved, we'll roll it out next quarter.","If the budget gets approved, we will launch it next quarter."],["if the budget is approved","next quarter"],"Điều kiện loại 1 + bị động: If … is approved, … will …"],
+[EM,"Tôi xin lỗi vì sự chậm trễ và mọi bất tiện gây ra.",["I apologise for the delay and any inconvenience caused.","I'm sorry for the delay and any inconvenience this may have caused."],["apologise for","inconvenience caused"],"Câu xin lỗi trang trọng trong email."],
+[KH,"Chúng tôi sẵn sàng giảm giá nếu anh đặt hàng số lượng lớn.",["We're willing to offer a discount if you place a large order.","We'd be happy to give you a discount for a bulk order."],["willing to","discount","large order"],"“Be willing to” = sẵn lòng; “place an order” = đặt hàng."],
+[CS,"Lẽ ra chúng ta nên kiểm tra số liệu kỹ hơn.",["We should have checked the figures more carefully.","We ought to have double-checked the numbers."],["should have checked","more carefully"],"Tiếc nuối về quá khứ: should have + V3."],
+[CS,"Theo những gì tôi hiểu, khách hàng muốn thay đổi thiết kế.",["As far as I understand, the client wants to change the design.","From what I understand, the client would like to change the design."],["as far as I understand","change the design"],"Cách nói giảm, tránh khẳng định tuyệt đối."],
+[CS,"Dự án bị trì hoãn do thiếu nhân sự.",["The project was delayed due to a lack of staff.","The project has been delayed because we're short of staff."],["delayed","due to","lack of staff"],"“Due to” + danh từ; “because” + mệnh đề."],
+[EM,"Tôi muốn theo dõi lại đề xuất tôi gửi tuần trước.",["I'd like to follow up on the proposal I sent last week.","I'm following up on the proposal I sent you last week."],["follow up on","proposal","last week"],"“Follow up on something” = hỏi lại, nhắc lại."],
+[KH,"Chúng tôi đánh giá cao phản hồi của anh.",["We really appreciate your feedback.","We value your feedback."],["appreciate","feedback"],"“Appreciate” không cần “for” khi có tân ngữ trực tiếp."],
+[CS,"Không những doanh số tăng mà lợi nhuận cũng tăng.",["Not only did sales go up, but profits increased too.","Not only did sales rise, but profit also increased."],["not only did","but"],"Đảo ngữ với “Not only”: trợ động từ lên trước chủ ngữ."],
+[CS,"Tôi đề xuất chúng ta thử nghiệm với một nhóm nhỏ trước.",["I suggest we test it with a small group first.","I'd suggest that we pilot it with a small group first."],["suggest we","small group first"],"suggest (that) + S + V nguyên mẫu."]);
 const out=[];
 Object.entries(L).forEach(([level,rows])=>rows.forEach((r,i)=>out.push({id:level.toLowerCase()+"-"+String(i+1).padStart(2,"0"), level, topic:r[0], vi:r[1], en:r[2], key:r[3], tip:r[4]})));
 window.TRANSLATE = out;
