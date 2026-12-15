@@ -215,6 +215,16 @@ F.BADGES = [
  ["collector","Nhà sưu tầm","Có 10 thẻ từ hạng Huyền thoại","star", s=>Object.values(s.cards||{}).filter(c=>c.ivl>=21).length>=10],
  ["questday","Chăm chỉ","Mở rương nhiệm vụ ngày 7 lần","star", s=>s.game&&Object.values(s.game.q||{}).filter(x=>x.chest).length>=7],
  ["fixer","Sửa là nhớ","Dọn sạch 10 câu khỏi sổ lỗi sai","repeat", s=>(s.flags&&s.flags.fixed||0)>=10]
+,
+ ["crown1","Vương miện đầu tiên","Hoàn thành một bài học từ vựng","star", s=>Object.values((s.flags||{}).crowns||{}).some(c=>c>=1)],
+ ["crown5","Vua chủ đề","Đạt 5 vương miện ở một chủ đề","star", s=>Object.values((s.flags||{}).crowns||{}).some(c=>c>=5)],
+ ["crowns30","Nhà sưu tầm vương miện","Tổng cộng 30 vương miện","star", s=>Object.values((s.flags||{}).crowns||{}).reduce((a,b)=>a+b,0)>=30],
+ ["friend1","Người bạn mới","Gặp người bạn đầu tiên của Cacao","heart", s=>Object.keys((s.flags||{}).story||{}).length>=1],
+ ["friend6","Hội bạn thân","Gặp 6 người bạn của Cacao","heart", s=>Object.keys((s.flags||{}).story||{}).length>=6],
+ ["clinic3","Bác sĩ phát âm","Luyện 3 bài ở phòng khám phát âm","mic", s=>Object.keys((s.flags||{}).clinic||{}).length>=3],
+ ["clinic80","Phát âm chuẩn","Đạt 80 điểm ở phòng khám phát âm","mic", s=>Object.values((s.flags||{}).clinic||{}).some(x=>x>=80)],
+ ["event1","Thợ săn sự kiện","Nhận thẻ sự kiện đầu tiên","trophy", s=>Object.keys((s.flags||{}).evCards||{}).length>=1],
+ ["speed20","Tay nhanh hơn não","Ghép 20 cặp trong Đấu nhanh 60 giây","bolt", s=>((s.flags||{}).speedBest||0)>=20]
 ];
 function doneUnits(s){ return window.UNITS.filter(u=>{ const x=s.units[u.id]; return x && ["vocab","grammar","ex","read","listen","speak","write"].every(p=>x[p]!=null); }).length; }
 function learned(s){ return Object.values(s.cards).filter(c=>!c.isNew).length; }
