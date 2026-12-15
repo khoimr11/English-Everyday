@@ -1482,3 +1482,9 @@ body.lesson-mode .tabbar,body.lesson-mode .topbar{visibility:hidden!important}
 [data-theme="dark"] .sub,[data-theme="dark"] .muted,[data-theme="dark"] .small.muted,[data-theme="dark"] .wc small,[data-theme="dark"] .rm-pill small{color:rgba(255,240,225,.68)}
 [data-theme="dark"] .lg-hero{background:radial-gradient(120% 120% at 50% 0%,color-mix(in oklab,var(--lc) 40%,#2c231d),#241b16 70%)}
 [data-theme="dark"] .pc-it small,[data-theme="dark"] .tk-r small,[data-theme="dark"] .mk-it small{color:rgba(255,240,225,.66)}[data-theme="dark"] .pc-it{background:rgba(255,240,225,.07)}
+.nm-in::placeholder{font-size:15px;font-weight:600;letter-spacing:0;opacity:.55}
+.nm-k .chip{background:rgba(255,255,255,.55);border:1px solid rgba(120,70,40,.15)}
+[data-theme=dark] .nm-k .chip{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.12);color:rgba(255,240,225,.8)}
+.nm-k .chip.on{background:#3a2418;color:#fff}
+[data-theme=dark] .nm-k .chip.on{background:#E07B45;color:#fff}
+[data-theme=dark] .nm-in::placeholder{color:rgba(255,240,225,.6);opacity:1}
