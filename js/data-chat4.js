@@ -1,0 +1,33 @@
+/* Cacao English — 5 more everyday & work conversations */
+(window.CHATS = window.CHATS || []).push(
+{id:"hotel_problem",title:"Phòng khách sạn có vấn đề",level:"A2",cat:"Du lịch",world:"travel",intro:"Bạn vừa nhận phòng nhưng có vấn đề. Cacao là lễ tân khách sạn.",turns:[
+{b:"Good evening, front desk. How can I help you?",vi:"Chào buổi tối, lễ tân nghe. Tôi giúp gì được ạ?",s:["Hi, I'm in room 512. The air conditioner isn't working.","Hello, there's a problem with my room."],r:"I'm sorry to hear that."},
+{b:"I'm so sorry. Is anything else wrong with the room?",vi:"Tôi rất xin lỗi. Phòng còn vấn đề gì khác không ạ?",s:["Yes, there are no towels in the bathroom.","No, just the air conditioner."],r:"Let me fix that."},
+{b:"I can send a technician now, or move you to another room. Which do you prefer?",vi:"Tôi có thể gửi thợ lên ngay, hoặc đổi phòng khác cho bạn. Bạn muốn cách nào?",s:["I'd prefer to change rooms, please.","Please send the technician."],r:"Of course."},
+{b:"Room 708 is ready for you. It has a city view. Shall I send someone to help with your bags?",vi:"Phòng 708 đã sẵn sàng, có view thành phố. Tôi cho người lên giúp mang hành lý nhé?",s:["Yes, please. That would be great.","No thanks, I can manage."],r:"Very good."},
+{b:"Again, sorry for the trouble. Breakfast tomorrow is on us.",vi:"Một lần nữa xin lỗi vì sự bất tiện. Bữa sáng mai khách sạn mời ạ.",s:["That's very kind. Thank you!","Thanks for your help."],r:"Enjoy your stay!"}]},
+{id:"doctor",title:"Đi khám bác sĩ",level:"A2",cat:"Đời sống",world:"life",intro:"Bạn thấy không khoẻ khi đang ở nước ngoài. Cacao là bác sĩ.",turns:[
+{b:"Hello, please have a seat. What seems to be the problem?",vi:"Chào bạn, mời ngồi. Bạn bị sao vậy?",s:["I have a sore throat and a fever.","I've had a bad headache since yesterday."],r:"I see."},
+{b:"How long have you felt like this?",vi:"Bạn bị như vậy bao lâu rồi?",s:["Since Tuesday.","About two days."],r:"Okay."},
+{b:"Are you taking any medicine at the moment?",vi:"Hiện bạn có đang uống thuốc gì không?",s:["Just some paracetamol.","No, nothing."],r:"Good to know."},
+{b:"Are you allergic to anything?",vi:"Bạn có dị ứng gì không?",s:["Yes, I'm allergic to penicillin.","No, I'm not allergic to anything."],r:"Thank you."},
+{b:"It looks like a throat infection. Take this medicine twice a day after meals and rest for three days.",vi:"Có vẻ là viêm họng. Uống thuốc này ngày hai lần sau bữa ăn và nghỉ ngơi ba ngày.",s:["Thank you, doctor. Do I need to come back?","Okay. Can I go to work tomorrow?"],r:"Come back if it isn't better in three days."}]},
+{id:"bank",title:"Mở tài khoản ngân hàng",level:"B1",cat:"Đời sống",world:"life",intro:"Bạn mới chuyển công tác ra nước ngoài và cần mở tài khoản. Cacao là nhân viên ngân hàng.",turns:[
+{b:"Good morning. How can I help you today?",vi:"Chào buổi sáng. Hôm nay tôi giúp gì được cho bạn?",s:["I'd like to open a bank account.","Hi, I've just moved here and I need an account."],r:"Of course."},
+{b:"Do you have your passport and proof of address with you?",vi:"Bạn có mang hộ chiếu và giấy tờ chứng minh địa chỉ không?",s:["Yes, here's my passport and my rental contract.","I have my passport. Is a work contract okay?"],r:"Let me check."},
+{b:"Would you like a debit card and online banking?",vi:"Bạn có muốn làm thẻ ghi nợ và ngân hàng điện tử không?",s:["Yes, both please.","Just online banking for now."],r:"No problem."},
+{b:"There's a monthly fee of five dollars, unless you keep at least one thousand in the account.",vi:"Phí hàng tháng 5 đô, trừ khi bạn giữ ít nhất 1.000 đô trong tài khoản.",s:["That's fine. When will I get the card?","Is there an account without a monthly fee?"],r:"Good question."},
+{b:"Your card will arrive by post within five working days. Please sign here.",vi:"Thẻ sẽ gửi qua bưu điện trong năm ngày làm việc. Bạn ký vào đây nhé.",s:["Sure. Thank you for your help.","Great. Can I transfer money from abroad today?"],r:"Welcome to the bank!"}]},
+{id:"team_lunch",title:"Nói chuyện phiếm bữa trưa",level:"A2",cat:"Công sở",world:"speak",intro:"Bạn ăn trưa cùng một đồng nghiệp nước ngoài mới vào công ty. Cacao là đồng nghiệp đó.",turns:[
+{b:"Hi! Mind if I join you? I'm still new here.",vi:"Chào! Mình ngồi cùng được không? Mình vẫn còn mới ở đây.",s:["Of course, have a seat! I'm Minh.","Sure! How's your first week going?"],r:"Thanks!"},
+{b:"It's going well, but the office is so big. How long have you worked here?",vi:"Cũng ổn, nhưng văn phòng to quá. Bạn làm ở đây bao lâu rồi?",s:["About three years now.","Since last summer, so not that long."],r:"Nice."},
+{b:"What's good to eat around here?",vi:"Quanh đây có món gì ngon?",s:["You have to try the noodle place across the street.","There's a great banh mi stall near the car park."],r:"I'll try it!"},
+{b:"Do you have any plans for the weekend?",vi:"Cuối tuần bạn có kế hoạch gì không?",s:["I'm going hiking with some friends.","Nothing special, just relaxing at home."],r:"Sounds lovely."},
+{b:"We should grab coffee sometime. It's nice to have a friend here.",vi:"Hôm nào đi cà phê nhé. Có bạn ở đây vui thật.",s:["Definitely! How about Friday?","I'd love that. Let me know when you're free."],r:"Great, see you around!"}]},
+{id:"online_meeting",title:"Họp online bị trục trặc",level:"B1",cat:"Công sở",world:"tech",intro:"Bạn đang họp video với đối tác nước ngoài và gặp sự cố kỹ thuật. Cacao là đối tác.",turns:[
+{b:"Hi, can you hear me? Your video seems frozen.",vi:"Chào, bạn nghe tôi không? Hình của bạn hình như bị đứng.",s:["Sorry, my connection is a bit unstable. Can you hear me now?","I can hear you, but I can't see you."],r:"Yes, now it's better."},
+{b:"You're breaking up a little. Could you turn off your camera?",vi:"Tiếng bạn bị ngắt quãng. Bạn tắt camera được không?",s:["Sure, I'll turn it off.","Let me switch to my phone's hotspot."],r:"Much better."},
+{b:"Great. Could you share your screen so we can see the report?",vi:"Tốt rồi. Bạn chia sẻ màn hình để chúng tôi xem báo cáo nhé?",s:["Of course. Can you see it now?","Give me a second, I'm opening the file."],r:"Yes, I can see it."},
+{b:"Sorry, I missed the last part. Could you repeat the numbers?",vi:"Xin lỗi, tôi lỡ mất đoạn cuối. Bạn nhắc lại số liệu được không?",s:["Sure. Sales increased by twelve percent this quarter.","No problem. I'll also send them by email after the call."],r:"Thank you."},
+{b:"Perfect. Let's end here. Can you send the slides after the meeting?",vi:"Tuyệt. Kết thúc ở đây nhé. Họp xong bạn gửi slide được không?",s:["Absolutely, I'll send them in ten minutes.","Sure. Thanks for your patience with the connection."],r:"Thanks, talk soon!"}]}
+);
