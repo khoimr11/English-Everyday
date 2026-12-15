@@ -1458,3 +1458,8 @@ body.lesson-mode .tabbar,body.lesson-mode .topbar{visibility:hidden!important}
 .kn-t code{display:inline-block;background:color-mix(in oklab,var(--c) 15%,transparent);color:var(--c);padding:4px 8px;border-radius:8px;font-weight:700}.kn-tl{width:100%;margin:8px 0;color:var(--ink)}
 .kn-mods{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.kn-mod{display:grid;padding:10px 12px;border-radius:14px;background:rgba(120,80,50,.07);text-decoration:none;color:var(--ink)}.kn-mod small{text-transform:none;letter-spacing:0;color:var(--muted,#6B5444);font-weight:500}
 [data-theme="dark"] .kn-card{background:#2c231d}[data-theme="dark"] .kn-say,[data-theme="dark"] .kn-mod{background:rgba(255,240,225,.08)}
+.em-b{white-space:pre-wrap;font:inherit;font-size:14px;line-height:1.55;background:rgba(120,80,50,.06);padding:12px;border-radius:12px;margin:6px 0 10px}.em-b mark{background:#FFE9A8;border-radius:4px;padding:0 2px}
+.pt-r{display:grid;gap:4px;padding:8px 0;border-bottom:1px solid rgba(120,80,50,.1)}.pt-r:last-child{border:0}.pt-r .kn-say{justify-self:start;text-align:left;font-weight:500}
+.pp-tri{display:grid;justify-items:center;gap:6px;margin:12px 0}.pp-tri div{width:var(--w);text-align:center;padding:10px 8px;border-radius:12px;background:linear-gradient(90deg,#5B7FA6,#6B5BA8);color:#fff;font-weight:700;font-size:13.5px}
+.pp-o{min-width:90px;font-size:22px;font-weight:800}
+[data-theme="dark"] .em-b{background:rgba(255,240,225,.06)}[data-theme="dark"] .em-b mark{background:#6b5520;color:#fff}
