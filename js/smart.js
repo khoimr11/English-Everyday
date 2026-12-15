@@ -157,3 +157,32 @@ route(/^\/podcast(?:\/(\w+))?$/, lv=>{
   ui();
 });
 })();
+
+/* Hack-não flashcards: mnemonic first, then hear, then say */
+(function(){
+const A=window.App, {route,view,$,$$,esc}=A;
+route(/^\/mindmap\/(\w+)\/hacknao$/, id=>{
+  const v=view(); const V=window.VOCAB;
+  const go=t=>{ if(!t) return A.go("/mindmap");
+    const words=A.shuffle(t.branches.flatMap(b=>b.words.map(w=>({w,b}))).filter(x=>(window.MNEMO||{})[x.w[0].toLowerCase()])); let i=0, got=0;
+    if(!words.length){ A.toast("Chủ đề này chưa có mẹo nhớ"); return A.go("/mindmap/"+id); }
+    document.body.classList.add("lesson-mode"); addEventListener("hashchange",()=>{ document.body.classList.remove("lesson-mode"); Speech.stop(); },{once:true});
+    const show=()=>{ if(i>=words.length) return end(); const {w,b}=words[i]; const k=w[0].toLowerCase(); let step=0;
+      v.innerHTML=`<div class="sh hn" style="--c:${t.color}"><div class="ls-top"><a class="ls-x" href="#/mindmap/${id}">✕</a><div class="ls-bar"><i style="width:${i/words.length*100}%"></i></div><span class="small">${i+1}/${words.length}</span></div>
+        <div class="hn-steps"><span class="on">① Nhìn</span><span id="s2">② Nghe</span><span id="s3">③ Nói</span></div>
+        <div class="sh-card hn-card"><div class="hn-art">${Art.word(w[0],w[4],b.e,150,"pop-in")}</div><div class="hn-m" id="mn">💡 ${esc(MNEMO[k]).replace(new RegExp("(→\\s*)"+w[0].replace(/[.*+?^${}()|[\\]\\\\]/g,"\\\\$&"),"i"),"$1<b>?</b>")}</div>
+          <div class="hn-hide" id="hd"><div class="hn-w">${esc(w[0])}</div>${(window.IPA||{})[k]?`<div class="lc-ipa">/${esc(IPA[k])}/</div>`:""}<div class="muted">${esc(w[2])}</div>${w[5]?`<p class="small" style="margin:6px 0 0">“${esc(w[5])}”</p>`:""}</div></div>
+        <div class="row wrap" style="gap:8px;justify-content:center" id="ctl"><button class="btn primary lg" id="nx1">Đoán từ rồi lật ▸</button></div></div>`;
+      $("#nx1",v).onclick=()=>{ $("#mn",v).innerHTML="💡 "+esc(MNEMO[k]); $("#hd",v).classList.add("on"); $("#s2",v).classList.add("on"); Speech.speak(w[0]); setTimeout(()=>w[5]&&Speech.speak(w[5]),1200);
+        $("#ctl",v).innerHTML=`<button class="btn lg" id="rp">🔊 Nghe lại</button>${Speech.srOK?`<button class="btn lg" id="sy">🎙️ Nói thử</button>`:""}<button class="btn lg" id="no">Chưa nhớ</button><button class="btn primary lg" id="ok">Nhớ rồi ✓</button>`;
+        $("#rp",v).onclick=()=>Speech.speak(w[0]);
+        const sy=$("#sy",v); if(sy) sy.onclick=async()=>{ $("#s3",v).classList.add("on"); sy.textContent="⏺…"; const h=Speech.listen({}); const tm=setTimeout(()=>h.stop(),2500); const r=await h.promise; clearTimeout(tm); const sc=Speech.score(w[0],r); sy.textContent=sc.heard?`🎙️ ${sc.total} điểm`:"🎙️ Thử lại"; Fun.sfx(sc.heard&&sc.total>=70?"right":"tap"); };
+        $("#ok",v).onclick=()=>{ got++; A.SRS.add(w[0],"Hack não · "+t.name,false); A.save(); i++; show(); };
+        $("#no",v).onclick=()=>{ words.push(words[i]); i++; show(); }; };
+    };
+    const end=()=>{ document.body.classList.remove("lesson-mode"); A.addXP(10+got); A.save(); A.confetti&&A.confetti(); Fun.sfx("level");
+      v.innerHTML=`<div class="ls-end">${Fun.mascot("cheer",120,"bounce")}<h1 class="display">Đã nạp ${got} từ vào não!</h1><p class="sub">Các từ “Nhớ rồi” đã vào lịch ôn tập để không quên.</p><div class="row wrap" style="justify-content:center;gap:8px;margin-top:14px"><a class="btn primary lg" href="#/mindmap/${id}/lesson">Làm bài học ngay</a><a class="btn lg" href="#/mindmap/${id}">Về chủ đề</a></div></div>`; };
+    show(); };
+  if (V.TOPICS[id]) go(V.TOPICS[id]); else V.topic(id).then(t=>{ if(location.hash==="#/mindmap/"+id+"/hacknao") go(t); });
+});
+})();

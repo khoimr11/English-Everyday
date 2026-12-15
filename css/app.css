@@ -1463,3 +1463,7 @@ body.lesson-mode .tabbar,body.lesson-mode .topbar{visibility:hidden!important}
 .pp-tri{display:grid;justify-items:center;gap:6px;margin:12px 0}.pp-tri div{width:var(--w);text-align:center;padding:10px 8px;border-radius:12px;background:linear-gradient(90deg,#5B7FA6,#6B5BA8);color:#fff;font-weight:700;font-size:13.5px}
 .pp-o{min-width:90px;font-size:22px;font-weight:800}
 [data-theme="dark"] .em-b{background:rgba(255,240,225,.06)}[data-theme="dark"] .em-b mark{background:#6b5520;color:#fff}
+.hn-steps{display:flex;justify-content:center;gap:6px;margin-top:10px}.hn-steps span{padding:4px 10px;border-radius:99px;font-size:12.5px;font-weight:800;background:rgba(120,80,50,.08);color:var(--muted,#6B5444)}.hn-steps span.on{background:var(--c);color:#fff}
+.hn-card{gap:10px}.hn-m{font-size:17px;line-height:1.5;padding:12px 14px;border-radius:16px;background:#FFF6D8;border:2px solid #F2D27A;text-align:left}
+.hn-hide{opacity:0;max-height:0;overflow:hidden;transition:.4s}.hn-hide.on{opacity:1;max-height:300px}.hn-w{font-size:36px;font-weight:800}
+[data-theme="dark"] .hn-m{background:#3a3016;border-color:#6b5520}
