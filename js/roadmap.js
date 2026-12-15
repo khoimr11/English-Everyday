@@ -46,6 +46,7 @@ A.featureStrip=function(title){
   const V=window.VOCAB; let nx=null; try{ nx=V&&V.next&&V.next(); }catch(e){}
   const nid=nx&&(nx.id||nx[0]); const fr=window.Story?Story.FRIENDS.filter(f=>Story.rarity(f[0])>0).length:0;
   const items=[
+    ["#/smart","🧠","Ôn tập thông minh",((A.SRS.due().length+((A.state.flags||{}).miss||[]).length)||"Vài")+" từ cần ôn · 5 phút","#2F6F6A"],
     ["#/roadmap","🗺️","Bản đồ A1 → B2","Xem bạn đang ở đâu","#5B7FA6"],
     ["#/friends","🃏","Bạn bè của Cacao",fr+"/12 thẻ · truyện 3 chương","#C2566E"],
     ["#/clinic","👄","Phòng khám phát âm","Sửa th, s cuối, -ed, l/n","#5E8A5A"],
