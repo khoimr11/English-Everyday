@@ -130,3 +130,20 @@ route(/^\/plan30$/, ()=>{ const v=view(); const f=A.state.flags; f.p30=f.p30||{}
   const c=v.querySelector(".p30-d.cur"); if(c) setTimeout(()=>c.scrollIntoView({block:"center",behavior:"smooth"}),400);
   $$(".p30-c",v).forEach(b=>b.onclick=()=>{ const i=+b.dataset.i; if(f.p30[i]) delete f.p30[i]; else { f.p30[i]=A.ymd?A.ymd():1; A.addXP(5); Fun.sfx("right"); } A.save(); A.go("/plan30"); }); });
 })();
+
+/* What's new */
+(function(){
+const A=window.App, {route,view,esc}=A;
+const N=[["15/12/2026",[
+ ["🎧","Giọng đọc Mỹ mới cho toàn bộ app","19.800 câu và từ được thu sẵn, iPhone nghe được cả khi không có mạng.","#/clinic"],
+ ["📚","5.072 từ vựng, hack não cho mọi từ","144 chủ đề, có IPA, từ loại, chế độ Hack não 3 bước.","#/mindmap"],
+ ["🧠","70 chủ điểm ngữ pháp A1 → C1","Kèm bài luyện, 12 thì trên trục thời gian, động từ bất quy tắc, 50 lỗi hay mắc.","#/grammar"],
+ ["💼","Bộ công cụ công sở","15 mẫu email, 40 mẫu câu, 5 hội thoại công việc, dịch câu Việt → Anh.","#/emails"],
+ ["🧳","Bộ câu sinh tồn du lịch","60 câu cho sân bay, khách sạn, nhà hàng, khẩn cấp.","#/travel-kit"],
+ ["✈️","Học offline","Tải trước giọng đọc và hình để học trên máy bay.","#/offline"],
+ ["📅","Lộ trình 30 ngày","Mỗi ngày 2 việc cho người đi làm, có thẻ ngay trên trang Hôm nay.","#/plan30"],
+ ["🏆","Thử thách tuần, giấy chứng nhận, tổng kết tuần","Thẻ sự kiện giới hạn, chứng nhận từng vùng, biểu đồ tiến bộ.","#/recap"]]]];
+route(/^\/whatsnew$/, ()=>{ const v=view();
+  v.innerHTML=`${A.backLink("/me","Tôi")}<section class="reveal"><div class="eyebrow">Có gì mới</div><h1 class="display kn-h">Cacao vừa lớn lên rất nhiều</h1></section>
+  ${N.map(([d,it])=>`<section class="kn-card reveal"><small>${d}</small>${it.map(([e,t,s,h])=>`<a class="wn-it" href="${h}">${Art.img(e,40)}<span><b>${esc(t)}</b><small>${esc(s)}</small></span></a>`).join("")}</section>`).join("")}`; });
+})();

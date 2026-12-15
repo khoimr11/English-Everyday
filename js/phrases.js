@@ -106,7 +106,7 @@ const SETS={pv:{n:"Cụm động từ (phrasal verbs)",d:parse(PV),c:"#5B7FA6",e
 window.PHRASES_TEXT=[...SETS.pv.d,...SETS.co.d].flatMap(x=>[x[0],x[2]]);
 route(/^\/phrases(?:\/(pv|co))?$/, k=>{ k=k||"pv"; const S=SETS[k]; const v=view(); let q="";
   v.innerHTML=`${A.backLink("/grammar","Ngữ pháp")}<section class="reveal"><div class="eyebrow">Từ vựng nâng cao</div><h1 class="display" style="font-size:clamp(30px,6vw,52px);margin:6px 0">Cụm từ người bản xứ hay dùng</h1>
-   <div class="row wrap" style="gap:6px">${Object.entries(SETS).map(([id,s])=>`<a class="chip ${id===k?"on":""}" href="#/phrases/${id}">${s.e} ${s.n} · ${s.d.length}</a>`).join("")}</div>
+   <div class="row wrap" style="gap:6px;margin-top:10px">${Object.entries(SETS).map(([id,s])=>`<a class="chip ${id===k?"on":""}" href="#/phrases/${id}">${s.e} ${s.n} · ${s.d.length}</a>`).join("")}</div>
    <a class="sh-cta" href="#/phrases/${k}/quiz" style="background:linear-gradient(120deg,${S.c},#3A2619)">🎯 <b>Kiểm tra 10 câu</b><span>Điền cụm từ đúng vào chỗ trống</span></a>
    <input class="input" id="pq" placeholder="Tìm cụm từ hoặc nghĩa…" style="margin:10px 0"></section><div class="ph-l" id="pl"></div>`;
   const draw=()=>{ const n=q.toLowerCase(); $("#pl",v).innerHTML=S.d.filter(x=>!n||x.join(" ").toLowerCase().includes(n)).map(x=>`<button class="ph-it" data-s="${esc(x[0])}" data-e="${esc(x[2])}" style="--c:${S.c}"><b>${esc(x[0])}</b><span>${esc(x[1])}</span><small>“${esc(x[2])}”</small></button>`).join(""); $$(".ph-it",v).forEach(b=>b.onclick=async()=>{ await Speech.speak(b.dataset.s); Speech.speak(b.dataset.e); }); };
