@@ -26,12 +26,25 @@ const CLINIC = [
   how:"Giữ âm cuối thật nhẹ nhưng rõ: chặn hơi ở môi (p), ở lợi (t, d) hay cuống lưỡi (k). Nói chậm trước, nhanh dần sau.",
   pairs:[["cat","cap"],["back","bag"],["can","can't"],["white","wide"],["hot","hop"],["lock","log"]],
   drill:["I can't find my black bag.","Put the cat on the bed.","Stop at the bus stop."]}
+,
+ {id:"sh", e:"🤫", name:"Âm SH /ʃ/ và S /s/", why:"Nhiều người đọc “she” thành “si”, “ship” thành “síp”, nghe như từ khác.",
+  how:"SH: chu môi ra trước như khi suỵt “shhh”, lưỡi lùi ra sau một chút. S: môi dẹt, kẽ răng khép, hơi thoát ra như tiếng rắn.",
+  pairs:[["she","see"],["ship","sip"],["shoe","sue"],["sheet","seat"],["shell","sell"],["shine","sign"]],
+  drill:["She sells seashells by the seashore.","Show me the shop on Sunday.","Sorry, she should sit here."]},
+ {id:"stress", e:"🎯", name:"Trọng âm từ", why:"Tiếng Việt mỗi chữ một thanh, tiếng Anh thì nhấn mạnh một âm tiết. Đặt sai trọng âm, người nghe dễ không hiểu.",
+  how:"Âm tiết được nhấn đọc to hơn, dài hơn, cao hơn; các âm còn lại đọc lướt nhẹ. Danh từ hai âm tiết thường nhấn âm đầu, động từ thường nhấn âm sau.",
+  pairs:[["record","record"],["present","present"],["desert","dessert"],["photograph","photography"],["economy","economic"],["comfortable","vegetable"]],
+  drill:["I want to record a new record.","Let me present your birthday present.","Photography is my favourite hobby."]},
+ {id:"r", e:"🐯", name:"Âm R kiểu Mỹ", why:"Người Việt hay đọc R như “r” rung hoặc như “z”, hoặc bỏ hẳn R ở cuối từ (car nghe như “ca”).",
+  how:"Cong đầu lưỡi lên và lùi về sau, KHÔNG chạm vào đâu, môi hơi tròn. Ở cuối từ (car, water) vẫn giữ lưỡi cong một chút.",
+  pairs:[["right","light"],["rice","lice"],["road","load"],["wrong","long"],["pray","play"],["red","led"]],
+  drill:["The red car is right there.","Read the report before Friday.","Our water is very hard here."]}
 ];
 window.CLINIC = CLINIC;
 const done = id => ((A.state.flags.clinic||{})[id]||0);
 route(/^\/clinic$/, ()=>{
   const v=view();
-  v.innerHTML=`${A.backLink("/train","Luyện tập")}<section class="tp-hero reveal" style="--c:#5E8A5A"><div class="tp-art">${Art.img("👄",110,"floaty")}</div><div class="tp-t"><div class="eyebrow">Phòng khám phát âm</div><h1 class="display">Sửa 6 lỗi phát âm người Việt hay mắc</h1><p class="muted">Nghe cặp từ dễ nhầm, xem cách đặt lưỡi, rồi đọc to để Cacao chấm.</p></div></section>
+  v.innerHTML=`${A.backLink("/train","Luyện tập")}<section class="tp-hero reveal" style="--c:#5E8A5A"><div class="tp-art">${Art.img("👄",110,"floaty")}</div><div class="tp-t"><div class="eyebrow">Phòng khám phát âm</div><h1 class="display">Sửa 9 lỗi phát âm người Việt hay mắc</h1><p class="muted">Nghe cặp từ dễ nhầm, xem cách đặt lưỡi, rồi đọc to để Cacao chấm.</p></div></section>
     <div class="wc-grid" style="grid-template-columns:repeat(auto-fill,minmax(160px,1fr))">${CLINIC.map((c,k)=>`<a class="wc reveal" href="#/clinic/${c.id}" style="--k:${k};--c:#5E8A5A;text-decoration:none"><span class="wc-art">${Art.img(c.e,64)}</span><b>${esc(c.name)}</b><small>${done(c.id)?`Điểm cao nhất ${done(c.id)}`:"Chưa luyện"}</small></a>`).join("")}</div>`;
 });
 route(/^\/clinic\/(\w+)$/, id=>{

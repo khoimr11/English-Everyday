@@ -17,7 +17,7 @@ function nodes(lv){
   if (reads.length) out.push({k:"read", t:"Thư viện đọc "+lv, s:`${rd}/${reads.length} bài đã đọc`, e:"📚", href:"#/library", done:rd>=reads.length, part:rd/reads.length});
   const chats=(window.CHATS||[]).filter(c=>lvOf(c.level)===lv), cd=chats.filter(c=>(st.chats||[]).some(r=>r.id===c.id)).length;
   if (chats.length) out.push({k:"chat", t:"Hội thoại nhập vai "+lv, s:`${cd}/${chats.length} cuộc trò chuyện`, e:"💬", href:"#/speak", done:cd>=chats.length, part:cd/chats.length});
-  if (lv==="A1") out.push({k:"sound", t:"Phòng khám phát âm", s:"6 lỗi người Việt hay mắc", e:"👄", href:"#/clinic", done:Object.keys(st.flags.clinic||{}).length>=6, part:Object.keys(st.flags.clinic||{}).length/6});
+  if (lv==="A1") out.push({k:"sound", t:"Phòng khám phát âm", s:"9 lỗi người Việt hay mắc", e:"👄", href:"#/clinic", done:Object.keys(st.flags.clinic||{}).length>=(window.CLINIC||[]).length, part:Object.keys(st.flags.clinic||{}).length/((window.CLINIC||[]).length||9)});
   out.push({k:"boss", t:"Cửa ải "+lv, s:"Bài kiểm tra trình độ để mở cấp tiếp theo", e:"🏰", href:"#/test", done:(st.tests||[]).some(t=>t.overall!=null&&LV.findIndex(l=>l.id===lvOf(A.lvName?A.lvName(t.overall):""))>LV.findIndex(l=>l.id===lv))});
   return out;
 }
@@ -49,7 +49,7 @@ A.featureStrip=function(title){
     ["#/smart","🧠","Ôn tập thông minh",((A.SRS.due().length+((A.state.flags||{}).miss||[]).length)||"Vài")+" từ cần ôn · 5 phút","#2F6F6A"],
     ["#/roadmap","🗺️","Bản đồ A1 → B2","Xem bạn đang ở đâu","#5B7FA6"],
     ["#/friends","🃏","Bạn bè của Cacao",fr+"/12 thẻ · truyện 3 chương","#C2566E"],
-    ["#/clinic","👄","Phòng khám phát âm","Sửa th, s cuối, -ed, l/n","#5E8A5A"],
+    ["#/clinic","👄","Phòng khám phát âm","9 lỗi: th, s cuối, -ed, trọng âm…","#5E8A5A"],
     [nid?`#/mindmap/${nid}/audio`:"#/mindmap","🎧","Nghe rảnh tay","Học khi đi xe, nấu ăn","#8B5CA8"],
     ["#/reflex","🗣️","Phản xạ nói","Nói câu tiếng Anh trong 6 giây","#E8833A"],
     ["#/speedmatch","⚡","Đấu nhanh 60 giây","Kỷ lục: "+((A.state.flags||{}).speedBest||0)+" cặp","#D49A2E"],
