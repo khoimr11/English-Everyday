@@ -554,7 +554,7 @@ route(/^\/$/, ()=>{
       <div class="row between"><span class="badge blue">Bài ${cu.id} · ${cu.level}</span><span class="muted small">${unitPct(cu.id)}%</span></div>
       <h3 style="font-size:26px;margin-top:14px">${esc(cu.title)}</h3><p style="font-size:15px">${esc(cu.vi)}</p>
       <div class="bar"><i style="width:${unitPct(cu.id)}%"></i></div></a></section>`:""}
-  ${App.weeklyCard?App.weeklyCard():""}${App.dailyPhrase?App.dailyPhrase():""}${window.Game?Game.questCard():""}${App.featureStrip?App.featureStrip("Có gì hay hôm nay"):""}${window.Game?Game.homeCard():""}
+  ${App.plan30Card?App.plan30Card():""}${App.weeklyCard?App.weeklyCard():""}${App.dailyPhrase?App.dailyPhrase():""}${window.Game?Game.questCard():""}${App.featureStrip?App.featureStrip("Có gì hay hôm nay"):""}${window.Game?Game.homeCard():""}
   <details class="more-today reveal"><summary><span>Xem thêm</span><small>Giải đấu, đo trình độ, cài app, đồng bộ</small></summary><div>${App.leagueCard?App.leagueCard():""}
   ${App.installCard?App.installCard():""}
   ${window.Cloud&&Cloud.enabled&&!Cloud.user?`<a class="glass task reveal" href="#/account" style="margin-top:14px"><span class="tile-ic blk c-olive-d">${ic3("user")}</span><span class="t"><b>Đăng nhập để giữ tiến độ</b><span>Học tiếp trên điện thoại, máy tính bảng hay máy tính mà không phải bắt đầu lại</span></span><span class="go">${ic("chev",'width="18" height="18"')}</span></a>`:""}

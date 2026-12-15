@@ -121,6 +121,8 @@ const P=[
  ["Tổng duyệt",[["#/mistakes/quiz","Bắt lỗi"],["#/irregular/quiz","Động từ bất quy tắc"]]],
  ["Về đích",[["#/test","Đo lại trình độ"],["#/recap","Xem tổng kết"]]]
 ];
+A.plan30Card=function(){ const st=A.state; if(!((st.profile.goals||[]).includes("work"))) return ""; const f=st.flags.p30||{}; const i=P.findIndex((_,k)=>!f[k]); if(i<0) return ""; const [t,it]=P[i];
+  return `<section class="kn-card reveal p30-today"><div class="row between"><small>📅 Lộ trình 30 ngày · Ngày ${i+1}</small><a class="small" href="#/plan30">Xem cả lộ trình</a></div><h3 style="margin:4px 0 8px">${esc(t)}</h3><div class="row wrap" style="gap:6px">${it.map(([h,l])=>`<a class="chip" href="${h}">${esc(l)}</a>`).join("")}<button class="chip on" onclick="(App.state.flags.p30=App.state.flags.p30||{})[${i}]=App.ymd();App.addXP(5);App.save();App.render()">✓ Xong ngày ${i+1}</button></div></section>`; };
 route(/^\/plan30$/, ()=>{ const v=view(); const f=A.state.flags; f.p30=f.p30||{}; const n=Object.keys(f.p30).length;
   const cur=P.findIndex((_,i)=>!f.p30[i]);
   v.innerHTML=`${A.backLink("/knowledge","Bản đồ kiến thức")}<section class="reveal"><div class="eyebrow">Lộ trình 30 ngày · ${n}/30</div><h1 class="display kn-h">30 ngày tiếng Anh công sở</h1><p class="sub">Mỗi ngày 2 việc, khoảng 15–20 phút. Làm xong thì tích vào ô của ngày đó.</p><div class="hf-bar"><i style="width:${n/30*100}%;background:#B8654A"></i></div></section>
