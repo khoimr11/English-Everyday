@@ -25,3 +25,22 @@ route(/^\/share$/, async ()=>{
     else $("#dl",v).click(); };
 });
 })();
+
+/* Weekly recap: last 7 days vs previous 7, bar charts */
+(function(){
+const A=window.App, {route,view,$,esc}=A;
+route(/^\/recap$/, ()=>{ const v=view(); const st=A.state; const DAY=864e5;
+  const d=k=>{ const x=new Date(Date.now()-k*DAY); return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0"); };
+  const wk=[...Array(7)].map((_,i)=>{ const k=d(6-i); const r=(st.days||{})[k]||{}; return {k,xp:r.xp||0,min:Math.round((r.sec||0)/60),rev:r.reviewed||0,nw:r.newSeen||0}; });
+  const prev=[...Array(7)].map((_,i)=>{ const r=(st.days||{})[d(13-i)]||{}; return {xp:r.xp||0,min:Math.round((r.sec||0)/60)}; });
+  const sum=(a,f)=>a.reduce((s,x)=>s+x[f],0); const dl=(a,b)=>b?Math.round((a-b)/b*100):null;
+  const W=["CN","T2","T3","T4","T5","T6","T7"];
+  const bars=(f,c)=>{ const m=Math.max(1,...wk.map(x=>x[f])); return `<div class="rc-bars">${wk.map(x=>`<div class="rc-b"><i style="height:${Math.max(3,x[f]/m*100)}%;background:${c}" title="${x[f]}"></i><span>${W[new Date(x.k+"T00:00").getDay()]}</span><b>${x[f]||""}</b></div>`).join("")}</div>`; };
+  const xp=sum(wk,"xp"), mn=sum(wk,"min"), active=wk.filter(x=>x.xp>0||x.min>0).length; const dx=dl(xp,sum(prev,"xp")), dm=dl(mn,sum(prev,"min"));
+  const best=wk.slice().sort((a,b)=>b.xp-a.xp)[0];
+  v.innerHTML=`${A.backLink("/me","Tôi")}<section class="reveal"><div class="eyebrow">Tổng kết 7 ngày qua</div><h1 class="display kn-h">${active>=5?"Một tuần tuyệt vời!":active>=3?"Tuần này ổn đấy!":"Tuần mới, bắt đầu lại nhé!"}</h1><p class="sub">${active}/7 ngày có học${best.xp?` · ngày chăm nhất: ${W[new Date(best.k+"T00:00").getDay()]} (${best.xp} XP)`:""}.</p></section>
+  <div class="rc-k">${[[xp,"XP",dx],[mn,"phút học",dm],[sum(wk,"nw"),"từ mới gặp",null],[sum(wk,"rev"),"lượt ôn thẻ",null]].map(([n,l,p])=>`<div class="kn-card"><b>${n}</b><small>${l}</small>${p!=null?`<span class="${p>=0?"up":"dn"}">${p>=0?"▲":"▼"} ${Math.abs(p)}% so với tuần trước</span>`:""}</div>`).join("")}</div>
+  <section class="kn-card reveal"><h2>XP mỗi ngày</h2>${bars("xp","linear-gradient(#E8833A,#B8654A)")}</section>
+  <section class="kn-card reveal"><h2>Phút học mỗi ngày</h2>${bars("min","linear-gradient(#7FB46A,#5E8A5A)")}</section>
+  <a class="sh-cta" href="#/share">📸 <b>Khoe thành tích tuần này</b><span>Tạo ảnh để gửi bạn bè</span></a>`; });
+})();
