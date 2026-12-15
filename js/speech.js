@@ -61,7 +61,10 @@ function stitch(text){ const out=[]; let hit=0, all=0;
       else if (S.hasClip(ws[i])){ out.push(ws[i]); hit++; } } }
   return all && hit/all>=0.5 ? out : null; }
 function playClip(text, opts){ return new Promise((res,rej)=>{ const h=fnv(norm(text)); if(!AUD.has(h)) return rej();
-  try{ if(!player){ player=new Audio(); player.preload="auto"; } player.pause(); player.src=`audio/${h}.mp3`; player.playbackRate=opts.slow?0.75:1; player.defaultPlaybackRate=player.playbackRate;
+  const url=`audio/${h}.mp3`;
+  if (navigator.onLine===false){ fetch(url).then(r=>{ if(!r.ok) throw 0; return r.blob(); }).then(bl=>{ if(!player){ player=new Audio(); } player.pause(); if(player._blob) URL.revokeObjectURL(player._blob); player._blob=URL.createObjectURL(bl); player.src=player._blob; player.playbackRate=opts.slow?0.75:1; player.onended=()=>res(); player.onerror=()=>rej(); const p=player.play(); if(p&&p.catch) p.catch(rej); }).catch(rej); return; }
+  try{ fetch(url).catch(()=>{}); }catch(e){}
+  try{ if(!player){ player=new Audio(); player.preload="auto"; } player.pause(); player.src=url; player.playbackRate=opts.slow?0.75:1; player.defaultPlaybackRate=player.playbackRate;
     player.onended=()=>res(); player.onerror=()=>rej(); const p=player.play(); if(p&&p.catch) p.catch(rej); }catch(e){ rej(e); } }); }
 S.speak = function(text, opts={}){
   return new Promise(res=>{
