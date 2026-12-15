@@ -60,7 +60,17 @@ get back to|phản hồi lại|I'll get back to you tomorrow.
 keep up with|theo kịp|It's hard to keep up with the news.
 run into|tình cờ gặp|I ran into an old friend at the mall.
 put up with|chịu đựng|I can't put up with this noise.
-end up|rốt cuộc thì|We ended up eating pizza at home.`;
+end up|rốt cuộc thì|We ended up eating pizza at home.
+come across|tình cờ thấy|I came across an interesting article today.
+look over|xem qua|Could you look over my email before I send it?
+put forward|đề xuất|She put forward a new marketing plan.
+fall behind|tụt lại, chậm tiến độ|We can't fall behind schedule again.
+run through|lướt qua, tập dượt|Let's run through the slides once more.
+hold on|chờ một chút|Hold on, I'll check the order number.
+get across|truyền đạt|He found it hard to get his idea across.
+draw up|soạn thảo|The lawyer will draw up the contract.
+wrap up|kết thúc, chốt lại|Let's wrap up the meeting here.
+take on|nhận thêm (việc)|I can't take on any more projects this month.`;
 const CO=`make a decision|đưa ra quyết định|We need to make a decision today.
 make a mistake|mắc lỗi|Everyone makes mistakes.
 make money|kiếm tiền|He makes money by selling online.

@@ -75,7 +75,7 @@ route(/^\/word-formation\/quiz$/, ()=>{ const v=view(); const items=WF.flatMap(w
 /* ---------- Knowledge map ---------- */
 route(/^\/knowledge$/, ()=>{ const v=view(); const f=A.state.flags||{};
   const G=[
-   ["Từ vựng",[["#/mindmap","Thế giới từ vựng","5.072 từ · 144 chủ đề"],["#/words","Từ điển","tra mọi từ"],["#/smart","Ôn tập thông minh","từ sắp quên"],["#/phrases","Cụm động từ & kết hợp từ","100 cụm"],["#/word-formation","Cấu tạo từ","15 tiền tố, hậu tố"]]],
+   ["Từ vựng",[["#/mindmap","Thế giới từ vựng","5.072 từ · 144 chủ đề"],["#/words","Từ điển","tra mọi từ"],["#/smart","Ôn tập thông minh","từ sắp quên"],["#/phrases","Cụm động từ & kết hợp từ","110 cụm"],["#/word-formation","Cấu tạo từ","15 tiền tố, hậu tố"]]],
    ["Ngữ pháp",[["#/tenses","12 thì","trục thời gian"],["#/grammar","70 chủ điểm A1 → C1","có bài luyện"],["#/irregular","Động từ bất quy tắc","134 động từ"],["#/mistakes","60 lỗi hay mắc","câu sai → câu đúng"],["#/prepositions","Giới từ in/on/at","mẹo tam giác"],["#/grammar/wordclass","Từ loại","danh, động, tính, trạng"]]],
    ["Phát âm",[["#/clinic","Phòng khám phát âm","10 lỗi người Việt"],["#/grammar/endings","Đuôi -s / -ed","/s/ /z/ /ɪz/ · /t/ /d/ /ɪd/"],["#/speech-flow","Nối âm & nói nhanh","gonna, wanna, nối âm"],["#/sounds","44 âm IPA","bảng âm"]]],
    ["Nghe",[["#/podcast","Nghe như podcast","81 bài"],["#/numbers","Số, giá, giờ","120 câu"],["#/dictation","Nghe chép chính tả",""]]],
