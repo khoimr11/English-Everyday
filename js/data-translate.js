@@ -274,6 +274,30 @@ L.B2.push(
 [KH,"Chúng tôi đánh giá cao phản hồi của anh.",["We really appreciate your feedback.","We value your feedback."],["appreciate","feedback"],"“Appreciate” không cần “for” khi có tân ngữ trực tiếp."],
 [CS,"Không những doanh số tăng mà lợi nhuận cũng tăng.",["Not only did sales go up, but profits increased too.","Not only did sales rise, but profit also increased."],["not only did","but"],"Đảo ngữ với “Not only”: trợ động từ lên trước chủ ngữ."],
 [CS,"Tôi đề xuất chúng ta thử nghiệm với một nhóm nhỏ trước.",["I suggest we test it with a small group first.","I'd suggest that we pilot it with a small group first."],["suggest we","small group first"],"suggest (that) + S + V nguyên mẫu."]);
+L.A2.push(
+[DL,"Chuyến bay của tôi bị hoãn hai tiếng.",["My flight has been delayed by two hours.","My flight is delayed two hours.","My flight was delayed by two hours."],["flight","delayed","two hours"],"Hoãn chuyến: be delayed (by) + thời gian."],
+[KS,"Tôi muốn trả phòng muộn được không?",["Can I have a late checkout?","Is it possible to check out late?","Could I get a late checkout?"],["late checkout"],"Trả phòng muộn: late checkout; nhận phòng sớm: early check-in."],
+[NH,"Cho tôi xin hoá đơn.",["Can I have the bill, please?","Could we have the check, please?","The bill, please."],["the bill"],"Anh-Anh: bill; Anh-Mỹ hay nói check."],
+[NH,"Món này có cay không?",["Is this dish spicy?","Is this spicy?","Is it spicy?"],["spicy"],"Cay: spicy (không dùng hot nếu muốn tránh nhầm với nóng)."],
+[MS,"Cái này còn size nhỏ hơn không?",["Do you have this in a smaller size?","Is there a smaller size?","Do you have a smaller size?"],["smaller size"],"Hỏi size: Do you have this in + size?"],
+[MS,"Tôi chỉ xem thôi, cảm ơn.",["I'm just looking, thanks.","Just looking, thank you.","I'm only looking, thanks."],["just looking"],"Câu quen thuộc khi nhân viên hỏi May I help you?"],
+[GG,"Rất vui được gặp lại bạn.",["It's great to see you again.","Nice to see you again.","Good to see you again."],["see you again"],"Lần đầu: meet; gặp lại: see."],
+[DS,"Tôi đang học tiếng Anh mỗi ngày.",["I'm learning English every day.","I study English every day.","I practice English every day."],["English","every day"],"Thói quen: hiện tại đơn; đang trong giai đoạn: hiện tại tiếp diễn đều được."],
+[CS,"Tôi sẽ gọi lại cho anh sau mười phút.",["I'll call you back in ten minutes.","I'll get back to you in ten minutes.","Let me call you back in ten minutes."],["call you back","in ten minutes"],"Sau X phút nữa: in + thời gian (không dùng after)."],
+[KH,"Đơn hàng của chị sẽ được giao vào thứ Sáu.",["Your order will be delivered on Friday.","Your order will arrive on Friday.","We'll deliver your order on Friday."],["order","delivered","on Friday"],"Bị động tương lai: will be + V3."]
+);
+L.B1.push(
+[CS,"Tôi đã làm việc ở công ty này được ba năm.",["I've worked at this company for three years.","I have been working at this company for three years.","I've been with this company for three years."],["for three years"],"Kéo dài đến hiện tại: hiện tại hoàn thành + for."],
+[CS,"Nếu có thắc mắc gì, cứ hỏi tôi nhé.",["If you have any questions, just ask me.","Feel free to ask me if you have any questions.","Let me know if you have any questions."],["any questions"],"Feel free to + V: cứ tự nhiên làm gì."],
+[EM,"Xin lỗi vì phản hồi chậm.",["Sorry for the late reply.","Apologies for the delayed response.","Sorry for getting back to you late."],["late reply"],"Mở đầu email trả lời muộn."],
+[EM,"Mong sớm nhận được phản hồi của anh.",["I look forward to hearing from you.","I'm looking forward to your reply.","I look forward to your response."],["look forward to","hearing"],"look forward to + V-ing (to là giới từ)."],
+[KH,"Chúng tôi rất tiếc về sự bất tiện này.",["We apologize for the inconvenience.","We're sorry for any inconvenience.","Sorry for the inconvenience."],["inconvenience"],"Câu xin lỗi chuẩn khi có sự cố với khách."],
+[KH,"Tôi sẽ kiểm tra và báo lại chị trong hôm nay.",["I'll check and get back to you today.","Let me check and I'll get back to you by the end of the day.","I'll look into it and let you know today."],["get back to you","today"],"get back to someone: phản hồi lại sau."],
+[DL,"Tôi bị lỡ chuyến tàu cuối cùng.",["I missed the last train.","I've missed the last train."],["missed","last train"],"Lỡ chuyến: miss (không phải lose)."],
+[GG,"Lâu lắm rồi không gặp, dạo này bạn thế nào?",["Long time no see! How have you been?","It's been ages! How have you been?","It's been a long time. How are you doing?"],["how have you been"],"How have you been? hỏi về cả khoảng thời gian không gặp."],
+[DS,"Tôi đang cố gắng ngủ sớm hơn.",["I'm trying to go to bed earlier.","I'm trying to sleep earlier.","I'm trying to get to bed earlier."],["trying to","earlier"],"try to + V: cố gắng làm gì."],
+[CS,"Chúng ta nên chia dự án thành các phần nhỏ hơn.",["We should break the project into smaller parts.","We should split the project into smaller tasks.","We should divide the project into smaller parts."],["break","into smaller"],"break/split/divide sth into: chia thành."]
+);
 const out=[];
 Object.entries(L).forEach(([level,rows])=>rows.forEach((r,i)=>out.push({id:level.toLowerCase()+"-"+String(i+1).padStart(2,"0"), level, topic:r[0], vi:r[1], en:r[2], key:r[3], tip:r[4]})));
 window.TRANSLATE = out;
