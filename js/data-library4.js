@@ -42,7 +42,7 @@ Put small bottles of shampoo and cream in a clear bag. At the airport, you can s
 
 Finally, leave some space. You will probably buy a few gifts, and you don't want to sit on your bag to close it!`,
 qs:[{q:"Why choose clothes in only a few colours?",o:["They are cheaper","Everything matches","They dry faster"],a:1},{q:"What should you do with your clothes?",o:["Fold them","Roll them","Iron them"],a:1},{q:"Why leave space in your bag?",o:["For gifts","For food","For a jacket"],a:0}]},
-{id:"w4_travel",world:"travel",type:"story",level:"A2",title:"Lost in Osaka",text:`On my second night in Osaka, my phone battery died. I was in a busy shopping street, and I couldn't remember the way back to my hotel.
+{id:"w4_travel",world:"travel",type:"story",level:"A2",title:"No Battery in Osaka",text:`On my second night in Osaka, my phone battery died. I was in a busy shopping street, and I couldn't remember the way back to my hotel.
 
 I felt nervous, but I tried to stay calm. I walked into a small convenience store and showed the hotel card to the young man at the counter. "Excuse me, could you tell me how to get here?" I asked.
 
@@ -192,7 +192,7 @@ Friday is for paper and rubbish. Sort the post, pay any bills and take out the r
 
 At the weekend, you can relax. Set a timer and play music while you clean. Fifteen minutes goes surprisingly fast.`,
 qs:[{q:"Which day is for the bathroom?",o:["Monday","Tuesday","Friday"],a:1},{q:"What should you do on Thursday?",o:["Change the sheets","Clean the sink","Pay bills"],a:0},{q:"What helps the time go fast?",o:["Cleaning with friends","Setting a timer and playing music","Drinking coffee"],a:1}]},
-{id:"w4_homelife",world:"homelife",type:"story",level:"A2",title:"Grandma's Recipe Book",text:`My grandmother kept her recipes in an old notebook with a green cover. The pages were yellow, and some had small oil stains, but she never let anyone touch it.
+{id:"w4_homelife",world:"homelife",type:"story",level:"A2",title:"The Old Recipe Notebook",text:`My grandmother kept her recipes in an old notebook with a green cover. The pages were yellow, and some had small oil stains, but she never let anyone touch it.
 
 When she turned eighty, the whole family came for dinner. After the meal, she gave the notebook to me. "You always ask how I make my soup," she said. "Now you can try."
 
