@@ -1494,3 +1494,6 @@ body.lesson-mode .tabbar,body.lesson-mode .topbar{visibility:hidden!important}
 @media(max-width:640px){.wr-grid{grid-template-columns:1fr}}
 .wr-grid .task .badge{flex:none;white-space:nowrap}
 [data-theme=dark] input.input::placeholder,[data-theme=dark] .input::placeholder{color:rgba(255,240,225,.55)}
+[data-theme=dark] .display .hl{text-shadow:none;filter:drop-shadow(0 1px 2px rgba(20,12,8,.8))}
+[data-theme=dark] .pc-mini{color:#2A1A12}[data-theme=dark] .pc-mini .pc-b small{color:#6B5446}
+[data-theme=dark] .eyebrow.reveal{color:#FFC6A6;font-weight:800;text-shadow:0 1px 3px rgba(20,12,8,.9)}
