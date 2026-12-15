@@ -498,7 +498,7 @@ function todayTasks(){
   const mist=Object.keys(st.mistakes).length;
   if (mist>=3 || t.extras.includes("practice")) tasks.push({ic:"repeat",title:"Luyện lại lỗi sai",sub:`${mist} câu trong sổ lỗi sai`,href:"/practice",done:t.extras.includes("practice")});
   if (dayN%2===0 || t.extras.includes("read")){ const lv=(cu&&cu.id>12)||!cu?["B1","B2"]:["A2","B1"]; const next=LIBRARY.find(r=>st.library[r.id]==null&&lv.includes(r.level))||LIBRARY.find(r=>st.library[r.id]==null)||LIBRARY[dayN%LIBRARY.length];
-    tasks.push({ic:"book",title:`Đọc: ${next.title}`,sub:`${LIBTYPE[next.type][0]} · ${next.level}`,href:`/read/${next.id}`,done:t.extras.includes("read")}); }
+    tasks.push({ic:"book",title:`Đọc: ${next.title}`,sub:`${LT(next.type)[0]} · ${next.level}`,href:`/read/${next.id}`,done:t.extras.includes("read")}); }
   const lastT=(st.tests||[]).filter(x=>x.type==="4skill").slice(-1)[0]; const weak=lastT?["L","R","W","S"].filter(k=>lastT[k]!=null).sort((a,b)=>lastT[a]-lastT[b])[0]:null;
   if (weak==="L"||dayN%3===0||t.extras.includes("dict")) tasks.push({ic:"ear",title:"Nghe chép chính tả 8 câu",sub:"Luyện tai, chấm từng từ",href:"/dictation",done:t.extras.includes("dict")});
   if (weak==="W"||dayN%3===1||t.extras.includes("write")) tasks.push({ic:"pen",title:"Viết một đoạn ngắn có chấm điểm",sub:"Chọn đề hợp trình độ",href:"/write",done:t.extras.includes("write")});
@@ -1035,6 +1035,7 @@ route(/^\/practice$/, ()=>{
 
 /* ======================= READING LIBRARY ======================= */
 const LIBTYPE={story:["Truyện ngắn","c-rose"],news:["Bản tin","c-olive-d"],magazine:["Tạp chí","c-clay"]};
+const LT=t=>LIBTYPE[t]||LIBTYPE.story;
 route(/^\/library$/, ()=>{
   const v=view(); let fType="all", fLvl="all";
   v.innerHTML=`<div class="reveal"><div class="eyebrow">Thư viện đọc</div><h1 class="display" style="font-size:clamp(34px,6vw,60px);margin-top:8px">Đọc mỗi ngày, <span class="hl">hiểu từng chữ.</span></h1>
@@ -1044,7 +1045,7 @@ route(/^\/library$/, ()=>{
    <div class="grid g3" id="lib" style="margin-top:16px"></div>
    <p class="small muted reveal" style="margin-top:16px">Các bài bản tin và tạp chí được viết theo văn phong báo chí về các xu hướng chung; đây không phải tin thật.</p>`;
   const draw=()=>{ const list=LIBRARY.filter(r=>(fType==="all"||r.type===fType)&&(fLvl==="all"||r.level===fLvl));
-    $("#lib",v).innerHTML=list.map(r=>{ const w=(r.text.match(/[A-Za-z']+/g)||[]).length; const done=st.library[r.id]; return `<a class="tile swatch blk ${LIBTYPE[r.type][1]} reveal" href="#/read/${r.id}"><div class="row between"><span class="badge">${LIBTYPE[r.type][0]} · ${r.level}</span>${done!=null?`<span class="badge">${done}%</span>`:""}</div><div class="foot"><h4>${esc(r.title)}</h4><span class="rule"></span><p>${w} từ · ${Math.max(1,Math.round(w/120))} phút</p></div></a>`; }).join("")||'<p class="muted">Chưa có bài phù hợp bộ lọc.</p>';
+    $("#lib",v).innerHTML=list.map(r=>{ const w=(r.text.match(/[A-Za-z']+/g)||[]).length; const done=st.library[r.id]; return `<a class="tile swatch blk ${LT(r.type)[1]} reveal" href="#/read/${r.id}"><div class="row between"><span class="badge">${LT(r.type)[0]} · ${r.level}</span>${done!=null?`<span class="badge">${done}%</span>`:""}</div><div class="foot"><h4>${esc(r.title)}</h4><span class="rule"></span><p>${w} từ · ${Math.max(1,Math.round(w/120))} phút</p></div></a>`; }).join("")||'<p class="muted">Chưa có bài phù hợp bộ lọc.</p>';
     reveal($("#lib",v)); };
   [["#ft","t"],["#fl","l"]].forEach(([id,k])=>{ const seg=$(id,v); requestAnimationFrame(()=>segLens(seg)); $$("button",seg).forEach(b=>b.onclick=()=>{ $$("button",seg).forEach(x=>x.classList.toggle("on",x===b)); segLens(seg); if(k==="t") fType=b.dataset.t; else fLvl=b.dataset.l; draw(); }); });
   draw();
@@ -1053,7 +1054,7 @@ route(/^\/read\/(\w+)$/, id=>{
   const r=LIBRARY.find(x=>x.id===id); if(!r) return go("/library"); const v=view();
   const idx=LIBRARY.indexOf(r); const nx=LIBRARY[idx+1];
   v.innerHTML=`${backLink("/library","Thư viện")}<a class="sh-cta" href="#/shadow/${r.id}">🎙️ <b>Shadowing</b><span>Nghe từng câu rồi nói lại theo · ${(r.text.match(/[^.!?]+[.!?]+["”]?/g)||[]).length} câu</span></a><div id="rp"></div>`;
-  readingView($("#rp",v), r, {kicker:`${LIBTYPE[r.type][0]} · ${r.level}`, onDone:sc=>{ st.library[r.id]=Math.max(st.library[r.id]||0,sc); App.weekBump&&App.weekBump("read"); const t=todayRec(); if(!t.extras.includes("read")) t.extras.push("read"); addXP(15); save(); },
+  readingView($("#rp",v), r, {kicker:`${LT(r.type)[0]} · ${r.level}`, onDone:sc=>{ st.library[r.id]=Math.max(st.library[r.id]||0,sc); App.weekBump&&App.weekBump("read"); const t=todayRec(); if(!t.extras.includes("read")) t.extras.push("read"); addXP(15); save(); },
     after:()=>`<div class="row wrap">${nx?`<a class="btn primary" href="#/read/${nx.id}">Bài tiếp: ${esc(nx.title)}</a>`:""}<a class="btn" href="#/library">Thư viện</a></div>`});
   reveal(v);
 });

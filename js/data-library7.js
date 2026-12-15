@@ -16,7 +16,7 @@ Another tip is to get dressed as if you were going to the office. It sounds sill
 
 Finally, talk to your colleagues. A quick video call to say good morning can make the day feel less lonely.`,
 qs:[{q:"What is the biggest problem, according to the text?",o:["Slow internet","Work and home start to mix","Too many meetings"],a:1},{q:"Why should you get dressed for work?",o:["To impress your boss","It helps your brain switch into work mode","Because of video calls"],a:1},{q:"How can you feel less lonely?",o:["Get a pet","Work in a café","Have a quick video call with colleagues"],a:2}]},
-{id:"q3_complaint",world:"work",type:"email",level:"B1",title:"A Polite Complaint",text:`Dear Customer Service Team,
+{id:"q3_complaint",world:"work",type:"story",level:"B1",title:"A Polite Complaint",text:`Dear Customer Service Team,
 
 I am writing about order number 4521, which I placed on March 3rd. The order arrived yesterday, but one of the two chairs was damaged. One leg was broken, and the box was also torn.
 

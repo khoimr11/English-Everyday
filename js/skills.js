@@ -56,7 +56,7 @@ route(/^\/write(?:\/(\d+))?$/, k=>{
   if (k==null){
     const hist=(A.state.essays||[]).slice(-5).reverse();
     v.innerHTML=`${A.backLink("/train","Luyện tập")}<div class="eyebrow reveal">Luyện viết</div><h1 class="display reveal" style="margin:4px 0">Chọn đề viết</h1><p class="sub reveal">Đề hợp trình độ của bạn được đánh dấu. Bài viết được chấm ngay trên máy: độ dài, từ nối, độ đa dạng từ vựng, các thì đã dùng và lỗi cơ bản.</p>
-      <div class="grid g2 section">${PROMPTS.map((p,i)=>`<a class="glass task reveal ${Math.abs(p.lv-li)<=1?"":"dim"}" href="#/write/${i}" style="--c:#8C6BA8"><span class="tile-ic blk c-rose">${ic("pen",'width="22" height="22"')}</span><span class="t"><b>${esc(p.t)}</b><span>${A.CEFR[p.lv-1]} · ${p.min}+ từ · ${esc(p.d)}</span></span>${Math.abs(p.lv-li)<=1?'<span class="badge">Hợp với bạn</span>':""}</a>`).join("")}</div>
+      <div class="grid g2 section wr-grid">${PROMPTS.map((p,i)=>`<a class="glass task reveal ${Math.abs(p.lv-li)<=1?"":"dim"}" href="#/write/${i}" style="--c:#8C6BA8"><span class="tile-ic blk c-rose">${ic("pen",'width="22" height="22"')}</span><span class="t"><b>${esc(p.t)}</b><span>${A.CEFR[p.lv-1]} · ${p.min}+ từ · ${esc(p.d)}</span></span>${Math.abs(p.lv-li)<=1?'<span class="badge">Hợp với bạn</span>':""}</a>`).join("")}</div>
       ${hist.length?`<section class="section"><h2 class="reveal">Bài đã viết</h2><div class="glass reveal" style="padding:6px">${hist.map(h=>`<div class="task"><span class="t"><b>${esc(h.title)}</b><span>${h.d} · ${h.n} từ · ước tính ${A.lvName(h.lv)}</span></span></div>`).join("")}</div></section>`:""}`;
     A.reveal(v); return;
   }
