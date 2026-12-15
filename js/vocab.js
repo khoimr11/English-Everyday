@@ -73,6 +73,7 @@ route(/^\/mindmap\/w\/(\w+)$/, wid=>{
   const draw=()=>{ v.innerHTML=`${A.backLink("/mindmap","Thế giới từ vựng")}
     <section class="vp-hero reveal" style="--c:${w.color}"><div class="vp-art">${pic(w.e,150,"floaty")}</div><div><div class="eyebrow" style="color:#fff;opacity:.85">Vùng ${wi+1} · ${esc(w.level)}</div><h1 class="display">${esc(w.name)}</h1><p>${esc(w.blurb)}</p><a class="btn sm" href="#/mindmap/w/${w.id}/quiz" style="margin-top:12px;background:rgba(255,255,255,.92);color:#2A1A12">🏆 Ôn tập cả vùng · 15 câu</a> <a class="btn sm" href="#/mindmap/w/${w.id}/skip" style="margin-top:12px;background:rgba(0,0,0,.22);color:#fff">⏩ Kiểm tra vượt cấp</a></div></section>
     ${window.Story?Story.panel(wid):""}
+    ${A.certButton?A.certButton(w):""}
     <div class="vp-path" style="--c:${w.color}">${w.topics.map(([id,name,e],k)=>{ const has=!!TOPICS[id]; const n=has?allWords(TOPICS[id]).length:0; const d=doneN(id); const pct=n?Math.round(d/n*100):0;
       return `<a class="vp-node ${has?"":"soon"} ${k%2?"r":"l"} reveal" ${has?`href="#/mindmap/${id}"`:""} style="--k:${k}">
         <span class="vp-dot">${ring(pct,w.color)}${pic(e,58)}${(A.crowns&&A.crowns(id))?`<i class="vp-crown ${A.crowns(id)>=5?"gold":""}">👑<b>${A.crowns(id)}</b></i>`:""}</span>

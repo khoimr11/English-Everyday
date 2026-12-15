@@ -82,5 +82,49 @@ route(/^\/knowledge$/, ()=>{ const v=view(); const f=A.state.flags||{};
    ["Nói",[["#/chat","Trò chuyện với Cacao","35 tình huống"],["#/reflex","Phản xạ nói","6 giây"],["#/ielts","IELTS Speaking","Part 1 & 2"],["#/patterns","40 mẫu câu","nói tự nhiên"]]],
    ["Đọc & viết",[["#/library","Thư viện đọc","71 bài"],["#/translate","Dịch câu Việt → Anh","240 câu"],["#/emails","Mẫu email công việc","15 mẫu"],["#/write","Luyện viết",""]]]];
   v.innerHTML=`${A.backLink("/train","Luyện tập")}<section class="reveal"><div class="eyebrow">Bản đồ kiến thức</div><h1 class="display kn-h">Mọi thứ Cacao dạy, trên một trang</h1><p class="sub">Từ cơ bản đến nâng cao, chia theo kỹ năng. Chọn mục bạn đang yếu nhất để bắt đầu.</p></section>
+  <a class="sh-cta reveal" href="#/plan30" style="background:linear-gradient(120deg,#B8654A,#8B5CA8)">📅 <b>Lộ trình 30 ngày tiếng Anh công sở</b><span>Mỗi ngày 2 việc, 15–20 phút</span></a>
   ${G.map(([g,it])=>`<section class="kn-card reveal"><h2>${esc(g)}</h2><div class="kn-mods">${it.map(([h,n,s])=>`<a class="kn-mod" href="${h}"><b>${esc(n)}</b>${s?`<small>${esc(s)}</small>`:""}</a>`).join("")}</div></section>`).join("")}`; });
+})();
+
+/* 30-day starter plan for office workers */
+(function(){
+const A=window.App, {route,view,$,$$,esc}=A;
+const P=[
+ ["Làm quen",[["#/test","Đo trình độ 4 kỹ năng"],["#/clinic/th","Phát âm: âm TH"]]],
+ ["Chào hỏi",[["#/mindmap/me/hacknao","Hack não: Bản thân"],["#/chat/meet","Hội thoại: Làm quen"]]],
+ ["Số & giờ",[["#/numbers","Nghe số, giá, giờ"],["#/grammar/to-be","Ngữ pháp: to be"]]],
+ ["Công việc của tôi",[["#/mindmap/w/work","Vùng Công sở: chủ đề đầu"],["#/patterns","10 mẫu câu đầu tiên"]]],
+ ["Thì hiện tại",[["#/tenses","12 thì: xem tổng quan"],["#/grammar/present-simple/practice","Luyện hiện tại đơn"]]],
+ ["Âm cuối",[["#/clinic/s","Phát âm: S cuối"],["#/grammar/endings/s","Luyện đọc -s/-es"]]],
+ ["Ôn tuần 1",[["#/smart","Ôn tập thông minh"],["#/reflex","Phản xạ nói"]]],
+ ["Email đầu tiên",[["#/emails","Mẫu email: Cảm ơn, Xác nhận họp"],["#/translate/A2","Dịch câu A2"]]],
+ ["Gọi điện",[["#/chat/call_supplier","Hội thoại: Gọi nhà cung cấp"],["#/phrases","Cụm động từ: call back, follow up"]]],
+ ["Quá khứ",[["#/irregular","Động từ bất quy tắc"],["#/grammar/past-simple/practice","Luyện quá khứ đơn"]]],
+ ["Đuôi -ed",[["#/clinic/ed","Phát âm: đuôi -ed"],["#/grammar/endings/ed","Luyện đọc -ed"]]],
+ ["Họp",[["#/chat/project_update","Hội thoại: Báo cáo tiến độ"],["#/patterns","Mẫu câu: nêu ý kiến"]]],
+ ["Lỗi hay mắc",[["#/mistakes","50 lỗi người Việt"],["#/mistakes/quiz","Bắt lỗi 10 câu"]]],
+ ["Ôn tuần 2",[["#/smart","Ôn tập thông minh"],["#/shadow/w3_work","Shadowing: bài công sở"]]],
+ ["Giới từ",[["#/prepositions","in · on · at"],["#/prepositions/quiz","Kiểm tra 12 câu"]]],
+ ["Khách hàng",[["#/chat/complaint","Hội thoại: Khách phàn nàn"],["#/emails","Mẫu email: Trả lời phàn nàn"]]],
+ ["Hiện tại hoàn thành",[["#/grammar/present-perfect","Bài học"],["#/grammar/present-perfect/practice","Luyện tập"]]],
+ ["Nghe chủ động",[["#/podcast/B1","Podcast B1"],["#/speech-flow","Nối âm & nói nhanh"]]],
+ ["Kinh doanh",[["#/mindmap/w/business","Vùng Kinh doanh"],["#/word-formation","Cấu tạo từ"]]],
+ ["Đàm phán",[["#/chat/negotiate_price","Hội thoại: Đàm phán giá"],["#/grammar/cond-1","Câu điều kiện loại 1"]]],
+ ["Ôn tuần 3",[["#/smart","Ôn tập thông minh"],["#/reflex/work","Phản xạ nói: Công sở"]]],
+ ["Bị động",[["#/grammar/passive-basic","Câu bị động"],["#/translate/B1","Dịch câu B1"]]],
+ ["Âm khó",[["#/clinic/ln","Phát âm: L và N"],["#/clinic/stress","Trọng âm từ"]]],
+ ["Thuyết trình",[["#/ielts/p2/0","Nói 2 phút có chuẩn bị"],["#/patterns","Mẫu câu: kể chuyện"]]],
+ ["Đọc hiểu",[["#/read/w3_business","Bài đọc: Video shopping"],["#/read/w4_business","Bài đọc: Đàm phán"]]],
+ ["Từ nối",[["#/grammar/linking-words","Từ nối"],["#/emails","Mẫu email: Báo trễ deadline"]]],
+ ["Phỏng vấn",[["#/chat/job_interview","Hội thoại: Phỏng vấn"],["#/ielts/p1/0","IELTS Part 1: Công việc"]]],
+ ["Ôn tuần 4",[["#/smart","Ôn tập thông minh"],["#/mindmap/w/work/quiz","Ôn tập vùng Công sở"]]],
+ ["Tổng duyệt",[["#/mistakes/quiz","Bắt lỗi"],["#/irregular/quiz","Động từ bất quy tắc"]]],
+ ["Về đích",[["#/test","Đo lại trình độ"],["#/recap","Xem tổng kết"]]]
+];
+route(/^\/plan30$/, ()=>{ const v=view(); const f=A.state.flags; f.p30=f.p30||{}; const n=Object.keys(f.p30).length;
+  const cur=P.findIndex((_,i)=>!f.p30[i]);
+  v.innerHTML=`${A.backLink("/knowledge","Bản đồ kiến thức")}<section class="reveal"><div class="eyebrow">Lộ trình 30 ngày · ${n}/30</div><h1 class="display kn-h">30 ngày tiếng Anh công sở</h1><p class="sub">Mỗi ngày 2 việc, khoảng 15–20 phút. Làm xong thì tích vào ô của ngày đó.</p><div class="hf-bar"><i style="width:${n/30*100}%;background:#B8654A"></i></div></section>
+   <div class="p30">${P.map(([t,it],i)=>`<div class="p30-d ${f.p30[i]?"done":""} ${i===cur?"cur":""}"><button class="p30-c" data-i="${i}">${f.p30[i]?"✓":i+1}</button><div><b>Ngày ${i+1} · ${esc(t)}</b><div class="row wrap" style="gap:6px;margin-top:6px">${it.map(([h,l])=>`<a class="chip" href="${h}">${esc(l)}</a>`).join("")}</div></div></div>`).join("")}</div>`;
+  const c=v.querySelector(".p30-d.cur"); if(c) setTimeout(()=>c.scrollIntoView({block:"center",behavior:"smooth"}),400);
+  $$(".p30-c",v).forEach(b=>b.onclick=()=>{ const i=+b.dataset.i; if(f.p30[i]) delete f.p30[i]; else { f.p30[i]=A.ymd?A.ymd():1; A.addXP(5); Fun.sfx("right"); } A.save(); A.go("/plan30"); }); });
 })();

@@ -44,3 +44,29 @@ route(/^\/recap$/, ()=>{ const v=view(); const st=A.state; const DAY=864e5;
   <section class="kn-card reveal"><h2>Phút học mỗi ngày</h2>${bars("min","linear-gradient(#7FB46A,#5E8A5A)")}</section>
   <a class="sh-cta" href="#/share">📸 <b>Khoe thành tích tuần này</b><span>Tạo ảnh để gửi bạn bè</span></a>`; });
 })();
+
+/* World certificate */
+(function(){
+const A=window.App, {route,view,$,esc}=A;
+function rr(c,x,y,w,h,r){ c.beginPath(); c.moveTo(x+r,y); c.arcTo(x+w,y,x+w,y+h,r); c.arcTo(x+w,y+h,x,y+h,r); c.arcTo(x,y+h,x,y,r); c.arcTo(x,y,x+w,y,r); c.closePath(); }
+const done=w=>w.topics.every(t=>(A.crowns?A.crowns(t[0]):0)>0);
+A.certButton=function(w){ const n=w.topics.filter(t=>(A.crowns?A.crowns(t[0]):0)>0).length;
+  return done(w)?`<a class="sh-cta reveal" href="#/cert/${w.id}" style="background:linear-gradient(120deg,#D9A21F,#B8654A)">🏅 <b>Nhận giấy chứng nhận vùng ${esc(w.name)}</b><span>Bạn đã chinh phục cả 12 chủ đề!</span></a>`:`<div class="kn-card reveal" style="display:flex;gap:10px;align-items:center"><span style="font-size:26px">🏅</span><div><b>Giấy chứng nhận vùng ${esc(w.name)}</b><div class="small muted">Có vương miện ở cả 12 chủ đề để nhận · ${n}/12</div></div></div>`; };
+route(/^\/cert\/(\w+)$/, async wid=>{ const w=(window.VOCAB_WORLDS||[]).find(x=>x.id===wid); if(!w) return A.go("/mindmap"); const v=view();
+  if(!done(w)){ A.toast("Cần vương miện ở cả 12 chủ đề"); return A.go("/mindmap/w/"+wid); }
+  v.innerHTML=`${A.backLink("/mindmap/w/"+wid,w.name)}<div class="shc"><h1 class="display" style="font-size:clamp(26px,6vw,40px);margin:6px 0">Giấy chứng nhận</h1><canvas id="cv"></canvas><div class="row wrap" style="gap:8px;justify-content:center;margin-top:14px"><button class="btn primary lg" id="sh">📤 Chia sẻ</button><button class="btn lg" id="dl">⬇️ Lưu ảnh</button></div></div>`;
+  const cv=$("#cv",v), c=cv.getContext("2d"), W=1350, H=1000; cv.width=W; cv.height=H;
+  c.fillStyle="#FBF4E8"; c.fillRect(0,0,W,H); c.strokeStyle=w.color; c.lineWidth=18; rr(c,30,30,W-60,H-60,40); c.stroke(); c.strokeStyle="#D9A21F"; c.lineWidth=4; rr(c,62,62,W-124,H-124,30); c.stroke();
+  c.textAlign="center"; c.fillStyle="#B88600"; c.font="800 34px Inter,system-ui,sans-serif"; c.fillText("CACAO ENGLISH · CERTIFICATE OF ACHIEVEMENT",W/2,160);
+  c.fillStyle="#3A2619"; c.font="600 40px Georgia,serif"; c.fillText("Chứng nhận",W/2,250);
+  c.font="800 96px Georgia,serif"; c.fillText((A.state.profile.name||"Học viên"),W/2,370);
+  c.font="500 38px Inter,system-ui,sans-serif"; c.fillStyle="#6B5444"; c.fillText("đã chinh phục trọn vẹn vùng từ vựng",W/2,450);
+  c.font="800 76px Inter,system-ui,sans-serif"; c.fillStyle=w.color; c.fillText(w.name+" · "+w.level,W/2,550);
+  c.font="500 34px Inter,system-ui,sans-serif"; c.fillStyle="#6B5444"; c.fillText("12 chủ đề · "+new Date().toLocaleDateString("vi-VN"),W/2,620);
+  const tmp=document.createElement("div"); tmp.innerHTML=Fun.mascot("proud",200,""); const svg=tmp.querySelector("svg"); if(svg){ svg.setAttribute("xmlns","http://www.w3.org/2000/svg"); const im=new Image(); await new Promise(r=>{ im.onload=r; im.onerror=r; im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg.outerHTML); }); try{ c.drawImage(im,W/2-110,660,220,220); }catch(e){} }
+  c.beginPath(); c.arc(W-230,H-230,90,0,7); c.fillStyle="#D9A21F"; c.fill(); c.fillStyle="#fff"; c.font="900 40px Inter,system-ui,sans-serif"; c.fillText("★ "+w.level+" ★",W-230,H-218);
+  const blob=()=>new Promise(r=>cv.toBlob(r,"image/png"));
+  $("#dl",v).onclick=async()=>{ const b=await blob(); const a=document.createElement("a"); a.href=URL.createObjectURL(b); a.download="cacao-certificate.png"; a.click(); };
+  $("#sh",v).onclick=async()=>{ const b=await blob(); const f=new File([b],"cacao-certificate.png",{type:"image/png"}); if(navigator.canShare&&navigator.canShare({files:[f]})){ try{ await navigator.share({files:[f],text:"Mình vừa chinh phục vùng "+w.name+" trên Cacao English!"}); }catch(e){} } else $("#dl",v).click(); };
+});
+})();
