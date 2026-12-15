@@ -1449,3 +1449,12 @@ body.lesson-mode .tabbar,body.lesson-mode .topbar{visibility:hidden!important}
 .mk-l{display:grid;gap:10px;margin-top:12px}.mk-it{padding:12px 14px;border-radius:16px;background:var(--surface,#FFFBF4)}.mk-w{margin:0;color:#C0262D;text-decoration:line-through;text-decoration-color:rgba(192,38,45,.5)}
 .mk-r{display:flex;justify-content:space-between;width:100%;font:inherit;font-weight:700;text-align:left;border:0;background:none;padding:4px 0;color:#3E7A00;cursor:pointer}.mk-it small{color:var(--muted,#6B5444)}
 [data-theme="dark"] .mk-it{background:#2c231d}[data-theme="dark"] .mk-w{color:#FF8A8F}[data-theme="dark"] .mk-r{color:#9BD66A}
+.kn-h{font-size:clamp(28px,6vw,50px);margin:6px 0}.kn-card{margin:14px 0;padding:16px;border-radius:22px;background:var(--surface,#FFFBF4);box-shadow:0 12px 26px -22px rgba(60,40,20,.6)}
+.kn-card h2{margin:0 0 6px;font-size:20px;display:flex;gap:8px;align-items:center}.kn-card h3{margin:2px 0 6px}.kn-card small{color:var(--c,#B8654A);font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+.kn-n{width:28px;height:28px;border-radius:50%;display:inline-grid;place-items:center;background:#B8654A;color:#fff;font-size:14px}
+.kn-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}.kn-say{font:inherit;font-weight:700;border:0;border-radius:12px;padding:8px 12px;background:rgba(120,80,50,.08);cursor:pointer;color:var(--ink)}
+.kn-how{color:var(--muted,#6B5444);font-size:14px}.kn-m{font-size:14px;font-weight:500;color:var(--muted,#6B5444)}
+.kn-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}.kn-grid .kn-card{margin:0}
+.kn-t code{display:inline-block;background:color-mix(in oklab,var(--c) 15%,transparent);color:var(--c);padding:4px 8px;border-radius:8px;font-weight:700}.kn-tl{width:100%;margin:8px 0;color:var(--ink)}
+.kn-mods{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.kn-mod{display:grid;padding:10px 12px;border-radius:14px;background:rgba(120,80,50,.07);text-decoration:none;color:var(--ink)}.kn-mod small{text-transform:none;letter-spacing:0;color:var(--muted,#6B5444);font-weight:500}
+[data-theme="dark"] .kn-card{background:#2c231d}[data-theme="dark"] .kn-say,[data-theme="dark"] .kn-mod{background:rgba(255,240,225,.08)}

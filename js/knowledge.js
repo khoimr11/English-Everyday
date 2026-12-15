@@ -1,0 +1,86 @@
+/* Cacao English — knowledge pages: connected speech, 12 tenses, word formation, knowledge map */
+(function(){
+const A=window.App, {route,view,$,$$,esc}=A;
+const sayBtn=(t,label)=>`<button class="kn-say" data-s="${esc(t)}">🔊 ${esc(label||t)}</button>`;
+const bindSay=v=>$$(".kn-say",v).forEach(b=>b.onclick=()=>Speech.speak(b.dataset.s));
+
+/* ---------- Connected speech ---------- */
+const CS=[
+ ["Nối phụ âm với nguyên âm","Khi từ trước kết thúc bằng phụ âm và từ sau bắt đầu bằng nguyên âm, hai âm dính vào nhau như một từ.",[["turn it off","tur-ni-toff"],["pick it up","pi-ki-tup"],["an apple","a-napple"],["look at it","loo-ka-tit"]]],
+ ["Rút gọn trong văn nói","Người bản xứ nói nhanh nên gộp từ. Nghe hiểu được là quan trọng, nhưng khi viết trang trọng vẫn viết đầy đủ.",[["I'm going to call you.","gonna"],["I want to go home.","wanna"],["I've got to leave now.","gotta"],["Do you want to eat?","d'you wanna"],["Let me see.","lemme"],["Give me a minute.","gimme"]]],
+ ["Dạng yếu của từ nhỏ","Các từ chức năng như to, for, and, of, can thường đọc rất nhẹ với âm /ə/.",[["a cup of tea","cuppa tea"],["fish and chips","fish 'n' chips"],["I can swim.","I k'n swim"],["It's for you.","f'r you"]]],
+ ["Âm cuối bị nuốt","Âm /t/ và /d/ ở giữa hai phụ âm thường gần như biến mất.",[["next week","nex week"],["last night","las night"],["I don't know.","I dunno"],["just now","jus now"]]],
+ ["T kiểu Mỹ","Giữa hai nguyên âm, /t/ của người Mỹ đọc nhẹ như /d/ nhanh.",[["water","wader"],["better","bedder"],["a lot of","a lodda"],["get it","geddit"]]]
+];
+route(/^\/speech-flow$/, ()=>{ const v=view();
+  v.innerHTML=`${A.backLink("/grammar","Ngữ pháp")}<section class="reveal"><div class="eyebrow">Phát âm nâng cao</div><h1 class="display kn-h">Nối âm & nói nhanh như người bản xứ</h1><p class="sub">Vì sao nghe phim khó hiểu dù biết hết từ? Vì người bản xứ nối âm, nuốt âm và rút gọn. Học 5 quy luật này là nghe ra ngay.</p></section>
+  ${CS.map(([t,d,ex],k)=>`<section class="kn-card reveal"><h2><span class="kn-n">${k+1}</span>${esc(t)}</h2><p>${esc(d)}</p><div class="kn-ex">${ex.map(([en,how])=>`<div class="kn-row">${sayBtn(en)}<span class="kn-how">nghe như: <b>${esc(how)}</b></span></div>`).join("")}</div></section>`).join("")}`;
+  bindSay(v); });
+
+/* ---------- 12 tenses ---------- */
+const TN=[
+ ["Hiện tại đơn","Present simple","S + V(s/es)","Thói quen, sự thật","I work from home on Fridays.","now","dots"],
+ ["Hiện tại tiếp diễn","Present continuous","S + am/is/are + V-ing","Đang xảy ra lúc nói","I am writing an email right now.","now","bar"],
+ ["Hiện tại hoàn thành","Present perfect","S + have/has + V3","Đã xảy ra, còn liên quan tới bây giờ","I have finished the report.","past-now","arrow"],
+ ["Hiện tại hoàn thành tiếp diễn","Present perfect continuous","S + have/has been + V-ing","Bắt đầu trong quá khứ, vẫn đang tiếp tục","I have been learning English for two years.","past-now","bar"],
+ ["Quá khứ đơn","Past simple","S + V2/ed","Việc đã xong trong quá khứ","I visited Japan last year.","past","dot"],
+ ["Quá khứ tiếp diễn","Past continuous","S + was/were + V-ing","Đang xảy ra tại một lúc trong quá khứ","I was cooking when you called.","past","bar"],
+ ["Quá khứ hoàn thành","Past perfect","S + had + V3","Xảy ra trước một việc khác trong quá khứ","The train had left when we arrived.","past","arrow"],
+ ["Quá khứ hoàn thành tiếp diễn","Past perfect continuous","S + had been + V-ing","Kéo dài tới một mốc trong quá khứ","She had been waiting for an hour.","past","bar"],
+ ["Tương lai đơn","Future simple","S + will + V","Quyết định tức thì, dự đoán, lời hứa","I will call you tomorrow.","future","dot"],
+ ["Tương lai tiếp diễn","Future continuous","S + will be + V-ing","Sẽ đang xảy ra tại một lúc trong tương lai","This time tomorrow, I will be flying to Seoul.","future","bar"],
+ ["Tương lai hoàn thành","Future perfect","S + will have + V3","Sẽ xong trước một mốc tương lai","I will have finished the project by Friday.","future","arrow"],
+ ["Tương lai hoàn thành tiếp diễn","Future perfect continuous","S + will have been + V-ing","Kéo dài tới một mốc tương lai","By June, I will have been working here for five years.","future","bar"]
+];
+window.KN_TEXT=[...CS.flatMap(x=>x[2].map(e=>e[0])),...TN.map(t=>t[4])];
+function tl(span,shape){ const X={past:[30,110],now:[150,150],"past-now":[40,150],future:[190,270]}[span]; const [a,b]=X;
+  const mark=shape==="dots"?[60,110,160,210,260].map(x=>`<circle cx="${x}" cy="30" r="5" fill="var(--c)"/>`).join(""):shape==="dot"?`<circle cx="${a+(b-a)/2}" cy="30" r="8" fill="var(--c)"/>`:shape==="arrow"?`<path d="M${a} 30 L${b-6} 30" stroke="var(--c)" stroke-width="5" stroke-linecap="round"/><path d="M${b-12} 22 L${b} 30 L${b-12} 38" fill="none" stroke="var(--c)" stroke-width="4" stroke-linecap="round"/>`:`<rect x="${a}" y="22" width="${Math.max(16,b-a)}" height="16" rx="8" fill="var(--c)" opacity=".85"/>`;
+  return `<svg viewBox="0 0 300 56" class="kn-tl"><line x1="10" y1="30" x2="290" y2="30" stroke="currentColor" stroke-opacity=".25" stroke-width="3"/><line x1="150" y1="12" x2="150" y2="48" stroke="#C2566E" stroke-width="3" stroke-dasharray="4 3"/><text x="150" y="10" text-anchor="middle" font-size="10" fill="#C2566E" font-weight="700">BÂY GIỜ</text><text x="14" y="54" font-size="9" fill="currentColor" opacity=".55">quá khứ</text><text x="286" y="54" text-anchor="end" font-size="9" fill="currentColor" opacity=".55">tương lai</text>${mark}</svg>`; }
+route(/^\/tenses$/, ()=>{ const v=view(); const C={0:"#6E8F5E",4:"#C4873F",8:"#5B7FA6"};
+  v.innerHTML=`${A.backLink("/grammar","Ngữ pháp")}<section class="reveal"><div class="eyebrow">Ngữ pháp · tổng quan</div><h1 class="display kn-h">12 thì trên một trục thời gian</h1><p class="sub">Mỗi thì có công thức, cách dùng, sơ đồ thời gian và câu mẫu có giọng đọc. Học theo hàng: Hiện tại, Quá khứ, Tương lai.</p></section>
+  <div class="kn-grid">${TN.map((t,k)=>`<section class="kn-card kn-t reveal" style="--c:${C[Math.floor(k/4)*4]}"><small>${esc(t[1])}</small><h3>${esc(t[0])}</h3><code>${esc(t[2])}</code>${tl(t[5],t[6])}<p>${esc(t[3])}</p>${sayBtn(t[4])}</section>`).join("")}</div>`;
+  bindSay(v); });
+
+/* ---------- Word formation ---------- */
+const WF=[
+ ["un-","không, ngược lại","happy → unhappy","tiền tố",["unhappy","unusual","unfair","unlock"]],
+ ["dis-","không, ngược lại","agree → disagree","tiền tố",["disagree","dislike","disappear","dishonest"]],
+ ["re-","làm lại","write → rewrite","tiền tố",["rewrite","restart","rebuild","reuse"]],
+ ["over-","quá mức","work → overwork","tiền tố",["overwork","oversleep","overpriced","overcooked"]],
+ ["mis-","sai","understand → misunderstand","tiền tố",["misunderstand","misspell","mislead","misplace"]],
+ ["-tion / -sion","danh từ chỉ hành động","decide → decision","hậu tố → danh từ",["decision","information","education","discussion"]],
+ ["-ment","danh từ","develop → development","hậu tố → danh từ",["development","payment","agreement","management"]],
+ ["-er / -or","người làm việc gì","teach → teacher","hậu tố → danh từ",["teacher","driver","actor","visitor"]],
+ ["-ness","danh từ chỉ tính chất","kind → kindness","hậu tố → danh từ",["kindness","happiness","darkness","weakness"]],
+ ["-ful","đầy, có nhiều","help → helpful","hậu tố → tính từ",["helpful","careful","beautiful","useful"]],
+ ["-less","không có","care → careless","hậu tố → tính từ",["careless","useless","homeless","endless"]],
+ ["-able / -ible","có thể","read → readable","hậu tố → tính từ",["readable","comfortable","possible","available"]],
+ ["-ous","có tính chất","danger → dangerous","hậu tố → tính từ",["dangerous","famous","nervous","delicious"]],
+ ["-ly","trạng từ: một cách…","quick → quickly","hậu tố → trạng từ",["quickly","slowly","carefully","easily"]],
+ ["-ize / -ise","biến thành, làm cho","modern → modernize","hậu tố → động từ",["modernize","organize","realize","apologize"]]
+];
+route(/^\/word-formation$/, ()=>{ const v=view();
+  v.innerHTML=`${A.backLink("/grammar","Ngữ pháp")}<section class="reveal"><div class="eyebrow">Từ vựng · cấu tạo từ</div><h1 class="display kn-h">Biết 1 từ, đoán được 5 từ</h1><p class="sub">Thêm tiền tố hoặc hậu tố vào từ gốc là ra từ mới. Nắm 15 mảnh ghép này, gặp từ lạ cũng đoán được nghĩa và từ loại.</p>
+  <a class="sh-cta" href="#/word-formation/quiz" style="background:linear-gradient(120deg,#5E8A5A,#2F6F6A)">🧩 <b>Ghép từ 10 câu</b><span>Chọn tiền tố hoặc hậu tố đúng</span></a></section>
+  <div class="kn-grid">${WF.map(w=>`<section class="kn-card reveal"><small>${esc(w[3])}</small><h3>${esc(w[0])} <span class="kn-m">${esc(w[1])}</span></h3><p class="kn-how">${esc(w[2])}</p><div class="row wrap" style="gap:6px">${w[4].map(x=>sayBtn(x)).join("")}</div></section>`).join("")}</div>`;
+  bindSay(v); });
+route(/^\/word-formation\/quiz$/, ()=>{ const v=view(); const items=WF.flatMap(w=>w[4].slice(0,3).map(x=>({w:x,a:w[0],m:w[1]}))); const qs=A.shuffle(items).slice(0,10); let i=0, ok=0;
+  const show=()=>{ if(i>=qs.length){ A.addXP(8+ok); A.save(); Fun.sfx("level"); v.innerHTML=`<div class="ls-end">${Fun.mascot(ok>=8?"cheer":"happy",120,"bounce")}<h1 class="display">${ok}/10 đúng</h1><div class="row wrap" style="justify-content:center;gap:8px;margin-top:14px"><a class="btn primary lg" href="#/word-formation/quiz">Lượt nữa</a><a class="btn lg" href="#/word-formation">Xem bảng</a></div></div>`; return; }
+    const q=qs[i]; const opts=A.shuffle(A.shuffle(WF.map(w=>w[0]).filter(x=>x!==q.a)).slice(0,3).concat([q.a]));
+    v.innerHTML=`${A.backLink("/word-formation","Cấu tạo từ")}<div class="sh"><div class="eyebrow" style="text-align:center">${i+1}/10 · Từ này ghép bằng mảnh nào?</div><div class="sh-card"><p class="sh-en" style="font-size:34px">${esc(q.w)}</p></div><div class="ls-opts">${opts.map(o=>`<button class="ls-opt" data-k="${esc(o)}">${esc(o)}</button>`).join("")}</div></div>`;
+    Speech.speak(q.w);
+    $$(".ls-opt",v).forEach(b=>b.onclick=()=>{ const good=b.dataset.k===q.a; if(good) ok++; Fun.sfx(good?"right":"wrong"); $$(".ls-opt",v).forEach(y=>{ y.disabled=true; if(y.dataset.k===q.a) y.classList.add("right"); else if(y===b) y.classList.add("wrong"); }); A.toast(`${q.a}: ${q.m}`); setTimeout(()=>{ i++; show(); },1500); }); };
+  show(); });
+
+/* ---------- Knowledge map ---------- */
+route(/^\/knowledge$/, ()=>{ const v=view(); const f=A.state.flags||{};
+  const G=[
+   ["Từ vựng",[["#/mindmap","Thế giới từ vựng","5.072 từ · 144 chủ đề"],["#/words","Từ điển","tra mọi từ"],["#/smart","Ôn tập thông minh","từ sắp quên"],["#/phrases","Cụm động từ & kết hợp từ","100 cụm"],["#/word-formation","Cấu tạo từ","15 tiền tố, hậu tố"]]],
+   ["Ngữ pháp",[["#/tenses","12 thì","trục thời gian"],["#/grammar","70 chủ điểm A1 → C1","có bài luyện"],["#/irregular","Động từ bất quy tắc","134 động từ"],["#/mistakes","50 lỗi hay mắc","câu sai → câu đúng"],["#/grammar/wordclass","Từ loại","danh, động, tính, trạng"]]],
+   ["Phát âm",[["#/clinic","Phòng khám phát âm","10 lỗi người Việt"],["#/grammar/endings","Đuôi -s / -ed","/s/ /z/ /ɪz/ · /t/ /d/ /ɪd/"],["#/speech-flow","Nối âm & nói nhanh","gonna, wanna, nối âm"],["#/sounds","44 âm IPA","bảng âm"]]],
+   ["Nghe",[["#/podcast","Nghe như podcast","71 bài"],["#/numbers","Số, giá, giờ","120 câu"],["#/dictation","Nghe chép chính tả",""]]],
+   ["Nói",[["#/chat","Trò chuyện với Cacao","35 tình huống"],["#/reflex","Phản xạ nói","6 giây"],["#/ielts","IELTS Speaking","Part 1 & 2"]]],
+   ["Đọc & viết",[["#/library","Thư viện đọc","71 bài"],["#/translate","Dịch câu Việt → Anh","240 câu"],["#/write","Luyện viết",""]]]];
+  v.innerHTML=`${A.backLink("/train","Luyện tập")}<section class="reveal"><div class="eyebrow">Bản đồ kiến thức</div><h1 class="display kn-h">Mọi thứ Cacao dạy, trên một trang</h1><p class="sub">Từ cơ bản đến nâng cao, chia theo kỹ năng. Chọn mục bạn đang yếu nhất để bắt đầu.</p></section>
+  ${G.map(([g,it])=>`<section class="kn-card reveal"><h2>${esc(g)}</h2><div class="kn-mods">${it.map(([h,n,s])=>`<a class="kn-mod" href="${h}"><b>${esc(n)}</b>${s?`<small>${esc(s)}</small>`:""}</a>`).join("")}</div></section>`).join("")}`; });
+})();
