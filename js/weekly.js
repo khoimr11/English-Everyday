@@ -55,3 +55,10 @@ A.tour=function(){
   show();
 };
 })();
+
+/* Phrase of the day card on Today */
+(function(){
+const A=window.App;
+A.dailyPhrase=function(){ const P=window.DAILY_PHRASES||[]; if(!P.length) return ""; const d=Math.floor((Date.now()+7*36e5)/864e5); const [ph,me,ex,tr]=P[d%P.length]; const e=s=>A.esc(s);
+  return `<section class="dp reveal"><div class="dp-h"><small>Câu nói của ngày</small><button class="dp-play" onclick="Speech.speak('${e(ph).replace(/'/g,"\\'")}')" aria-label="Nghe">🔊</button></div><h3>${e(ph)}</h3><p class="dp-m">${e(me)}</p><button class="dp-ex" onclick="Speech.speak(this.dataset.s)" data-s="${e(ex)}"><b>“${e(ex)}”</b><small>${e(tr)}</small></button></section>`; };
+})();
