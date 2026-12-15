@@ -105,3 +105,30 @@ route(/^\/reflex(?:\/(\w+))?$/, wid=>{
   });
 });
 })();
+
+/* Numbers listening drill: prices, phone numbers, times, years, quantities, dates */
+(function(){
+const A=window.App, {route,view,$,$$,esc}=A;
+const TYPES={all:"Tất cả",price:"Giá tiền",phone:"Số điện thoại",time:"Giờ giấc",date:"Ngày tháng",year:"Năm",num:"Số lượng"};
+const clean=(s,t)=>{ s=String(s).trim().replace(/[$đ\s,]/g,"").replace(/h/,":"); if(t==="price") s=s.replace(/\.00$/,""); if(t==="time") s=s.replace(/^0(\d)/,"$1"); if(t==="date") s=s.replace(/^0/,"").replace(/\/0/,"/"); return s; };
+route(/^\/numbers(?:\/(\w+))?$/, kind=>{
+  kind=kind||"all"; const v=view(); const pool=(window.NUMBERS||[]).filter(x=>kind==="all"||x.t===kind);
+  const qs=A.shuffle(pool.slice()).slice(0,10); let i=0, ok=0;
+  document.body.classList.add("lesson-mode"); addEventListener("hashchange",()=>{ document.body.classList.remove("lesson-mode"); Speech.stop(); },{once:true});
+  const show=()=>{ if(i>=qs.length) return end(); const q=qs[i];
+    v.innerHTML=`<div class="sh"><div class="ls-top"><a class="ls-x" href="#/train">✕</a><div class="ls-bar"><i style="width:${i/qs.length*100}%"></i></div><span class="small">${i+1}/${qs.length}</span></div>
+     <div class="row wrap nm-k">${Object.entries(TYPES).map(([k,l])=>`<a class="chip ${k===kind?"on":""}" href="#/numbers/${k==="all"?"":k}">${l}</a>`).join("")}</div>
+     <div class="sh-card"><div class="sh-state">🔢 ${TYPES[q.t]}</div><div class="ls-say"><button class="ls-spk" id="spk">🔊</button><button class="ls-spk sm" id="spk2">🐢</button></div>
+     <input class="input nm-in" id="inp" inputmode="${q.t==="time"||q.t==="date"?"text":"decimal"}" autocomplete="off" placeholder="${esc(q.hint)}"><div id="fb"></div></div>
+     <div class="row" style="justify-content:center"><button class="btn primary lg" id="chk">Kiểm tra</button></div></div>`;
+    const say=s=>Speech.speak(q.say,{slow:s}); $("#spk",v).onclick=()=>say(false); $("#spk2",v).onclick=()=>say(true); setTimeout(()=>say(false),300);
+    const inp=$("#inp",v); inp.focus(); inp.onkeydown=e=>{ if(e.key==="Enter") $("#chk",v).click(); };
+    $("#chk",v).onclick=()=>{ const good=clean(inp.value,q.t)===clean(q.ans,q.t); if(good) ok++; Fun.sfx(good?"right":"wrong"); inp.disabled=true; inp.classList.add(good?"ok":"no");
+      $("#fb",v).innerHTML=`<p class="${good?"rf-en":""}" style="margin:6px 0"><b>${good?"Chính xác!":"Đáp án: "+esc(q.ans)}</b></p><p class="small muted" style="margin:0">“${esc(q.say)}”</p>`;
+      const r=v.querySelector(".row:last-child"); r.innerHTML=`<button class="btn lg" id="again">🔊 Nghe lại</button><button class="btn primary lg" id="nx">Tiếp</button>`; $("#again",v).onclick=()=>say(false); $("#nx",v).onclick=()=>{ i++; show(); }; $("#nx",v).focus(); };
+  };
+  const end=()=>{ document.body.classList.remove("lesson-mode"); A.addXP(8+ok*2); A.save(); Fun.sfx("level");
+    v.innerHTML=`<div class="ls-end">${Fun.mascot(ok>=8?"cheer":"happy",120,"bounce")}<h1 class="display">${ok}/${qs.length} đúng</h1><p class="sub">Nghe số là kỹ năng khó nhất khi đi du lịch và làm việc. Luyện 2 lượt mỗi ngày là quen tai.</p><div class="row wrap" style="justify-content:center;gap:8px;margin-top:16px"><a class="btn primary lg" href="#/numbers/${kind==="all"?"":kind}">Lượt nữa</a><a class="btn lg" href="#/train">Luyện tập</a></div></div>`; };
+  show();
+});
+})();

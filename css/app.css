@@ -1432,3 +1432,4 @@ body.lesson-mode .tabbar,body.lesson-mode .topbar{visibility:hidden!important}
 .dp h3{font-size:26px;margin:4px 0 2px;font-family:Georgia,ui-serif,serif;font-style:italic}.dp-m{margin:0 0 10px;color:var(--muted,#6B5444)}
 .dp-ex{display:grid;gap:2px;width:100%;text-align:left;font:inherit;border:0;border-radius:16px;padding:10px 12px;background:rgba(255,255,255,.75);cursor:pointer;color:var(--ink)}.dp-ex small{color:var(--muted,#6B5444)}
 [data-theme="dark"] .dp{background:linear-gradient(135deg,#3a3016,#3a2224);border-color:#6b5520}[data-theme="dark"] .dp-ex,[data-theme="dark"] .dp-play{background:#2c231d}[data-theme="dark"] .dp-m,[data-theme="dark"] .dp-ex small{color:rgba(255,240,225,.7)}
+.nm-k{gap:6px;justify-content:center;margin:10px 0 0}.nm-in{font-size:26px;text-align:center;font-weight:800;letter-spacing:.04em;max-width:320px;justify-self:center}.nm-in.ok{border-color:#58A700}.nm-in.no{border-color:#E5484D}
