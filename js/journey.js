@@ -140,6 +140,7 @@ function intro(after){
     {m:"love", t:`Và Cacao gặp ${nm}`, p:`Cacao không thể đi một mình. Mỗi bài bạn học là một con cá, một chặng đường, một món quà cho Cacao. Hai bạn cùng lên đường nhé?`}
   ];
   let i=0;
+  addEventListener("hashchange",()=>{ if(!g.seen.intro) closeOverlay(); },{once:true});
   const el=showOverlay(`<div class="ov-card cine"><div class="cine-sky">${skyline("vn",{tod:"dusk"})}</div><div id="cineBody"></div></div>`);
   function draw(){ const p=pages[i]; $("#cineBody",el).innerHTML=`<div class="ov-cat">${Fun.mascot(p.m,140,"bounce")}</div><div class="eyebrow">Chương mở đầu · ${i+1}/${pages.length}</div><h2 class="display" style="font-size:30px;margin:8px 0">${esc(p.t)}</h2><p>${esc(p.p)}</p>
     <div class="dots">${pages.map((_,k)=>`<i class="${k===i?"on":""}"></i>`).join("")}</div>

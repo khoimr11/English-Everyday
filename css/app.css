@@ -1372,3 +1372,16 @@ body.lesson-mode .tabbar,body.lesson-mode .topbar{visibility:hidden!important}
 .fs-card:before{content:"";position:absolute;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.14);top:-40px;right:-30px}
 .fs-art{position:absolute;top:10px;right:10px}.fs-card b{font-size:16px;line-height:1.2;position:relative}.fs-card small{font-size:12.5px;opacity:.88;position:relative}
 @keyframes fsIn{from{opacity:0;transform:translateY(12px)}}
+/* dark mode: deeper colour blocks so text stays readable */
+[data-theme="dark"] :is(.tile,.hero,.face,.stat).blk.c-olive-d{--c:#4A5536;--on:#F4F0E4}
+[data-theme="dark"] :is(.tile,.hero,.face,.stat).blk.c-olive{--c:#56603D;--on:#F4F0E4}
+[data-theme="dark"] :is(.tile,.hero,.face,.stat).blk.c-sand{--c:#4B3B2F;--on:#F3E9DC}
+[data-theme="dark"] :is(.tile,.hero,.face,.stat).blk.c-beige{--c:#4A3E33;--on:#F3E9DC}
+[data-theme="dark"] :is(.tile,.hero,.face,.stat).blk.c-sage{--c:#3E5240;--on:#EEF3EA}
+[data-theme="dark"] :is(.tile,.hero,.face,.stat).blk.c-rose{--c:#6E3C40;--on:#FBEDEE}
+[data-theme="dark"] :is(.tile,.hero,.face,.stat).blk.c-terra{--c:#7A3F2A;--on:#FFF1E8}
+[data-theme="dark"] :is(.tile,.hero,.face,.stat).blk.c-clay{--c:#6F4A36;--on:#FFF1E8}
+[data-theme="dark"] :is(.tile,.hero,.face,.stat).blk.c-umber{--c:#4E3828;--on:#F5EBDD}
+[data-theme="dark"] :is(.tile,.hero,.face,.stat).blk.c-taupe{--c:#4C4136;--on:#F3E9DC}
+[data-theme="dark"] :is(.tile,.hero,.face,.stat).blk.c-tan{--c:#5A452F;--on:#F3E9DC}
+[data-theme="dark"] .tile.swatch.blk.c-sand :is(b,h3,h4,span,small,.small,p){color:#F3E9DC!important}

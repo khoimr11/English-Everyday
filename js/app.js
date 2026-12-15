@@ -545,9 +545,6 @@ route(/^\/$/, ()=>{
     <div class="glass card dash-c col"><div class="row between"><b>${t.xp} / ${goal} XP</b><span class="badge ${xpPct>=100?"green":""}">${xpPct>=100?`Vượt ${Math.round(t.xp/goal*100)}%`:"Chỉ tiêu hôm nay"}</span></div><div class="bar big"><i style="width:${xpPct}%"></i></div><span class="muted small">${xpPct>=100?"Tuyệt! Mọi XP thêm là điểm cộng.":`Còn ${goal-t.xp} XP để đạt chỉ tiêu`}</span></div>
     <a class="glass card dash-c col" href="#/badges"><div class="row between"><b>Cấp ${L.lv} · ${esc(Fun.title(L.lv))}</b><span class="badge">${st.streak.count} ngày ${st.shields?`· ${st.shields} khiên`:""}</span></div><div class="bar big"><i style="width:${L.pct}%"></i></div><span class="muted small">${L.cur}/${L.next} XP lên cấp ${L.lv+1} · ${Object.keys(st.badges||{}).length}/${Fun.BADGES.length} huy hiệu</span></a>
   </section>`; })()}
-  ${window.Game?Game.questCard():""}${App.featureStrip?App.featureStrip("Có gì hay hôm nay"):""}${window.Game?Game.homeCard():""}${App.leagueCard?App.leagueCard():""}
-  ${App.installCard?App.installCard():""}
-  ${window.Cloud&&Cloud.enabled&&!Cloud.user?`<a class="glass task reveal" href="#/account" style="margin-top:14px"><span class="tile-ic blk c-olive-d">${ic3("user")}</span><span class="t"><b>Đăng nhập để giữ tiến độ</b><span>Học tiếp trên điện thoại, máy tính bảng hay máy tính mà không phải bắt đầu lại</span></span><span class="go">${ic("chev",'width="18" height="18"')}</span></a>`:""}
   <section class="section">
     <div class="section-head reveal"><h2>Kế hoạch hôm nay</h2><span class="muted small">${doneN}/${tasks.length} xong</span></div>
     <div class="glass reveal" style="padding:6px">${tasks.map(x=>`<a class="task ${x.done?"done":""}" href="#${x.href}"><span class="check"></span><span class="tile-ic ${blk(tasks.indexOf(x))}">${ic3(x.ic)}</span><span class="t"><b>${esc(x.title)}</b><span>${skTag(x)}${esc(x.sub)}</span></span><span class="go">${ic("chev",'width="18" height="18"')}</span></a>`).join("")}</div>
@@ -557,6 +554,9 @@ route(/^\/$/, ()=>{
       <div class="row between"><span class="badge blue">Bài ${cu.id} · ${cu.level}</span><span class="muted small">${unitPct(cu.id)}%</span></div>
       <h3 style="font-size:26px;margin-top:14px">${esc(cu.title)}</h3><p style="font-size:15px">${esc(cu.vi)}</p>
       <div class="bar"><i style="width:${unitPct(cu.id)}%"></i></div></a></section>`:""}
+  ${window.Game?Game.questCard():""}${App.featureStrip?App.featureStrip("Có gì hay hôm nay"):""}${window.Game?Game.homeCard():""}${App.leagueCard?App.leagueCard():""}
+  ${App.installCard?App.installCard():""}
+  ${window.Cloud&&Cloud.enabled&&!Cloud.user?`<a class="glass task reveal" href="#/account" style="margin-top:14px"><span class="tile-ic blk c-olive-d">${ic3("user")}</span><span class="t"><b>Đăng nhập để giữ tiến độ</b><span>Học tiếp trên điện thoại, máy tính bảng hay máy tính mà không phải bắt đầu lại</span></span><span class="go">${ic("chev",'width="18" height="18"')}</span></a>`:""}
   ${(()=>{ const lt=(st.tests||[]).filter(x=>x.type==="4skill").slice(-1)[0]; const ago=lt?Math.round((Date.now()-lt.t)/DAY):null;
     return !lt ? `<a class="glass task reveal" href="#/test" style="margin-top:14px"><span class="tile-ic blk c-terra">${ic3("check")}</span><span class="t"><b>Đo trình độ 4 kỹ năng</b><span>10–12 phút · Biết chính xác mình đang ở đâu để học đúng chỗ</span></span><span class="go">${ic("chev",'width="18" height="18"')}</span></a>`
       : ago>=14 ? `<a class="glass task reveal" href="#/test" style="margin-top:14px"><span class="tile-ic blk c-terra">${ic3("star")}</span><span class="t"><b>Đã ${ago} ngày từ lần đo trước</b><span>Kiểm tra lại để xem bạn tiến bộ bao nhiêu (lần trước: ${App.lvName(lt.overall)})</span></span><span class="go">${ic("chev",'width="18" height="18"')}</span></a>` : ""; })()}
