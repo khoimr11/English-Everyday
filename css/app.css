@@ -1439,3 +1439,4 @@ body.lesson-mode .tabbar,body.lesson-mode .topbar{visibility:hidden!important}
 [data-theme="dark"] .more-today>summary{background:rgba(255,240,225,.07)}
 .pc-p{font-size:18px;line-height:1.6;text-align:left;max-height:260px;overflow:auto}
 .pc-list{display:grid;gap:6px;margin-top:16px;text-align:left}.pc-it{display:grid;font:inherit;text-align:left;padding:10px 14px;border-radius:14px;border:0;background:rgba(120,80,50,.07);cursor:pointer;color:var(--ink)}.pc-it small{color:var(--muted,#6B5444)}.pc-it.on{background:color-mix(in oklab,#8B5CA8 18%,transparent);outline:2px solid #8B5CA8}
+.ie-ul{margin:4px 0 6px 18px;padding:0}.ie-ul li{margin:2px 0}
