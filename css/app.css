@@ -1505,4 +1505,6 @@ body.lesson-mode .tabbar,body.lesson-mode .topbar{visibility:hidden!important}
 [data-theme=dark] .sp-head p{color:rgba(255,240,225,.72)}
 a.chip:not(.glass):not(.gr-say):not(.on){background:rgba(255,255,255,.55);border:1px solid rgba(120,70,40,.15);color:var(--ink)}
 [data-theme=dark] a.chip:not(.glass):not(.gr-say):not(.on){background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14);color:rgba(255,240,225,.85)}
-[data-theme=dark] .rm-cta{color:#2A1A12}[data-theme=dark] .rm-cta small{color:#6B5444}
+[data-theme=dark] .rm-cta[style*=background]{color:#2A1A12}[data-theme=dark] .rm-cta[style*=background] small{color:#6B5444}
+
+[data-theme=dark] .hf .eyebrow{color:#FFC6A6;font-weight:800}
