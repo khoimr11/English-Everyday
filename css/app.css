@@ -1422,3 +1422,4 @@ body.lesson-mode .tabbar,body.lesson-mode .topbar{visibility:hidden!important}
 .ws-bar{position:relative;height:14px;border-radius:9px;background:rgba(120,80,50,.1);overflow:hidden}.ws-bar i{position:absolute;left:0;top:0;bottom:0;background:var(--c);border-radius:9px;opacity:.35}.ws-bar i.cr{opacity:1;top:4px;bottom:4px;background:var(--c)}
 [data-theme="dark"] .ws-n small{color:rgba(255,240,225,.65)}
 .st-q{text-align:left;margin:4px 0 6px}.st-q b{display:block;margin-bottom:8px}.st-qo{display:grid;gap:8px}
+.shc{max-width:520px;margin:0 auto;text-align:center}.shc canvas{width:100%;border-radius:24px;box-shadow:0 24px 50px -28px rgba(60,40,20,.8);margin-top:10px}
