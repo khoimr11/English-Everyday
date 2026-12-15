@@ -38,3 +38,20 @@ route(/^\/roadmap$/, ()=>{
 });
 window.ROADMAP_LV = LV;
 })();
+
+/* Discovery strip: the standout features, shown on Today and Train */
+(function(){
+const A=window.App;
+A.featureStrip=function(title){
+  const V=window.VOCAB; let nx=null; try{ nx=V&&V.next&&V.next(); }catch(e){}
+  const nid=nx&&(nx.id||nx[0]); const fr=window.Story?Story.FRIENDS.filter(f=>Story.rarity(f[0])>0).length:0;
+  const items=[
+    ["#/roadmap","🗺️","Bản đồ A1 → B2","Xem bạn đang ở đâu","#5B7FA6"],
+    ["#/friends","🃏","Bạn bè của Cacao",fr+"/12 thẻ · truyện 3 chương","#C2566E"],
+    ["#/clinic","👄","Phòng khám phát âm","Sửa th, s cuối, -ed, l/n","#5E8A5A"],
+    [nid?`#/mindmap/${nid}/audio`:"#/mindmap","🎧","Nghe rảnh tay","Học khi đi xe, nấu ăn","#8B5CA8"],
+    ["#/speedmatch","⚡","Đấu nhanh 60 giây","Kỷ lục: "+((A.state.flags||{}).speedBest||0)+" cặp","#D49A2E"],
+    ["#/league","🏆","Giải đấu tuần","Leo hạng cùng bạn bè","#B8654A"]];
+  return `<section class="fs reveal"><div class="fs-h"><h2>${title||"Khám phá"}</h2><span class="small muted">Vuốt để xem thêm →</span></div><div class="fs-row">${items.map(([h,e,t,s,c],k)=>`<a class="fs-card" href="${h}" style="--c:${c};--k:${k}"><span class="fs-art">${window.Art?Art.img(e,64,"floaty"):e}</span><b>${t}</b><small>${s}</small></a>`).join("")}</div></section>`;
+};
+})();
