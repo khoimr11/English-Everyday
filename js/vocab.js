@@ -16,10 +16,12 @@ function register(id, data){
   const m=meta(id)||{name:data.name||id,e:data.e||"📘",level:data.level||"",color:data.color||"#B8654A",world:null};
   const t={id, name:data.name||m.name, en:data.en||"", level:data.level||m.level, e:data.e||m.e, color:data.color||m.color, world:m.world&&m.world.id,
     branches:data.branches.map(b=>Array.isArray(b)?{n:b[0],en:b[1],e:b[2],words:typeof b[3]==="string"?parse(b[3]):b[3]}:b)};
-  TOPICS[id]=t;
+  let T0=t;
+  if (TOPICS[id]){ T0=TOPICS[id]; const have=new Set(T0.branches.flatMap(b=>b.words.map(w=>w[0].toLowerCase()))); t.branches.forEach(b=>{ b.words=b.words.filter(w=>!have.has(w[0].toLowerCase())); if(b.words.length) T0.branches.push(b); }); }
+  else TOPICS[id]=t;
   t.branches.forEach(b=>b.words.forEach(w=>{ const k=w[0].toLowerCase(); const d=A.DICT[k];
-    if (!d || !d.e) A.DICT[k]={...(d||{}), w:w[0], ipa:(d&&d.ipa)||IPA(w[0]), vi:(d&&d.vi)||w[2], ex:(d&&d.ex)||w[5], exvi:w[6], e:w[4]||b.e, src:"Từ vựng · "+t.name}; }));
-  const f=A.state.flags; f.mmn=f.mmn||{}; f.mmn[id]=allWords(t).length;
+    if (!d || !d.e) A.DICT[k]={...(d||{}), w:w[0], ipa:(d&&d.ipa)||IPA(w[0]), vi:(d&&d.vi)||w[2], ex:(d&&d.ex)||w[5], exvi:w[6], e:w[4]||b.e, src:"Từ vựng · "+T0.name}; }));
+  const f=A.state.flags; f.mmn=f.mmn||{}; f.mmn[id]=allWords(T0).length;
 }
 const VOCAB = window.VOCAB = {
   TOPICS, WORLDS, meta, POS,

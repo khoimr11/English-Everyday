@@ -1,0 +1,125 @@
+/* Cacao English — Grammar hub (#/grammar, lessons, ending & word-class trainers) */
+
+/* Progress + tools */
+.gr-prog{padding:14px 18px;margin:0 0 12px}
+.gr-prog-t{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;font-size:15px}
+.gr-prog-t b{font-size:24px;font-family:var(--serif)}
+.gr-prog-t small{margin-left:auto;color:var(--ink3);font-size:12.5px}
+.gr-bar{height:10px;border-radius:99px;background:rgba(120,80,50,.14);margin-top:8px;overflow:hidden}
+.gr-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#5E8A5A,#C0873A);transition:width .6s}
+.gr-tools{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.gr-tool{display:flex;align-items:center;gap:10px;padding:12px;color:var(--ink);text-decoration:none;border-left:4px solid var(--c);transition:transform .25s}
+.gr-tool:hover{transform:translateY(-2px)}
+.gr-tool b{display:block;font-size:14.5px;line-height:1.25}.gr-tool small{display:block;color:var(--ink3);font-size:12px;margin-top:2px}
+.gr-tool .e3d{flex:none}
+@media (max-width:420px){.gr-tools{grid-template-columns:1fr}}
+
+/* Search + level chips */
+.gr-filter{position:sticky;top:70px;z-index:4;padding:8px 0 6px;margin:0 -4px;padding-inline:4px;background:linear-gradient(var(--bg) 70%,transparent)}
+.gr-search{display:flex;align-items:center;gap:8px;padding:0 14px;border-radius:999px;background:#FFFBF4;border:1.5px solid rgba(120,80,50,.16);box-shadow:0 6px 16px -14px rgba(80,40,15,.6)}
+.gr-search:focus-within{border-color:#C0873A}
+.gr-search input{flex:1;border:0;background:none;font:inherit;font-size:16px;padding:12px 0;color:var(--ink);outline:none;min-width:0}
+.gr-chips{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none}
+.gr-chips::-webkit-scrollbar{display:none}
+.gr-chip{border:1.5px solid rgba(120,80,50,.16);background:#FFFBF4;color:var(--ink2);cursor:pointer;font:inherit;font-size:13px;font-weight:700}
+.gr-chip.on{background:var(--c,#B8654A);border-color:transparent;color:#fff}
+
+/* Levels + cards */
+.gr-level{margin-top:20px}
+.gr-lh{display:flex;align-items:center;gap:12px;margin-bottom:4px}
+.gr-lh h2{margin:0;font-size:20px;color:color-mix(in oklab,var(--c) 70%,#2A1A12)}
+.gr-lh small{color:var(--ink3);font-size:12.5px}
+.gr-badge{flex:none;width:46px;height:46px;border-radius:15px;display:grid;place-items:center;font-weight:900;font-size:16px;color:#fff;background:linear-gradient(160deg,color-mix(in oklab,var(--c),#fff 18%),var(--c));box-shadow:0 8px 16px -10px var(--c)}
+.gr-gh{font-size:14px;font-weight:700;color:var(--ink2);margin:14px 0 0;letter-spacing:.01em}
+.gr-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:8px}
+@media (max-width:420px){.gr-grid{grid-template-columns:1fr 1fr}}
+.gr-card{position:relative;text-decoration:none;padding:14px 8px 10px;min-height:118px;align-content:start}
+.gr-card b{font-size:14px;line-height:1.25;text-align:center}
+.gr-card small{font-weight:600}
+.gr-card.tried small{color:#B07A1E}
+.gr-card.done{background:linear-gradient(#FFFBF4,color-mix(in oklab,var(--c) 12%,#FFFBF4));border-color:color-mix(in oklab,var(--c) 40%,transparent)}
+.gr-card.done small{color:#3E7A00}
+.gr-lv{position:absolute;top:8px;left:8px;font-size:10.5px;font-weight:800;letter-spacing:.04em;padding:2px 7px;border-radius:99px;color:#fff;background:var(--c)}
+.gr-lv.inline{position:static;display:inline-block;margin-right:6px;letter-spacing:.04em}
+.gr-empty{padding:24px;text-align:center;display:grid;justify-items:center;gap:6px;margin-top:16px}
+
+/* Lesson */
+.gr-lesson{max-width:680px;margin:0 auto;padding-bottom:30px}
+.gr-head{display:flex;gap:12px;align-items:center}
+.gr-head .display{margin:4px 0 0;font-size:clamp(25px,6vw,38px);line-height:1.1}
+.gr-head .eyebrow{color:color-mix(in oklab,var(--c) 75%,#2A1A12)}
+.gr-formula{margin:16px 0 0;padding:14px 16px 14px;border-radius:20px;background:linear-gradient(150deg,color-mix(in oklab,var(--c) 14%,#FFFBF4),#FFFBF4);border:1.5px dashed color-mix(in oklab,var(--c) 50%,transparent)}
+.gr-lab{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:var(--c);padding:3px 9px;border-radius:99px;margin-bottom:6px}
+.gr-formula ul{margin:4px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.gr-formula li,.gr-formula p{margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14.5px;line-height:1.5;font-weight:600}
+.gr-formula li{padding-left:16px;position:relative}
+.gr-formula li::before{content:"";position:absolute;left:2px;top:.6em;width:7px;height:7px;border-radius:2px;background:var(--c);transform:rotate(45deg)}
+.gr-explain{font-size:16.5px;line-height:1.65;margin:14px 0 0;color:var(--ink)}
+.gr-h2{font-size:19px;margin:22px 0 8px}
+.gr-exs{display:grid;gap:8px}
+.gr-ex{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:18px;background:#FFFBF4;border:1px solid rgba(120,80,50,.1);box-shadow:0 6px 16px -14px rgba(80,40,15,.5)}
+.gr-spk{flex:none;width:42px;height:42px;border-radius:14px;border:0;cursor:pointer;font-size:18px;background:linear-gradient(160deg,#8EC3EE,#5B9BD5);box-shadow:0 4px 0 #3C77AE;transition:transform .1s}
+.gr-spk:active{transform:translateY(3px);box-shadow:0 1px 0 #3C77AE}
+.gr-en{margin:0;font-weight:700;font-size:16.5px;line-height:1.4}
+.gr-vi{margin:3px 0 0;color:var(--ink2);font-size:14.5px}
+.gr-ul{margin:4px 0 0;padding-left:18px;line-height:1.55}.gr-ul li+li{margin-top:4px}
+.gr-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.gr-col{border-radius:16px;padding:10px 8px;background:#FFFBF4;border:1px solid rgba(120,80,50,.12)}
+.gr-col>b{display:block;text-align:center;font-size:18px;color:var(--c);margin-bottom:6px}
+.gr-col>div{display:flex;flex-direction:column;gap:4px}
+.gr-wbtn{font:inherit;font-size:14px;border:0;background:rgba(120,80,50,.07);border-radius:10px;padding:6px 4px;cursor:pointer;color:var(--ink)}
+.gr-wbtn:hover{background:rgba(120,80,50,.14)}
+.gr-wbtn u,.gr-word u{text-decoration:none;color:var(--c);border-bottom:3px solid currentColor}
+@media (max-width:420px){.gr-cols{gap:5px}.gr-wbtn{font-size:13px}}
+
+/* Quiz */
+.gr-quiz{padding:16px}
+.gr-qtop{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;color:var(--ink3)}
+.gr-dots{display:flex;gap:6px}.gr-dots i{width:22px;height:6px;border-radius:99px;background:rgba(120,80,50,.16)}
+.gr-dots i.on{background:#58A700}.gr-dots i.cur{background:var(--c)}
+.gr-q{font-size:18px;font-weight:700;margin:12px 0 12px;line-height:1.4}
+.gr-qopts{display:grid;gap:8px}
+.gr-qopts .ls-opt{text-align:left;font-size:16px;padding:13px 14px}
+.gr-fb{display:none}
+.gr-fb.good,.gr-fb.bad{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding:10px 12px;border-radius:14px;font-size:14.5px;animation:riseIn .3s both}
+.gr-fb.good{background:#E9F7DA;color:#2F5E00}.gr-fb.bad{background:#FDE8E8;color:#9B1C21}
+.gr-res{display:flex;gap:14px;align-items:center}
+.gr-res p{margin:4px 0}.gr-res small{color:var(--ink3)}
+.gr-score{font-size:34px;font-family:var(--serif);color:var(--c)}
+.gr-nav{display:flex;justify-content:space-between;gap:8px;margin-top:22px}
+.gr-nav .btn{max-width:48%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;line-height:22px}
+
+/* Trainers */
+.gr-modes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:560px){.gr-modes{grid-template-columns:1fr}}
+.gr-mode{display:grid;gap:10px;padding:16px;color:var(--ink);text-decoration:none;border-top:5px solid var(--c)}
+.gr-mode-h{display:flex;gap:12px;align-items:center}
+.gr-mode-h b{display:block;font-size:18px}.gr-mode-h small{color:var(--ink3)}
+.gr-mode-f{margin:0;font-size:13.5px;line-height:1.5;color:var(--ink2)}
+.gr-mode .btn{justify-self:start}
+.gr-drill{max-width:560px;margin:0 auto;padding-bottom:0;min-height:calc(100dvh - 60px)}
+/* #view keeps a transform after its entry animation, so a fixed footer would anchor to #view; stick it to the viewport instead */
+.gr-drill .ls-foot{position:sticky;bottom:0;left:auto;right:auto;margin:16px -8px 0;padding:14px 16px calc(16px + env(safe-area-inset-bottom));border-radius:22px 22px 0 0;flex-wrap:wrap}
+.gr-drill .ls-foot:empty{display:none}
+.gr-word{text-align:center;font-size:clamp(40px,12vw,60px);font-weight:800;letter-spacing:-.01em;margin:14px 0 22px;padding:22px 10px;border-radius:28px;background:radial-gradient(circle at 35% 25%,#fff,color-mix(in oklab,var(--c) 16%,#F7EBDA));box-shadow:0 18px 40px -26px rgba(80,40,15,.6);animation:riseIn .35s both}
+.gr-opts3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.gr-ipa{font-size:24px;padding:20px 6px;font-family:var(--serif)}
+.gr-wc{display:grid;gap:2px;justify-items:center}.gr-wc small{font-size:12px;font-weight:600;color:var(--ink3)}
+.gr-foot-b{display:flex;gap:8px;align-items:center}
+.gr-say{border:1.5px solid rgba(120,80,50,.16);background:#FFFBF4;cursor:pointer;font:inherit;font-size:13px;font-weight:600;color:var(--ink)}
+.gr-drill .ls-fb p{font-size:14px;line-height:1.4}
+@media (max-width:420px){.gr-drill .ls-next{flex:1}}
+
+/* Dark mode */
+[data-theme="dark"] .gr-search,[data-theme="dark"] .gr-chip:not(.on),[data-theme="dark"] .gr-ex,[data-theme="dark"] .gr-col,[data-theme="dark"] .gr-say{background:#2a211b;border-color:rgba(255,255,255,.12)}
+[data-theme="dark"] .gr-chip.on{color:#fff}
+[data-theme="dark"] .gr-formula{background:linear-gradient(150deg,color-mix(in oklab,var(--c) 22%,#2a211b),#2a211b);border-color:color-mix(in oklab,var(--c) 55%,transparent)}
+[data-theme="dark"] .gr-lh h2,[data-theme="dark"] .gr-head .eyebrow{color:color-mix(in oklab,var(--c) 55%,#fff)}
+[data-theme="dark"] .gr-card.done{background:linear-gradient(150deg,color-mix(in oklab,var(--c) 30%,#2a211b),#2a211b 80%)}
+[data-theme="dark"] .gr-card.tried small{color:#E2B54A}[data-theme="dark"] .gr-card.done small{color:#9BD86A}
+[data-theme="dark"] .gr-wbtn{background:rgba(255,255,255,.07)}[data-theme="dark"] .gr-wbtn:hover{background:rgba(255,255,255,.14)}
+[data-theme="dark"] .gr-word{background:radial-gradient(circle at 35% 25%,color-mix(in oklab,var(--c) 30%,#3a2e26),#2a211b);color:var(--ink)}
+[data-theme="dark"] .gr-word u,[data-theme="dark"] .gr-wbtn u,[data-theme="dark"] .gr-col>b,[data-theme="dark"] .gr-score{color:color-mix(in oklab,var(--c) 60%,#fff)}
+[data-theme="dark"] .gr-fb.good{background:#21361a;color:#B9EE8F}[data-theme="dark"] .gr-fb.bad{background:#3d1c1d;color:#FFB3B6}
+[data-theme="dark"] .gr-bar,[data-theme="dark"] .gr-dots i:not(.on):not(.cur){background:rgba(255,255,255,.12)}
+[data-theme="dark"] .ls-opt.right{background:#21361a}[data-theme="dark"] .ls-opt.wrong{background:#3d1c1d}
