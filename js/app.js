@@ -368,7 +368,8 @@ function updateTabbar(h){
   const key = h==="/"?"/":"/"+(h.split("/")[1]||"");
   const map={"/":"/","/path":"/path","/roadmap":"/path","/unit":"/path","/review":"/vocab","/vocab":"/vocab","/deck":"/vocab","/words":"/vocab","/practice":"/vocab","/review-stats":"/vocab","/daily-words":"/vocab","/library":"/library","/read":"/library","/speak":"/speak","/sounds":"/speak","/talk":"/speak","/dialog":"/speak","/fluency":"/speak","/topic":"/speak","/travel":"/speak","/me":"/","/account":"/","/level-test":"/","/quick":"/","/badges":"/","/chat":"/speak"};
   Object.keys(map).forEach(k=>map[k]="/train"); map["/"]="/"; Object.assign(map,{"/train":"/train","/test":"/train","/dictation":"/train","/write":"/train","/chat":"/train","/journey":"/journey","/stop":"/journey","/album":"/journey","/home":"/home","/shop":"/home","/wardrobe":"/home","/decorate":"/home","/me":"/me","/badges":"/me","/account":"/me","/results":"/me","/settings":"/me","/leaderboard":"/me","/report":"/me","/cards":"/train","/mindmap":"/train"});
-  const target = map[key]||"/";
+  Object.assign(map,{"/recap":"/me","/offline":"/me","/whatsnew":"/me","/share":"/me","/roadmap":"/journey"});
+  const target = map[key]||"/train";
   $$("a",tb).forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+target));
   const on=$("a.on",tb), lens=$(".lens",tb); if(on&&lens){ lens.style.left=on.offsetLeft+"px"; lens.style.width=on.offsetWidth+"px"; }
 }
