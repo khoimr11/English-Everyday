@@ -56,7 +56,7 @@ route(/^\/mindmap$/, ()=>{
   v.innerHTML=`${A.backLink("/train","Luyện tập")}
   <section class="vw-hero reveal"><div class="vw-hero-t"><div class="eyebrow">Thế giới từ vựng</div><h1 class="display">Mỗi chủ đề là<br>một hòn đảo nhỏ</h1>
     <p class="sub">${WORLDS.length} vùng đất, ${totalTopics} chủ đề, từ A1 tới B2. Mỗi từ có hình minh hoạ, câu ví dụ, họ từ và giọng đọc.</p>
-    <div class="vw-stats"><span><b>${learned}</b> từ đã học</span><span><b>${totalTopics}</b> chủ đề</span><span><b>3.000+</b> từ có hình</span></div></div>
+    <div class="vw-stats"><span><b>${learned}</b> từ đã học</span><span><b>${totalTopics}</b> chủ đề</span><span><b>5.000+</b> từ có hình</span></div></div>
     <div class="vw-hero-art"><div class="orb">${pic("🗺️",150,"floaty")}</div>${pic("📚",70,"floaty d1 sat a")}${pic("✨",46,"floaty d2 sat b")}${pic("🌏",62,"floaty d3 sat c")}</div></section>
   <a class="rm-cta reveal" href="#/friends" style="background:linear-gradient(120deg,#FBE8D6,#F3E0F0)">🃏 <b>Những người bạn của Cacao · ${window.Story?Story.FRIENDS.filter(f=>Story.rarity(f[0])>0).length:0}/12 thẻ</b><small>Mỗi vùng có một người bạn và câu chuyện 3 chương, mở dần khi bạn học</small></a>
   <div class="vw-grid">${WORLDS.map((w,i)=>{ const ids=w.topics.map(t=>t[0]); const d=ids.reduce((a,id)=>a+doneN(id),0); const n=ids.reduce((a,id)=>a+((A.state.flags.mmn||{})[id]||0),0);
@@ -150,10 +150,12 @@ function topicView(id, t){
       <div class="row wrap" style="gap:8px"><a class="btn primary lg tp-lesson" href="#/mindmap/${id}/lesson">▶ Bài học · ${"👑".repeat(Math.max(0,(A.crowns?A.crowns(id):0)))||"Bắt đầu"}</a><a class="btn" href="#/mindmap/${id}/learn">${ic("cards")} Thẻ hình</a><a class="btn" href="#/mindmap/${id}/audio">🎧 Nghe rảnh tay</a><a class="btn" href="#/mindmap/${id}/quiz">${ic("check")} Kiểm tra</a><button class="btn ghost" id="learnAll">Thêm cả chủ đề vào ôn tập</button></div></div></section>
     <p class="small muted reveal">Đã học ${d}/${n}. Chạm vào một từ trên sơ đồ để xem hình, câu ví dụ, họ từ. Chấm đầy màu là từ đã học, vàng là từ đã nhớ lâu.</p>
     <div class="mm-wrap glass reveal" style="--c:${t.color}">${mapSVG(t)}</div>
+    ${(()=>{ const cnt={}; allWords(t).forEach(w=>cnt[w[1]]=(cnt[w[1]]||0)+1); return `<div class="pos-f reveal"><b class="small">Lọc theo từ loại</b><div class="row wrap" style="gap:6px"><button class="chip on" data-pos="">Tất cả · ${allWords(t).length}</button>${Object.entries(cnt).map(([p,n])=>`<button class="chip" data-pos="${p}" style="--c:${(POS[p]||["",t.color])[1]}"><i class="pos-dot"></i>${(POS[p]||[p])[0]} · ${n}</button>`).join("")}</div></div>`; })()}
     ${t.branches.map((b,bi)=>`<section class="mm-branch reveal" style="--c:${t.color}"><div class="row between"><h2 class="mb-h">${pic(b.e,40)} <span>${esc(b.n)} <small class="muted">${esc(b.en)}</small></span></h2><button class="btn sm" data-learn="${bi}">Học nhánh này</button></div>
-      <div class="wc-grid">${b.words.map((w,k)=>`<button class="wc ${st(w[0])}" data-w="${esc(w[0])}" style="--k:${k}"><span class="wc-art">${wpic(w,64,"",b.e)}</span><b>${esc(w[0])}</b><small>${esc(w[2])}</small><i class="skt" style="--c:${(POS[w[1]]||["",t.color])[1]}">${esc(w[1])}</i></button>`).join("")}</div></section>`).join("")}`;
+      <div class="wc-grid">${b.words.map((w,k)=>`<button class="wc ${st(w[0])}" data-w="${esc(w[0])}" data-p="${w[1]}" style="--k:${k}"><span class="wc-art">${wpic(w,64,"",b.e)}</span><b>${esc(w[0])}</b><small>${esc(w[2])}</small><i class="skt" style="--c:${(POS[w[1]]||["",t.color])[1]}">${esc(w[1])}</i></button>`).join("")}</div></section>`).join("")}`;
   const wrap=$(".mm-wrap",v); requestAnimationFrame(()=>{ wrap.scrollLeft=(wrap.scrollWidth-wrap.clientWidth)/2; });
   const find=w=>allWords(t).find(x=>x[0]===w);
+  $$("[data-pos]",v).forEach(b=>b.onclick=()=>{ const p=b.dataset.pos; $$("[data-pos]",v).forEach(x=>x.classList.toggle("on",x===b)); $$(".mm-branch",v).forEach(sec=>{ let any=0; $$(".wc[data-p]",sec).forEach(c=>{ const ok=!p||c.dataset.p===p; c.style.display=ok?"":"none"; if(ok) any=1; }); sec.style.display=any?"":"none"; }); });
   $$("[data-w]",v).forEach(e=>e.addEventListener("click",()=>sheet(t,find(e.dataset.w))));
   $("#learnAll",v).onclick=()=>{ const k=addWords(allWords(t),t); A.toast(k?`Đã thêm ${k} từ vào ôn tập`:"Các từ này đã có trong ôn tập"); A.go("/review"); };
   $$("[data-learn]",v).forEach(b=>b.onclick=()=>{ const k=addWords(t.branches[+b.dataset.learn].words,t); A.toast(k?`Đã thêm ${k} từ vào ôn tập`:"Các từ này đã có trong ôn tập"); A.go("/review"); });
