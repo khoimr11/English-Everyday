@@ -7,6 +7,10 @@ const P1={
  "Sở thích":["What do you like to do in your free time?","Do you prefer spending free time alone or with friends?","Is there a hobby you would like to try?","Did you have the same hobbies when you were a child?"],
  "Đồ ăn":["What is your favourite food?","Do you like cooking?","How often do you eat out?","Is there any food you didn't like as a child?"],
  "Công nghệ":["How often do you use your phone?","What apps do you use every day?","Do you think people spend too much time online?","Has technology changed the way you work?"],
+ "Thời tiết":["What's the weather like in your hometown?","Do you prefer hot or cold weather?","Does the weather affect your mood?","What do you usually do on rainy days?"],
+ "Mua sắm":["Do you enjoy shopping?","Do you prefer shopping online or in stores?","What was the last thing you bought?","Do you compare prices before buying something?"],
+ "Thể thao":["Do you play any sports?","What sport is popular in your country?","Did you do much sport at school?","Do you prefer watching or playing sports?"],
+ "Âm nhạc":["What kind of music do you like?","When do you usually listen to music?","Have you ever learned to play an instrument?","Has your taste in music changed over the years?"],
  "Du lịch":["Do you like travelling?","Where did you go on your last holiday?","Do you prefer travelling alone or in a group?","Which country would you like to visit and why?"]
 };
 const P2=[
