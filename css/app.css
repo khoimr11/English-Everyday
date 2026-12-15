@@ -1510,3 +1510,6 @@ a.chip:not(.glass):not(.gr-say):not(.on){background:rgba(255,255,255,.55);border
 [data-theme=dark] .hf .eyebrow{color:#FFC6A6;font-weight:800}
 [data-theme=dark] .opt{background:#4B3C31;border-color:rgba(255,240,225,.18);box-shadow:0 4px 0 rgba(0,0,0,.35)}
 [data-theme=dark] .muted{color:rgba(255,240,225,.78)}
+[data-theme=dark] .eyebrow{color:#F6BC9C;font-weight:800;text-shadow:0 1px 3px rgba(20,12,8,.9)}
+[data-theme=dark] .vn-ctl .btn.ghost{color:rgba(255,240,225,.85)}
+[data-theme=dark] .slot a.small{color:#F3B08E}
