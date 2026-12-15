@@ -102,7 +102,7 @@ const P=[
  ["Quá khứ",[["#/irregular","Động từ bất quy tắc"],["#/grammar/past-simple/practice","Luyện quá khứ đơn"]]],
  ["Đuôi -ed",[["#/clinic/ed","Phát âm: đuôi -ed"],["#/grammar/endings/ed","Luyện đọc -ed"]]],
  ["Họp",[["#/chat/project_update","Hội thoại: Báo cáo tiến độ"],["#/patterns","Mẫu câu: nêu ý kiến"]]],
- ["Lỗi hay mắc",[["#/mistakes","50 lỗi người Việt"],["#/mistakes/quiz","Bắt lỗi 10 câu"]]],
+ ["Lỗi hay mắc",[["#/mistakes","60 lỗi người Việt"],["#/mistakes/quiz","Bắt lỗi 10 câu"]]],
  ["Ôn tuần 2",[["#/smart","Ôn tập thông minh"],["#/shadow/w3_work","Shadowing: bài công sở"]]],
  ["Giới từ",[["#/prepositions","in · on · at"],["#/prepositions/quiz","Kiểm tra 12 câu"]]],
  ["Khách hàng",[["#/chat/complaint","Hội thoại: Khách phàn nàn"],["#/emails","Mẫu email: Trả lời phàn nàn"]]],
@@ -135,7 +135,7 @@ route(/^\/plan30$/, ()=>{ const v=view(); const f=A.state.flags; f.p30=f.p30||{}
 (function(){
 const A=window.App, {route,view,esc}=A;
 const N=[["15/12/2026",[
- ["🎧","Giọng đọc Mỹ mới cho toàn bộ app","19.800 câu và từ được thu sẵn, iPhone nghe được cả khi không có mạng.","#/clinic"],
+ ["🎧","Giọng đọc Mỹ mới cho toàn bộ app","20.600 câu và từ được thu sẵn, iPhone nghe được cả khi không có mạng.","#/clinic"],
  ["📚","5.072 từ vựng, hack não cho mọi từ","144 chủ đề, có IPA, từ loại, chế độ Hack não 3 bước.","#/mindmap"],
  ["🧠","70 chủ điểm ngữ pháp A1 → C1","Kèm bài luyện, 12 thì trên trục thời gian, động từ bất quy tắc, 60 lỗi hay mắc.","#/grammar"],
  ["💼","Bộ công cụ công sở","15 mẫu email, 40 mẫu câu, 5 hội thoại công việc, dịch câu Việt → Anh.","#/emails"],
