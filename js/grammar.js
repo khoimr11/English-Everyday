@@ -47,6 +47,7 @@ route(/^\/grammar$/, ()=>{
     <a class="gr-tool glass" href="#/grammar/endings" style="--c:#3F86A8">${art("👂",52)}<div><b>Luyện đọc đuôi -s / -ed</b><small>/s/ /z/ /ɪz/ · /t/ /d/ /ɪd/</small></div></a>
     <a class="gr-tool glass" href="#/grammar/wordclass" style="--c:#5E8A5A">${art("🧩",52)}<div><b>Đoán từ loại</b><small>Danh, động, tính hay trạng từ?</small></div></a>
   </div>
+  ${mixHub()}
   <div class="gr-filter">
     <label class="gr-search"><span>🔎</span><input id="grq" type="search" placeholder="Tìm: hiện tại hoàn thành, passive, wish…" autocomplete="off"></label>
     <div class="gr-chips" id="grlv"><button class="chip gr-chip on" data-lv="">Tất cả</button>${LEVELS.map(([L,c])=>`<button class="chip gr-chip" data-lv="${L}" style="--c:${c}">${L}</button>`).join("")}</div>
@@ -156,8 +157,156 @@ route(/^\/grammar\/wordclass$/, ()=>{
   start();
 });
 
+/* ───────── Practice: 8 items per topic (#/grammar/:id/practice) + mixed drill by level (#/grammar/mix/:level) ───────── */
+const GP = () => window.GRAMMAR_PRACTICE || {};
+const gramp = () => { const f=A.state.flags; f.gramp=f.gramp||{}; return f.gramp; };
+const BLANK = "—";
+/* the blank filled with an option; this exact string is what gets spoken for mc items */
+const fillMC = (q,o) => { const s=q.replace("___", o===BLANK?"":o).replace(/\s{2,}/g," ").replace(/\s+([,.?!])/g,"$1").trim(); return s.charAt(0).toUpperCase()+s.slice(1); };
+const answerOf = x => x.t==="mc" ? fillMC(x.q,x.o[x.a]) : x.a;
+const sayOf = x => x.t==="mc" ? (x.say||fillMC(x.q,x.o[x.a])) : x.a;
+/* case/punctuation-insensitive compare; contractions and UK/US spelling (-ise/-ize, -lled/-led) count as the same */
+const PRON = "(?:it|he|she|that|there|here|what|who|where|how|this|i|you|we|they)";
+const canon = s => String(s||"").toLowerCase().replace(/[’‘`´]/g,"'")
+  .replace(/\bwon't\b/g,"will not").replace(/\bcan't\b|\bcannot\b/g,"can not").replace(/\bshan't\b/g,"shall not").replace(/n't\b/g," not")
+  .replace(/'re\b/g," are").replace(/'m\b/g," am").replace(/'ve\b/g," have").replace(/'ll\b/g," will")
+  .replace(new RegExp("\\b("+PRON+")'s\\b","g"),"$1 _s").replace(new RegExp("\\b("+PRON+")'d\\b","g"),"$1 _d")
+  .replace(/[^a-z0-9_ ]+/g," ").replace(/(\w{2,})is(e|es|ed|ing)\b/g,"$1iz$2").replace(/(\w)ll(ed|ing)\b/g,"$1l$2")
+  .replace(/\s+/g," ").trim();
+const variants = s => { const c=canon(s), out=new Set([c]);
+  if (c.includes(" _s")){ out.add(c.replace(/ _s\b/g," is")); out.add(c.replace(/ _s\b/g," has")); }
+  if (c.includes(" _d")){ out.add(c.replace(/ _d\b/g," would")); out.add(c.replace(/ _d\b/g," had")); }
+  return [...out]; };
+const sameSentence = (user, targets) => { const u=variants(user); return targets.some(t=>variants(t).some(v=>u.includes(v))); };
+const TYPE_LABEL = {mc:"Chọn từ đúng",fix:"Sửa lỗi sai",order:"Sắp xếp thành câu"};
+
+function practiceCTA(t){
+  const n=(GP()[t.id]||[]).length; if(!n) return "";
+  const best=gramp()[t.id];
+  return `<a class="gp-cta" href="#/grammar/${t.id}/practice"><span class="gp-cta-i">✍️</span><span><b>Luyện thêm ${n} câu</b><small>Chọn từ, sửa lỗi, sắp xếp câu${best!=null?` · Kỷ lục ${best}/${n}`:""}</small></span><span class="gp-cta-go">→</span></a>`;
+}
+function mixHub(){
+  const P=GP(); if(!Object.keys(P).length) return "";
+  const g=gramp();
+  return `<section class="gp-mix glass reveal"><div class="gp-mix-h">${art("🎯",44)}<div><b>Luyện tổng hợp</b><small>10 câu ngẫu nhiên từ mọi chủ điểm cùng trình độ</small></div></div>
+    <div class="gp-mix-l">${LEVELS.map(([L,c,label])=>{ const n=G().filter(t=>t.level===L&&(P[t.id]||[]).length).length; if(!n) return ""; const b=g["mix-"+L];
+      return `<a class="gp-lv" href="#/grammar/mix/${L}" style="--c:${c}"><b>${L}</b><small>${b!=null?`Kỷ lục ${b}/10`:label}</small></a>`; }).join("")}</div></section>`;
+}
+
+/* items: [{...item, topic}] · cfg: {key, title, back, backLabel, color, again} */
+function runPractice(v, items, cfg){
+  let i=0, ok=0; const miss=[];
+  lessonMode();
+  const head = () => `<div class="ls-top"><a class="ls-x" href="#${cfg.back}" aria-label="Thoát">✕</a><div class="ls-bar"><i style="width:${Math.round(i/items.length*100)}%"></i></div><span class="small"><b>${i+1}</b>/${items.length}</span></div>`;
+  const draw = () => {
+    if (i>=items.length) return end();
+    window.scrollTo({top:0,behavior:"instant"});
+    const x=items[i], tp=x.topic;
+    const tag = `<div class="gp-tag"><span class="gp-type gp-${x.t}">${TYPE_LABEL[x.t]}</span>${cfg.showTopic&&tp?`<span class="gp-topic" style="--c:${LC[tp.level]}">${esc(tp.name)}</span>`:""}</div>`;
+    let body="";
+    if (x.t==="mc"){
+      const opts=shuffle(x.o.map((o,k)=>({o,k})));
+      body=`<h2 class="ls-q gp-q">${esc(x.q).replace("___",'<span class="gp-blank">&nbsp;</span>')}</h2>
+        <div class="ls-body"><div class="gp-opts">${opts.map(({o,k})=>`<button class="ls-opt gp-opt" data-k="${k}">${o===BLANK?'— <small>(không điền gì)</small>':esc(o)}</button>`).join("")}</div></div>`;
+    } else if (x.t==="fix"){
+      body=`<p class="gp-lead">Câu dưới đây có <b>một lỗi sai</b>. Sửa lại rồi bấm Kiểm tra.</p>
+        <div class="gp-wrong">${esc(x.q)}</div>
+        <textarea class="gp-input" id="gpin" rows="3" autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false" aria-label="Câu đã sửa">${esc(x.q)}</textarea>
+        <div class="gp-actions"><button class="btn ghost sm" id="gpreset">↺ Viết lại từ đầu</button><button class="btn primary lg" id="gpchk">Kiểm tra</button></div>`;
+    } else {
+      body=`<p class="gp-lead">Chạm vào các từ để ghép thành câu đúng.</p>
+        <div class="gp-line" id="gpline" aria-live="polite"></div>
+        <div class="gp-bank" id="gpbank">${x.words.map((w,k)=>`<button class="gp-chip" data-k="${k}">${esc(w)}</button>`).join("")}</div>
+        <div class="gp-actions"><button class="btn ghost sm" id="gpclr">↺ Xếp lại</button><button class="btn primary lg" id="gpchk" disabled>Kiểm tra</button></div>`;
+    }
+    v.innerHTML=`<div class="ls gr-drill gp" style="--c:${cfg.color}">${head()}${tag}${body}<div class="ls-foot" id="foot"></div></div>`;
+    const done = (good, given) => {
+      if (good) ok++; else miss.push(x);
+      sfx(good?"right":"wrong"); if(navigator.vibrate) navigator.vibrate(good?12:[30,40,30]);
+      const ans=answerOf(x), spoken=sayOf(x); say(spoken);
+      const foot=$("#foot",v); foot.className="ls-foot "+(good?"good":"bad");
+      foot.innerHTML=`<div class="ls-fb"><div><b>${good?"Chính xác!":"Chưa đúng"}</b>
+        ${!good&&given?`<p class="gp-given">Bạn viết: <s>${esc(given)}</s></p>`:""}
+        <p class="gp-ans">${esc(ans)}</p>${x.why?`<p class="gp-why">${esc(x.why)}</p>`:""}</div></div>
+        <div class="gr-foot-b"><button class="btn sm" id="again" aria-label="Nghe lại">🔊</button><button class="btn lg ls-next" id="nx">${i+1<items.length?"Tiếp tục":"Xem kết quả"}</button></div>`;
+      $("#again",v).onclick=()=>say(spoken,{slow:true});
+      $("#nx",v).onclick=()=>{ i++; draw(); };
+      setTimeout(()=>{ const n=$("#nx",v); n&&n.focus({preventScroll:true}); foot.scrollIntoView&&foot.scrollIntoView({block:"nearest",behavior:"smooth"}); },60);
+    };
+    if (x.t==="mc"){
+      $$(".gp-opt",v).forEach(b=>b.onclick=()=>{
+        const k=+b.dataset.k, good=k===x.a;
+        $$(".gp-opt",v).forEach(y=>{ y.disabled=true; if(+y.dataset.k===x.a) y.classList.add("right"); else if(y===b) y.classList.add("wrong"); });
+        done(good, good?"":fillMC(x.q,x.o[k]));
+      });
+    } else if (x.t==="fix"){
+      const inp=$("#gpin",v), chk=$("#gpchk",v);
+      const submit=()=>{ const val=inp.value.trim(); if(!val) return inp.focus();
+        const good=sameSentence(val,[x.a].concat(x.alt||[]));
+        inp.disabled=true; chk.disabled=true; $("#gpreset",v).disabled=true; inp.classList.add(good?"right":"wrong");
+        done(good, good?"":val); };
+      chk.onclick=submit;
+      inp.onkeydown=e=>{ if(e.key==="Enter"&&!e.shiftKey){ e.preventDefault(); submit(); } };
+      $("#gpreset",v).onclick=()=>{ inp.value=x.q; inp.focus(); };
+    } else {
+      const line=$("#gpline",v), bank=$("#gpbank",v), chk=$("#gpchk",v); const picked=[];
+      const sync=added=>{ line.innerHTML=picked.map((k,p)=>`<button class="gp-chip in${added&&p===picked.length-1?" pop":""}" data-p="${p}">${esc(x.words[k])}</button>`).join("");
+        $$(".gp-chip",bank).forEach(b=>{ b.classList.toggle("used",picked.includes(+b.dataset.k)); b.disabled=picked.includes(+b.dataset.k); });
+        chk.disabled=picked.length!==x.words.length; line.classList.toggle("empty",!picked.length);
+        $$(".gp-chip.in",line).forEach(b=>b.onclick=()=>{ picked.splice(+b.dataset.p,1); sfx("tap"); sync(); }); };
+      $$(".gp-chip",bank).forEach(b=>b.onclick=()=>{ const k=+b.dataset.k; if(picked.includes(k)) return; picked.push(k); sfx("tap"); sync(true); });
+      $("#gpclr",v).onclick=()=>{ picked.length=0; sync(); };
+      chk.onclick=()=>{ const built=picked.map(k=>x.words[k]).join(" ");
+        const good=sameSentence(built,[x.a].concat(x.alt||[]));
+        $$("button",line).concat($$("button",bank)).forEach(b=>b.disabled=true); $("#gpclr",v).disabled=true; chk.disabled=true; line.classList.add(good?"right":"wrong");
+        done(good, good?"":built); };
+      sync();
+    }
+  };
+  const end = () => {
+    document.body.classList.remove("lesson-mode"); window.scrollTo({top:0,behavior:"instant"});
+    const g=gramp(), n=items.length; g[cfg.key]=Math.max(g[cfg.key]||0,ok); A.addXP(ok); A.save(); sfx(ok===n?"level":"done");
+    if (ok>=Math.ceil(n*.8) && A.confetti) A.confetti();
+    const msg = ok===n ? "Không sai câu nào. Quá chắc tay!" : ok>=Math.ceil(n*.75) ? "Rất tốt! Xem lại mấy câu sai bên dưới là ổn." : ok>=Math.ceil(n/2) ? "Khá rồi. Đọc lại giải thích các câu sai rồi làm lại nhé." : "Chưa sao cả. Xem lại bài học rồi thử lại, lần sau sẽ khá hơn.";
+    const missTopics = cfg.showTopic ? [...new Map(miss.filter(m=>m.topic).map(m=>[m.topic.id,m.topic])).values()] : [];
+    v.innerHTML=`<div class="ls-end gp-end" style="--c:${cfg.color}">${window.Fun?Fun.mascot(ok===n?"cheer":ok>=n/2?"happy":"think",120,"bounce"):""}
+      <h1 class="display">${esc(cfg.title)}</h1>
+      <div class="gp-score"><b>${ok}</b>/${n}</div>
+      <p class="sub">${msg}</p><p class="small muted">+${ok} XP · Kỷ lục ${g[cfg.key]}/${n}</p>
+      ${miss.length?`<div class="gp-review"><b>Câu cần xem lại</b>${miss.map(m=>`<button class="gp-rv" data-say="${esc(sayOf(m))}"><span>🔊</span><span>${esc(answerOf(m))}</span></button>`).join("")}</div>`:""}
+      ${missTopics.length?`<div class="gp-review"><b>Ôn lại chủ điểm</b><div class="row wrap" style="gap:6px">${missTopics.map(t=>`<a class="chip gr-say" href="#/grammar/${t.id}">${esc(t.name)}</a>`).join("")}</div></div>`:""}
+      <div class="row wrap" style="justify-content:center;gap:8px;margin-top:18px"><button class="btn primary lg" id="re">Làm lại</button>${cfg.extra||""}<a class="btn lg ghost" href="#${cfg.back}">${esc(cfg.backLabel)}</a></div></div>`;
+    $$("[data-say]",v).forEach(b=>b.onclick=()=>say(b.dataset.say,{slow:true}));
+    $("#re",v).onclick=cfg.again;
+  };
+  draw();
+}
+route(/^\/grammar\/mix\/(A1|A2|B1|B2|C1)$/, L=>{
+  const v=view(), P=GP(), lv=LEVELS.find(x=>x[0]===L);
+  const pool=G().filter(t=>t.level===L).flatMap(t=>(P[t.id]||[]).map(x=>Object.assign({topic:t},x)));
+  if (!pool.length) return A.go("/grammar");
+  const start=()=>{
+    /* spread across topics: at most 2 items from one topic when the level has enough topics */
+    const per={}, pick=[];
+    for (const x of shuffle(pool)){ if(pick.length>=10) break; const c=per[x.topic.id]||0; if(c>=2) continue; per[x.topic.id]=c+1; pick.push(x); }
+    for (const x of shuffle(pool)){ if(pick.length>=10) break; if(!pick.includes(x)) pick.push(x); }
+    runPractice(v, pick, {key:"mix-"+L, title:`Luyện tổng hợp ${L}`, back:"/grammar", backLabel:"Về Ngữ pháp", color:lv[1], showTopic:true, again:start,
+      extra: L!=="C1" ? `<a class="btn lg" href="#/grammar/mix/${LEVELS[LEVELS.findIndex(x=>x[0]===L)+1][0]}">Thử ${LEVELS[LEVELS.findIndex(x=>x[0]===L)+1][0]}</a>` : ""});
+  };
+  start();
+});
+route(/^\/grammar\/mix(?:\/[^/]*)?$/, ()=>A.go("/grammar"));
+route(/^\/grammar\/([\w-]+)\/practice$/, id=>{
+  const all=G(), idx=all.findIndex(x=>x.id===id), t=all[idx], items=(GP()[id]||[]);
+  if (!t || !items.length) return A.go(t?"/grammar/"+id:"/grammar");
+  const v=view(), next=all[idx+1];
+  const start=()=>runPractice(v, items.map(x=>Object.assign({topic:t},x)), {key:id, title:t.name, back:"/grammar/"+id, backLabel:"Về bài học", color:LC[t.level], again:start,
+    extra: next ? `<a class="btn lg" href="#/grammar/${next.id}">Bài tiếp theo →</a>` : ""});
+  start();
+});
+
 /* ───────── Lesson page ───────── */
-route(/^\/grammar\/([\w-]+)$/, id=>{
+route(/^\/grammar\/(?!(?:mix|endings|wordclass)$)([\w-]+)$/, id=>{
   const all=G(), idx=all.findIndex(x=>x.id===id), t=all[idx]; if(!t) return A.go("/grammar");
   const v=view(), c=LC[t.level], prev=all[idx-1], next=all[idx+1];
   const fparts=t.formula.split(" · ");
@@ -172,6 +321,7 @@ route(/^\/grammar\/([\w-]+)$/, id=>{
     <div class="cl-box warn"><b>⚠️ Lỗi người Việt hay mắc</b><ul class="gr-ul">${t.mistakes.map(m=>`<li>${esc(m)}</li>`).join("")}</ul></div>
     <h2 class="gr-h2">Kiểm tra nhanh</h2>
     <div class="gr-quiz glass" id="gq"></div>
+    ${practiceCTA(t)}
     <nav class="gr-nav">${prev?`<a class="btn" href="#/grammar/${prev.id}">← ${esc(prev.name)}</a>`:"<span></span>"}${next?`<a class="btn" href="#/grammar/${next.id}">${esc(next.name)} →</a>`:""}</nav>
   </article>`;
   $$("[data-say]",v).forEach(b=>b.onclick=()=>say(b.dataset.say));
