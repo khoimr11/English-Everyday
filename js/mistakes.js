@@ -1,4 +1,4 @@
-/* Cacao English — 50 common mistakes Vietnamese speakers make, with fix, reason and quiz */
+/* Cacao English — 70 common mistakes Vietnamese speakers make, with fix, reason and quiz */
 (function(){
 const A=window.App, {route,view,$,$$,esc}=A;
 const M=`I very like coffee.|I really like coffee.|Không dùng “very” trước động từ. Dùng really like hoặc like … very much.
@@ -60,7 +60,17 @@ I'm very exciting about the trip.|I'm very excited about the trip.|Cảm xúc c�
 This is the most cheapest option.|This is the cheapest option.|Không dùng “most” với tính từ đã thêm -est.
 Please contact with me by email.|Please contact me by email.|“Contact” không đi với “with”.
 I have finished the report yesterday.|I finished the report yesterday.|Có “yesterday” dùng quá khứ đơn.
-Do you mind if I open the window? – Yes, go ahead.|Do you mind if I open the window? – No, go ahead.|“Do you mind…?” trả lời “No” nghĩa là không phiền, cứ làm.`;
+Do you mind if I open the window? – Yes, go ahead.|Do you mind if I open the window? – No, go ahead.|“Do you mind…?” trả lời “No” nghĩa là không phiền, cứ làm.
+I'm going to home now.|I'm going home now.|“Home” sau go/come/get không cần “to”.
+She speaks English very good.|She speaks English very well.|Bổ nghĩa cho động từ dùng trạng từ “well”, không dùng tính từ “good”.
+I didn't see him since Monday.|I haven't seen him since Monday.|Có “since” kéo dài đến hiện tại thì dùng hiện tại hoàn thành.
+Everybody are here.|Everybody is here.|Everybody, everyone, nobody đi với động từ số ít.
+I'll explain you later.|I'll explain it to you later.|explain something to someone.
+He made me to wait for an hour.|He made me wait for an hour.|make/let + người + động từ nguyên mẫu, không có “to”.
+I have been to Japan last year.|I went to Japan last year.|Có mốc quá khứ cụ thể (last year) thì dùng quá khứ đơn.
+Can you send me the file until Friday?|Can you send me the file by Friday?|Hạn chót dùng “by”; “until” là kéo dài đến lúc đó.
+I'm looking forward to meet you.|I'm looking forward to meeting you.|“to” trong look forward to là giới từ, theo sau là V-ing.
+It's raining, so I bring an umbrella.|It's raining, so I'll bring an umbrella.|Quyết định ngay lúc nói dùng “will”.`;
 const D=M.trim().split("\n").map(l=>l.split("|"));
 window.MISTAKES_TEXT=D.map(x=>x[1]);
 route(/^\/mistakes$/, ()=>{ const v=view();
