@@ -1500,3 +1500,6 @@ body.lesson-mode .tabbar,body.lesson-mode .topbar{visibility:hidden!important}
 @media(max-width:640px){.grid.g3>.glass.task,.grid.g2:not(.wr-grid)>.glass.task{flex-direction:column;align-items:flex-start;gap:10px}.grid.g3>.glass.task .t,.grid.g2>.glass.task .t{width:100%}}
 .stray-b{color:#2A1A12}
 #am{max-width:100%}#am button{font-size:13px;padding-left:10px;padding-right:10px;white-space:nowrap}
+[data-theme=dark] .sp-c:not(.open){background:rgba(255,255,255,.07);color:rgba(255,240,225,.78)}
+[data-theme=dark] .gr-head .eyebrow{color:#E8D9C8!important;font-weight:800}
+[data-theme=dark] .sp-head p{color:rgba(255,240,225,.72)}
