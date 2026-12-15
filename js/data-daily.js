@@ -59,5 +59,15 @@ window.DAILY_PHRASES = [
 ["take it easy","thư giãn, đừng căng thẳng","You worked hard this week. Take it easy this weekend.","Tuần này bạn làm vất vả rồi. Cuối tuần thư giãn đi."],
 ["learn the ropes","làm quen với công việc mới","It took me a month to learn the ropes.","Tôi mất một tháng để quen việc."],
 ["a heads-up","lời báo trước","Thanks for the heads-up about the deadline.","Cảm ơn đã báo trước về hạn chót."],
-["time flies","thời gian trôi nhanh quá","It's already December. Time flies!","Đã tháng Mười Hai rồi. Thời gian trôi nhanh quá!"]
+["time flies","thời gian trôi nhanh quá","It's already December. Time flies!","Đã tháng Mười Hai rồi. Thời gian trôi nhanh quá!"],
+["jump to conclusions", "vội kết luận", "Let's not jump to conclusions before we see the data.", "Đừng vội kết luận trước khi xem số liệu."],
+["think it over", "suy nghĩ kỹ", "Thanks for the offer. Can I think it over?", "Cảm ơn lời đề nghị. Cho tôi suy nghĩ thêm nhé?"],
+["a quick question", "một câu hỏi nhanh", "Sorry to bother you, just a quick question.", "Xin lỗi làm phiền, mình hỏi nhanh một câu thôi."],
+["work from home", "làm việc ở nhà", "I work from home on Fridays.", "Thứ Sáu tôi làm ở nhà."],
+["running late", "đang bị trễ", "Sorry, I'm running late. I'll be there in ten minutes.", "Xin lỗi, mình đang bị trễ. Mười phút nữa mình tới."],
+["no rush", "không vội đâu", "Send it when you can. No rush.", "Khi nào tiện thì gửi nhé. Không vội đâu."],
+["good call", "quyết định hay đấy", "Bringing an umbrella was a good call.", "Mang ô theo là quyết định hay đấy."],
+["fingers crossed", "cầu mong may mắn", "My interview is tomorrow. Fingers crossed!", "Mai mình phỏng vấn. Cầu mong may mắn!"],
+["the sooner, the better", "càng sớm càng tốt", "When do you need it? The sooner, the better.", "Bạn cần lúc nào? Càng sớm càng tốt."],
+["step by step", "từng bước một", "Don't worry. We'll learn it step by step.", "Đừng lo. Mình sẽ học từng bước một."]
 ];
