@@ -109,7 +109,9 @@ const VIP = new Set("toi muon cua khong duoc nhung minh chung nguoi nhieu rat mo
 const wc = s => (s.match(/[A-Za-z0-9']+/g)||[]).length;
 const today = () => { const d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); };
 const store = k => (A.state.flags[k] = A.state.flags[k] || {});
-const sents = m => { const o=[]; m.split(/\n+/).forEach(l=>{ (l.match(/[^.!?]+(?:[.!?]+(?=\s|$)|$)/g)||[]).forEach(s=>{ s=s.trim(); if(s) o.push(s); }); }); return o; };
+const sents = m => { const o=[]; m.replace(/\b(Mr|Ms|Mrs|Dr|St|vs|etc|e\.g|i\.e)\./g,"$1\u2024").split(/\n+/).forEach(l=>{ (l.match(/[^.!?]+(?:[.!?]+(?=\s|$)|$)/g)||[]).forEach(s=>{ s=s.trim().replace(/\u2024/g,"."); if(s) o.push(s); }); }); return o; };
+const enRatio = t => { const w=(t.toLowerCase().match(/\b[a-z]+\b/g)||[]); if(w.length<8) return 1; const S=/^(the|a|an|is|are|was|were|be|and|or|but|to|of|in|on|at|for|with|i|you|we|they|it|this|that|have|has|my|your|our|not|can|will|would|please|if|so|as|from|by|do|does|did)$/; return w.filter(x=>S.test(x)).length/w.length; };
+
 const fmt = b => b.toFixed(1);
 
 function grade(text){
@@ -133,7 +135,8 @@ function grade(text){
   b += uniq>=.55 ? .5 : uniq>=.45 ? .25 : 0;
   b -= Math.min(.75, over.length*.25) + (longS.length>2?.25:0);
   const cap = n<80?3.5:n<120?4.5:n<160?5:n<200?5.5:n<250?6:8;
-  b = Math.max(3, Math.min(b, cap, 7.49));
+  const capP = paras<=1&&n>=150 ? 6 : paras===2 ? 6.5 : 8;
+  b = Math.max(3, Math.min(b, cap, capP, 7.49));
   const lo = Math.floor(b*2)/2;
   return {n,paras,links,over,avg,longS,ss,issues,gs,band:lo,hi:Math.min(9,lo+.5)};
 }
@@ -171,7 +174,7 @@ route(/^\/ielts-writing(?:\/([a-z]+))?$/, id=>{
     const text = ta.value.replace(/\r\n?/g,"\n");
     if(wc(text)<3){ res.innerHTML=`<div class="iw-hint">Bạn hãy viết bài luận bằng tiếng Anh trước đã nhé.</div>`; return; }
     const viPlain=new Set((text.toLowerCase().match(/\b[a-z]+\b/g)||[]).filter(w=>VIP.has(w)));
-    if((text.match(VI)||[]).length>=3||viPlain.size>=3){ res.innerHTML=`<div class="iw-hint">Đoạn này có vẻ đang viết bằng tiếng Việt. Hãy viết bằng tiếng Anh để được chấm.</div>`; return; }
+    if((text.match(VI)||[]).length>=3||viPlain.size>=3||enRatio(text)<.12){ res.innerHTML=`<div class="iw-hint">Đoạn này có vẻ đang viết bằng tiếng Việt. Hãy viết bằng tiếng Anh để được chấm.</div>`; return; }
     const g = grade(text), f = store("ieltsW"), xpd = store("ieltsWXP"), d = today(), old = f[t.id];
     if(!old || g.band>old.band || (g.band===old.band && g.n>old.words)) f[t.id]={band:g.band,words:g.n};
     let xp=false; if(xpd[t.id]!==d){ xpd[t.id]=d; A.addXP(10); xp=true; }

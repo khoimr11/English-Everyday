@@ -111,7 +111,9 @@ const wc = s => (s.match(/[A-Za-z0-9']+/g)||[]).length;
 const VI = /[ăâđêôơưàáảãạằắẳẵặầấẩẫậèéẻẽẹềếểễệìíỉĩịòóỏõọồốổỗộờớởỡợùúủũụừứửữựỳýỷỹỵ]/gi;
 const today = () => { const d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); };
 const store = k => (A.state.flags[k] = A.state.flags[k] || {});
-const sents = m => { const o=[]; m.split(/\n+/).forEach(l=>{ (l.match(/[^.!?]+(?:[.!?]+(?=\s|$)|$)/g)||[]).forEach(s=>{ s=s.trim(); if(s) o.push(s); }); }); return o; };
+const sents = m => { const o=[]; m.replace(/\b(Mr|Ms|Mrs|Dr|St|vs|etc|e\.g|i\.e)\./g,"$1\u2024").split(/\n+/).forEach(l=>{ (l.match(/[^.!?]+(?:[.!?]+(?=\s|$)|$)/g)||[]).forEach(s=>{ s=s.trim().replace(/\u2024/g,"."); if(s) o.push(s); }); }); return o; };
+const enRatio = t => { const w=(t.toLowerCase().match(/\b[a-z]+\b/g)||[]); if(w.length<8) return 1; const S=/^(the|a|an|is|are|was|were|be|and|or|but|to|of|in|on|at|for|with|i|you|we|they|it|this|that|have|has|my|your|our|not|can|will|would|please|if|so|as|from|by|do|does|did)$/; return w.filter(x=>S.test(x)).length/w.length; };
+
 const GREET = /^\s*(hi|hello|dear|hey|good (morning|afternoon|evening))\b/i;
 const CLOSE = /^(?:[.!?\s]*)(best regards|kind regards|warm regards|regards|best wishes|best|sincerely|yours (sincerely|truly|faithfully)|thanks again|thanks|thank you|many thanks|cheers)\b/i;
 function closing(text){
@@ -165,7 +167,7 @@ route(/^\/email-task(?:\/([a-z]+))?$/, id=>{
     const text = ta.value.replace(/\r\n?/g,"\n");
     if(wc(text)<3){ res.innerHTML=`<div class="et-hint">Bạn hãy viết vài câu email tiếng Anh trước đã nhé.</div>`; return; }
     const viPlain=new Set((text.toLowerCase().match(/\b(toi|muon|cua|khong|duoc|nhung|minh|nay|chung|cam on|xin loi|vui long|bao cao|gui|nhan|hang|ngay|thang)\b/g)||[]));
-    if((text.match(VI)||[]).length>=3||viPlain.size>=3){ res.innerHTML=`<div class="et-hint">Đoạn này có vẻ đang viết bằng tiếng Việt. Hãy viết email bằng tiếng Anh để được chấm điểm.</div>`; return; }
+    if((text.match(VI)||[]).length>=3||viPlain.size>=3||enRatio(text)<.12){ res.innerHTML=`<div class="et-hint">Đoạn này có vẻ đang viết bằng tiếng Việt. Hãy viết email bằng tiếng Anh để được chấm điểm.</div>`; return; }
     const g = grade(t,text), f = store("emailTask"), xpd = store("emailTaskXP"), d = today();
     if(f[t.id]==null || g.total>f[t.id]) f[t.id]=g.total;
     let xp = false; if(xpd[t.id]!==d){ xpd[t.id]=d; A.addXP(5); xp=true; }
