@@ -29,7 +29,7 @@ route(/^\/share$/, async ()=>{
 /* Weekly recap: last 7 days vs previous 7, bar charts */
 (function(){
 const A=window.App, {route,view,$,esc}=A;
-route(/^\/recap$/, ()=>{ const v=view(); const st=A.state; const DAY=864e5;
+route(/^\/recap-old$/, ()=>{ const v=view(); const st=A.state; const DAY=864e5;
   const d=k=>{ const x=new Date(Date.now()-k*DAY); return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0"); };
   const wk=[...Array(7)].map((_,i)=>{ const k=d(6-i); const r=(st.days||{})[k]||{}; return {k,xp:r.xp||0,min:Math.round((r.sec||0)/60),rev:r.reviewed||0,nw:r.newSeen||0}; });
   const prev=[...Array(7)].map((_,i)=>{ const r=(st.days||{})[d(13-i)]||{}; return {xp:r.xp||0,min:Math.round((r.sec||0)/60)}; });
@@ -78,7 +78,7 @@ async function pull(urls,onp){ const c=await caches.open("ee-media"); let done=0
   const worker=async()=>{ while(i<N){ const u=urls[i++]; try{ if(!(await c.match(u))){ const r=await fetch(u); if(r.ok) await c.put(u,r); } }catch(e){} done++; onp(done,N); } };
   await Promise.all([...Array(6)].map(worker)); }
 route(/^\/offline$/, ()=>{ const v=view(); const W=window.VOCAB_WORLDS||[]; const f=A.state.flags; f.off=f.off||{};
-  const extra=[["travel","🧳 Bộ câu du lịch",()=>window.TRAVEL_TEXT||[]],["library","📚 201 bài đọc",()=>(window.LIBRARY||[]).flatMap(r=>[r.title,...r.text.split(/\n\s*\n/).map(x=>x.trim())])],["chats","💬 160 hội thoại",()=>(window.CHATS||[]).flatMap(c=>c.turns.flatMap(t=>[t.b,...t.s,t.r]))]];
+  const extra=[["travel","🧳 Bộ câu du lịch",()=>window.TRAVEL_TEXT||[]],["library","📚 211 bài đọc",()=>(window.LIBRARY||[]).flatMap(r=>[r.title,...r.text.split(/\n\s*\n/).map(x=>x.trim())])],["chats","💬 170 hội thoại",()=>(window.CHATS||[]).flatMap(c=>c.turns.flatMap(t=>[t.b,...t.s,t.r]))]];
   v.innerHTML=`${A.backLink("/me","Tôi")}<section class="reveal"><div class="eyebrow">Học không cần mạng</div><h1 class="display kn-h">Tải về để học offline</h1><p class="sub">Chọn phần muốn mang theo. Giọng đọc và hình sẽ lưu trong máy, lên máy bay vẫn nghe được.</p></section>
    <div class="kn-card"><div class="of-l">${W.map(w=>`<label class="of-it"><input type="checkbox" value="w:${w.id}"> ${Art.img(w.e,28)} <span>${esc(w.name)}</span>${f.off["w:"+w.id]?'<small>✓ đã tải</small>':""}</label>`).join("")}${extra.map(([id,n])=>`<label class="of-it"><input type="checkbox" value="x:${id}"> <span>${n}</span>${f.off["x:"+id]?'<small>✓ đã tải</small>':""}</label>`).join("")}</div>
    <button class="btn primary lg" id="go" style="margin-top:12px;width:100%">⬇️ Tải phần đã chọn</button><div class="hf-bar" style="margin-top:12px"><i id="pb" style="width:0;background:#5E8A5A"></i></div><p class="small muted" id="st"></p></div>`;

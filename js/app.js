@@ -788,8 +788,8 @@ function readingView(p, r, opts={}){
   $("#rd",p).onclick=()=>readAll(false); $("#rds",p).onclick=()=>readAll(true);
   $("#hide",p).onclick=e=>{ const ps=$(".passage",p); const on=!ps.classList.contains("hidden-text"); ps.classList.toggle("hidden-text",on); e.currentTarget.setAttribute("aria-pressed",on); e.currentTarget.classList.toggle("primary",on); if(on&&!reading) readAll(false); };
   const rq=$("#rq",p); const ans=[];
-  rq.innerHTML = r.qs.map((q,k)=>`<div style="margin-top:16px"><b>${k+1}. ${esc(q.q)}</b><div class="opts" data-q="${k}">${q.o.map((o,j)=>`<button class="opt" data-j="${j}">${esc(o)}</button>`).join("")}</div></div>`).join("") + `<div id="rres" aria-live="polite"></div>`;
-  $$(".opts",rq).forEach(box=>{ const k=+box.dataset.q; $$(".opt",box).forEach(b=>b.onclick=()=>{ if(ans[k]!=null) return; const j=+b.dataset.j; ans[k]=j===r.qs[k].a; b.classList.add(ans[k]?"right":"wrong"); $$(".opt",box)[r.qs[k].a].classList.add("right"); if(ans[k]) addXP(5);
+  rq.innerHTML = r.qs.map((q,k)=>`<div style="margin-top:16px"><b>${k+1}. ${esc(q.q)}</b><div class="opts" data-q="${k}">${shuffle(q.o.map((o,j)=>[o,j])).map(([o,j])=>`<button class="opt" data-j="${j}">${esc(o)}</button>`).join("")}</div></div>`).join("") + `<div id="rres" aria-live="polite"></div>`;
+  $$(".opts",rq).forEach(box=>{ const k=+box.dataset.q; $$(".opt",box).forEach(b=>b.onclick=()=>{ if(ans[k]!=null) return; const j=+b.dataset.j; ans[k]=j===r.qs[k].a; b.classList.add(ans[k]?"right":"wrong"); box.querySelector(`.opt[data-j="${r.qs[k].a}"]`).classList.add("right"); if(ans[k]) addXP(5);
     if (ans.filter(x=>x!=null).length===r.qs.length){ const okN=ans.filter(Boolean).length; const sc=Math.round(okN/r.qs.length*100);
       $("#rres",rq).innerHTML=`<div class="feedback ${sc>=67?"ok":"no"}">Bạn đúng ${okN}/${r.qs.length}. ${sc<67?"Đọc lại đoạn văn và chú ý các từ khóa trong câu hỏi.":"Đọc hiểu tốt!"}</div><div style="margin-top:12px">${opts.after?opts.after(sc):""}</div>`;
       opts.onDone && opts.onDone(sc); } }); });
