@@ -1,0 +1,17 @@
+/* Cacao English: Xếp câu tốc độ */
+.bd-card{position:relative;padding:16px 14px;display:grid;gap:10px}
+.bd-cat{position:absolute;top:8px;right:8px;pointer-events:none}
+.bd-say{position:absolute;top:70px;right:10px;font-size:12px;font-weight:700;color:var(--ink2);max-width:45%;text-align:right}
+.bd-lab{font-size:11px;font-weight:700;color:var(--ink3);text-transform:uppercase;letter-spacing:.04em;max-width:60%}
+.bd-vi{font-size:18px;font-weight:700;color:var(--ink);min-height:54px;padding-right:80px}
+.bd-ans{min-height:56px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:10px;border-radius:var(--r-lg);border:2px dashed var(--stroke);background:var(--surface-lo)}
+.bd-ans.ok{border-style:solid;border-color:var(--good)}
+.bd-ans.bad{border-style:solid;border-color:var(--bad)}
+.bd-ph{color:var(--ink3);font-size:14px}
+.bd-key{flex-basis:100%;font-size:14px;color:var(--ink2);margin-top:4px}
+.bd-tok{padding:6px 11px;border-radius:999px;background:color-mix(in oklab,var(--accent) 16%,var(--surface-hi));border:1px solid var(--stroke);font-weight:700;color:var(--ink);animation:viewIn .2s var(--ease) both}
+.bd-pool{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.bd-chip{min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--stroke);background:var(--surface-hi);color:var(--ink);font:inherit;font-weight:700;font-size:16px;cursor:pointer}
+.bd-chip:active{transform:scale(.95)}
+.bd-chip.used{opacity:.25;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.bd-tok{animation:none}}

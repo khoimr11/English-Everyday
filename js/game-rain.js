@@ -15,7 +15,7 @@ function pool(){
 }
 route(/^\/game\/rain$/, ()=>{
   const v=view(), best=A.state.flags.rainBest||0;
-  v.innerHTML=`${A.backLink("/train","Luyện tập")}<section class="glass gm-end reveal">${Fun.mascot("happy",110,"float")}
+  v.innerHTML=`${A.backLink("/train","Luyện tập")}<section class="glass gm-end">${Fun.mascot("happy",110,"float")}
   <h1 class="display">Mưa từ</h1><p>Từ tiếng Anh rơi xuống. Chọn nghĩa tiếng Việt trước khi chúng chạm đất. Đúng liên tiếp để nhân điểm.</p>
   <p>Kỷ lục: <b>${best}</b></p><div class="gm-row"><button class="btn primary" id="gmGo">Bắt đầu (60 giây)</button></div></section>`;
   $("#gmGo").onclick=()=>play(v);
@@ -69,7 +69,7 @@ function play(v){
   function end(){
     if(ended) return; ended=true; done=true; const f=A.state.flags, prev=f.rainBest||0, nb=score>prev; if(nb) f.rainBest=score;
     const xp=Math.min(40,5+Math.round(score/20)); A.addXP(xp); A.save(); Fun.sfx&&Fun.sfx("level"); if(nb&&score>0) A.confetti&&A.confetti();
-    v.innerHTML=`${A.backLink("/train","Luyện tập")}<section class="glass gm-end reveal">${Fun.mascot(score>=150?"cheer":score>=60?"happy":"think",110,"float")}
+    v.innerHTML=`${A.backLink("/train","Luyện tập")}<section class="glass gm-end">${Fun.mascot(score>=150?"cheer":score>=60?"happy":"think",110,"float")}
     <div class="big">${score}</div><p>${nb&&score>0?"Kỷ lục mới!":"Kỷ lục: "+prev}</p><p>Đúng ${hits} · Rơi mất ${miss} · Combo cao nhất ${bestCombo}</p><p>+${xp} XP</p>
     <div class="gm-row"><button class="btn primary" id="gmAgain">Chơi lại</button><a class="btn ghost" href="#/train">Xong</a></div></section>`;
     $("#gmAgain").onclick=()=>play(v);
