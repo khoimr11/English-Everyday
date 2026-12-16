@@ -344,6 +344,28 @@ L.A2.push(
 [CS,"Anh ấy đang nghỉ phép đến thứ Hai.",["He's on leave until Monday.","He's on holiday until Monday.","He's off until Monday."],["on leave","until Monday"],"on leave = nghỉ phép; until = đến (kéo dài)."],
 [DS,"Trời có thể mưa chiều nay.",["It might rain this afternoon.","It may rain this afternoon.","It could rain this afternoon."],["might rain","this afternoon"],"might/may + V: có thể (không chắc)."]
 );
+L.B1.push(
+[CS,"Tôi sẽ cập nhật cho anh tiến độ vào cuối tuần.",["I'll update you on the progress at the end of the week.","I'll give you a progress update by the end of the week.","I'll let you know how it's going by Friday."],["update you","end of the week"],"update someone on sth = cập nhật cho ai về việc gì."],
+[CS,"Chúng ta đang thiếu người cho dự án này.",["We're short of people for this project.","We don't have enough staff for this project.","We're understaffed on this project."],["short of","this project"],"be short of = thiếu; understaffed = thiếu nhân sự."],
+[CS,"Bạn có thể chịu trách nhiệm phần này không?",["Could you take charge of this part?","Can you be responsible for this part?","Would you mind handling this part?"],["take charge of","this part"],"take charge of = đảm nhận, chịu trách nhiệm."],
+[CS,"Tôi đề xuất chúng ta thử cách khác.",["I suggest we try a different approach.","I suggest trying another way.","I'd like to propose a different approach."],["suggest","different approach"],"suggest (that) + S + V nguyên mẫu / suggest + V-ing."],
+[CS,"Báo cáo này cần được duyệt trước khi gửi khách.",["This report needs to be approved before we send it to the client.","This report must be approved before it goes to the client."],["needs to be approved","client"],"Bị động với need: need to be + V3."],
+[EM,"Tôi viết thư này để hỏi về đơn hàng số 2045.",["I'm writing to ask about order number 2045.","I'm writing regarding order number 2045.","I'm contacting you about order 2045."],["I'm writing to","order"],"Mở đầu email trang trọng: I'm writing to + V."],
+[EM,"Xin lỗi vì sự nhầm lẫn trong email trước.",["Sorry for the confusion in my previous email.","Apologies for the mix-up in my last email.","I apologize for the error in my previous email."],["confusion","previous email"],"mix-up = sự nhầm lẫn (thân mật hơn)."],
+[KH,"Chị vui lòng cho tôi xin mã đơn hàng được không?",["Could you give me your order number, please?","May I have your order number, please?","Could I get your order number?"],["order number","please"],"May I have…? lịch sự hơn Give me…"],
+[KH,"Chúng tôi sẽ hoàn tiền trong vòng năm ngày làm việc.",["We'll refund you within five working days.","You'll receive a refund within five business days."],["refund","within five"],"within + thời gian: trong vòng."],
+[KH,"Sản phẩm này đang được giảm giá hai mươi phần trăm.",["This product is twenty percent off.","This item is on sale at twenty percent off.","There's a twenty percent discount on this product."],["twenty percent off","on sale"],"on sale = đang giảm giá."],
+[DL,"Chuyến tàu tiếp theo khởi hành lúc mấy giờ?",["What time does the next train leave?","When does the next train depart?"],["next train","leave"],"Lịch trình cố định dùng hiện tại đơn."],
+[DL,"Tôi muốn thuê xe máy trong ba ngày.",["I'd like to rent a motorbike for three days.","Can I hire a scooter for three days?"],["rent","for three days"],"rent (Mỹ) / hire (Anh) = thuê."],
+[KS,"Bữa sáng có bao gồm trong giá phòng không?",["Is breakfast included in the room rate?","Does the price include breakfast?","Is breakfast included?"],["breakfast","included"],"be included in = được bao gồm."],
+[NH,"Món này có thể làm ít cay hơn không?",["Could you make this less spicy?","Can I have it less spicy, please?","Is it possible to make it less spicy?"],["less spicy"],"less + tính từ = ít … hơn."],
+[GG,"Tôi rất vui vì cuối cùng cũng được gặp anh trực tiếp.",["I'm glad to finally meet you in person.","It's great to finally meet you face to face."],["finally","in person"],"in person / face to face = trực tiếp."],
+[GG,"Lần sau anh đến Việt Nam, nhớ báo tôi nhé.",["Let me know next time you come to Vietnam.","Next time you're in Vietnam, let me know.","Give me a shout next time you visit Vietnam."],["let me know","next time"],"Give me a shout = báo mình một tiếng (thân mật)."],
+[DS,"Tôi vẫn chưa quen với đồ ăn ở đây.",["I'm still not used to the food here.","I haven't got used to the food here yet."],["not used to","the food"],"be/get used to + danh từ/V-ing: quen với."],
+[DS,"Tôi đang cố gắng tiết kiệm tiền để đi du lịch.",["I'm trying to save money for a trip.","I'm saving up to travel.","I'm trying to save up for a holiday."],["save money","trip"],"save up for sth = để dành tiền cho."],
+[DS,"Nếu có thời gian, tôi sẽ học thêm tiếng Nhật.",["If I have time, I'll learn Japanese too.","If I have time, I'm going to study Japanese as well."],["if I have time","I'll"],"Điều kiện loại 1: If + hiện tại, will + V."],
+[DS,"Tôi không thể quyết định nên mua cái nào.",["I can't decide which one to buy.","I can't make up my mind which one to buy."],["decide","which one to buy"],"make up one's mind = quyết định."]
+);
 const out=[];
 Object.entries(L).forEach(([level,rows])=>rows.forEach((r,i)=>out.push({id:level.toLowerCase()+"-"+String(i+1).padStart(2,"0"), level, topic:r[0], vi:r[1], en:r[2], key:r[3], tip:r[4]})));
 window.TRANSLATE = out;
