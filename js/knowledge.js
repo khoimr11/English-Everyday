@@ -134,7 +134,12 @@ route(/^\/plan30$/, ()=>{ const v=view(); const f=A.state.flags; f.p30=f.p30||{}
 /* What's new */
 (function(){
 const A=window.App, {route,view,esc}=A;
-const N=[["15/12/2026",[
+const N=[["16/12/2026",[
+ ["📚","101 bài đọc, 55 hội thoại","Thêm bài về livestream bán hàng, họp ít mà hiệu quả, xin lùi deadline, đề nghị tăng lương, đặt bàn tiếp đối tác.","#/library"],
+ ["✍️","320 câu dịch Việt → Anh","Đủ từ A1 đến B2, không còn câu trùng. Thêm câu email công việc và xử lý khách khó tính.","#/translate"],
+ ["🕵️","70 lỗi người Việt hay mắc, 70 câu nói mỗi ngày","Thêm go home, very well, by Friday, looking forward to meeting…","#/mistakes"],
+ ["🌙","Giao diện tối dễ đọc hơn","Chữ phụ, nút đáp án, nút lọc và tiêu đề nhỏ đều rõ hơn trên nền tối.","#/me"]]],
+["15/12/2026",[
  ["🎧","Giọng đọc Mỹ mới cho toàn bộ app","20.600 câu và từ được thu sẵn, iPhone nghe được cả khi không có mạng.","#/clinic"],
  ["📚","5.072 từ vựng, hack não cho mọi từ","144 chủ đề, có IPA, từ loại, chế độ Hack não 3 bước.","#/mindmap"],
  ["🧠","70 chủ điểm ngữ pháp A1 → C1","Kèm bài luyện, 12 thì trên trục thời gian, động từ bất quy tắc, 70 lỗi hay mắc.","#/grammar"],
