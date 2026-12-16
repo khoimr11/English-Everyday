@@ -11,7 +11,7 @@ function pool(){
 }
 route(/^\/game\/build$/, ()=>{
   const v=view(), best=A.state.flags.buildBest||0;
-  v.innerHTML=`${A.backLink("/train","Luyện tập")}<section class="glass gm-end reveal">${Fun.mascot("think",110,"float")}
+  v.innerHTML=`${A.backLink("/train","Luyện tập")}<section class="glass gm-end">${Fun.mascot("think",110,"float")}
   <h1 class="display">Xếp câu tốc độ</h1><p>Chạm các từ theo đúng thứ tự để ghép thành câu tiếng Anh trước khi hết giờ. ${N} câu mỗi lượt, đúng liên tiếp được thưởng thêm.</p>
   <p>Kỷ lục: <b>${best}</b></p><div class="gm-row"><button class="btn primary" id="gmGo">Bắt đầu</button></div></section>`;
   $("#gmGo").onclick=()=>play(v);

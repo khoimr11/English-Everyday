@@ -211,7 +211,7 @@ const OR={first:1,second:2,third:3,fourth:4,fifth:5,sixth:6,seventh:7,eighth:8,n
 const TN={twenty:20,thirty:30,forty:40,fourty:40,fifty:50,sixty:60,seventy:70,eighty:80,ninety:90};
 const MON=["january","february","march","april","may","june","july","august","september","october","november","december"];
 const isN=w=>/^\d+$/.test(w);
-const toks=s=>String(s).toLowerCase().replace(/['’]/g,"").replace(/(\d),(?=\d{3}(?!\d))/g,"$1").replace(/[^a-z0-9]+/g," ").trim().split(" ").filter(Boolean);
+const toks=s=>String(s).toLowerCase().replace(/(\d)\s*([ap])\.?m\b\.?/g,"$1 $2m").replace(/['’]/g,"").replace(/(\d),(?=\d{3}(?!\d))/g,"$1").replace(/[^a-z0-9]+/g," ").trim().split(" ").filter(Boolean);
 function nums(t){ const o=[];
   for(let i=0;i<t.length;i++){ const w=t[i]; let m;
     if((m=/^(\d+)(?:st|nd|rd|th)$/.exec(w))){ o.push(m[1]); continue; }
@@ -233,6 +233,7 @@ function canon(t,s){
   if(t==="p"){ w=w.filter(x=>!CUR.has(x)); const d=w.filter(isN); if(d.length===2&&+d[1]===0) return d[0]; if(d.length===2&&d[1].length===2) return d[0]+"."+d[1]; return d.length?d.join(""):w.join(""); }
   if(t==="d"){ w=w.filter(x=>x!=="the"&&x!=="of"&&x!=="on");
     w=w.map(x=>{ if(!isN(x)&&x.length>=3){ const m=MON.find(n=>n.startsWith(x)||(x==="sept"&&n==="september")); return m||x; } return x; });
+    w=w.map(x=>isN(x)?String(+x):x);
     if(!w.some(x=>MON.includes(x))){ const d=w.filter(isN); if(d.length===2&&+d[1]>=1&&+d[1]<=12) w=[d[0],MON[+d[1]-1]]; }
     return w.sort().join(" "); }
   if(t==="t"){ let h=null,m=0;

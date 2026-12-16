@@ -47,7 +47,7 @@ const S=[
 const prog=()=>Math.min(S.length,A.state.flags.storyOffice3||0);
 const unlocked=()=>(A.state.flags.storyOffice2||0)>=5;
 function locked(){
-  view().innerHTML=`${A.backLink("/train","Luyện tập")}<section class="glass gm-end reveal">${Fun.mascot("sleepy",110,"float")}<h1 class="display">Chương 3 chưa mở</h1>
+  view().innerHTML=`${A.backLink("/train","Luyện tập")}<section class="glass gm-end">${Fun.mascot("sleepy",110,"float")}<h1 class="display">Chương 3 chưa mở</h1>
   <p>Hoàn thành 5 cảnh của chương 2 để mở chương 3.</p><div class="gm-row"><a class="btn primary" href="#/story/office2">Về chương 2</a></div></section>`;
 }
 route(/^\/story\/office3$/, ()=>{
