@@ -15,3 +15,4 @@
 .w2-score b{font-size:30px;color:var(--bad)}.w2-score.ok b{color:var(--good)}
 .w2-score span{font-size:14px;color:var(--ink2)}
 .w2-model{white-space:pre-line;padding:12px;border-radius:var(--r-md);background:var(--surface-lo);font-size:15px;line-height:1.6}
+.w2-score b{flex:none}
