@@ -302,8 +302,8 @@ route(/^\/stop\/(\w+)\/words$/, id=>{
         <div class="bar" style="margin:10px 0 18px"><i style="width:${i/words.length*100}%"></i></div>
         <div class="hunt-card glass"><div class="big-e">${e}</div><div class="vi">${esc(vi)}</div><p class="muted small">Chọn từ tiếng Anh đúng</p></div>
         <div class="opts g2">${sh.map(o=>`<button class="opt lg" data-w="${esc(o)}">${esc(o)}</button>`).join("")}</div></div>`;
-      $$(".opt",v).forEach(b=>b.onclick=()=>{ const good=b.dataset.w===en; b.classList.add(good?"right":"wrong"); Fun.sfx(good?"right":"wrong"); Speech.speak(en);
-        if (good){ ok++; $$(".opt",v).forEach(x=>x.disabled=true); App.later(()=>{ phase=srOK?"say":"next"; if(phase==="next"){ i++; phase="pick"; } tries=0; draw(); },700); } });
+      let miss=false; $$(".opt",v).forEach(b=>b.onclick=()=>{ const good=b.dataset.w===en; b.classList.add(good?"right":"wrong"); Fun.sfx(good?"right":"wrong"); Speech.speak(en); if(!good) miss=true;
+        if (good){ if(!miss) ok++; $$(".opt",v).forEach(x=>x.disabled=true); App.later(()=>{ phase=srOK?"say":"next"; if(phase==="next"){ i++; phase="pick"; } tries=0; draw(); },700); } });
     } else {
       v.innerHTML=`${backLink("/stop/"+id,s.city)}<div class="hunt reveal"><div class="row between"><span class="badge">Nói to · ${i+1}/${words.length}</span><span class="badge">${ok} ✓</span></div>
         <div class="bar" style="margin:10px 0 18px"><i style="width:${(i+.5)/words.length*100}%"></i></div>
