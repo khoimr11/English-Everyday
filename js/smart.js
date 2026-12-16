@@ -124,7 +124,7 @@ route(/^\/numbers(?:\/(\w+))?$/, kind=>{
     const say=s=>Speech.speak(q.say,{slow:s}); $("#spk",v).onclick=()=>say(false); $("#spk2",v).onclick=()=>say(true); setTimeout(()=>say(false),300);
     const inp=$("#inp",v); inp.focus(); inp.onkeydown=e=>{ if(e.key==="Enter") $("#chk",v).click(); };
     $("#chk",v).onclick=()=>{ const good=clean(inp.value,q.t)===clean(q.ans,q.t); if(good) ok++; Fun.sfx(good?"right":"wrong"); inp.disabled=true; inp.classList.add(good?"ok":"no");
-      $("#fb",v).innerHTML=`<p class="${good?"rf-en":""}" style="margin:6px 0"><b>${good?"Chính xác!":"Đáp án: "+esc(q.ans)}</b></p><p class="small muted" style="margin:0">“${esc(q.say)}”</p>`;
+      $("#inp",v).classList.add(good?"ok":"no"); $("#fb",v).innerHTML=`<p class="${good?"rf-en":""}" style="margin:6px 0"><b>${good?"Chính xác!":"Đáp án: "+esc(q.ans)}</b></p><p class="small muted" style="margin:0">“${esc(q.say)}”</p>`;
       const r=v.querySelector(".row:last-child"); r.innerHTML=`<button class="btn lg" id="again">🔊 Nghe lại</button><button class="btn primary lg" id="nx">Tiếp</button>`; $("#again",v).onclick=()=>say(false); $("#nx",v).onclick=()=>{ i++; show(); }; $("#nx",v).focus(); };
   };
   const end=()=>{ document.body.classList.remove("lesson-mode"); A.addXP(8+ok*2); A.save(); Fun.sfx("level");
