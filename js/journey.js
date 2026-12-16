@@ -257,7 +257,7 @@ route(/^\/stop\/(\w+)$/, id=>{
       <p class="pc-vi" id="pcVi" hidden>${esc(s.story.vi)}</p>
       <button class="btn sm ghost" id="tVi">Xem bản dịch</button>
       <div class="timeline">${s.facts.map(f=>`<div class="tl"><span class="y">${esc(f[0])}</span><span>${esc(f[1])}</span></div>`).join("")}</div>
-      <div class="quiz glass" id="quiz"><b>Câu hỏi:</b> ${esc(s.quiz.q)}<div class="opts">${s.quiz.o.map((o,k)=>`<button class="opt" data-k="${k}">${esc(o)}</button>`).join("")}</div></div>
+      <div class="quiz glass" id="quiz"><b>Câu hỏi:</b> ${esc(s.quiz.q)}<div class="opts">${A.shuffle(s.quiz.o.map((o,k)=>[o,k])).map(([o,k])=>`<button class="opt" data-k="${k}">${esc(o)}</button>`).join("")}</div></div>
     </article></section>
   <section class="section"><div class="section-head reveal"><h2>🎯 Nhiệm vụ ở ${esc(s.city)}</h2><span class="muted small">${need.filter(k=>st[k]).length}/${need.length} dấu mộc</span></div>
     <div class="glass reveal" style="padding:6px">
