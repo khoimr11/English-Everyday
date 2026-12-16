@@ -60,7 +60,7 @@ route(/^\/prepositions\/quiz$/, ()=>{ const v=view(); const qs=A.shuffle(PQ.slic
   const show=()=>{ if(i>=qs.length){ A.addXP(8+ok); A.save(); Fun.sfx("level"); v.innerHTML=`<div class="ls-end">${Fun.mascot(ok>=10?"cheer":"happy",120,"bounce")}<h1 class="display">${ok}/12 đúng</h1><div class="row wrap" style="justify-content:center;gap:8px;margin-top:14px"><a class="btn primary lg" href="#/prepositions/quiz">Lượt nữa</a><a class="btn lg" href="#/prepositions">Xem lại mẹo</a></div></div>`; return; }
     const q=qs[i]; const rest=q.s.replace(/^(in|on|at) /,"");
     v.innerHTML=`${A.backLink("/prepositions","in · on · at")}<div class="sh"><div class="eyebrow" style="text-align:center">${i+1}/12</div><div class="sh-card"><p class="sh-en" style="font-size:30px">___ ${esc(rest)}</p></div><div class="row" style="gap:10px;justify-content:center">${["in","on","at"].map(o=>`<button class="ls-opt pp-o" data-k="${o}">${o}</button>`).join("")}</div></div>`;
-    $$(".ls-opt",v).forEach(b=>b.onclick=()=>{ const good=b.dataset.k===q.k; if(good) ok++; Fun.sfx(good?"right":"wrong"); $$(".ls-opt",v).forEach(y=>{ y.disabled=true; if(y.dataset.k===q.k) y.classList.add("right"); else if(y===b) y.classList.add("wrong"); }); setTimeout(()=>{ i++; show(); },1100); }); };
+    $$(".ls-opt",v).forEach(b=>b.onclick=()=>{ const good=b.dataset.k===q.k; if(good) ok++; Fun.sfx(good?"right":"wrong"); $$(".ls-opt",v).forEach(y=>{ y.disabled=true; if(y.dataset.k===q.k) y.classList.add("right"); else if(y===b) y.classList.add("wrong"); }); App.later(()=>{ i++; show(); },1100); }); };
   show(); });
 })();
 

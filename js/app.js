@@ -350,7 +350,8 @@ const routes = [];
 function route(re, fn){ routes.push([re,fn]); }
 function go(hash){ location.hash = hash; }
 App.go = go;
-function render(){ try{ applyUnitVariant(); }catch(e){}
+App._gen=0; App.later=(fn,ms)=>{ const g=App._gen; return setTimeout(()=>{ if(App._gen===g) fn(); },ms); };
+function render(){ App._gen++; try{ applyUnitVariant(); }catch(e){}
   Speech.stop(); $$(".pop").forEach(p=>p.remove()); $$("body > .composer").forEach(c=>c.remove());
   if (!st.profile.onboarded){ onboarding(); updateTabbar(""); return; }
   const h = location.hash.slice(1) || "/";

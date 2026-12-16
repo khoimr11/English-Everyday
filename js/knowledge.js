@@ -69,7 +69,7 @@ route(/^\/word-formation\/quiz$/, ()=>{ const v=view(); const items=WF.flatMap(w
     const q=qs[i]; const opts=A.shuffle(A.shuffle(WF.map(w=>w[0]).filter(x=>x!==q.a)).slice(0,3).concat([q.a]));
     v.innerHTML=`${A.backLink("/word-formation","Cấu tạo từ")}<div class="sh"><div class="eyebrow" style="text-align:center">${i+1}/10 · Từ này ghép bằng mảnh nào?</div><div class="sh-card"><p class="sh-en" style="font-size:34px">${esc(q.w)}</p></div><div class="ls-opts">${opts.map(o=>`<button class="ls-opt" data-k="${esc(o)}">${esc(o)}</button>`).join("")}</div></div>`;
     Speech.speak(q.w);
-    $$(".ls-opt",v).forEach(b=>b.onclick=()=>{ const good=b.dataset.k===q.a; if(good) ok++; Fun.sfx(good?"right":"wrong"); $$(".ls-opt",v).forEach(y=>{ y.disabled=true; if(y.dataset.k===q.a) y.classList.add("right"); else if(y===b) y.classList.add("wrong"); }); A.toast(`${q.a}: ${q.m}`); setTimeout(()=>{ i++; show(); },1500); }); };
+    $$(".ls-opt",v).forEach(b=>b.onclick=()=>{ const good=b.dataset.k===q.a; if(good) ok++; Fun.sfx(good?"right":"wrong"); $$(".ls-opt",v).forEach(y=>{ y.disabled=true; if(y.dataset.k===q.a) y.classList.add("right"); else if(y===b) y.classList.add("wrong"); }); A.toast(`${q.a}: ${q.m}`); App.later(()=>{ i++; show(); },1500); }); };
   show(); });
 
 /* ---------- Knowledge map ---------- */

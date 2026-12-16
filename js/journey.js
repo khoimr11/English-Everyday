@@ -314,8 +314,8 @@ route(/^\/stop\/(\w+)\/words$/, id=>{
       $("#mic",v).onclick=async()=>{ const m=$("#mic",v); m.classList.add("rec"); $("#res",v).textContent="Đang nghe...";
         const h=Speech.listen({}); const tm=setTimeout(()=>h.stop(),2800); const r=await h.promise; clearTimeout(tm); m.classList.remove("rec");
         const sc=Speech.score(en,r); tries++;
-        if (sc.total>=60){ Fun.sfx("right"); $("#res",v).innerHTML=`<b style="color:var(--green,#4F7A3A)">${sc.total} điểm, chuẩn rồi!</b>`; ok++; setTimeout(()=>{ i++; phase="pick"; draw(); },900); }
-        else { Fun.sfx("wrong"); $("#res",v).innerHTML=`${sc.total} điểm. ${sc.heard?`Cacao nghe thành “${esc(sc.heard)}”. `:""}${tries<2?"Nghe mẫu và thử lại nhé.":"Không sao, mình sang từ tiếp."}`; if (tries>=2) setTimeout(()=>{ i++; phase="pick"; draw(); },1600); } };
+        if (sc.total>=60){ Fun.sfx("right"); $("#res",v).innerHTML=`<b style="color:var(--green,#4F7A3A)">${sc.total} điểm, chuẩn rồi!</b>`; ok++; App.later(()=>{ i++; phase="pick"; draw(); },900); }
+        else { Fun.sfx("wrong"); $("#res",v).innerHTML=`${sc.total} điểm. ${sc.heard?`Cacao nghe thành “${esc(sc.heard)}”. `:""}${tries<2?"Nghe mẫu và thử lại nhé.":"Không sao, mình sang từ tiếp."}`; if (tries>=2) App.later(()=>{ i++; phase="pick"; draw(); },1600); } };
     }
   }
   function end(){
@@ -339,7 +339,7 @@ route(/^\/stop\/(\w+)\/listen$/, id=>{
       <div class="hunt-card glass"><button class="play-big" id="pl" aria-label="Nghe" style="--c:#5B7FA6">${ic("speaker",'width="40" height="40"')}</button><p class="muted small">Nghe từ tiếng Anh rồi chạm vào hình đúng</p></div>
       <div class="emo-grid">${sh.map(w=>`<button class="emo" data-w="${esc(w[0])}"><span>${w[2]}</span><small>${esc(w[1])}</small></button>`).join("")}</div></div>`;
     const say=()=>Speech.speak(en); $("#pl",v).onclick=say; setTimeout(say,350);
-    $$(".emo",v).forEach(b=>b.onclick=()=>{ const good=b.dataset.w===en; b.classList.add(good?"right":"wrong"); Fun.sfx(good?"right":"wrong"); if(good){ ok++; $$(".emo",v).forEach(x=>x.disabled=true); setTimeout(()=>{ i++; draw(); },650); } else { $$(".emo",v).forEach(x=>{ if(x.dataset.w===en) x.classList.add("right"); x.disabled=true; }); setTimeout(()=>{ i++; draw(); },1200); } }); }
+    $$(".emo",v).forEach(b=>b.onclick=()=>{ const good=b.dataset.w===en; b.classList.add(good?"right":"wrong"); Fun.sfx(good?"right":"wrong"); if(good){ ok++; $$(".emo",v).forEach(x=>x.disabled=true); App.later(()=>{ i++; draw(); },650); } else { $$(".emo",v).forEach(x=>{ if(x.dataset.w===en) x.classList.add("right"); x.disabled=true; }); App.later(()=>{ i++; draw(); },1200); } }); }
   function end(){ const sc=Math.round(ok/W.length*100); const first=sideReward(id,"listen",sc); v.innerHTML=backLink("/stop/"+id,s.city)+Fun.result(sc,`<p class="muted small">${first?"Lần đầu hoàn thành: +2 🫘 +15 🐟":"Chơi lại để luyện tai nhé."}</p><div class="row wrap" style="justify-content:center;margin-top:14px"><a class="btn primary" href="#/stop/${id}">Về ${esc(s.city)}</a></div>`,"Nghe và chọn"); }
   draw();
 });
@@ -379,7 +379,7 @@ route(/^\/stop\/(\w+)\/speak$/, id=>{
       const h=Speech.listen({}); const tm=setTimeout(()=>h.stop(),Math.max(3500,t.split(" ").length*650)); const r=await h.promise; clearTimeout(tm); m.classList.remove("rec");
       const sc=Speech.score(t,r); tries++;
       const words=$$(".say-line .w",v); (sc.perWord||[]).forEach((pw,k)=>{ if(words[k]) words[k].classList.add(pw.s==="ok"?"ok":"bad"); });
-      if (sc.total>=70 || tries>=3){ scores.push(sc.total); Fun.sfx(sc.total>=70?"right":"wrong"); $("#msg",v).innerHTML=`<b>${sc.total}/100</b> ${sc.total>=85?"Tuyệt vời!":sc.total>=70?"Tốt lắm!":"Mình sang câu tiếp nhé."}`; setTimeout(()=>{ i++; draw(); },1300); }
+      if (sc.total>=70 || tries>=3){ scores.push(sc.total); Fun.sfx(sc.total>=70?"right":"wrong"); $("#msg",v).innerHTML=`<b>${sc.total}/100</b> ${sc.total>=85?"Tuyệt vời!":sc.total>=70?"Tốt lắm!":"Mình sang câu tiếp nhé."}`; App.later(()=>{ i++; draw(); },1300); }
       else { Fun.sfx("wrong"); $("#msg",v).innerHTML=`<b>${sc.total}/100</b> · ${sc.problems&&sc.problems[0]?sc.problems[0].tip:"Nghe mẫu rồi thử lại."}`; } };
   }
   function end(){ const sc=scores.length?Math.round(scores.reduce((a,b)=>a+b,0)/scores.length):0; const first=sideReward(id,"speak",sc); const t=A.todayRec(); if(!t.extras.includes("sound")) t.extras.push("sound");
