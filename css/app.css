@@ -1514,3 +1514,4 @@ a.chip:not(.glass):not(.gr-say):not(.on){background:rgba(255,255,255,.55);border
 [data-theme=dark] .vn-ctl .btn.ghost{color:rgba(255,240,225,.85)}
 [data-theme=dark] .slot a.small{color:#F3B08E}
 [data-theme=dark] #view textarea{background:rgba(30,22,17,.62)}
+.rf-t+.btn{margin-top:14px}
