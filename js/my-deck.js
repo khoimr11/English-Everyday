@@ -129,7 +129,7 @@ route(/^\/my-deck$/,()=>{
     else if(t.dataset.say){ e.stopPropagation(); window.Speech&&Speech.speak(t.dataset.say); }
     else if(t.dataset.del){ const k=t.dataset.del; clearTimeout(S.armT);
       if(S.armed===k){ S.armed=null;
-        if(A.SRS&&typeof A.SRS.remove==="function") A.SRS.remove(k); else delete A.state.cards[k];
+        if(A.SRS&&typeof A.SRS.remove==="function") A.SRS.remove(k); else delete A.state.cards[k]; (A.state.delCards=A.state.delCards||{})[k]=Date.now();
         A.save(); A.toast("Đã xoá thẻ"); stats(); list(); }
       else{ S.armed=k; S.armT=setTimeout(()=>{ S.armed=null; list(); },3000); list(); } }
   },true);

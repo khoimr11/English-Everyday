@@ -78,7 +78,9 @@ App.mergeState = function(r){
   if (r.streak && (!st.streak.last || (r.streak.last||"")>st.streak.last || (r.streak.last===st.streak.last && r.streak.count>st.streak.count))) st.streak = {...r.streak};
   for (const [d,x] of Object.entries(r.days||{})){ const y=st.days[d]; if(!y){ st.days[d]=x; continue; }
     ["xp","sec","reviewed","newSeen"].forEach(k=>y[k]=max(y[k],x[k])); y.parts=[...new Set([...(y.parts||[]),...(x.parts||[])])]; y.extras=[...new Set([...(y.extras||[]),...(x.extras||[])])]; if((x.speak||[]).length>(y.speak||[]).length) y.speak=x.speak; }
-  for (const [k,c] of Object.entries(r.cards||{})){ const m=st.cards[k]; if(!m || (c.lr||0)>(m.lr||0) || (!(m.lr) && c.reps>m.reps)) st.cards[k]=c; }
+  st.delCards=st.delCards||{}; for (const [k,t] of Object.entries(r.delCards||{})) st.delCards[k]=max(st.delCards[k],t);
+  for (const [k,c] of Object.entries(r.cards||{})){ const td=st.delCards[k]; if(td && (c.lr||0)<=td) continue; const m=st.cards[k]; if(!m || (c.lr||0)>(m.lr||0) || (!(m.lr) && c.reps>m.reps)) st.cards[k]=c; }
+  for (const [k,t] of Object.entries(st.delCards)){ const m=st.cards[k]; if(m && (m.lr||0)<=t) delete st.cards[k]; }
   for (const [id,u] of Object.entries(r.units||{})){ const m=unitState(id); for (const [k,v] of Object.entries(u)) m[k]=max(m[k],v); }
   for (const [k,v] of Object.entries(r.speakBest||{})) st.speakBest[k]=max(st.speakBest[k],v);
   for (const [k,v] of Object.entries(r.writing||{})) if((v||"").length>(st.writing[k]||"").length) st.writing[k]=v;
@@ -175,6 +177,7 @@ const SRS = App.SRS = {
   add(word, deck, learned){
     const k = word.toLowerCase();
     if (st.cards[k]) return false;
+    if (st.delCards && st.delCards[k]) delete st.delCards[k];
     st.cards[k] = {w:word, deck, due: learned ? Date.now()+DAY*.9 : Date.now(), ivl: learned?1:0, ease:2.5, reps: learned?1:0, lapses:0, isNew:!learned, added:ymd()};
     return true;
   },
