@@ -61,7 +61,7 @@ route(/^\/drill\/([\w-]+)$/, id=>{
         ${missed.length?`<h3 style="text-align:left;margin:18px 0 0">Từ cần ôn (${missed.length})</h3><div class="dr-miss">${missed.map(m=>`<div><b>${esc(m.e)} ${esc(m.w)}</b><span>${esc(m.vi)}</span></div>`).join("")}</div>`:`<p class="muted">Không sai từ nào.</p>`}
         <div class="dr-acts">${missed.length?`<button class="btn primary" id="drAdd">Thêm từ sai vào ôn tập</button>`:""}<button class="btn" id="drAgain">Làm lại chủ đề này</button><a class="btn" href="#/drill">Chọn chủ đề khác</a></div></div>`;
       const add=$("#drAdd",v); if(add) add.onclick=()=>{ let n=0; missed.forEach(m=>{ if(A.SRS.add(m.w,t.name,false)) n++; }); A.save(); add.disabled=true; add.textContent=n?`Đã thêm ${n} từ`:"Các từ này đã có trong ôn tập"; A.toast(n?`Đã thêm ${n} từ vào ôn tập`:"Các từ này đã có sẵn"); };
-      $("#drAgain",v).onclick=()=>{ location.hash="#/drill"; A.later(()=>{ location.hash="#/drill/"+id; },30); };
+      $("#drAgain",v).onclick=()=>{ A.render(); };
     };
     q();
   });

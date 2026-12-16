@@ -1,0 +1,33 @@
+/* Cacao English — 5 more conversations */
+(window.CHATS = window.CHATS || []).push(
+{id:"competitor_price_check",title:"Bàn về giá của đối thủ",level:"B2",cat:"Công sở",world:"business",intro:"Bạn trao đổi với đồng nghiệp về việc đối thủ giảm giá. Cacao là đồng nghiệp phụ trách giá.",turns:[
+{b:"Did you see that our main competitor dropped their price on the coffee table?",vi:"Bạn thấy đối thủ chính vừa giảm giá bàn trà chưa?",s:["Yes, I noticed it this morning.","No, how much did they lower it?"],r:"Right."},
+{b:"They went from 159 to 139 dollars. Should we match it?",vi:"Họ giảm từ 159 xuống 139 đô. Mình có nên giảm theo không?",s:["I'd rather not start a price war.","Let's check our margin first."],r:"Fair point."},
+{b:"Our margin is about 22 percent. A 20 dollar cut would almost erase it.",vi:"Biên lợi nhuận của mình khoảng 22 phần trăm. Giảm 20 đô là gần như mất sạch.",s:["Maybe a small coupon instead of a full cut.","Can we compare shipping and reviews too?"],r:"Good idea."},
+{b:"Their reviews are lower, but their delivery is faster. That might attract buyers.",vi:"Đánh giá của họ thấp hơn nhưng giao nhanh hơn. Điều đó có thể thu hút khách.",s:["Then we should highlight our quality and warranty.","Let's wait a week and watch the sales."],r:"Makes sense."},
+{b:"Okay. I'll set a ten dollar coupon and track the results for seven days.",vi:"Được. Tôi sẽ đặt mã giảm mười đô và theo dõi kết quả trong bảy ngày.",s:["Sounds good. Please share the numbers.","Great. Let's review it next Monday."],r:"Will do."}]},
+{id:"mentor_junior_chat",title:"Hướng dẫn nhân viên mới",level:"B1",cat:"Công sở",world:"work",intro:"Bạn là đàn anh đang hướng dẫn một nhân viên mới. Cacao là nhân viên mới.",turns:[
+{b:"Thanks for taking time to talk with me. I'm still learning a lot.",vi:"Cảm ơn anh/chị đã dành thời gian. Em vẫn đang học nhiều thứ.",s:["No problem. What would you like to improve?","Of course. How are things going so far?"],r:"Thanks."},
+{b:"I'd like to write clearer emails to customers. Mine are too long.",vi:"Em muốn viết email cho khách rõ hơn. Email của em quá dài.",s:["Start with the answer, then add details.","Try to keep each email to three short paragraphs."],r:"That helps."},
+{b:"Last week I made a mistake in an order, and I was afraid to tell you.",vi:"Tuần trước em nhập sai một đơn hàng và em sợ nói với anh/chị.",s:["It's okay. Let's look at what happened.","Thanks for telling me. We can fix it together."],r:"Thank you."},
+{b:"I entered the wrong address. Now I always check it twice.",vi:"Em nhập sai địa chỉ. Giờ em luôn kiểm tra hai lần.",s:["That's a good habit.","Maybe use a checklist for every order."],r:"Right."},
+{b:"Can we meet every Friday for fifteen minutes?",vi:"Mình gặp nhau mỗi thứ Sáu mười lăm phút được không?",s:["Sure. Let's start this Friday.","Yes. Bring your questions."],r:"Great."}]},
+{id:"school_meeting_kids",title:"Gặp cô giáo của con",level:"B1",cat:"Học tập",world:"academic",intro:"Bạn đi họp phụ huynh và nói chuyện với cô giáo. Cacao là giáo viên chủ nhiệm.",turns:[
+{b:"Good afternoon. Thank you for coming. Please have a seat.",vi:"Chào buổi chiều. Cảm ơn anh/chị đã đến. Mời ngồi.",s:["Thank you. How is my son doing?","Nice to meet you. How is my daughter?"],r:"Of course."},
+{b:"He is a kind boy, and he is good at math. But he sometimes talks too much in class.",vi:"Cháu ngoan và học toán giỏi. Nhưng đôi khi cháu nói chuyện hơi nhiều trong lớp.",s:["I'm sorry. I'll talk to him at home.","Does it affect his work?"],r:"I understand."},
+{b:"A little. He misses some instructions. His reading also needs more practice.",vi:"Có một chút. Cháu bỏ lỡ vài hướng dẫn. Kỹ năng đọc cũng cần luyện thêm.",s:["What can we do at home?","Can you recommend some books?"],r:"Good question."},
+{b:"Please read with him for fifteen minutes every evening. Let him choose the book.",vi:"Anh/chị hãy đọc cùng cháu mười lăm phút mỗi tối. Để cháu tự chọn sách.",s:["We can do that every night.","Should he read in English too?"],r:"That would help."},
+{b:"Let's talk again in a month. Please call me if you have any questions.",vi:"Một tháng nữa mình trao đổi lại. Nếu có thắc mắc, anh/chị cứ gọi cho tôi.",s:["Thank you for your time.","I will. Thank you for your help."],r:"My pleasure."}]},
+{id:"vanity_install_quote",title:"Hỏi báo giá lắp tủ lavabo",level:"B1",cat:"Nhà cửa",world:"homelife",intro:"Bạn hỏi thợ về việc lắp tủ lavabo mới. Cacao là thợ lắp đặt.",turns:[
+{b:"Hello, this is Cacao Plumbing. How can I help?",vi:"Xin chào, Cacao Plumbing xin nghe. Tôi giúp gì được bạn?",s:["I need someone to install a bathroom vanity.","Can you give me a quote for installing a vanity?"],r:"Sure."},
+{b:"Is it a new cabinet, or are you replacing an old one?",vi:"Đây là tủ mới hay thay tủ cũ?",s:["I'm replacing an old one.","It's new. The old one is already removed."],r:"Okay."},
+{b:"How wide is the vanity? And does it come with the faucet?",vi:"Tủ rộng bao nhiêu? Và có kèm vòi nước không?",s:["It's 80 centimeters. The faucet is included.","It's 60 centimeters, and I'll buy a faucet separately."],r:"Got it."},
+{b:"The price is 700,000 dong for the work. If the pipes are old, it may cost a little more.",vi:"Tiền công là 700.000 đồng. Nếu đường ống cũ thì có thể tốn thêm một chút.",s:["Can you come and check the pipes first?","That sounds fair. When can you start?"],r:"Sure."},
+{b:"I can come on Saturday morning. It takes about three hours.",vi:"Sáng thứ Bảy tôi đến được. Mất khoảng ba tiếng.",s:["Saturday is perfect. Thank you.","Great. I'll turn off the water before you arrive."],r:"See you then."}]},
+{id:"hiking_trail_plan",title:"Rủ bạn đi leo núi cuối tuần",level:"A2",cat:"Du lịch",world:"nature",intro:"Bạn rủ bạn đi leo núi cuối tuần. Cacao là bạn của bạn.",turns:[
+{b:"Hey! What are you doing this weekend?",vi:"Này! Cuối tuần này bạn làm gì?",s:["Nothing special. Do you want to go hiking?","I'm free. Let's go to the mountain."],r:"Sounds fun."},
+{b:"Yes, I'd love to. Which trail should we take?",vi:"Được chứ, mình thích lắm. Mình đi đường nào?",s:["The short one near the lake.","The one with the nice view at the top."],r:"Good choice."},
+{b:"What time should we meet? I don't want to hike in the heat.",vi:"Mấy giờ mình gặp nhau? Mình không muốn leo lúc nắng nóng.",s:["Let's meet at six in the morning.","Is half past five too early?"],r:"Okay."},
+{b:"What should I bring?",vi:"Mình nên mang gì?",s:["Water, snacks, and a rain jacket.","Good shoes and a hat."],r:"Got it."},
+{b:"Perfect. I'll bring sandwiches. See you on Saturday!",vi:"Tuyệt. Mình sẽ mang bánh mì kẹp. Thứ Bảy gặp nhé!",s:["See you! Don't be late.","Great. I can't wait."],r:"Bye!"}]}
+);
