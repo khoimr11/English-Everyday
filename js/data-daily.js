@@ -79,5 +79,15 @@ window.DAILY_PHRASES = [
 ["sounds like a plan", "nghe được đấy", "Lunch at twelve? – Sounds like a plan!", "Trưa mười hai giờ ăn nhé? – Nghe được đấy!"],
 ["long story short", "nói ngắn gọn thì", "Long story short, we missed the flight.", "Nói ngắn gọn là tụi mình lỡ chuyến bay."],
 ["out of office", "không có mặt ở văn phòng", "I'll be out of office until Monday.", "Tôi sẽ không có mặt ở văn phòng đến thứ Hai."],
-["keep up the good work", "cứ làm tốt như vậy nhé", "Great report! Keep up the good work.", "Báo cáo tốt lắm! Cứ phát huy nhé."]
+["keep up the good work", "cứ làm tốt như vậy nhé", "Great report! Keep up the good work.", "Báo cáo tốt lắm! Cứ phát huy nhé."],
+["let's touch base later", "mình trao đổi lại sau nhé", "I'm in a meeting now. Let's touch base later.", "Mình đang họp. Trao đổi lại sau nhé."],
+["it's on me", "để mình trả", "Put your wallet away. It's on me today.", "Cất ví đi. Hôm nay để mình trả."],
+["I'm swamped", "mình ngập việc", "Sorry, I'm swamped this week. Can we meet next week?", "Xin lỗi, tuần này mình ngập việc. Tuần sau gặp được không?"],
+["break the news", "báo tin (thường là tin xấu)", "Who's going to break the news to the team?", "Ai sẽ báo tin cho cả nhóm đây?"],
+["in the loop", "được cập nhật thông tin", "Please keep me in the loop.", "Nhớ cập nhật thông tin cho mình nhé."],
+["a rough day", "một ngày mệt mỏi", "I had a rough day at work.", "Hôm nay đi làm mệt quá."],
+["better safe than sorry", "cẩn thận vẫn hơn", "Bring a power bank. Better safe than sorry.", "Mang theo sạc dự phòng. Cẩn thận vẫn hơn."],
+["call the shots", "người quyết định", "On this project, the client calls the shots.", "Trong dự án này, khách hàng là người quyết định."],
+["no big deal", "không có gì to tát", "You forgot? No big deal.", "Bạn quên à? Không có gì to tát đâu."],
+["give it a shot", "thử một lần xem", "I've never done it, but I'll give it a shot.", "Mình chưa làm bao giờ, nhưng sẽ thử xem."]
 ];
