@@ -12,7 +12,7 @@ async function draw(cv){
   const name=(st.profile&&st.profile.name)||"Mình"; c.font="700 58px Inter,system-ui,sans-serif"; c.fillText(`${name} đang học tiếng Anh`,W/2,690);
   const L=A.lvName?null:null; const learned=A.SRS?A.SRS.learnedCount():0; const crowns=Object.values(st.flags.crowns||{}).reduce((a,b)=>a+b,0);
   const stats=[[st.streak?st.streak.count:0,"ngày liên tiếp","🔥"],[learned,"từ đã học","📚"],[st.xp||0,"XP","⚡"],[crowns,"vương miện","👑"]];
-  stats.forEach(([n,l,e],k)=>{ const x=90+(k%2)*460, y=760+Math.floor(k/2)*230; rr(c,x,y,440,200,40); c.fillStyle="rgba(255,251,244,.88)"; c.fill(); c.fillStyle="#B8654A"; c.font="900 92px Inter,system-ui,sans-serif"; c.textAlign="left"; c.fillText(String(n),x+40,y+115); c.fillStyle="#6B5444"; c.font="600 36px Inter,system-ui,sans-serif"; c.fillText(l,x+40,y+165); c.font="70px serif"; c.textAlign="right"; c.fillText(e,x+410,y+110); });
+  stats.forEach(([n,l,e],k)=>{ const x=90+(k%2)*460, y=760+Math.floor(k/2)*230; rr(c,x,y,440,200,40); c.fillStyle="rgba(255,251,244,.88)"; c.fill(); c.fillStyle="#B8654A"; const ns=Number(n).toLocaleString("vi-VN"); c.font=`900 ${ns.length>6?64:ns.length>4?76:92}px Inter,system-ui,sans-serif`; c.textAlign="left"; c.fillText(ns,x+40,y+115); c.fillStyle="#6B5444"; c.font="600 36px Inter,system-ui,sans-serif"; c.fillText(l,x+40,y+165); c.font="70px serif"; c.textAlign="right"; c.fillText(e,x+410,y+110); });
   c.textAlign="center"; c.fillStyle="#3A2619"; c.font="600 38px Inter,system-ui,sans-serif"; c.fillText("Học cùng mình miễn phí:",W/2,1270); c.font="800 40px Inter,system-ui,sans-serif"; c.fillStyle="#B8654A"; c.fillText("khoimr11.github.io/English-Everyday",W/2,1320);
 }
 route(/^\/share$/, async ()=>{
@@ -39,7 +39,7 @@ route(/^\/recap$/, ()=>{ const v=view(); const st=A.state; const DAY=864e5;
   const xp=sum(wk,"xp"), mn=sum(wk,"min"), active=wk.filter(x=>x.xp>0||x.min>0).length; const dx=dl(xp,sum(prev,"xp")), dm=dl(mn,sum(prev,"min"));
   const best=wk.slice().sort((a,b)=>b.xp-a.xp)[0];
   v.innerHTML=`${A.backLink("/me","Tôi")}<section class="reveal"><div class="eyebrow">Tổng kết 7 ngày qua</div><h1 class="display kn-h">${active>=5?"Một tuần tuyệt vời!":active>=3?"Tuần này ổn đấy!":"Tuần mới, bắt đầu lại nhé!"}</h1><p class="sub">${active}/7 ngày có học${best.xp?` · ngày chăm nhất: ${W[new Date(best.k+"T00:00").getDay()]} (${best.xp} XP)`:""}.</p></section>
-  <div class="rc-k">${[[xp,"XP",dx],[mn,"phút học",dm],[sum(wk,"nw"),"từ mới gặp",null],[sum(wk,"rev"),"lượt ôn thẻ",null]].map(([n,l,p])=>`<div class="kn-card"><b>${n}</b><small>${l}</small>${p!=null?`<span class="${p>=0?"up":"dn"}">${p>=0?"▲":"▼"} ${Math.abs(p)}% so với tuần trước</span>`:""}</div>`).join("")}</div>
+  <div class="rc-k">${[[xp,"XP",dx],[mn,"phút học",dm],[sum(wk,"nw"),"từ mới gặp",null],[sum(wk,"rev"),"lượt ôn thẻ",null]].map(([n,l,p])=>`<div class="kn-card"><b>${Number(n).toLocaleString("vi-VN")}</b><small>${l}</small>${p!=null?`<span class="${p>=0?"up":"dn"}">${p>=0?"▲":"▼"} ${Math.abs(p)}% so với tuần trước</span>`:""}</div>`).join("")}</div>
   <section class="kn-card reveal"><h2>XP mỗi ngày</h2>${bars("xp","linear-gradient(#E8833A,#B8654A)")}</section>
   <section class="kn-card reveal"><h2>Phút học mỗi ngày</h2>${bars("min","linear-gradient(#7FB46A,#5E8A5A)")}</section>
   <a class="sh-cta" href="#/share">📸 <b>Khoe thành tích tuần này</b><span>Tạo ảnh để gửi bạn bè</span></a>`; });
