@@ -1518,3 +1518,8 @@ a.chip:not(.glass):not(.gr-say):not(.on){background:rgba(255,255,255,.55);border
 .nx-btn{max-width:100%;white-space:normal;text-align:left;line-height:1.3;height:auto;min-height:44px}
 [data-theme=dark] .opt.right{background-color:#3E5A34;color:#F3F7EE}[data-theme=dark] .opt.wrong{background-color:#6A3A2E;color:#FBEDE8}
 .nm-in.no{background:color-mix(in srgb,#E5484D 8%,transparent)}.nm-in.ok{background:color-mix(in srgb,#58A700 8%,transparent)}
+
+/* topbar: keep chips on one line at phone width */
+.topbar>.brand{min-width:0}
+.chips{min-width:0;flex-shrink:1}
+@media(max-width:440px){.topbar:has(.gold-chip) .wordmark{display:none}.topbar:has(.gold-chip) .chips{gap:5px}}

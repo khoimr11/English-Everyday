@@ -151,7 +151,7 @@ route(/^\/interview\/(\w+)$/, key=>{
     const f=A.state.flags; f.interview=f.interview||{}; const prev=f.interview[key]||0, nb=score>prev; if(nb) f.interview[key]=score;
     const xp=10+score*2; A.addXP(xp); A.save(); const [t,d]=rate(score); Fun.sfx&&Fun.sfx("level");
     v.innerHTML=`${A.backLink("/interview","Chọn vị trí")}<div class="gm-end">${Fun.mascot(score>=8?"proud":"happy",110,"float")}<div class="eyebrow">${esc(r.n)}</div><div class="big">${score}/12</div><h2 class="display">${t}</h2><p>${d}</p><p>+${xp} XP${nb?" · Kỷ lục mới!":` · Cao nhất: ${prev}/12`}</p>
-    <div class="gm-row"><a class="btn primary" href="#/interview/${key}">Phỏng vấn lại</a><a class="btn" href="#/interview">Vị trí khác</a></div></div>`;
+    <div class="gm-row"><a class="btn primary" href="#/interview/${key}" onclick="event.preventDefault();App.render()">Phỏng vấn lại</a><a class="btn" href="#/interview">Vị trí khác</a></div></div>`;
     if(score>=8) A.later(()=>A.confetti&&A.confetti(),300);
   }
   draw();

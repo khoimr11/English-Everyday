@@ -86,6 +86,8 @@ function check(text){
   rx(/\b(I|we|they|you)(\s+am|\s+are|['’]m|['’]re)\s+(not\s+)?agree\b/gi,m=>add(m.index,m.index+m[0].length,"err","Am/are agree","\"Agree\" là động từ nên không đi với am/is/are. Nói \"I agree\" hoặc \"I do not agree\".",m[1]+(m[3]?" do not agree":" agree")));
   /* collocations */
   rx(/\b(discuss(?:es|ed|ing)?)\s+about\b/gi,m=>add(m.index,m.index+m[0].length,"err","Discuss about","\"Discuss\" đã có nghĩa là bàn về, không cần \"about\". Nói \"discuss the price\".",m[1]));
+  rx(/\b(he|she|it)\s+don['’]?t\b/gi,m=>add(m.index,m.index+m[0].length,"err","Doesn't","Ngôi thứ ba số ít (he/she/it) dùng \"doesn't\", không dùng \"don't\".",m[1]+" doesn't"));
+  rx(/\b(I|you|we|they|he|she)\s+(have|has)\s+(\d+|[a-z]+-?[a-z]*)\s+years?\s+old\b/gi,m=>add(m.index,m.index+m[0].length,"err","Tuổi: be, không dùng have","Nói tuổi dùng động từ \"be\": I am 25 years old (không nói \"I have 25 years old\").",m[1]+" "+({i:"am",you:"are",we:"are",they:"are",he:"is",she:"is"}[m[1].toLowerCase()])+" "+m[3]+" years old"));
   rx(/\bvery\s+(like|love|enjoy)\b/gi,m=>add(m.index,m.index+m[0].length,"err","Very like","Không nói \"very like\". Dùng \"really like\" hoặc \"like it very much\".",cap(m[0],"really "+m[1])));
   rx(/\bexplain(s|ed|ing)?\s+(me|you|him|her|us|them)\b/gi,m=>add(m.index,m.index+m[0].length,"err","Explain me","Sau \"explain\" phải có \"to\" trước người nghe: \"explain to me\", hoặc \"explain it to me\".","explain"+(m[1]||"")+" to "+m[2]));
   rx(/\bmarried\s+with\b/gi,m=>add(m.index,m.index+m[0].length,"err","Married with","Nói \"be married to someone\", không dùng \"with\".",cap(m[0],"married to")));
@@ -118,7 +120,6 @@ function check(text){
       let sub=null;
       if(/^(he|she|it)$/.test(w.l)) sub=3;
       else if(/^(i|we|they|you)$/.test(w.l)) sub=1;
-      else if(i===0&&/^[A-Z][a-z]+$/.test(w.w)&&!STOP.has(w.l)&&!BASE[w.l]&&!THIRD[w.l]) sub=3;
       else if(i===1&&/^(my|his|her|the|our)$/.test(ws[0].l)&&NOUNP.has(w.l)) sub=3;
       if(sub&&n&&/^[ \t]+$/.test(text.slice(w.e,n.s))&&!(p&&EXC.has(p.l))){
         if(pm){
@@ -201,6 +202,7 @@ route(/^\/writecheck$/,()=>{
   function run(count){
     const t=ta.value.replace(/\r\n?/g,"\n");
     if(wordCount(t)<3){ out.innerHTML=`<div class="wc-ok">Bạn hãy viết vài câu tiếng Anh trước đã nhé.</div>`; return; }
+    if((t.match(/[ăâđêôơưàáảãạằắẳẵặầấẩẫậèéẻẽẹềếểễệìíỉĩịòóỏõọồốổỗộờớởỡợùúủũụừứửữựỳýỷỹỵ]/gi)||[]).length>=3){ out.innerHTML=`<div class="wc-ok">Đoạn này có vẻ là tiếng Việt. Hãy viết bằng tiếng Anh để Cacao chấm nhé.</div>`; return; }
     cur=t; issues=check(t); render();
     if(count){ const f=F(), h=hash(t); f.n=(f.n||0)+1; let xp=false; if(!f.seen.includes(h)){ f.seen.push(h); if(f.seen.length>200) f.seen.shift(); xp=true; A.addXP(5); } A.save(); if(xp){ const s=$(".wc-score small",out); if(s) s.insertAdjacentHTML("beforeend"," +5 XP"); } }
     out.scrollIntoView({behavior:"smooth",block:"start"});
