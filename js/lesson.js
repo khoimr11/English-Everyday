@@ -160,7 +160,7 @@ route(/^\/speedmatch$/, ()=>{
       if(!sel||sel.dataset.s===b.dataset.s){ $$(".ls-m",v).forEach(y=>y.classList.remove("sel")); b.classList.add("sel"); sel=b; return; }
       const en=sel.dataset.s==="en"?sel:b, vi=sel.dataset.s==="vi"?sel:b; const pe=slotsL[+en.dataset.i], pv=slotsR[+vi.dataset.i];
       if (pe===pv){ combo++; score+=10+Math.min(combo,10)*2; Fun.sfx(combo%5===0?"combo":"right"); $("#sc",v).textContent=score; [en,vi].forEach(y=>y.classList.add("pop"));
-        const np=nextPair(); slotsL[+en.dataset.i]=np; const free=+vi.dataset.i; const ri=Math.floor(Math.random()*slotsR.length); slotsR[free]=slotsR[ri]; slotsR[ri]=np; if(ri===free) slotsR[free]=np; setTimeout(render,160); }
+        const np=nextPair(); slotsL[+en.dataset.i]=np; const free=+vi.dataset.i; const ri=Math.floor(Math.random()*slotsR.length); slotsR[free]=slotsR[ri]; slotsR[ri]=np; if(ri===free) slotsR[free]=np; App.later(render,160); }
       else { combo=0; Fun.sfx("wrong"); [en,vi].forEach(y=>y.classList.add("shake")); setTimeout(()=>[en,vi].forEach(y=>y.classList.remove("shake","sel")),350); }
       sel=null; }
     timer=setInterval(()=>{ time--; const t=$("#tm",v); if(!t){ clearInterval(timer); return; } t.textContent="⏱️ "+time; t.classList.toggle("hot",time<=10); if(time<=0){ clearInterval(timer); end(); } },1000);
@@ -187,7 +187,7 @@ route(/^\/mindmap\/(\w+)\/audio$/, id=>{
       <div class="row" style="justify-content:center;gap:8px;margin-top:10px"><span class="small muted">Khoảng lặng</span>${[1.2,1.6,2.5].map(g=>`<button class="chip ${g===gap?"on":""}" data-g="${g}">${g===1.2?"Ngắn":g===1.6?"Vừa":"Dài"}</button>`).join("")}</div></div>`;
     const card=$("#card",v), pp=$("#pp",v);
     const show=(phase)=>{ const {w,b}=words[i]; card.innerHTML=`<div class="hf-art">${Art.word(w[0],w[4],b.e,150,"pop-in")}</div><div class="hf-w">${esc(w[0])}</div>${(window.IPA||{})[w[0].toLowerCase()]?`<div class="lc-ipa">/${esc(IPA[w[0].toLowerCase()])}/</div>`:""}<div class="hf-vi ${phase>=1?"on":""}">${esc(w[2])}</div>${w[5]?`<div class="hf-ex ${phase>=2?"on":""}">“${esc(w[5])}”<small>${esc(w[6]||"")}</small></div>`:""}${phase===3?'<div class="hf-rep">🎙️ Nói lại theo nhé…</div>':""}`; $("#pb",v).style.width=((i+1)/words.length*100)+"%"; };
-    const wait=s=>new Promise(r=>setTimeout(r,s*1000));
+    const wait=s=>new Promise(r=>App.later(r,s*1000));
     async function loop(){ while(playing && i<words.length){ const {w}=words[i]; const me=i;
         show(0); await Speech.speak(w[0]); if(!playing||me!==i) continue; await wait(gap);
         show(1); await Speech.speak(w[0],{slow:true}); if(!playing||me!==i) continue; await wait(.6);

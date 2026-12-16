@@ -61,7 +61,7 @@ route(/^\/shadow\/(\w+)$/, id=>{
     <div class="row" style="justify-content:center;gap:8px;margin-top:12px"><button class="chip" id="rep">🔁 Nghe lại câu này</button>${Speech.srOK?`<button class="chip" id="mic">🎙️ Chấm điểm câu này</button>`:""}</div>
     <p class="small muted" style="text-align:center;margin-top:14px">Nghe câu mẫu, rồi nói theo trong khoảng lặng. Bắt chước cả nhịp và ngữ điệu, không chỉ từ ngữ.</p></div>`;
   const ui=(state)=>{ $("#shb",v).style.width=(i/S.length*100)+"%"; $("#shn",v).textContent=`${Math.min(i+1,S.length)}/${S.length}`; $("#sen",v).textContent=S[i]||""; $("#sst",v).innerHTML=state==="listen"?"🔊 Nghe…":state==="you"?'<b class="sh-you">🎙️ Đến lượt bạn nói</b>':"⏸ Tạm dừng"; $("#pp",v).textContent=playing?"⏸":"▶"; };
-  const wait=ms=>new Promise(res=>setTimeout(res,ms));
+  const wait=ms=>new Promise(res=>App.later(res,ms));
   async function loop(){ const my=++token; while(playing && i<S.length && my===token){ $("#sres",v).innerHTML=""; ui("listen"); await Speech.speak(S[i]); if(my!==token||!playing) return; ui("you"); await wait(900+S[i].split(" ").length*420); if(my!==token||!playing) return; i++; }
     if(i>=S.length) finish(); }
   function finish(){ playing=false; document.body.classList.remove("lesson-mode"); A.addXP(15); A.weekBump&&A.weekBump("read"); A.save(); A.confetti&&A.confetti(); Fun.sfx("level"); const avg=scores.length?Math.round(scores.reduce((a,b)=>a+b,0)/scores.length):null;
@@ -147,7 +147,7 @@ route(/^\/podcast(?:\/(\w+))?$/, lv=>{
     <div class="pc-list">${list.map((r,k)=>`<button class="pc-it" data-k="${k}"><b>${esc(r.title)}</b><small>${esc(r.level)} · ${(r.text.match(/[A-Za-z']+/g)||[]).length} từ</small></button>`).join("")}</div></div>`;
   const ui=()=>{ const r=list[i]; if(!r) return; const ps=paras(r); $("#pc",v).innerHTML=`<div class="eyebrow">Bài ${i+1}/${list.length} · đoạn ${p+1}/${ps.length}</div><h2 style="margin:4px 0 8px">${esc(r.title)}</h2><p class="pc-p">${esc(ps[p]||"")}</p>`; $("#pb",v).style.width=((i+p/ps.length)/list.length*100)+"%"; $("#pp",v).textContent=playing?"⏸":"▶"; $$(".pc-it",v).forEach(b=>b.classList.toggle("on",+b.dataset.k===i));
     if("mediaSession" in navigator) try{ navigator.mediaSession.metadata=new MediaMetadata({title:r.title,artist:"Cacao English · Podcast "+lvl}); }catch(e){} };
-  async function loop(){ const my=++tok; while(playing&&my===tok&&i<list.length){ const ps=paras(list[i]); ui(); await Speech.speak(ps[p]); if(my!==tok||!playing) return; await new Promise(r=>setTimeout(r,700)); p++; if(p>=ps.length){ p=0; i++; A.addXP(5); } }
+  async function loop(){ const my=++tok; while(playing&&my===tok&&i<list.length){ const ps=paras(list[i]); ui(); await Speech.speak(ps[p]); if(my!==tok||!playing) return; await new Promise(r=>App.later(r,700)); p++; if(p>=ps.length){ p=0; i++; A.addXP(5); } }
     if(i>=list.length){ playing=false; i=0; p=0; ui(); A.toast("Đã nghe hết danh sách 🎧"); } }
   const go=(ni)=>{ tok++; Speech.stop(); i=Math.max(0,Math.min(list.length-1,ni)); p=0; playing?loop():ui(); };
   $("#pp",v).onclick=()=>{ playing=!playing; if(playing) loop(); else { tok++; Speech.stop(); ui(); } };

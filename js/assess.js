@@ -149,7 +149,7 @@ function runTest(onDone, opts={}){
       v.innerHTML=shell(k,`<section class="test-card glass" style="--c:${SK[k].col}"><div class="row between"><span class="badge">${SK[k].name} · câu ${num}/6</span><span class="badge" style="opacity:.7">Độ khó ${"●".repeat(it.lv)}${"○".repeat(5-it.lv)}</span></div>${body}
         <div class="opts">${sh.map(x=>`<button class="opt" data-i="${x.i}">${esc(x.o)}</button>`).join("")}</div></section>`,pct);
       if (k==="L"){ const pb=$("#play",v); const play=()=>{ if(plays>=3) return; plays++; pb.classList.add("on"); Speech.speak(it.t,{rateMul:it.lv<=2?.9:1}); setTimeout(()=>pb.classList.remove("on"),1500); $("#pl",v).textContent=plays>=3?"Hết lượt nghe":`Còn ${3-plays} lần nghe`; }; pb.onclick=play; setTimeout(play,350); }
-      $$(".opt",v).forEach(b=>b.onclick=()=>{ const ok=+b.dataset.i===it.a; $$(".opt",v).forEach(x=>x.disabled=true); b.classList.add("picked"); Fun.sfx("tap"); s.answer(it,ok); setTimeout(q,380); });
+      $$(".opt",v).forEach(b=>b.onclick=()=>{ const ok=+b.dataset.i===it.a; $$(".opt",v).forEach(x=>x.disabled=true); b.classList.add("picked"); Fun.sfx("tap"); s.answer(it,ok); App.later(q,380); });
     }
     q();
   }
@@ -175,7 +175,7 @@ function runTest(onDone, opts={}){
         const h=Speech.listen({}); const tm=setTimeout(()=>h.stop(),Math.max(3500,it.t.split(" ").length*600)); const r=await h.promise; clearTimeout(tm); m.classList.remove("rec");
         const sc=Speech.score(it.t,r); tries++;
         if (!sc.heard && tries<2){ $("#msg",v).textContent="Cacao chưa nghe rõ. Kiểm tra quyền micro rồi thử lại nhé."; return; }
-        scores.push(sc.total); s.answer(it, sc.total>=72); $("#msg",v).innerHTML=`<b>${sc.total}/100</b> · phát âm ${sc.accuracy}%`; setTimeout(q,900); };
+        scores.push(sc.total); s.answer(it, sc.total>=72); $("#msg",v).innerHTML=`<b>${sc.total}/100</b> · phát âm ${sc.accuracy}%`; App.later(q,900); };
     }
     function freeSpeak(){
       let sec=30, timer=null, h=null;

@@ -54,7 +54,7 @@ route(/^\/chat\/(\w+)$/, id=>{
   function bubble(who, html, extra=""){ const d=document.createElement("div"); d.className=`msg ${who}`; d.innerHTML = who==="bot" ? `<div class="av">${Fun.mascot("happy",36)}</div><div class="bub">${html}</div>` : `<div class="bub">${html}</div>${extra}`; log.appendChild(d); scroll(); return d; }
   function setMood(m){ const av=log.querySelector(".msg.bot:last-child .av"); if(av) av.innerHTML=Fun.mascot(m,36); }
   async function botSay(en, vi, mood="happy"){
-    const d=bubble("bot", `<div class="typing"><i></i><i></i><i></i></div>`); await new Promise(r=>setTimeout(r,520));
+    const d=bubble("bot", `<div class="typing"><i></i><i></i><i></i></div>`); await new Promise(r=>App.later(r,520));
     d.querySelector(".bub").innerHTML=`<div class="en">${A.wordSpans(en)}</div>${vi?`<div class="vi">${esc(vi)}</div>`:""}<button class="btn sm ghost replay" data-say="${esc(en)}" aria-label="Nghe lại">${ic("speaker",'width="14" height="14"')}</button>`;
     d.querySelector(".av").innerHTML=Fun.mascot(mood,36);
     $$(".w",d).forEach(w=>w.onclick=()=>{ const r=w.getBoundingClientRect(); A.popWord(w.textContent,r.left+r.width/2,r.bottom); });
@@ -96,8 +96,8 @@ route(/^\/chat\/(\w+)$/, id=>{
         const c=Speech.listen({}); const r=await c.promise; tryB.classList.remove("rec"); tryB.disabled=false; tries++;
         const hw=(r.alts||[]).flatMap(a=>Speech.words(a.text)); const tw=Speech.words(word);
         const ok = tw.every(t=>hw.some(h=>h===t)) || (tw.length===1 && hw.some(h=>Speech.lev(h,tw[0])<=0));
-        if (ok){ out.innerHTML=`<span style="color:var(--good);font-weight:700">Chuẩn rồi!</span> Nhớ cảm giác khẩu hình lúc này nhé.`; Fun.sfx("right"); Fun.buzz(20); A.addXP(4); d.classList.add("done"); fixed.push(word); setTimeout(()=>done(true),700); }
-        else { Fun.sfx("wrong"); out.innerHTML = tries<3 ? `Máy nghe thành “${esc((r.alts[0]&&r.alts[0].text)||"…")}”. Nghe chậm lần nữa rồi thử lại.` : `Gần được rồi. Mình ghi lại từ này để luyện sau nhé.`; if (tries>=3){ d.classList.add("done"); setTimeout(()=>done(false),900); } }
+        if (ok){ out.innerHTML=`<span style="color:var(--good);font-weight:700">Chuẩn rồi!</span> Nhớ cảm giác khẩu hình lúc này nhé.`; Fun.sfx("right"); Fun.buzz(20); A.addXP(4); d.classList.add("done"); fixed.push(word); App.later(()=>done(true),700); }
+        else { Fun.sfx("wrong"); out.innerHTML = tries<3 ? `Máy nghe thành “${esc((r.alts[0]&&r.alts[0].text)||"…")}”. Nghe chậm lần nữa rồi thử lại.` : `Gần được rồi. Mình ghi lại từ này để luyện sau nhé.`; if (tries>=3){ d.classList.add("done"); App.later(()=>done(false),900); } }
       };
     });
   }
@@ -118,7 +118,7 @@ route(/^\/chat\/(\w+)$/, id=>{
 
   /* ---------------- scripted conversation ---------------- */
   async function runScript(){
-    await new Promise(r=>setTimeout(r,300));
+    await new Promise(r=>App.later(r,300));
     for (idx=0; idx<sc.turns.length && !ended; idx++){
       const t=sc.turns[idx]; const samples=t.s.map(personal);
       await botSay(personal(t.b), t.vi);
