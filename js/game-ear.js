@@ -11,8 +11,8 @@ function words(){
   return out;
 }
 function distractors(w,W){
-  const sc=x=>{ let s=0; if(x[0]===w[0]) s+=1; if(x.slice(0,2)===w.slice(0,2)) s+=3; if(x.slice(-2)===w.slice(-2)) s+=2; s-=Math.abs(x.length-w.length)*.8; return s+Math.random(); };
-  return W.filter(x=>x!==w).map(x=>[sc(x),x]).sort((a,b)=>b[0]-a[0]).slice(0,12).map(a=>a[1]);
+  const sc=x=>{ let s=0; if(x[0]===w[0]) s+=2; if(x.slice(0,2)===w.slice(0,2)) s+=3; if(x.slice(0,3)===w.slice(0,3)) s+=3; if(x.slice(-2)===w.slice(-2)) s+=2; if(x.slice(-3)===w.slice(-3)) s+=2; s-=Math.abs(x.length-w.length)*.6; return s+Math.random()*.5; };
+  return W.filter(x=>x!==w).map(x=>[sc(x),x]).sort((a,b)=>b[0]-a[0]).slice(0,6).map(a=>a[1]);
 }
 route(/^\/game\/ear$/, ()=>{
   const v=view(), best=A.state.flags.earBest||0;
