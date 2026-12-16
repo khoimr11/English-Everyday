@@ -1055,7 +1055,7 @@ route(/^\/read\/(\w+)$/, id=>{
   const idx=LIBRARY.indexOf(r); const nx=LIBRARY[idx+1];
   v.innerHTML=`${backLink("/library","Thư viện")}<a class="sh-cta" href="#/shadow/${r.id}">🎙️ <b>Shadowing</b><span>Nghe từng câu rồi nói lại theo · ${(r.text.match(/[^.!?]+[.!?]+["”]?/g)||[]).length} câu</span></a><div id="rp"></div>`;
   readingView($("#rp",v), r, {kicker:`${LT(r.type)[0]} · ${r.level}`, onDone:sc=>{ st.library[r.id]=Math.max(st.library[r.id]||0,sc); App.weekBump&&App.weekBump("read"); const t=todayRec(); if(!t.extras.includes("read")) t.extras.push("read"); addXP(15); save(); },
-    after:()=>`<div class="row wrap">${nx?`<a class="btn primary" href="#/read/${nx.id}">Bài tiếp: ${esc(nx.title)}</a>`:""}<a class="btn" href="#/library">Thư viện</a></div>`});
+    after:()=>`<div class="row wrap">${nx?`<a class="btn primary nx-btn" href="#/read/${nx.id}">Bài tiếp: ${esc(nx.title)}</a>`:""}<a class="btn" href="#/library">Thư viện</a></div>`});
   reveal(v);
 });
 
