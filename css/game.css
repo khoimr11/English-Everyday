@@ -1,0 +1,44 @@
+/* Cacao English: Mưa từ game + story "Cacao đi làm" */
+.gm-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.gm-stat{font-weight:700;font-size:15px;color:var(--ink)}
+.gm-stat small{display:block;font-size:11px;font-weight:600;color:var(--ink3);text-transform:uppercase;letter-spacing:.04em}
+.gm-bar{height:6px;border-radius:6px;background:var(--stroke);overflow:hidden;margin-bottom:10px}
+.gm-bar i{display:block;height:100%;width:100%;background:var(--accent);transform-origin:left;transition:transform .25s linear}
+.gm-field{position:relative;height:min(46vh,380px);border-radius:var(--r-xl);overflow:hidden;border:1px solid var(--stroke);background:linear-gradient(180deg,color-mix(in oklab,var(--sage) 30%,var(--surface-hi)),var(--surface-lo));touch-action:manipulation}
+.gm-ground{position:absolute;left:0;right:0;bottom:0;height:34px;background:color-mix(in oklab,var(--olive) 35%,var(--surface-lo));border-top:2px dashed var(--stroke)}
+.gm-cat{position:absolute;left:8px;bottom:2px;z-index:2;pointer-events:none}
+.gm-w{position:absolute;top:0;left:0;padding:6px 12px;border-radius:999px;background:var(--surface-hi);border:2px solid var(--stroke);font-weight:700;font-size:17px;color:var(--ink);box-shadow:0 4px 10px -4px rgba(70,45,25,.4);will-change:transform;white-space:nowrap}
+.gm-w.cur{border-color:var(--accent);background:color-mix(in oklab,var(--accent) 16%,var(--surface-hi))}
+.gm-w.ok{border-color:var(--good);opacity:0;transition:opacity .3s}
+.gm-w.miss{border-color:var(--bad);opacity:0;transition:opacity .3s}
+.gm-pop{position:absolute;z-index:3;font-weight:800;color:var(--good);pointer-events:none;animation:gmPop .7s ease-out forwards}
+.gm-pop.bad{color:var(--bad)}
+@keyframes gmPop{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-34px)}}
+.gm-say{position:absolute;right:10px;bottom:6px;z-index:3;font-size:13px;font-weight:600;color:var(--ink2);max-width:60%;text-align:right}
+.gm-opts{display:grid;grid-template-columns:1fr;gap:8px;margin-top:12px}
+.gm-opt{min-height:50px;font-size:16px;font-weight:700;border-radius:var(--r-lg);border:1px solid var(--stroke);background:var(--surface-hi);color:var(--ink);padding:10px 14px;cursor:pointer;font-family:inherit}
+.gm-opt:active{transform:scale(.97)}
+.gm-opt.good{background:color-mix(in oklab,var(--good) 35%,var(--surface-hi))}
+.gm-opt.bad{background:color-mix(in oklab,var(--bad) 30%,var(--surface-hi))}
+.gm-end{text-align:center;padding:22px 16px}
+.gm-end .big{font-size:48px;font-weight:800;color:var(--accent);line-height:1.1}
+.gm-end p{color:var(--ink2);margin:6px 0}
+.gm-row{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+/* story */
+.st-scene{position:relative;border-radius:var(--r-xl);border:1px solid var(--stroke);padding:18px 14px 10px;min-height:150px;display:flex;align-items:flex-end;justify-content:center;gap:6px;overflow:hidden;background:linear-gradient(180deg,color-mix(in oklab,var(--tan) 30%,var(--surface-hi)),var(--surface-lo))}
+.st-props{position:absolute;top:10px;left:14px;right:14px;display:flex;justify-content:space-between;font-size:30px;opacity:.95}
+.st-who{font-size:64px;line-height:1}
+.st-lines{display:grid;gap:10px;margin:14px 0}
+.st-line{padding:12px 14px;border-radius:var(--r-lg);background:var(--surface-hi);border:1px solid var(--stroke);cursor:pointer;animation:viewIn .35s var(--ease) both}
+.st-line b{display:block;font-size:12px;color:var(--accent2);text-transform:uppercase;letter-spacing:.04em}
+.st-en{font-size:17px;font-weight:600;color:var(--ink);margin-top:2px}
+.st-vi{font-size:14px;color:var(--ink3);margin-top:3px}
+.st-q{font-weight:700;color:var(--ink);margin:6px 0}
+.st-dots{display:flex;gap:6px;justify-content:center;margin:10px 0}
+.st-dots i{width:9px;height:9px;border-radius:50%;background:var(--stroke)}
+.st-dots i.on{background:var(--accent)}
+.st-fb{margin-top:10px;padding:10px 12px;border-radius:var(--r-md);background:color-mix(in oklab,var(--sage) 30%,var(--surface-hi));color:var(--ink);font-size:14px}
+.st-list{display:grid;gap:10px}
+.st-list a{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:var(--r-lg);background:var(--surface-hi);border:1px solid var(--stroke);text-decoration:none;color:var(--ink)}
+.st-list a.lock{opacity:.5;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.gm-pop,.st-line{animation:none}}
