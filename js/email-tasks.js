@@ -113,9 +113,9 @@ const today = () => { const d=new Date(); return d.getFullYear()+"-"+String(d.ge
 const store = k => (A.state.flags[k] = A.state.flags[k] || {});
 const sents = m => { const o=[]; m.split(/\n+/).forEach(l=>{ (l.match(/[^.!?]+(?:[.!?]+(?=\s|$)|$)/g)||[]).forEach(s=>{ s=s.trim(); if(s) o.push(s); }); }); return o; };
 const GREET = /^\s*(hi|hello|dear|hey|good (morning|afternoon|evening))\b/i;
-const CLOSE = /^(best regards|kind regards|warm regards|regards|best wishes|best|sincerely|yours (sincerely|truly|faithfully)|thanks again|thanks|thank you|many thanks|cheers)\b/i;
+const CLOSE = /^(?:[.!?\s]*)(best regards|kind regards|warm regards|regards|best wishes|best|sincerely|yours (sincerely|truly|faithfully)|thanks again|thanks|thank you|many thanks|cheers)\b/i;
 function closing(text){
-  const ls = text.split(/\n/).map(s=>s.trim()).filter(Boolean), tail = ls.slice(-4);
+  const ls = text.split(/\n|(?<=[.!?])\s+(?=[A-Z])/).map(s=>s.trim()).filter(Boolean), tail = ls.slice(-4);
   for(let i=tail.length-1;i>=0;i--){
     if(!CLOSE.test(tail[i])) continue;
     const rest = tail[i].replace(CLOSE,"").replace(/^[\s,.!-]*(for [^,]*,)?/i,"").trim();
@@ -134,9 +134,9 @@ function grade(t, text){
   let issues = null, gs = 100;
   try{ if(window.WriteCheck){ issues = WriteCheck.check(text); gs = WriteCheck.score(issues,text); } }catch(e){ issues=null; gs=100; }
   const pPts = Math.round(50*nh/hits.length), gPts = greet?8:0, cPts = (cl.has?6:0)+(cl.name?6:0);
-  const lPts = lenOk?10:Math.round(10*Math.max(0,n<50?n/50:Math.max(0,1-(n-180)/180)));
+  const lPts = lenOk?10:Math.round(10*Math.max(0,n<50?n/50:Math.max(0,1-(n-180)/60)));
   const grPts = Math.round(20*gs/100*Math.min(1,n/50));
-  return {n,hits,greet,cl,lenOk,issues,gs,total:Math.min(100,pPts+gPts+cPts+lPts+grPts)};
+  return {n,hits,greet,cl,lenOk,issues,gs,total:Math.min(n>260?70:100,pPts+gPts+cPts+lPts+grPts)};
 }
 const row = (ok,txt,extra) => `<div class="et-row ${ok?"y":"n"}"><i>${ok?"✓":"✗"}</i><span>${txt}</span>${extra?`<em>${extra}</em>`:""}</div>`;
 
@@ -164,7 +164,8 @@ route(/^\/email-task(?:\/([a-z]+))?$/, id=>{
   $("#etGo",v).onclick=()=>{
     const text = ta.value.replace(/\r\n?/g,"\n");
     if(wc(text)<3){ res.innerHTML=`<div class="et-hint">Bạn hãy viết vài câu email tiếng Anh trước đã nhé.</div>`; return; }
-    if((text.match(VI)||[]).length>=3){ res.innerHTML=`<div class="et-hint">Đoạn này có vẻ đang viết bằng tiếng Việt. Hãy viết email bằng tiếng Anh để được chấm điểm.</div>`; return; }
+    const viPlain=new Set((text.toLowerCase().match(/\b(toi|muon|cua|khong|duoc|nhung|minh|nay|chung|cam on|xin loi|vui long|bao cao|gui|nhan|hang|ngay|thang)\b/g)||[]));
+    if((text.match(VI)||[]).length>=3||viPlain.size>=3){ res.innerHTML=`<div class="et-hint">Đoạn này có vẻ đang viết bằng tiếng Việt. Hãy viết email bằng tiếng Anh để được chấm điểm.</div>`; return; }
     const g = grade(t,text), f = store("emailTask"), xpd = store("emailTaskXP"), d = today();
     if(f[t.id]==null || g.total>f[t.id]) f[t.id]=g.total;
     let xp = false; if(xpd[t.id]!==d){ xpd[t.id]=d; A.addXP(5); xp=true; }
