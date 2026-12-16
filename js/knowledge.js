@@ -135,7 +135,7 @@ route(/^\/plan30$/, ()=>{ const v=view(); const f=A.state.flags; f.p30=f.p30||{}
 (function(){
 const A=window.App, {route,view,esc}=A;
 const N=[["16/12/2026",[
- ["📚","101 bài đọc, 55 hội thoại","Thêm bài về livestream bán hàng, họp ít mà hiệu quả, xin lùi deadline, đề nghị tăng lương, đặt bàn tiếp đối tác.","#/library"],
+ ["📚","101 bài đọc, 60 hội thoại","Thêm bài về livestream bán hàng, họp ít mà hiệu quả, xin lùi deadline, đề nghị tăng lương, đặt bàn tiếp đối tác.","#/library"],
  ["✍️","320 câu dịch Việt → Anh","Đủ từ A1 đến B2, không còn câu trùng. Thêm câu email công việc và xử lý khách khó tính.","#/translate"],
  ["🕵️","70 lỗi người Việt hay mắc, 70 câu nói mỗi ngày","Thêm go home, very well, by Friday, looking forward to meeting…","#/mistakes"],
  ["🌙","Giao diện tối dễ đọc hơn","Chữ phụ, nút đáp án, nút lọc và tiêu đề nhỏ đều rõ hơn trên nền tối.","#/me"]]],
