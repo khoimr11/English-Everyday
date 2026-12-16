@@ -98,7 +98,7 @@ route(/^\/speak-role\/(\w+)$/,key=>{
   }
   function end(){
     stopAll();const avg=Math.round(scores.reduce((a,b)=>a+(b||0),0)/s.T.length);const f=A.state.flags;f.speakRole=f.speakRole||{};
-    const prev=f.speakRole[key]||0,nb=avg>prev;if(nb)f.speakRole[key]=avg;const xp=5+Math.round(avg/10);A.addXP(xp);A.save();window.Fun&&Fun.sfx&&Fun.sfx("level");
+    const prev=f.speakRole[key]||0,nb=avg>prev;if(nb||f.speakRole[key]==null)f.speakRole[key]=Math.max(avg,prev);const xp=5+Math.round(avg/10);A.addXP(xp);A.save();window.Fun&&Fun.sfx&&Fun.sfx("level");
     v.innerHTML=`${back}<div class="rp-end">${window.Fun&&Fun.mascot?Fun.mascot(avg>=70?"proud":"happy",96,"float"):""}<div class="eyebrow">${esc(s.n)}</div><div class="rp-big">${avg}<small>/100</small></div>
     <p>+${xp} XP${nb?" · Kỷ lục mới!":` · Cao nhất: ${prev}/100`}</p><h3 style="text-align:left">Câu mẫu</h3>
     ${s.T.map((t,k)=>`<div class="rp-ans"><button class="btn sm" data-say="${k}" type="button" aria-label="Nghe">🔊</button><span>${esc(t[3])}<small class="muted"> · ${scores[k]||0}</small></span></div>`).join("")}
