@@ -1,0 +1,31 @@
+.dr-world{margin:18px 0 8px;display:flex;align-items:center;gap:8px;font-weight:700;font-size:16px}
+.dr-world small{font-weight:500;color:var(--ink3)}
+.dr-list{display:grid;gap:8px}
+.dr-row{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:var(--r-md);border:1px solid var(--stroke);background:var(--surface-hi);color:var(--ink);text-decoration:none;min-height:56px}
+.dr-row:active{transform:scale(.985)}
+.dr-row .e{font-size:26px;width:34px;text-align:center}
+.dr-row .t{flex:1;min-width:0}.dr-row .t b{display:block;font-size:15px}.dr-row .t span{font-size:12.5px;color:var(--ink3)}
+.dr-best{font-size:13px;font-weight:700;color:var(--good);white-space:nowrap}
+.dr-best.none{color:var(--ink3);font-weight:500}
+.dr-top{display:flex;align-items:center;gap:10px;margin:6px 0 14px}
+.dr-bar{flex:1;height:8px;border-radius:9px;background:rgba(94,74,60,.14);overflow:hidden}
+[data-theme="dark"] .dr-bar{background:rgba(255,255,255,.12)}
+.dr-bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:9px;transition:width .35s var(--ease)}
+.dr-n{font-size:13px;font-weight:700;color:var(--ink2);min-width:42px;text-align:right}
+.dr-q{padding:22px 16px;border-radius:var(--r-lg);border:1px solid var(--stroke);background:var(--surface-hi);text-align:center;margin-bottom:14px}
+.dr-mode{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink3);margin-bottom:10px}
+.dr-big{font-size:56px;line-height:1.1}
+.dr-word{font-size:30px;font-weight:800;margin:4px 0;word-break:break-word}
+.dr-vi{font-size:24px;font-weight:700;margin-top:6px}
+.dr-ear{width:84px;height:84px;border-radius:50%;border:0;font-size:36px;cursor:pointer;background:var(--accent);color:var(--accent-ink)}
+.dr-opts{display:grid;gap:10px}
+.dr-opts .opt{width:100%;background:var(--surface-hi);color:var(--ink)}
+.dr-opts .opt.wrong{border-color:var(--bad);background-color:color-mix(in oklab,var(--bad) 22%,var(--surface-hi))}
+.dr-opts .opt:disabled{cursor:default}
+.dr-end{text-align:center}
+.dr-score{font-size:54px;font-weight:800;margin:6px 0}
+.dr-miss{text-align:left;margin:14px 0;display:grid;gap:6px}
+.dr-miss div{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:var(--r-sm);border:1px solid var(--stroke);background:var(--surface-hi)}
+.dr-miss b{flex:0 0 auto}.dr-miss span{color:var(--ink2);font-size:14px}
+.dr-acts{display:grid;gap:10px;margin-top:14px}
+.dr-end,#drl{padding-bottom:110px}
