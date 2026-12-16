@@ -72,7 +72,7 @@ route(/^\/train2$/, async ()=>{
   let due=0; try{ due=A.SRS.due().length; }catch(e){}
   // flat index for search (dedupe by href, remember every group that holds it)
   const idx=[], seen={};
-  G.forEach(g=>g.items.forEach(it=>{ const o=seen[it[0]]; if(o){ o.gs.push(g); return; } const e={it,gs:[g],n:norm(it[1]+" "+it[2])}; seen[it[0]]=e; idx.push(e); }));
+  G.forEach(g=>g.items.forEach(it=>{ const o=seen[it[0]]; if(o){ o.gs.push(g); return; } const e={it,gs:[g],n:norm(it[1]+" "+it[2]+" "+(g.name||""))}; seen[it[0]]=e; idx.push(e); }));
   const exp = getExp();
   v.innerHTML = `<div class="h2">
    <header class="h2-head"><div class="eyebrow">Luyện tập</div><h1 class="display">Hôm nay luyện gì?</h1></header>
@@ -94,7 +94,7 @@ route(/^\/train2$/, async ()=>{
   function search(){
     const t=norm(q.value).trim(); x.hidden=!q.value;
     if(!t){ R.hidden=true; Gx.hidden=false; C.hidden=false; return; }
-    const words=t.split(/\s+/); const hits=idx.filter(e=>words.every(w=>e.n.includes(w)));
+    const words=t.split(/\s+/); const hits=idx.map(e=>{ const toks=(e.tk=e.tk||e.n.split(/[^a-z0-9]+/).filter(Boolean)); const tn=norm(e.it[1]); let sc=0; for(const w of words){ const ok=toks.some(t=>t.startsWith(w)); if(!ok) return null; if(tn.includes(w)) sc+=2; else sc+=1; } if(tn.includes(t)) sc+=3; return {e,sc}; }).filter(Boolean).sort((a,b)=>b.sc-a.sc).map(x=>x.e);
     Gx.hidden=true; C.hidden=true; R.hidden=false;
     R.innerHTML = hits.length ? `<p class="small muted" style="margin:10px 4px">${hits.length} kết quả</p>`+hits.map(e=>`<div style="--c:${e.gs[0].col}">${itemHTML(e.it,e.gs.map(g=>g.name).join(" · "))}</div>`).join("")
       : `<div class="h2-empty">Không thấy bài nào cho “${esc(q.value)}”.<br><button class="btn sm" id="h2clr" style="margin-top:10px">Xoá tìm kiếm</button></div>`;

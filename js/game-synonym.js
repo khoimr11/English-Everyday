@@ -37,7 +37,7 @@ poor|a|nghèo||rich,wealthy
 clean|a|sạch||dirty
 dirty|a|bẩn||clean
 hot|a|nóng||cold
-cold|a|lạnh||hot,warm
+cold|a|lạnh||hot
 beautiful|a|đẹp|lovely,pretty|ugly
 ugly|a|xấu xí|unattractive|beautiful,lovely
 smart|a|thông minh|clever,intelligent|stupid
@@ -141,7 +141,7 @@ soon|r|sớm, chẳng bao lâu nữa|shortly|`;
 // nghĩa của các từ chỉ xuất hiện làm đáp án
 const X={complete:"hoàn thành",large:"lớn",little:"nhỏ, bé",enormous:"rất lớn",finish:"kết thúc",end:"kết thúc",inexpensive:"không đắt, rẻ",costly:"tốn kém, đắt",rapid:"nhanh",glad:"vui mừng",cheerful:"vui vẻ",unhappy:"không vui, buồn",purchase:"mua",reduce:"giảm",rise:"tăng lên",reach:"đến",depart:"khởi hành, rời đi",reject:"bác bỏ, từ chối",decline:"từ chối",hard:"khó",complex:"phức tạp",wealthy:"giàu có",warm:"ấm",lovely:"đáng yêu, đẹp",pretty:"xinh",clever:"khéo léo, thông minh",intelligent:"thông minh",stupid:"ngốc",courageous:"can đảm",cowardly:"hèn nhát",scared:"sợ hãi",powerful:"mạnh mẽ",brief:"ngắn gọn",broad:"rộng",vacant:"bỏ trống",shut:"đóng",detest:"ghét cay ghét đắng",dislike:"không thích",reply:"đáp lại",respond:"phản hồi",assist:"hỗ trợ",proceed:"tiếp tục",halt:"dừng lại",select:"lựa chọn",display:"trưng bày",conceal:"che giấu",reveal:"tiết lộ",discover:"khám phá, tìm ra",get:"nhận được",construct:"xây dựng",demolish:"phá dỡ",ruin:"làm hỏng, phá hủy",fix:"sửa",retain:"giữ lại",permit:"cho phép",prohibit:"cấm",ban:"cấm",yell:"la hét",frown:"cau mày",right:"đúng",incorrect:"không đúng",untrue:"không đúng sự thật",risky:"rủi ro",significant:"đáng kể, quan trọng",minor:"nhỏ, thứ yếu",unimportant:"không quan trọng",usual:"thông thường",uncommon:"không phổ biến",free:"rảnh","well-known":"nổi tiếng",unknown:"không ai biết",silent:"im lặng",noisy:"ồn ào",nearby:"ở gần",distant:"xa xôi",dry:"khô",dead:"chết",asleep:"đang ngủ",diligent:"siêng năng",courteous:"nhã nhặn",impolite:"bất lịch sự",truthful:"trung thực",dishonest:"không trung thực",obvious:"hiển nhiên",unclear:"không rõ",vague:"mơ hồ",great:"tuyệt, rất tốt",fantastic:"tuyệt vời",awful:"tồi tệ",relaxed:"thư giãn",sufficient:"đủ",nearly:"gần như",rapidly:"rất nhanh",frequently:"thường xuyên",seldom:"hiếm khi",shortly:"chẳng bao lâu nữa",unattractive:"kém hấp dẫn",rough:"gồ ghề, thô",cheap:"rẻ"};
 const E=D.split("\n").map(l=>{ const p=l.split("|"); return {w:p[0],pos:p[1],vi:p[2],syn:p[3]?p[3].split(","):[],ant:p[4]?p[4].split(","):[]}; });
-const VI={}; E.forEach(e=>VI[e.w]=e.vi); Object.keys(X).forEach(k=>{ if(!VI[k]) VI[k]=X[k]; });
+const VI={}; E.forEach(e=>VI[e.w]=e.vi); Object.keys(X).forEach(k=>{ if(!VI[k]) VI[k]=X[k]; }); VI.hard="cứng; khó"; VI.short="ngắn; thấp (chiều cao)";
 const POS={}; E.forEach(e=>POS[e.w]=e.pos);
 // cụm đồng nghĩa (union-find) + quan hệ trái nghĩa → tập từ KHÔNG được làm đáp án nhiễu
 const par={}; const f=x=>par[x]===undefined||par[x]===x?(par[x]=x):(par[x]=f(par[x]));

@@ -7,7 +7,7 @@ The tour began in the wood area. Workers selected boards, checked them for crack
 In the next hall, the pieces were sanded, painted, and left to dry. Each vanity then went through a quality check. An inspector opened every drawer and tested every hinge.
 
 At the end, the visitors said they would write better product descriptions. They had seen the care behind each piece, and now they could explain it honestly to customers.`,
-qs:[{q:"What does the factory make?",o:["Kitchen tables","Bathroom vanities","Office chairs"],a:1},{q:"Why must the wood be dry?",o:["It looks nicer","Wet wood bends later","It is cheaper"],a:1},{q:"What did the visitors plan to do?",o:["Order more wood","Write better descriptions","Open a factory"],a:2}]},
+qs:[{q:"What does the factory make?",o:["Kitchen tables","Bathroom vanities","Office chairs"],a:1},{q:"Why must the wood be dry?",o:["It looks nicer","Wet wood bends later","It is cheaper"],a:1},{q:"What did the visitors plan to do?",o:["Order more wood","Write better descriptions","Open a factory"],a:1}]},
 {id:"ab2_allergy",world:"life",type:"story",level:"B1",title:"Allergy at the Restaurant",text:`My friend Hoa cannot eat peanuts. Even a tiny amount can make her face swell, so she is always careful when we eat out.
 
 Last night we went to a new Thai restaurant. Before ordering, she told the waiter about her allergy and asked which dishes were safe. He looked unsure and said he would check with the kitchen.
