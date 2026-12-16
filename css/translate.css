@@ -151,3 +151,6 @@
 [data-theme="dark"] .tr-big{background:radial-gradient(closest-side,#2a211b 79%,transparent 80% 100%),conic-gradient(var(--c) calc(var(--s)*1%),rgba(255,255,255,.1) 0)}
 [data-theme="dark"] .tr-rv{background:#2c231d;border-color:rgba(243,233,220,.08)}
 @media (prefers-reduced-motion:reduce){.tr-res,.tr-key,.tr-you,.tr-mic.rec{animation:none}}
+.tr-act{background:none;padding-left:0;padding-right:0}
+.tr-act::before{content:"";position:absolute;inset:4px -8px 0;z-index:-1;border-radius:20px;background:color-mix(in srgb,var(--bg,#ECE3D4) 72%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+[data-theme=dark] .tr-act::before{background:rgba(42,32,26,.7)}
