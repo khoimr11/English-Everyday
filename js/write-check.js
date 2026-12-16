@@ -61,17 +61,17 @@ const STOP=new Set("i we you they he she it the this that these those my our you
 const NOUNP=new Set("mother father sister brother boss wife husband friend manager teacher company team".split(" "));
 const EXC=new Set("do does did can could will would should may might must shall let lets make makes made help helps to".split(" "));
 const SUB=new Set("who that which because if when while since but so".split(" "));
-const PAST_RX=/\b(yesterday|last\s+(?:week|month|year|night|summer|weekend|monday|tuesday|wednesday|thursday|friday|saturday|sunday)|ago)\b/i;
+const PAST_RX=/\b(yesterday(?!['’]s)|last\s+(?:week|month|year|night|summer|weekend|monday|tuesday|wednesday|thursday|friday|saturday|sunday)|ago)\b/i;
 const ADJ=new Set("good great big small new old bad nice long short important busy young beautiful lovely quick useful".split(" "));
-const NOUNS=new Set("meeting question problem appointment ticket reservation laptop car bike phone computer job idea dog cat house brother sister teacher doctor engineer manager student headache cold fever shop store bag umbrella flight interview".split(" "));
+const NOUNS=new Set("meeting question problem appointment ticket reservation laptop car bike phone computer job idea dog cat house brother sister teacher doctor engineer manager student headache fever shop store bag umbrella flight interview".split(" "));
 const AFTER=new Set("at in on with for to tomorrow today now and but because that yesterday every next this later from about of who which so too here there tonight".split(" "));
-const CONS_U=["univers","unit","user","use","usu","uniq","unif","union","unicorn","euro","one","once","util","usa","ubiq"];
+const CONS_U=["univers","unit","user","use","usu","uniq","unif","union","unicorn","euro","one","once","util","usa","ubiq","u.s","u-","unani","utens","ukrain","uran","ufo"];
 const SILENT_H=new Set("hour hours hourly honest honesty honor honour heir".split(" "));
 const UNC={informations:"information",advices:"advice",furnitures:"furniture",equipments:"equipment",feedbacks:"feedback",homeworks:"homework"};
 const MK={do:"make",does:"makes",did:"made",done:"made",doing:"making"};
 
 const cap=(src,rep)=>/^[A-Z]/.test(src)?rep.charAt(0).toUpperCase()+rep.slice(1):rep;
-const vowelSound=w=>{ w=w.toLowerCase(); if(SILENT_H.has(w)) return true; if(!/^[aeiou]/.test(w)) return false; return !CONS_U.some(p=>w.startsWith(p)); };
+const vowelSound=w=>{ if(/^[A-Z]([-.]|$)/.test(w)) return /^[AEFHILMNORSX]/.test(w); w=w.toLowerCase(); if(SILENT_H.has(w)) return true; if(!/^[aeiou]/.test(w)) return false; return !CONS_U.some(p=>w.startsWith(p)); };
 
 /* ---------- checker ---------- */
 function check(text){
@@ -88,9 +88,9 @@ function check(text){
   rx(/\b(discuss(?:es|ed|ing)?)\s+about\b/gi,m=>add(m.index,m.index+m[0].length,"err","Discuss about","\"Discuss\" đã có nghĩa là bàn về, không cần \"about\". Nói \"discuss the price\".",m[1]));
   rx(/\b(he|she|it)\s+don['’]?t\b/gi,m=>add(m.index,m.index+m[0].length,"err","Doesn't","Ngôi thứ ba số ít (he/she/it) dùng \"doesn't\", không dùng \"don't\".",m[1]+" doesn't"));
   rx(/\b(I|you|we|they|he|she)\s+(have|has)\s+(\d+|[a-z]+-?[a-z]*)\s+years?\s+old\b/gi,m=>add(m.index,m.index+m[0].length,"err","Tuổi: be, không dùng have","Nói tuổi dùng động từ \"be\": I am 25 years old (không nói \"I have 25 years old\").",m[1]+" "+({i:"am",you:"are",we:"are",they:"are",he:"is",she:"is"}[m[1].toLowerCase()])+" "+m[3]+" years old"));
-  rx(/\bvery\s+(like|love|enjoy)\b/gi,m=>add(m.index,m.index+m[0].length,"err","Very like","Không nói \"very like\". Dùng \"really like\" hoặc \"like it very much\".",cap(m[0],"really "+m[1])));
+  rx(/\bvery\s+(like|love|enjoy)\b(?!\s+(?:his|her|my|your|their|our|a|an|the)\b)/gi,m=>add(m.index,m.index+m[0].length,"err","Very like","Không nói \"very like\". Dùng \"really like\" hoặc \"like it very much\".",cap(m[0],"really "+m[1])));
   rx(/\bexplain(s|ed|ing)?\s+(me|you|him|her|us|them)\b/gi,m=>add(m.index,m.index+m[0].length,"err","Explain me","Sau \"explain\" phải có \"to\" trước người nghe: \"explain to me\", hoặc \"explain it to me\".","explain"+(m[1]||"")+" to "+m[2]));
-  rx(/\bmarried\s+with\b/gi,m=>add(m.index,m.index+m[0].length,"err","Married with","Nói \"be married to someone\", không dùng \"with\".",cap(m[0],"married to")));
+  rx(/\bmarried\s+with\b(?!\s+(?:two|three|four|one|a|kids|children|\d))/gi,m=>add(m.index,m.index+m[0].length,"err","Married with","Nói \"be married to someone\", không dùng \"with\".",cap(m[0],"married to")));
   rx(/\b(return(?:s|ed|ing)?)\s+back\b/gi,m=>add(m.index,m.index+m[0].length,"err","Return back","\"Return\" đã có nghĩa là trở lại hoặc trả lại, nên \"back\" bị thừa.",m[1]));
   rx(/\b(enter(?:s|ed|ing)?)\s+into(?=\s+(?:the|a|an|my|our|his|her|their|this|that)\s+(?:room|house|building|office|shop|store|hall|kitchen|car|apartment|hotel|school|church|classroom|warehouse|bank|restaurant)\b)/gi,m=>add(m.index,m.index+m[0].length,"err","Enter into","\"Enter\" đi thẳng với địa điểm, không cần \"into\". Nói \"enter the room\".",m[1]));
   rx(/\b(do|does|did|done|doing)\s+((?:a\s+few|a|an|many|some|the|few|any)\s+)?mistakes?\b/gi,m=>add(m.index,m.index+m[0].length,"err","Do a mistake","Người bản xứ nói \"make a mistake\", không dùng \"do\".",cap(m[1],MK[m[1].toLowerCase()])+m[0].slice(m[1].length)));
@@ -98,7 +98,7 @@ function check(text){
   rx(/(^|[.!?]\s+|\n\s*)(how\s+to\s+say)\b/gi,m=>{ const s=m.index+m[1].length; add(s,s+m[2].length,"sty","How to say","Câu hỏi nên nói \"How do you say ...?\". \"How to say\" chỉ hợp trong câu kể như \"I don't know how to say it\".",cap(m[2],"how do you say")); });
   /* double spaces, repeats */
   rx(/(\S)( {2,})(?=\S)/g,m=>add(m.index+1,m.index+m[0].length,"sty","Hai dấu cách","Có hai dấu cách liền nhau. Chỉ cần một.", " "));
-  rx(/\b([A-Za-z']+)[ \t]+\1\b/gi,m=>{ const l=m[1].toLowerCase(); if(l==="had"||l==="that") return; add(m.index,m.index+m[0].length,"err","Lặp từ","Lặp từ \""+m[1]+"\". Bỏ bớt một từ.",m[1]); });
+  rx(/\b([A-Za-z']+)[ \t]+\1\b/gi,m=>{ const l=m[1].toLowerCase(); if(l==="had"||l==="that"||l==="very"||l==="so"||l==="bye"||l==="ha") return; add(m.index,m.index+m[0].length,"err","Lặp từ","Lặp từ \""+m[1]+"\". Bỏ bớt một từ.",m[1]); });
   /* a / an */
   for(let i=0;i<toks.length-1;i++){
     const a=toks[i], b=toks[i+1]; if(a.l!=="a"&&a.l!=="an") continue;
@@ -118,7 +118,8 @@ function check(text){
       const w=ws[i], n=ws[i+1], p=ws[i-1];
       /* subject type */
       let sub=null;
-      if(/^(he|she|it)$/.test(w.l)) sub=3;
+      const clauseStart=!p||/^(and|but|because|so|when|if|that|then|now|while|after|before)$/.test(p.l)||/[.!?,;:]\s*$/.test(text.slice(p.e,w.s));
+      if(/^(he|she)$/.test(w.l)||(w.l==="it"&&clauseStart)) sub=3;
       else if(/^(i|we|they|you)$/.test(w.l)) sub=1;
       else if(i===1&&/^(my|his|her|the|our)$/.test(ws[0].l)&&NOUNP.has(w.l)) sub=3;
       if(sub&&n&&/^[ \t]+$/.test(text.slice(w.e,n.s))&&!(p&&EXC.has(p.l))){
@@ -126,7 +127,7 @@ function check(text){
           const v=BASE[n.l]||(sub===3?THIRD[n.l]:null), k=i+1;
           if(v&&!STATIVE.has(v)){
             const lo=Math.min(k,mi), hi=Math.max(k,mi);
-            if(!ws.slice(lo+1,hi).some(t=>SUB.has(t.l))) add(n.s,n.e,"err","Sai thì (quá khứ)","Câu có mốc quá khứ (\""+mk+"\") nên động từ phải chia quá khứ: "+n.w+" → "+past(v)+".",cap(n.w,past(v)));
+            if(!ws.slice(lo+1,hi).some(t=>SUB.has(t.l))&&!/,|\band\b|\bbut\b/.test(text.slice(ws[lo].e,ws[hi].s))) add(n.s,n.e,"err","Sai thì (quá khứ)","Câu có mốc quá khứ (\""+mk+"\") nên động từ phải chia quá khứ: "+n.w+" → "+past(v)+".",cap(n.w,past(v)));
           }
         } else if(sub===3&&BASE[n.l]&&!THIRD[n.l]){
           const v=BASE[n.l]; add(n.s,n.e,"err","Thiếu -s/-es","\""+w.w+"\" là ngôi thứ ba số ít, động từ hiện tại đơn phải thêm -s/-es: "+n.w+" → "+third(v)+".",cap(n.w,third(v)));

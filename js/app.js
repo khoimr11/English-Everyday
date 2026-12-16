@@ -364,6 +364,10 @@ function render(){ App._gen++; try{ applyUnitVariant(); }catch(e){}
   if (!run()) go("/");
 }
 addEventListener("hashchange", render);
+/* same-hash links re-render; in-page anchors (#id) scroll instead of routing */
+document.addEventListener("click",e=>{ const a=e.target.closest&&e.target.closest("a[href^='#']"); if(!a||e.defaultPrevented) return; const h=a.getAttribute("href");
+  if(h===location.hash||(h==="#/"&&location.hash==="")){ e.preventDefault(); render(); window.scrollTo(0,0); return; }
+  if(h.length>1&&h[1]!=="/"){ const t=document.getElementById(h.slice(1)); if(t){ e.preventDefault(); t.scrollIntoView({behavior:"smooth",block:"center"}); } } });
 function updateTabbar(h){
   const tb=$(".tabbar"); if(!tb) return; tb.hidden = !st.profile.onboarded;
   const key = h==="/"?"/":"/"+(h.split("/")[1]||"");
