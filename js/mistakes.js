@@ -1,4 +1,4 @@
-/* Cacao English — 70 common mistakes Vietnamese speakers make, with fix, reason and quiz */
+/* Cacao English — 80 common mistakes Vietnamese speakers make, with fix, reason and quiz */
 (function(){
 const A=window.App, {route,view,$,$$,esc}=A;
 const M=`I very like coffee.|I really like coffee.|Không dùng “very” trước động từ. Dùng really like hoặc like … very much.
@@ -70,7 +70,17 @@ He made me to wait for an hour.|He made me wait for an hour.|make/let + người
 I have been to Japan last year.|I went to Japan last year.|Có mốc quá khứ cụ thể (last year) thì dùng quá khứ đơn.
 Can you send me the file until Friday?|Can you send me the file by Friday?|Hạn chót dùng “by”; “until” là kéo dài đến lúc đó.
 I'm looking forward to meet you.|I'm looking forward to meeting you.|“to” trong look forward to là giới từ, theo sau là V-ing.
-It's raining, so I bring an umbrella.|It's raining, so I'll bring an umbrella.|Quyết định ngay lúc nói dùng “will”.`;
+It's raining, so I bring an umbrella.|It's raining, so I'll bring an umbrella.|Quyết định ngay lúc nói dùng “will”.
+I'm very interested about marketing.|I'm very interested in marketing.|interested in, không dùng about.
+She is married with a doctor.|She is married to a doctor.|be married to someone.
+I have a problem with my computer, can you help?|I have a problem with my computer. Can you help?|Hai câu độc lập cần dấu chấm, không nối bằng dấu phẩy.
+He doesn't like nobody.|He doesn't like anybody.|Tiếng Anh không dùng hai từ phủ định trong một câu.
+I am thinking to change my job.|I am thinking of changing my job.|think of/about + V-ing.
+We arrived to the hotel at 9 pm.|We arrived at the hotel at 9 pm.|arrive at (địa điểm nhỏ), arrive in (thành phố, quốc gia).
+I want that you call me back.|I want you to call me back.|want + người + to V.
+The meeting was very interested.|The meeting was very interesting.|-ing mô tả sự việc; -ed mô tả cảm xúc của người.
+I didn't know what to do it.|I didn't know what to do.|what to do đã đủ, không thêm “it”.
+Could you tell me where is the station?|Could you tell me where the station is?|Câu hỏi gián tiếp giữ trật tự chủ ngữ + động từ.`;
 const D=M.trim().split("\n").map(l=>l.split("|"));
 window.MISTAKES_TEXT=D.map(x=>x[1]);
 route(/^\/mistakes$/, ()=>{ const v=view();
