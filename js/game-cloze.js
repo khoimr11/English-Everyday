@@ -7,6 +7,9 @@ const PREP=new Set([...PREP_A,...PREP_B]);
 const STOP=new Set("would could should there their these those which where while being every other after before again always never about because between through during under over until since still might shall whose whom either neither among within without".split(" "));
 const BAD_ABBR=/\b(Mr|Mrs|Ms|Dr|St|vs|etc|No|Inc|Ltd|Co|Jr|Sr)\./;
 const lc=s=>s.toLowerCase();
+const NEAR={to:["by","at","in"],by:["to","with","in"],in:["with","at","on","for","about","of"],on:["with","about","in","for"],at:["about","in","for"],of:["about","with","for","in"],from:["for","of"],about:["of","on","in","at"],for:["from","in","at","on"],with:["in","of","by","on"]};
+const ADJ=/(ful|ous|able|ible|ive|ic|al|less|ing|ness|ment|ant|ent)$/;
+const HOMO=new Set("look taste break start work play walk rest drink stop turn change cost order visit email copies stalls reason rule page pages price prices head service photo message second doctor staff card coffee train cook plan call fish face build give take want".split(" "));
 const DET=new Set("the a an my your his her its our their this that these those many some any few several every each no more most other another two three four five six seven eight nine ten".split(" "));
 const SUBJ=new Set("i you he she it we they who to can could will would should must may might did do does not never also always just then".split(" "));
 const AUX=new Set("was were is are be been being get got had has have".split(" "));
@@ -61,15 +64,15 @@ function distract(q,c){
   const prev=lc((q.ws[c.i-1]||"").replace(/[^A-Za-z]/g,"")), next=lc((q.ws[c.i+1]||"").replace(/[^A-Za-z]/g,""));
   const fits=d=>big(prev,d)||(next&&big(d,next));
   if(c.kind==="prep"){
-    const pool=(PREP_A.includes(c.l)?PREP_B:PREP_A).filter(d=>d!==c.l&&!fits(d));
+    const pool=(PREP_A.includes(c.l)?PREP_B:PREP_A).filter(d=>d!==c.l&&!fits(d)&&!(NEAR[c.l]||[]).includes(d));
     return pool.length>=3?A.shuffle(pool).slice(0,3):null;
   }
   const ban=synBan(c.l), sf=sfx(c.l), own=WORDS[q.id]||new Set();
-  const sl=slot(prev), inS=new Set(q.ws.map(w=>lc(w.replace(/[^A-Za-z]/g,""))));
+  const rr=ROLE[c.l]||{n:0,v:0}, sl=(prev==="to"&&rr.v>rr.n)?"v":slot(prev), inS=new Set(q.ws.map(w=>lc(w.replace(/[^A-Za-z]/g,""))));
   // vai trò ngữ pháp: từ nhiễu phải từng chỉ xuất hiện ở vai trò KHÁC với chỗ trống
   const opp=d=>{ const r=ROLE[d]||{n:0,v:0}; return sl==="n"?(r.v>=2&&r.n===0):(r.n>=2&&r.v===0); };
   const base=d=>d!==c.l&&!ban.has(d)&&!fits(d)&&!PREP.has(d)&&!STOP.has(d)&&!inS.has(d)&&d.length>=4&&Math.abs(d.length-c.l.length)<=2
-    &&d.slice(0,4)!==c.l.slice(0,4)&&!d.includes(c.l)&&!c.l.includes(d)&&opp(d);
+    &&d.slice(0,4)!==c.l.slice(0,4)&&!d.includes(c.l)&&!c.l.includes(d)&&opp(d)&&!DET.has(d)&&!HOMO.has(d)&&(sl==="n"||!ADJ.test(d));
   const all=new Set(own); Object.keys(WORDS).forEach(k=>WORDS[k].forEach(w=>all.add(w)));
   const good=[...all].filter(base), pick=[];
   // ưu tiên: cùng bài + cùng đuôi, rồi cùng đuôi, rồi cùng bài, rồi còn lại

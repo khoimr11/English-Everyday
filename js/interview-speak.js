@@ -70,7 +70,7 @@ let cleanup=null;
 const LINKS=["first","then","also","because","so","but","however","for example","for instance","as a result","finally","after that","in addition","therefore","while","although","which","so that","that's why","since","besides","moreover","next","and then","in the end"];
 const NUMW="(?:one|two|three|four|five|six|seven|eight|nine|ten|twenty|thirty|forty|fifty|hundred|hundreds|thousand|million|percent)";
 function analyze(q,role,txt){
-  const L=" "+String(txt).toLowerCase().replace(/[^a-z0-9'%\s,.-]/g," ").replace(/\s+/g," ")+" ";
+  const L=" "+String(txt).toLowerCase().replace(/[’‘]/g,"'").replace(/[^a-z0-9'%\s,.-]/g," ").replace(/\s+/g," ")+" ";
   const toks=L.replace(/[,.]/g," ").split(/\s+/).filter(Boolean),n=toks.length,type=q[4];
   const wp=n>=25&&n<=60?25:n<25?Math.round(25*n/25):n<=80?18:10;
   let cp=0,cn=0,cl="",sig=[];
@@ -87,7 +87,7 @@ function analyze(q,role,txt){
     me=toks.filter(w=>w==="i"||w==="i'm"||w==="i've"||w==="i'd"||w==="my").length>=2;
     cn=[ex,nu,re,me].filter(Boolean).length;cp=Math.round(cn*7.5);cl="Chi tiết "+cn+"/4";sig=[["ví dụ",ex],["số liệu",nu],["lý do",re],["góc nhìn của bạn",me]];
   }
-  const used=LINKS.filter(w=>L.includes(" "+w+" "));const lp=used.length>=2?15:used.length?8:0;
+  const LT=" "+toks.join(" ")+" ";const used=LINKS.filter(w=>LT.includes(" "+w+" "));const lp=used.length>=2?15:used.length?8:0;
   let fil=0;const fl=[];
   toks.forEach((w,k)=>{const p=toks[k-1]||"",nx=toks[k+1]||"";
     if(/^(um+|uh+|uhm|er)$/.test(w)||w==="actually"){fil++;fl.push(w);}
