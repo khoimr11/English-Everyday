@@ -69,5 +69,15 @@ window.DAILY_PHRASES = [
 ["good call", "quyết định hay đấy", "Bringing an umbrella was a good call.", "Mang ô theo là quyết định hay đấy."],
 ["fingers crossed", "cầu mong may mắn", "My interview is tomorrow. Fingers crossed!", "Mai mình phỏng vấn. Cầu mong may mắn!"],
 ["the sooner, the better", "càng sớm càng tốt", "When do you need it? The sooner, the better.", "Bạn cần lúc nào? Càng sớm càng tốt."],
-["step by step", "từng bước một", "Don't worry. We'll learn it step by step.", "Đừng lo. Mình sẽ học từng bước một."]
+["step by step", "từng bước một", "Don't worry. We'll learn it step by step.", "Đừng lo. Mình sẽ học từng bước một."],
+["on my way", "đang trên đường tới", "I'm on my way. See you in five minutes.", "Mình đang tới. Năm phút nữa gặp nhé."],
+["it slipped my mind", "mình quên mất", "Sorry, it slipped my mind. I'll send it now.", "Xin lỗi, mình quên mất. Mình gửi ngay đây."],
+["let's keep it simple", "làm đơn giản thôi", "We don't have much time, so let's keep it simple.", "Không có nhiều thời gian, làm đơn giản thôi."],
+["I'll take care of it", "để mình lo", "Don't worry about the booking. I'll take care of it.", "Đừng lo chuyện đặt chỗ. Để mình lo."],
+["that makes two of us", "mình cũng vậy", "I'm so tired today. – That makes two of us.", "Hôm nay mệt quá. – Mình cũng vậy."],
+["just in case", "phòng khi", "Bring a jacket, just in case it gets cold.", "Mang áo khoác theo, phòng khi trời lạnh."],
+["sounds like a plan", "nghe được đấy", "Lunch at twelve? – Sounds like a plan!", "Trưa mười hai giờ ăn nhé? – Nghe được đấy!"],
+["long story short", "nói ngắn gọn thì", "Long story short, we missed the flight.", "Nói ngắn gọn là tụi mình lỡ chuyến bay."],
+["out of office", "không có mặt ở văn phòng", "I'll be out of office until Monday.", "Tôi sẽ không có mặt ở văn phòng đến thứ Hai."],
+["keep up the good work", "cứ làm tốt như vậy nhé", "Great report! Keep up the good work.", "Báo cáo tốt lắm! Cứ phát huy nhé."]
 ];
