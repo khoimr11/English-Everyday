@@ -313,7 +313,7 @@ route(/^\/stop\/(\w+)\/words$/, id=>{
       $("#skip",v).onclick=()=>{ i++; phase="pick"; draw(); };
       $("#mic",v).onclick=async()=>{ const m=$("#mic",v); m.classList.add("rec"); $("#res",v).textContent="Đang nghe...";
         const h=Speech.listen({}); const tm=setTimeout(()=>h.stop(),2800); const r=await h.promise; clearTimeout(tm); m.classList.remove("rec");
-        const sc=Speech.score(en,r); tries++;
+        const sc=(Speech.score(en,r)||{heard:"",total:0,perWord:[]}); tries++;
         if (sc.total>=60){ Fun.sfx("right"); $("#res",v).innerHTML=`<b style="color:var(--green,#4F7A3A)">${sc.total} điểm, chuẩn rồi!</b>`; ok++; App.later(()=>{ i++; phase="pick"; draw(); },900); }
         else { Fun.sfx("wrong"); $("#res",v).innerHTML=`${sc.total} điểm. ${sc.heard?`Cacao nghe thành “${esc(sc.heard)}”. `:""}${tries<2?"Nghe mẫu và thử lại nhé.":"Không sao, mình sang từ tiếp."}`; if (tries>=2) App.later(()=>{ i++; phase="pick"; draw(); },1600); } };
     }
@@ -377,7 +377,7 @@ route(/^\/stop\/(\w+)\/speak$/, id=>{
     $("#sk",v).onclick=()=>{ i++; draw(); };
     const m=$("#mic",v); if(m) m.onclick=async()=>{ if(m.classList.contains("rec")) return; m.classList.add("rec"); $("#msg",v).textContent="Đang nghe...";
       const h=Speech.listen({}); const tm=setTimeout(()=>h.stop(),Math.max(3500,t.split(" ").length*650)); const r=await h.promise; clearTimeout(tm); m.classList.remove("rec");
-      const sc=Speech.score(t,r); tries++;
+      const sc=(Speech.score(t,r)||{heard:"",total:0,perWord:[]}); tries++;
       const words=$$(".say-line .w",v); (sc.perWord||[]).forEach((pw,k)=>{ if(words[k]) words[k].classList.add(pw.s==="ok"?"ok":"bad"); });
       if (sc.total>=70 || tries>=3){ scores.push(sc.total); Fun.sfx(sc.total>=70?"right":"wrong"); $("#msg",v).innerHTML=`<b>${sc.total}/100</b> ${sc.total>=85?"Tuyệt vời!":sc.total>=70?"Tốt lắm!":"Mình sang câu tiếp nhé."}`; App.later(()=>{ i++; draw(); },1300); }
       else { Fun.sfx("wrong"); $("#msg",v).innerHTML=`<b>${sc.total}/100</b> · ${sc.problems&&sc.problems[0]?sc.problems[0].tip:"Nghe mẫu rồi thử lại."}`; } };

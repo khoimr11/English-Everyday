@@ -106,7 +106,7 @@ function run(t){
       $("#spk",v).onclick=()=>Speech.speak(target); setTimeout(()=>Speech.speak(target),250);
       let busy=false;
       $("#mic",v).onclick=async()=>{ if(busy) return; busy=true; const m=$("#mic",v); m.classList.add("rec"); const h=Speech.listen({}); const tm=setTimeout(()=>h.stop(),Math.max(3000,target.split(" ").length*900)); const r=await h.promise; clearTimeout(tm); m.classList.remove("rec"); busy=false;
-        const sc=Speech.score(target,r); $("#heard",v).textContent=sc.heard?`Cacao nghe được: “${sc.heard}” · ${sc.total} điểm`:"Chưa nghe rõ, thử lại nhé"; if(!sc.heard) return; const good=sc.total>=65; if(!good) mistakes.push(x); feedback(good, target, `<p>${sc.total} điểm phát âm</p>`); };
+        const sc=(Speech.score(target,r)||{heard:"",total:0,perWord:[]}); $("#heard",v).textContent=sc.heard?`Cacao nghe được: “${sc.heard}” · ${sc.total} điểm`:"Chưa nghe rõ, thử lại nhé"; if(!sc.heard) return; const good=sc.total>=65; if(!good) mistakes.push(x); feedback(good, target, `<p>${sc.total} điểm phát âm</p>`); };
       $("#skip",v).onclick=()=>{ i++; next(); };
       $("#chk",v).style.visibility="hidden";
     }

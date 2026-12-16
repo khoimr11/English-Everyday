@@ -173,7 +173,7 @@ function runTest(onDone, opts={}){
       $("#skS",v).onclick=()=>{ res.S=null; si++; intro(); };
       $("#mic",v).onclick=async()=>{ const m=$("#mic",v); if (m.classList.contains("rec")) return; m.classList.add("rec"); $("#msg",v).textContent="Đang nghe...";
         const h=Speech.listen({}); const tm=setTimeout(()=>h.stop(),Math.max(3500,it.t.split(" ").length*600)); const r=await h.promise; clearTimeout(tm); m.classList.remove("rec");
-        const sc=Speech.score(it.t,r); tries++;
+        const sc=(Speech.score(it.t,r)||{heard:"",total:0,perWord:[]}); tries++;
         if (!sc.heard && tries<2){ $("#msg",v).textContent="Cacao chưa nghe rõ. Kiểm tra quyền micro rồi thử lại nhé."; return; }
         scores.push(sc.total); s.answer(it, sc.total>=72); $("#msg",v).innerHTML=`<b>${sc.total}/100</b> · phát âm ${sc.accuracy}%`; App.later(q,900); };
     }

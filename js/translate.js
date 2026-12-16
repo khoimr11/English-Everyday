@@ -162,7 +162,7 @@ route(/^\/translate\/(A1|A2|B1|B2|mix)(?:\/([a-z]+))?$/, (lv,tp)=>{
       $("#echo",v).onclick=async()=>{ const b=$("#echo",v); if(b.disabled) return; b.disabled=true; const box=$("#echoRes",v);
         box.innerHTML=`<p class="small muted">🔊 Nghe câu mẫu…</p>`; await Speech.speak(q.en[0]); if(!alive||!b.isConnected) return;
         if(Speech.srOK){ box.innerHTML=`<p class="tr-you">🎙️ Đến lượt bạn, nhắc lại câu vừa nghe</p>`; const h=Speech.listen({}); hnd=h; const tm=setTimeout(()=>h.stop(),Math.max(3500,q.en[0].split(" ").length*750)); const res=await h.promise; clearTimeout(tm); hnd=null; if(!alive||!b.isConnected) return;
-          const sc=res&&res.alts&&res.alts.length?Speech.score(q.en[0],res):null;
+          const sc=res&&res.alts&&res.alts.length?(Speech.score(q.en[0],res)||{heard:"",total:0,perWord:[]}):null;
           box.innerHTML=sc&&sc.heard?`<div class="cl-res"><div class="cl-score" style="--s:${sc.total}">${sc.total}</div><div class="cl-words">${(sc.perWord||[]).map(p=>`<span class="${p.s==="ok"?"ok":"bad"}">${esc(p.w)}</span>`).join(" ")}</div></div>`:`<p class="small muted">Chưa nghe rõ, thử lại nhé.</p>`;
           if(sc&&sc.heard) Fun.sfx(sc.total>=80?"right":"tap"); }
         else { box.innerHTML=`<p class="tr-you">🗣️ Nhắc lại thành tiếng theo mẫu, rồi nghe bản chậm để so</p>`; await new Promise(r=>App.later(r,600+q.en[0].split(" ").length*450)); if(!alive||!b.isConnected) return; await Speech.speak(q.en[0],{slow:true}); }
