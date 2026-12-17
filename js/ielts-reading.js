@@ -192,7 +192,7 @@ route(/^\/ielts-reading(?:\/([a-z]+))?$/, id=>{
         fb.innerHTML=`<b>${right?"✓ Đúng":"✗ Sai"}</b>${right?"":" · Bạn chọn: "+(ans[n]?esc(KEY[ans[n]]):"chưa chọn")}. Đáp án: <em>${esc(FULL[q[1]]||q[1])}</em><br>${esc(q[2])}`; });
       const f=store("ieltsRead"), xpd=store("ieltsReadXP"), dd=today(); let xp=0;
       if(typeof f[d.id]!=="number"||ok>f[d.id]) f[d.id]=ok;
-      if(xpd[d.id]!==dd){ xpd[d.id]=dd; xp=5+ok; addXP(xp); }
+      if(ok>0&&xpd[d.id]!==dd){ xpd[d.id]=dd; xp=5+ok; addXP(xp); }
       save();
       $("#irdGo",v).remove();
       if(ok===d.q.length&&A.confetti){ try{ A.confetti(); }catch(e){} }

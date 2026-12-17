@@ -9,16 +9,17 @@ const BAD_ABBR=/\b(Mr|Mrs|Ms|Dr|St|vs|etc|No|Inc|Ltd|Co|Jr|Sr)\./;
 const lc=s=>s.toLowerCase();
 const NEAR={to:["by","at","in"],by:["to","with","in"],in:["with","at","on","for","about","of"],on:["with","about","in","for"],at:["about","in","for"],of:["about","with","for","in"],from:["for","of"],about:["of","on","in","at"],for:["from","in","at","on"],with:["in","of","by","on"]};
 const ADJ=/(ful|ous|able|ible|ive|ic|al|less|ing|ness|ment|ant|ent)$/;
-const HOMO=new Set("look taste break start work play walk rest drink stop turn change cost order visit email copies stalls reason rule page pages price prices head service photo message second doctor staff card coffee train cook plan call fish face build give take want".split(" "));
-const DET=new Set("the a an my your his her its our their this that these those many some any few several every each no more most other another two three four five six seven eight nine ten".split(" "));
+const HOMO=new Set("look taste break start work play walk rest drink stop turn change cost order visit email copies stalls reason rule page pages price prices head service photo message second doctor staff card coffee train cook plan call fish face build give take want testing plans sounds feels builds negative focus press".split(" "));
+const DET=new Set("the a an my your his her its our their this that these those many some any few several every each no more most other another two three four five six seven eight nine ten eleven twelve twenty thirty forty fifty hundred thousand".split(" "));
 const SUBJ=new Set("i you he she it we they who to can could will would should must may might did do does not never also always just then".split(" "));
 const AUX=new Set("was were is are be been being get got had has have".split(" "));
 const CLUSTERS=["nothing something anything everything","items things objects products goods stuff","big large huge","quick fast rapid","buy purchase","choose select pick","start begin","help assist support","people persons","job work career","road street path way","picture photo image","friend buddy mate","shop store market","message note letter email"].map(x=>x.split(" "));
-let SENTS=null, BIG=null, WORDS=null, ROLE=null;
+const INTS=/^(very|so|too|more|most|quite|really|less|extremely)$/, CMP=/^(harder|easier|better|higher|lower|older|bigger|smaller|larger|faster|slower|newer|cheaper|longer|shorter|stronger|simpler|safer|later)$/;
+let SENTS=null, BIG=null, WORDS=null, ROLE=null, ADJEV=null;
 
 function build(){
   if(SENTS) return;
-  SENTS=[]; BIG=new Set(); WORDS={}; ROLE={};
+  SENTS=[]; BIG=new Set(); WORDS={}; ROLE={}; ADJEV={};
   (window.LIBRARY||[]).forEach(r=>{
     const lower=new Set(), cap=new Set();
     String(r.text||"").split(/\n\s*\n/).forEach(par=>{
@@ -27,7 +28,7 @@ function build(){
         const s=raw.trim(), ws=s.split(" ");
         // bigram corpus (để loại từ gây nhiễu cũng vừa chỗ trống)
         const toks=ws.map(w=>lc(w.replace(/[^A-Za-z]/g,"")));
-        for(let i=0;i<toks.length-1;i++) if(toks[i]&&toks[i+1]){ BIG.add(toks[i]+" "+toks[i+1]);
+        for(let i=0;i<toks.length-1;i++) if(toks[i]&&toks[i+1]){ BIG.add(toks[i]+" "+toks[i+1]); if(INTS.test(toks[i])) ADJEV[toks[i+1]]=1;
           const r=ROLE[toks[i+1]]=ROLE[toks[i+1]]||{n:0,v:0}; if(DET.has(toks[i])) r.n++; else if(SUBJ.has(toks[i])) r.v++; }
         ws.forEach((w,i)=>{ const m=/^([A-Za-z]+)[,.!?]?$/.exec(w); if(!m) return; (i>0&&/^[a-z]/.test(m[1])?lower:cap).add(m[1]); });
         if(ws.length<7||ws.length>16) return;
@@ -73,8 +74,10 @@ function distract(q,c){
   const opp=d=>{ const r=ROLE[d]||{n:0,v:0}; return sl==="n"?(r.v>=2&&r.n===0):(r.n>=2&&r.v===0); };
   const base=d=>d!==c.l&&!ban.has(d)&&!fits(d)&&!PREP.has(d)&&!STOP.has(d)&&!inS.has(d)&&d.length>=4&&Math.abs(d.length-c.l.length)<=2
     &&d.slice(0,4)!==c.l.slice(0,4)&&!d.includes(c.l)&&!c.l.includes(d)&&opp(d)&&!DET.has(d)&&!HOMO.has(d)&&(sl==="n"||!ADJ.test(d));
+  const nxt=lc((q.ws[c.i+1]||"").replace(/[^A-Za-z]/g,"")), adjSlot=sl==="a"||INTS.test(prev)||(sl==="n"&&nxt&&!PREP.has(nxt)&&!SUBJ.has(nxt)&&!AUX.has(nxt)&&!/^(and|but|or|than|that|as|if|when|because|which|who|where)$/.test(nxt));
+  const noAdj=d=>!(adjSlot&&(ADJEV[d]||CMP.test(d))), noGer=d=>!(/ing$/.test(c.l)&&(PREP.has(prev)||prev==="by")&&/ing$/.test(d));
   const all=new Set(own); Object.keys(WORDS).forEach(k=>WORDS[k].forEach(w=>all.add(w)));
-  const good=[...all].filter(base), pick=[];
+  const good=[...all].filter(base).filter(noAdj).filter(noGer), pick=[];
   // ưu tiên: cùng bài + cùng đuôi, rồi cùng đuôi, rồi cùng bài, rồi còn lại
   const tiers=[d=>own.has(d)&&sfx(d)===sf, d=>sfx(d)===sf, d=>own.has(d), d=>true];
   tiers.forEach(t=>A.shuffle(good.filter(d=>!pick.includes(d)&&t(d))).forEach(d=>{ if(pick.length<3) pick.push(d); }));

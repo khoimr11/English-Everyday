@@ -7,6 +7,7 @@ const best=()=>(A.state&&A.state.flags&&A.state.flags.dialogBest)||0;
 const mascot=(m)=>{ try{ return window.Fun&&Fun.mascot?Fun.mascot(m,110,"float"):""; }catch(e){ return ""; } };
 const sfx=k=>{ try{ window.Fun&&Fun.sfx&&Fun.sfx(k); }catch(e){} };
 const say=t=>{ try{ if(window.Speech&&Speech.speak) Speech.speak(t); }catch(e){} };
+const GEN=/^(thanks?\b|thank you\b|sounds (good|great)|that (is|sounds) (a |so )?(good|great|nice|kind)|(yes|no|sure|okay|ok)[,.! ]*(please)?[.!]?$|of course|here you are|you are welcome)/i;
 const okStr=s=>typeof s==="string"&&s.trim().length>0&&s.length<=90;
 
 // Làm phẳng hội thoại: bot, trả lời mẫu, bot, trả lời mẫu...
@@ -29,6 +30,7 @@ function makeRound(used){
     for(let st=0;st<flat.length;st+=2) for(let n=MINL;n<=MAXL;n++){
       const seg=flat.slice(st,st+n); if(seg.length<n||seg.some(x=>!x)) break;
       if(new Set(seg.map(x=>x.en.toLowerCase())).size<n) continue;
+      if(seg.filter(x=>!x.bot&&GEN.test(x.en)).length>1) continue;
       opts.push(seg);
     }
     if(!opts.length) continue;
