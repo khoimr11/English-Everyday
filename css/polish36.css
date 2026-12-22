@@ -1,0 +1,91 @@
+/* polish36: second visual pass (screens polish31 did not cover). Loads after polish31.css. Remove the <link> to roll back. */
+
+/* shared depth tokens (built on polish31's --p31-edge) */
+:root{--p36-card:var(--p31-edge),0 1px 2px rgba(60,35,20,.08),0 10px 18px -14px rgba(60,35,20,.5);
+  --p36-line:color-mix(in oklab,var(--terra) 18%,var(--stroke));
+  --p36-go:linear-gradient(150deg,#C97A5E,#9A4E36);
+  --p36-go-sh:inset 0 1px 0 rgba(255,240,225,.4),0 6px 12px -6px rgba(120,55,30,.7)}
+[data-theme="dark"]{--p36-card:var(--p31-edge),0 1px 2px rgba(0,0,0,.3),0 10px 20px -14px rgba(0,0,0,.7)}
+
+/* 1. Back link: a real pill instead of floating text */
+#view>a.btn.sm.ghost,:is(.cw-wrap,.ag-wrap)>a.btn.sm.ghost{background:color-mix(in oklab,var(--surface-hi) 70%,transparent);border:1px solid var(--p36-line);box-shadow:var(--p36-card);margin-left:0!important;padding-left:12px;padding-right:16px}
+
+/* 2. Disabled primary: calm and readable, not a washed-out CTA (!important beats app.css .btn.primary) */
+#view .btn.primary[disabled]{opacity:.8;background:var(--surface-lo)!important;color:var(--ink2)!important;border:1px dashed color-mix(in oklab,var(--terra) 40%,transparent);box-shadow:none;text-shadow:none}
+
+/* 3. Stat blocks (review, practice) match the tile radius */
+.card.stat.blk{border-radius:22px}
+.card.stat.blk:is(.c-terra,.c-olive,.c-umber){text-shadow:0 1px 2px rgba(35,18,8,.38)}
+h1:has(+p.sub){text-wrap:balance}
+#view>div>h1:not(.display){line-height:1.2;letter-spacing:-.028em}
+
+/* 4. Shop: title on one line, four tabs in one row */
+#view .row.between:has(+.ptabs) h1.display{font-size:32px;white-space:nowrap}
+.ptabs a{box-shadow:var(--p36-card)}
+.ptabs a.on{box-shadow:var(--p36-go-sh)}
+@media (max-width:420px){.ptabs{gap:6px}.ptabs a{padding:9px 13px}}
+.shop-grid .item{border-radius:22px}
+
+/* 5. Wardrobe: slots as cards, choices as pills */
+.wardrobe .slot{padding:12px 14px;border-radius:var(--r-lg);border:1px solid var(--stroke);background:color-mix(in oklab,var(--surface-hi) 72%,transparent);box-shadow:var(--p36-card)}
+.wardrobe .wchip{border-radius:999px;padding:9px 16px}
+.wardrobe .wchip.on{background:var(--p36-go);color:#FFF8F1;border-color:transparent;box-shadow:var(--p36-go-sh)}
+.wardrobe .slot a.small{align-self:center;padding:8px 13px;border-radius:999px;border:1px dashed color-mix(in oklab,var(--terra) 50%,transparent);font-weight:600}
+
+/* 6. Album: locked postcards stay legible */
+.pc-mini.lock.in{opacity:.82;filter:grayscale(.85)}
+[data-theme="dark"] .pc-mini.lock.in{filter:grayscale(.85) brightness(.82)}
+
+/* 7. Grammar map and tenses: card depth, accent bar, tappable rows */
+.kn-card{border:1px solid var(--stroke);box-shadow:var(--p36-card)}
+.kn-card>h2::before{content:"";width:4px;height:.95em;border-radius:4px;background:linear-gradient(180deg,var(--clay),var(--terra));flex:none}
+.kn-mod,.kn-say{border:1px solid var(--p36-line);box-shadow:var(--p31-edge),0 6px 10px -9px rgba(60,35,20,.55)}
+.kn-mod:active,.kn-say:active{transform:scale(.97);filter:brightness(.96)}
+
+/* 8. Writing list: "fits you" chip, readable meta */
+.wr-grid .task .badge{background:color-mix(in oklab,var(--terra) 14%,transparent);border-color:color-mix(in oklab,var(--terra) 34%,transparent);color:#8E432C;font-weight:700}
+[data-theme="dark"] .wr-grid .task .badge{color:#F0B9A0}
+.wr-grid .task .t span{color:var(--ink2);line-height:1.5}
+
+/* 9. Level test: current step visible in dark theme too */
+.ts{box-shadow:var(--p31-edge)}
+#view .ts.cur,[data-theme="dark"] #view .ts.cur{background:var(--p36-go);color:#FFF8F1;border-color:transparent;box-shadow:var(--p36-go-sh)}
+
+/* 10. 30-day plan */
+.p30-d{border:1px solid var(--stroke);border-radius:var(--r-lg);box-shadow:var(--p36-card)}
+.p30-d.cur{outline:2px solid var(--terra);box-shadow:var(--p31-edge),0 14px 24px -16px rgba(150,70,40,.8)}
+.p30-d.cur .p30-c{background:var(--p36-go);border-color:transparent;color:#FFF8F1;box-shadow:var(--p36-go-sh)}
+.p30-d .chip{border:1px solid var(--p36-line)}
+
+/* 11. Games: word rain, speed match, wordle */
+.glass.gm-end{border-radius:28px;background-clip:padding-box;border-top:4px solid var(--terra)}
+.sm-top{padding:8px 16px;border-radius:999px;border:1px solid var(--stroke);background:color-mix(in oklab,var(--surface-hi) 78%,transparent);box-shadow:var(--p36-card)}
+.sm-score{font-variant-numeric:tabular-nums;color:#3F7D12}
+[data-theme="dark"] .sm-score{color:#9BD466}
+.sm-grid .ls-m{border-width:1px 1px 4px;border-color:var(--p36-line);box-shadow:var(--p36-card)}
+.sm-grid .ls-m.sel{border-color:#5B9BD5}
+.sm-grid .ls-m.done{border-color:#58A700}
+.wd-bar .btn.ghost{border:1px solid var(--p36-line);background:color-mix(in oklab,var(--surface-hi) 70%,transparent)}
+.wd-tile:not([class*=" "]){box-shadow:inset 0 2px 5px rgba(60,35,20,.12)}
+.wd-key{box-shadow:var(--p31-edge),0 3px 0 -1px rgba(60,35,20,.2)}
+
+/* 12. Story scenes: current one highlighted, locked ones readable */
+.st-list a{box-shadow:var(--p36-card)}
+.st-list a:not(.lock){border-left:4px solid var(--terra)}
+.st-list a.lock{opacity:.68;border-style:dashed;box-shadow:none}
+
+/* 13. Core words and animated grammar tiles */
+.cw-topic,.ag-card{box-shadow:var(--p36-card);transition:transform .25s var(--spring),border-color .25s}
+.cw-topic small,.ag-card small{color:var(--ink2)}
+.cw-topic:hover,.ag-card:hover{border-color:color-mix(in oklab,var(--terra) 45%,transparent)}
+.cw-search{box-shadow:inset 0 1px 3px rgba(60,35,20,.1)}
+
+/* 14. Roadmap: depth on stations; keep the "you are here" cat off the text */
+.rm-pill,.rm-n a{box-shadow:var(--p36-card)}
+.rm-pill:not(.cur){border-color:var(--stroke)}
+.rm-path{padding-top:30px}
+.rm-n.here a{padding-right:52px}
+
+/* 15. Vocab world: friends card no longer glares in dark */
+[data-theme="dark"] .vw-hero~a.rm-cta{background:linear-gradient(120deg,#3A2730,#2E2636)!important;color:var(--ink)!important;border:1px solid var(--stroke)}
+[data-theme="dark"] .vw-hero~a.rm-cta small{color:var(--ink2)!important}

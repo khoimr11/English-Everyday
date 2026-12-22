@@ -257,7 +257,7 @@ function popWord(word, x, y){
   if (!clean) return;
   const p=document.createElement("div"); p.className="pop glass strong";
   p.innerHTML = `<div class="row between"><b style="font-size:18px">${esc(d?d.w:clean)}</b>${speakBtn(d?d.w:clean)}</div>`+
-   (d?`<div style="color:var(--accent2)">/${esc(d.ipa)}/</div><div style="margin-top:6px">${esc(d.vi)}</div><div class="small muted" style="margin-top:6px">${esc(d.ex)}</div>
+   (d?`${d.ipa?`<div style="color:var(--accent2)">/${esc(d.ipa)}/</div>`:""}<div style="margin-top:6px">${esc(d.vi)}</div><div class="small muted" style="margin-top:6px">${esc(d.ex)}</div>
        <div class="row" style="margin-top:10px"><button class="btn sm" data-addcard="${esc(d.w)}">+ Thêm vào ôn tập</button></div>`
      :`<div class="small muted" style="margin-top:6px">Chưa có trong từ điển của app.</div><a class="small" target="_blank" rel="noopener" href="https://dictionary.cambridge.org/dictionary/english-vietnamese/${encodeURIComponent(clean.toLowerCase())}">Tra Cambridge →</a>`);
   document.body.appendChild(p);
@@ -990,7 +990,7 @@ route(/^\/review-stats$/, ()=>{
   v.innerHTML=`${backLink("/vocab","Từ vựng")}<div class="reveal"><h1 style="font-size:clamp(28px,5vw,44px)">Tiến độ ghi nhớ</h1><p class="sub">${all.length} thẻ trong lịch ôn.</p></div>
    <div class="grid g4 section">${b.map(([l,n],k)=>`<div class="card stat ${blk([2,4,1,6][k])} reveal" style="border-radius:var(--r-lg)"><b>${n}</b><span>${l}</span></div>`).join("")}</div>
    <section class="section"><div class="section-head reveal"><h2>Lịch ôn 7 ngày tới</h2></div><div class="glass card reveal"><div class="stack">${week.map((n,i)=>`<div class="row"><span class="small" style="width:72px">${i===0?"Hôm nay":new Date(Date.now()+i*DAY).toLocaleDateString("vi-VN",{weekday:"short",day:"numeric",month:"numeric"})}</span><div class="bar" style="flex:1;margin:0;height:10px"><i style="width:${n/mx*100}%"></i></div><b class="small" style="width:36px;text-align:right">${n}</b></div>`).join("")}</div></div></section>
-   ${hard.length?`<section class="section"><div class="section-head reveal"><h2>Từ hay quên</h2><span class="muted small">Quên từ 2 lần trở lên</span></div><div class="glass reveal" style="padding:8px 16px">${hard.map(c=>{ const d=DICT[c.w.toLowerCase()]||{}; return `<div class="ex-line">${speakBtn(c.w)}<div style="flex:1"><b>${esc(c.w)}</b> <span class="ipa" style="font-size:14px">/${esc(d.ipa||"")}/</span><div class="small muted">${esc(d.vi||"")} · quên ${c.lapses} lần</div></div></div>`; }).join("")}</div></section>`:""}`;
+   ${hard.length?`<section class="section"><div class="section-head reveal"><h2>Từ hay quên</h2><span class="muted small">Quên từ 2 lần trở lên</span></div><div class="glass reveal" style="padding:8px 16px">${hard.map(c=>{ const d=DICT[c.w.toLowerCase()]||{}; return `<div class="ex-line">${speakBtn(c.w)}<div style="flex:1"><b>${esc(c.w)}</b> ${d.ipa?`<span class="ipa" style="font-size:14px">/${esc(d.ipa)}/</span>`:""}<div class="small muted">${esc(d.vi||"")} · quên ${c.lapses} lần</div></div></div>`; }).join("")}</div></section>`:""}`;
 });
 route(/^\/deck\/([\w-]+)$/, key=>{
   const d=allDecks().find(x=>x.key===key); if(!d) return go("/vocab"); const v=view();
