@@ -53,7 +53,7 @@
   function decorate() {
     // only on a real route change: games and same-hash re-renders rewrite #view and must not replay
     const h = location.hash || "#/";
-    if (stopped || mq.matches || h === lastHash || !view.firstElementChild) return;
+    if (stopped || mq.matches || h === lastHash || !view.firstElementChild || view.querySelector(".need-wait")) return;
     lastHash = h;
     try { stagger(); view.querySelectorAll(COUNT).forEach(countUp); } catch (e) { console.warn("motion-pro", e); }
   }

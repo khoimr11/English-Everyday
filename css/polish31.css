@@ -1,0 +1,70 @@
+/* polish31: visual-only refinement. Loads last (after motion-pro.css). Remove the <link> to roll back. */
+
+/* 1. Surfaces: swap gritty plaster noise for smooth warm glass */
+:root{--tex:none;--mottle:none;
+  --p31-edge:inset 0 1px 0 rgba(255,252,246,.75);
+  --shadow:var(--p31-edge),0 1px 2px rgba(70,45,25,.07),0 6px 14px -8px rgba(70,45,25,.18),0 22px 40px -26px rgba(70,45,25,.42);
+  --r-xl:24px;--r-lg:20px}
+[data-theme="dark"]{--p31-edge:inset 0 1px 0 rgba(255,232,205,.09);
+  --bg:#261C16;--bg2:#1B1410;
+  --surface:#382B22;--surface-hi:#453529;--surface-lo:#30241D;
+  --stroke:rgba(255,229,204,.13);
+  --shadow:var(--p31-edge),0 1px 2px rgba(0,0,0,.32),0 8px 18px -10px rgba(0,0,0,.5),0 24px 44px -28px rgba(0,0,0,.75)}
+[data-theme="dark"] .ambient{background-image:
+  radial-gradient(760px 520px at 8% -6%,rgba(208,122,92,.20),transparent 64%),
+  radial-gradient(700px 640px at 108% 104%,rgba(196,160,113,.10),transparent 62%),
+  linear-gradient(180deg,var(--bg),var(--bg2));background-size:auto;background-blend-mode:normal}
+
+/* 2. Type: titles and kickers that wrap cleanly */
+h1,h2,h3,.display,.tile h4,.sub,.eyebrow{text-wrap:balance}
+.eyebrow{font-size:11.5px;letter-spacing:.11em;font-weight:700;line-height:1.55}
+.blk .label{letter-spacing:.14em}
+h1.display{letter-spacing:-.035em;line-height:1.08}
+.sub{line-height:1.55;text-wrap:pretty}
+.ring span,.stat,.ird-n{font-variant-numeric:tabular-nums}
+
+/* 3. Section headers with a cocoa accent bar */
+.section-head h2,.fs-h h2{letter-spacing:-.028em}
+.section-head h2::before,.fs-h h2::before{content:"";display:inline-block;width:4px;height:.82em;margin-right:9px;vertical-align:-.04em;border-radius:4px;
+  background:linear-gradient(180deg,var(--clay),var(--terra))}
+
+/* 4. Cards: one radius family, layered depth */
+.hero,.hero.blk{border-radius:28px}
+.glass{box-shadow:var(--shadow)}
+.tile.blk{border-radius:22px;box-shadow:inset 0 1px 0 rgba(255,250,240,.32),inset 0 0 0 1px rgba(255,250,240,.08),0 2px 4px rgba(60,35,20,.12),0 16px 28px -18px rgba(60,35,20,.6)}
+/* grid of .task cards (Me): the list-row divider rule was squaring their corners */
+.grid>.task,.grid>.task+.task{border-radius:var(--r-lg);border:1px solid var(--stroke)}
+
+/* 5. Contrast on coloured blocks */
+:root:not([data-theme="dark"]) .tile.blk.c-clay{--c:#B57450}
+:root:not([data-theme="dark"]) .hero.blk.c-olive-d{--c:#565E40}
+.hero.blk.c-olive-d .eyebrow{color:#F1E6CE}
+.tile.blk:is(.c-clay,.c-terra,.c-rose,.c-olive-d,.c-umber) :is(h4,.foot,.badge),.hero.blk.c-olive-d :is(h1,.sub){text-shadow:0 1px 2px rgba(35,18,8,.38)}
+.tile.blk .badge{font-weight:700;letter-spacing:.01em;background:rgba(255,250,242,.24);border-color:rgba(255,250,242,.42)}
+.tile.blk:is(.c-sand,.c-beige,.c-sage,.c-tan) .badge{background:rgba(255,252,246,.6);border-color:rgba(94,74,60,.2)}
+[data-theme="dark"] .tile.blk:is(.c-sand,.c-beige,.c-sage,.c-tan) .badge{background:rgba(255,240,220,.14);border-color:rgba(255,235,210,.22)}
+.j-hero-in .eyebrow{color:#6E2F1B;text-shadow:0 1px 2px rgba(255,246,232,.75)}
+[data-theme="dark"] .j-hero-in .eyebrow{color:#F4C3A4;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+:root:not([data-theme="dark"]) :is(.task .t span,.ird-card .t span,.cl-grp small,.tile p){color:var(--ink2)}
+
+/* 6. List rows: skill items, IELTS passages */
+.sk-item,.ird-card{box-shadow:var(--p31-edge),0 1px 2px rgba(60,35,20,.08),0 10px 18px -14px rgba(60,35,20,.5);transition:transform .25s var(--spring),box-shadow .25s,border-color .25s,filter .2s}
+.sk-item:hover,.ird-card:hover{border-color:color-mix(in oklab,var(--terra) 45%,transparent);box-shadow:var(--p31-edge),0 14px 24px -16px rgba(80,40,20,.65)}
+.sk-item:active,.ird-card:active,.cl-grp:active{filter:brightness(.96);transform:scale(.98)}
+.sk-item .t b{font-weight:700;letter-spacing:-.012em}
+.ird-n{background:linear-gradient(150deg,#C97A5E,#9A4E36)!important;color:#FFF6EE!important;box-shadow:inset 0 1px 0 rgba(255,240,225,.4),0 4px 8px -4px rgba(120,55,30,.7)}
+.ird-best{padding:4px 9px;border-radius:999px;background:color-mix(in oklab,var(--warn) 15%,transparent);white-space:nowrap}
+.cl-grp{box-shadow:var(--shadow)}
+
+/* 7. Buttons and controls */
+.btn.primary{box-shadow:inset 0 1px 0 rgba(255,240,225,.45),inset 0 -2px 0 rgba(60,20,8,.22),0 2px 3px rgba(90,40,20,.18),0 12px 22px -10px rgba(150,70,40,.7)}
+.btn:not(.primary):not(.good):not(.bad):not(.rec):not(.ghost){border-color:color-mix(in oklab,var(--terra) 22%,var(--stroke));
+  box-shadow:var(--p31-edge),0 1px 2px rgba(60,35,20,.1),0 8px 14px -10px rgba(60,35,20,.5)}
+.seg .lens{background:linear-gradient(160deg,#C97A5E,#9A4E36);box-shadow:inset 0 1px 0 rgba(255,240,225,.4),0 6px 12px -6px rgba(120,55,30,.7)}
+.tabbar .lens{background:linear-gradient(160deg,#858A69,#596040);box-shadow:inset 0 1px 0 rgba(255,250,235,.38),0 8px 14px -8px rgba(40,45,20,.75)}
+[data-theme="dark"] .tabbar .lens{background:linear-gradient(160deg,#737A55,#4C5336)}
+[data-theme="dark"] .tabbar a.on,[data-theme="dark"] .seg button.on{color:#FFF8EF}
+.msg.bot .bub{box-shadow:var(--shadow)}
+/* home stat cards sit in a clipped horizontal scroller: keep their shadow tight */
+.dash>.dash-c{box-shadow:var(--p31-edge),0 4px 10px -8px rgba(70,45,25,.4)}
+[data-theme="dark"] .ws-bar{background:rgba(255,232,205,.13)}

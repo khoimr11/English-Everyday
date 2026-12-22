@@ -18,6 +18,7 @@ const I = {
  home:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
  path:'<path d="M5 19c4 0 4-6 7-6s3 6 7 6M5 5c4 0 4 6 7 6s3-6 7-6"/><circle cx="5" cy="5" r="1.6"/><circle cx="19" cy="19" r="1.6"/>',
  plus:'<path d="M12 5v14M5 12h14"/>',
+ brain:'<path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 3 3V4zM15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-3 3V4z"/>',
  cards:'<rect x="3" y="6" width="14" height="14" rx="3"/><path d="M7 3h11a3 3 0 0 1 3 3v11"/>',
  mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
@@ -50,7 +51,7 @@ const I = {
  keyboard:'<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/>'
 };
 const ic = (n,extra="") => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ${extra}>${I[n]||""}</svg>`;
-const IC3 = {cards:"🃏",book:"📖",grid:"🗺️",plane:"✈️",ear:"🎧",pen:"✍️",sound:"🔊",timer:"⏱️",chat:"💬",repeat:"🔁",check:"✅",star:"⭐",user:"👤",flame:"🔥",send:"💌",mic:"🎙️",speaker:"📻",globe:"🌏",path:"🧭",play:"▶️",lock:"🔒",sun:"☀️",moon:"🌙",keyboard:"⌨️",copy:"📋",head:"🗣️",bolt:"⚡",stop:"⏹️",turtle:"🐢",back:"⬅️",chev:"➡️"};
+const IC3 = {brain:"🧠",cards:"🃏",book:"📖",grid:"🗺️",plane:"✈️",ear:"🎧",pen:"✍️",sound:"🔊",timer:"⏱️",chat:"💬",repeat:"🔁",check:"✅",star:"⭐",user:"👤",flame:"🔥",send:"💌",mic:"🎙️",speaker:"📻",globe:"🌏",path:"🧭",play:"▶️",lock:"🔒",sun:"☀️",moon:"🌙",keyboard:"⌨️",copy:"📋",head:"🗣️",bolt:"⚡",stop:"⏹️",turtle:"🐢",back:"⬅️",chev:"➡️"};
 const ic3 = (n,size=34) => (window.Art && IC3[n] && Art.slug(IC3[n])) ? Art.img(IC3[n],size,"ic3") : ic(n,'width="22" height="22"');
 App.ic = ic;
 
@@ -93,6 +94,7 @@ App.mergeState = function(r){
   st.essays=uniq(st.essays,r.essays,e=>e.d+"|"+e.title+"|"+e.n);
   st.dict=uniq(st.dict,r.dict,e=>e.d+"|"+e.sc+"|"+e.n);
   st.badges={...(r.badges||{}),...(st.badges||{})};
+  st.vdict={...(r.vdict||{}),...(st.vdict||{})}; for (const [k,d] of Object.entries(st.vdict)) if(!DICT[k]) DICT[k]=d;
   const isO=x=>x&&typeof x==="object"&&!Array.isArray(x);
   const deep=(a,b)=>{ for (const [k,v] of Object.entries(b)){ const c=a[k]; if (c==null) a[k]=v; else if (typeof v==="number"&&typeof c==="number") a[k]=Math.max(c,v); else if (v===true&&c===false) a[k]=true; else if (isO(c)&&isO(v)) deep(c,v); } };
   for (const [k,v] of Object.entries(r.flags||{})){ if (st.flags[k]==null || (typeof v==="number" && v>st.flags[k])) st.flags[k]=v; else if (isO(st.flags[k])&&isO(v)) deep(st.flags[k],v); }
@@ -360,7 +362,7 @@ function render(){ App._gen++; try{ applyUnitVariant(); }catch(e){}
   Speech.stop(); $$(".pop").forEach(p=>p.remove()); $$("body > .composer").forEach(c=>c.remove());
   if (!st.profile.onboarded){ onboarding(); updateTabbar(""); return; }
   const h = location.hash.slice(1) || "/";
-  if (h !== "/" && window.Need && !Need.ready() && Need.needs(h)){ const v=view(); v.innerHTML='<div class="glass" style="margin:24px auto;padding:28px;text-align:center;max-width:420px"><div style="font-size:34px">🐱</div><p class="sub" style="margin-top:8px">Cacao đang mở bài, chờ chút nhé…</p></div>'; updateTabbar(h); Need.load().then(()=>{ if ((location.hash.slice(1)||"/")===h) render(); }); return; }
+  if (h !== "/" && window.Need && !Need.ready() && Need.needs(h)){ const v=view(); v.innerHTML='<div class="glass need-wait" style="margin:24px auto;padding:28px;text-align:center;max-width:420px"><div style="font-size:34px">🐱</div><p class="sub" style="margin-top:8px">Cacao đang mở bài, chờ chút nhé…</p></div>'; updateTabbar(h); Need.load().then(()=>{ if ((location.hash.slice(1)||"/")===h) render(); }); return; }
   const run = () => { for (const [re,fn] of routes){ const m=h.match(re); if (m){ const v=view(); fn(...m.slice(1)); updateTabbar(h); reveal(v); window.scrollTo({top:0,behavior:"instant"}); return true; } } return false; };
   const same = render._last===h; render._last=h;
   const vt = document.startViewTransition && !same && !matchMedia("(prefers-reduced-motion: reduce)").matches && document.visibilityState==="visible";
@@ -486,7 +488,7 @@ route(/^\/quick$/, ()=>{
 });
 function sayHello(){ const h=new Date().getHours(); return h<11?"Chào buổi sáng":h<14?"Chào buổi trưa":h<18?"Chào buổi chiều":"Chào buổi tối"; }
 const SKC={V:["Từ vựng","#6B7152"],L:["Nghe","#5B7FA6"],S:["Nói","#5E8A5A"],R:["Đọc","#B8654A"],W:["Viết","#8C6BA8"],G:["Ngữ pháp","#A88A5C"]};
-function skOf(x){ const h=x.href||""; if (/review|daily-words|vocab|mindmap/.test(h)) return "V"; if (/dictation/.test(h)) return "L"; if (/write/.test(h)) return "W"; if (/read\//.test(h)) return "R"; if (/sounds|topic|dialog|chat|fluency|travel/.test(h)) return "S"; if (/unit\/\d+\/(listen)/.test(h)) return "L"; if (/unit\/\d+\/(read)/.test(h)) return "R"; if (/unit\/\d+\/(write)/.test(h)) return "W"; if (/unit\/\d+\/(speak)/.test(h)) return "S"; return "G"; }
+function skOf(x){ const h=x.href||""; if (/review|daily-words|vocab|mindmap/.test(h)) return "V"; if (/dictation/.test(h)) return "L"; if (/write/.test(h)) return "W"; if (/read\/|library/.test(h)) return "R"; if (/sounds|topic|dialog|chat|fluency|travel/.test(h)) return "S"; if (/unit\/\d+\/(listen)/.test(h)) return "L"; if (/unit\/\d+\/(read)/.test(h)) return "R"; if (/unit\/\d+\/(write)/.test(h)) return "W"; if (/unit\/\d+\/(speak)/.test(h)) return "S"; return "G"; }
 function skTag(x){ const k=skOf(x); const [n,c]=SKC[k]; return `<i class="skt" style="--c:${c}">${n}</i>`; }
 function todayTasks(){
   const t=todayRec(); const tasks=[]; const dayN = daysBetween(st.profile.startDate||ymd(), ymd());

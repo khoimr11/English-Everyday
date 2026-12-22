@@ -191,7 +191,7 @@ schedule a meeting|lên lịch họp|Can we [{schedule} a meeting] for Tuesday?|
 attend a meeting|dự họp|All managers must [{attend} the meeting].|attend to the meeting|B1|attend|assist,follow,go
 cancel a meeting|hủy họp|They had to [{cancel} the meeting].|cancel off a meeting|A2|cancel|destroy,refuse,break
 put off a meeting|hoãn họp|Can we [put {off} the meeting] until Friday?|delay off a meeting|B1|off|out,down,up
-take the minutes|ghi biên bản họp|Who will [{take} the minutes] today?|write the minute meeting|B2|take|do,give,have
+take the minutes|ghi biên bản họp|Who will [{take} the minutes] today?|write the minute meeting|B2|take|say,give,have
 join a call|tham gia cuộc gọi|Please [{join} the call] five minutes early.|join to a call|A2|join|attend to,enter to,go
 share your screen|chia sẻ màn hình|Could you [{share} your screen]?|divide your screen|B1|share|divide,split,give out
 make a point|nêu một ý đáng chú ý|You [{made} a good point] just now.|do a point|B2|make|do,say,open

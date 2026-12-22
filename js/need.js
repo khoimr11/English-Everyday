@@ -1,12 +1,13 @@
 /* Lazy loader for the big reading-library and chat data files.
    Home renders without them; any other route waits for them (usually already warm). */
 (function(){
-  var LIB_N = 73, CHAT_N = 72;
+  var LIB_N = 77, CHAT_N = 76;
   var cur = document.currentScript && document.currentScript.src || "";
   var VER = (cur.match(/[?&]v=(\d+)/) || [])[1] || "";
   function list(prefix, n){ var a=[prefix+".js"]; for (var i=2;i<=n;i++) a.push(prefix+i+".js"); return a; }
   var FILES = list("data-library", LIB_N).concat(list("data-chat", CHAT_N));
-  var p = null, done = false;
+  var p = null, done = false, bad = false;
+  addEventListener("hashchange", function(){ if (bad){ bad = false; p = null; done = false; } });
   function load(){
     if (p) return p;
     p = new Promise(function(res){
@@ -18,7 +19,8 @@
         s.onload = s.onerror = function(e){ if (e && e.type === "error") failed++; if (--left === 0){
           done = true; if (failed && window.App && App.toast) App.toast("Một số bài chưa tải được, hãy kiểm tra mạng.");
           window.LIBRARY = window.LIBRARY || []; window.CHATS = window.CHATS || [];
-          res(!failed);
+          bad = failed > 0; res(!failed);
+          if (!failed && window.App && App.render && App.state && App.state.profile.onboarded && (location.hash.slice(1)||"/") === "/" && scrollY < 80) App.render();
         } };
         document.head.appendChild(s);
       });
@@ -26,7 +28,7 @@
     return p;
   }
   /* routes whose handlers read LIBRARY / CHATS; everything else renders at once */
-  var NEEDS = /^\/(library|read\/|chat|journey|stop\/|home$|shop|wardrobe|decorate|album|roadmap|game\/(build|cloze|dialog)|mindmap|smart|shadow\/|reflex|numbers|podcast|share|recap-old|cert\/|offline)/;
+  var NEEDS = /^\/(library|read\/|chat|journey|stop\/|home$|today-pick$|shop|wardrobe|decorate|album|roadmap|game\/(build|cloze|dialog)|mindmap|smart|shadow\/|reflex|numbers|podcast|share|recap-old|cert\/|offline)/;
   window.Need = { load: load, ready: function(){ return done; }, needs: function(h){ return NEEDS.test(h); }, files: FILES };
   /* warm up soon after the first paint, off the critical path */
   function warm(){ if (navigator.connection && navigator.connection.saveData) return; load(); }

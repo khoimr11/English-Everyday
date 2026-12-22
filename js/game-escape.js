@@ -40,7 +40,7 @@ const ROOMS=[
   hint:"Nghe kỹ số đầu tiên: nó ngắn hay có đuôi -teenth?"},
  {type:"order",tag:"Đọc hướng dẫn",story:"Thang máy mất điện. Trên hộp điện có tờ hướng dẫn bị xé thành bốn mảnh.",
   q:"Chạm các bước theo đúng thứ tự.",
-  steps:["Before you touch anything else, open the grey box.","When the box is open, turn off all the small switches.","Once every switch is off, count to ten.","Only then turn the main switch back on."],
+  steps:["Before you touch anything else, open the grey box.","When the box is open, turn off the main switch and all the small ones.","Once every switch is off, count to ten.","Only then turn the main switch back on."],
   gain:{digit:"8",col:"green"},say:"Only then turn the main switch back on.",
   ex:"Before = trước khi, When = khi, Once = một khi đã, Only then = chỉ sau đó mới. Đèn thang máy sáng lên và hiện số 8 màu xanh lá.",
   hint:"Bước đầu có chữ Before, bước cuối có Only then."},

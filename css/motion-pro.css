@@ -17,7 +17,7 @@ html.mp-on .mp-in{animation:mpItem .5s cubic-bezier(.2,.8,.2,1) var(--mp-d,0ms) 
 /* ---- press + lift ---- */
 html.mp-on .btn:active{transform:scale(.97)}
 html.mp-on a.glass,html.mp-on a.train-cta{
-  transition:transform .3s var(--spring),translate .3s var(--spring),scale .25s var(--spring),box-shadow .3s,background-color .2s}
+  transition:opacity .6s var(--ease),transform .3s var(--spring),translate .3s var(--spring),scale .25s var(--spring),box-shadow .3s,background-color .2s}
 html.mp-on a.glass:active,html.mp-on a.train-cta:active{scale:.97}
 
 /* ---- focus ring ---- */
