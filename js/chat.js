@@ -103,7 +103,7 @@ route(/^\/chat\/(\w+)$/, id=>{
   }
   /* pronunciation check against a target sentence; fixes up to 2 words */
   async function checkPron(target, ans, userBubble){
-    if (ans.typed) return null;
+    if (ans.typed) { spoken++; A.addXP(6); return null; }
     const nm=nameAscii().toLowerCase();
     const sc=Speech.score(target, ans.res); if(!sc) return null;
     scores.push(sc.total); spoken++;
@@ -195,7 +195,7 @@ route(/^\/chat\/(\w+)$/, id=>{
     const cp=$("#comp"); if(cp) cp.remove();
     const box=document.createElement("div"); box.className="chat-sum"; log.appendChild(box);
     box.innerHTML=Fun.result(avg??80,`<p class="muted small">${spoken} lượt nói${avg!=null?` · phát âm trung bình ${avg}`:""}${fixed.length?` · đã sửa: ${fixed.map(esc).join(", ")}`:""}</p>
-      <div class="row wrap" style="justify-content:center;margin-top:14px">${gb||`<a class="btn" href="#/chat">Chọn tình huống khác</a>`}<button class="btn primary" onclick="location.reload()">Nói lại</button></div>`, isAI?"Trò chuyện với AI":sc.title);
+      <div class="row wrap" style="justify-content:center;margin-top:14px">${gb||`<a class="btn" href="#/chat">Chọn tình huống khác</a>`}<button class="btn primary" onclick="location.reload()">Nói lại</button></div>`, isAI?"Trò chuyện với AI":sc.title); if(avg==null) box.querySelectorAll(".score,.stars").forEach(e=>e.remove());
     scroll();
   }
   (isAI?runAI:runScript)();

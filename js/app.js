@@ -150,7 +150,7 @@ function addXP(n){
   t.xp += n; st.xp += n; Fun.addSession(n);
   if (before < goal && t.xp >= goal && st.flags.goldDay !== ymd()){ st.flags.goldDay = ymd(); st.flags.goldUntil = Date.now()+15*60e3; setTimeout(()=>{ Fun.celebrate({mood:"cheer",title:"Giờ vàng! x2 XP trong 15 phút",sub:"Bạn vừa đạt mục tiêu hôm nay. Học thêm ngay bây giờ để nhận gấp đôi XP.",sfx:"level"}); renderChips(); },900); }
   const today = ymd(), h = new Date().getHours();
-  if (h<7) st.flags.early = true; if (h>=22) st.flags.owl = true;
+  if (h>=4 && h<7) st.flags.early = true; if (h>=22 || h<4) st.flags.owl = true;
   if (st.streak.last !== today){
     const y = ymd(new Date(Date.now()-DAY)), y2 = ymd(new Date(Date.now()-2*DAY));
     if (st.streak.last===y) st.streak.count++;
@@ -1219,7 +1219,7 @@ route(/^\/me$/, ()=>{
     <button class="glass task" onclick="App.invite()" style="font:inherit;text-align:left;color:inherit"><span class="tile-ic blk c-clay">${ic3("send")}</span><span class="t"><b>Mời bạn bè học cùng</b><span>Gửi link app qua Zalo, Messenger…</span></span></button>
     <a class="glass task" href="#/badges"><span class="tile-ic blk c-sand">${ic3("check")}</span><span class="t"><b>Huy hiệu và cấp độ</b><span>Thành tích đã mở khoá</span></span></a>
     <a class="glass task" href="#/account"><span class="tile-ic blk c-olive-d">${ic3("user")}</span><span class="t"><b>Tài khoản</b><span>${window.Cloud&&Cloud.user?"Đã đăng nhập, đang đồng bộ":"Đăng ký để học trên nhiều máy"}</span></span></a></div>
-   <div class="grid g4 section">${[[st.streak.count,"ngày liên tiếp"],[SRS.learnedCount(),"từ đã học"],[`${unitsDone}/24`,"bài hoàn thành"],[totalMin,"phút đã học"],[st.xp,"XP"],[avgSp||"–","điểm nói trung bình"],[st.fluency.length,"lượt Fluency Lab"],[Object.keys(st.dialogs).length+"/"+DIALOGUES.length,"hội thoại đã làm"]].map(([n,l],k)=>`<div class="card stat ${blk(k)} reveal" style="border-radius:var(--r-lg)"><b>${n}</b><span>${l}</span></div>`).join("")}</div>
+   <div class="grid g4 section">${[[st.streak.count,"ngày liên tiếp"],[SRS.learnedCount(),"từ đã học"],[`${unitsDone}/24`,"bài hoàn thành"],[totalMin,"phút đã học"],[st.xp,"XP"],[avgSp||"–","điểm nói trung bình"],[st.fluency.length,"lượt Fluency Lab"],[Object.keys(st.dialogs).length+"/"+DIALOGUES.length,"hội thoại nhập vai"]].map(([n,l],k)=>`<div class="card stat ${blk(k)} reveal" style="border-radius:var(--r-lg)"><b>${n}</b><span>${l}</span></div>`).join("")}</div>
    <a class="sh-cta reveal" href="#/whatsnew" style="margin-top:16px;background:linear-gradient(120deg,#D9A21F,#C2566E)">✨ <b>Có gì mới</b><span>Những tính năng vừa thêm vào Cacao</span></a><a class="sh-cta reveal" href="#/offline" style="margin-top:16px;background:linear-gradient(120deg,#5B7FA6,#3A2619)">✈️ <b>Tải về để học offline</b><span>Mang giọng đọc theo lên máy bay</span></a><a class="sh-cta reveal" href="#/recap" style="margin-top:16px;background:linear-gradient(120deg,#5E8A5A,#2F6F6A)">📊 <b>Tổng kết tuần</b><span>XP, phút học, từ mới so với tuần trước</span></a><a class="sh-cta reveal" href="#/share" style="margin-top:16px">📸 <b>Khoe thành tích</b><span>Tạo ảnh đẹp để gửi bạn bè, rủ cùng học</span></a>
    ${App.worldStats?App.worldStats():""}
    <section class="section"><div class="section-head reveal"><h2>8 tuần gần nhất</h2><span class="muted small">Đậm = đạt mục tiêu ngày</span></div><div class="glass card reveal"><div class="heat">${heat.map(c=>`<i class="${c}"></i>`).join("")}</div></div></section>
