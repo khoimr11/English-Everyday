@@ -93,7 +93,9 @@ App.mergeState = function(r){
   st.essays=uniq(st.essays,r.essays,e=>e.d+"|"+e.title+"|"+e.n);
   st.dict=uniq(st.dict,r.dict,e=>e.d+"|"+e.sc+"|"+e.n);
   st.badges={...(r.badges||{}),...(st.badges||{})};
-  for (const [k,v] of Object.entries(r.flags||{})) if (st.flags[k]==null || (typeof v==="number" && v>st.flags[k])) st.flags[k]=v;
+  const isO=x=>x&&typeof x==="object"&&!Array.isArray(x);
+  const deep=(a,b)=>{ for (const [k,v] of Object.entries(b)){ const c=a[k]; if (c==null) a[k]=v; else if (typeof v==="number"&&typeof c==="number") a[k]=Math.max(c,v); else if (v===true&&c===false) a[k]=true; else if (isO(c)&&isO(v)) deep(c,v); } };
+  for (const [k,v] of Object.entries(r.flags||{})){ if (st.flags[k]==null || (typeof v==="number" && v>st.flags[k])) st.flags[k]=v; else if (isO(st.flags[k])&&isO(v)) deep(st.flags[k],v); }
   st.shields=max(st.shields,r.shields);
   if (r.profile){ if(!st.profile.username && r.profile.username) st.profile.username=r.profile.username; if(!(st.profile.goals||[]).length && r.profile.goals) st.profile.goals=r.profile.goals; }
   if (r.game){ const sc=g=>g?Object.keys(g.cleared||{}).length*1000+Object.keys(g.stamps||{}).length*50+(g.fish||0)/100:0;
@@ -358,6 +360,7 @@ function render(){ App._gen++; try{ applyUnitVariant(); }catch(e){}
   Speech.stop(); $$(".pop").forEach(p=>p.remove()); $$("body > .composer").forEach(c=>c.remove());
   if (!st.profile.onboarded){ onboarding(); updateTabbar(""); return; }
   const h = location.hash.slice(1) || "/";
+  if (h !== "/" && window.Need && !Need.ready() && Need.needs(h)){ const v=view(); v.innerHTML='<div class="glass" style="margin:24px auto;padding:28px;text-align:center;max-width:420px"><div style="font-size:34px">🐱</div><p class="sub" style="margin-top:8px">Cacao đang mở bài, chờ chút nhé…</p></div>'; updateTabbar(h); Need.load().then(()=>{ if ((location.hash.slice(1)||"/")===h) render(); }); return; }
   const run = () => { for (const [re,fn] of routes){ const m=h.match(re); if (m){ const v=view(); fn(...m.slice(1)); updateTabbar(h); reveal(v); window.scrollTo({top:0,behavior:"instant"}); return true; } } return false; };
   const same = render._last===h; render._last=h;
   const vt = document.startViewTransition && !same && !matchMedia("(prefers-reduced-motion: reduce)").matches && document.visibilityState==="visible";
@@ -505,8 +508,8 @@ function todayTasks(){
   else if (pool.length || t.extras.includes("words")) tasks.push({ic:"grid",title:"Từ vựng ngành & chủ đề: 5 từ mới",sub:st.industries.map(indName).slice(0,2).join(", ")+(st.industries.length>2?"…":""),href:"/daily-words",done:t.extras.includes("words")});
   const mist=Object.keys(st.mistakes).length;
   if (mist>=3 || t.extras.includes("practice")) tasks.push({ic:"repeat",title:"Luyện lại lỗi sai",sub:`${mist} câu trong sổ lỗi sai`,href:"/practice",done:t.extras.includes("practice")});
-  if (dayN%2===0 || t.extras.includes("read")){ const lv=(cu&&cu.id>12)||!cu?["B1","B2"]:["A2","B1"]; const next=LIBRARY.find(r=>st.library[r.id]==null&&lv.includes(r.level))||LIBRARY.find(r=>st.library[r.id]==null)||LIBRARY[dayN%LIBRARY.length];
-    tasks.push({ic:"book",title:`Đọc: ${next.title}`,sub:`${LT(next.type)[0]} · ${next.level}`,href:`/read/${next.id}`,done:t.extras.includes("read")}); }
+  if (dayN%2===0 || t.extras.includes("read")){ const lv=(cu&&cu.id>12)||!cu?["B1","B2"]:["A2","B1"]; const L=window.LIBRARY||[]; const next=L.find(r=>st.library[r.id]==null&&lv.includes(r.level))||L.find(r=>st.library[r.id]==null)||L[dayN%(L.length||1)];
+    if (!next) tasks.push({ic:"book",title:"Đọc 1 bài trong Thư viện",sub:"Truyện ngắn · bản tin · tạp chí",href:"/library",done:t.extras.includes("read")}); else tasks.push({ic:"book",title:`Đọc: ${next.title}`,sub:`${LT(next.type)[0]} · ${next.level}`,href:`/read/${next.id}`,done:t.extras.includes("read")}); }
   const lastT=(st.tests||[]).filter(x=>x.type==="4skill").slice(-1)[0]; const weak=lastT?["L","R","W","S"].filter(k=>lastT[k]!=null).sort((a,b)=>lastT[a]-lastT[b])[0]:null;
   if (weak==="L"||dayN%3===0||t.extras.includes("dict")) tasks.push({ic:"ear",title:"Nghe chép chính tả 8 câu",sub:"Luyện tai, chấm từng từ",href:"/dictation",done:t.extras.includes("dict")});
   if (weak==="W"||dayN%3===1||t.extras.includes("write")) tasks.push({ic:"pen",title:"Viết một đoạn ngắn có chấm điểm",sub:"Chọn đề hợp trình độ",href:"/write",done:t.extras.includes("write")});
@@ -1049,7 +1052,7 @@ route(/^\/library$/, ()=>{
   v.innerHTML=`<div class="reveal"><div class="eyebrow">Thư viện đọc</div><h1 class="display" style="font-size:clamp(34px,6vw,60px);margin-top:8px">Đọc mỗi ngày, <span class="hl">hiểu từng chữ.</span></h1>
     <p class="sub">${LIBRARY.length} bài viết riêng cho app: truyện ngắn, bản tin và tạp chí, chia theo trình độ A2 → B2. Chạm vào từ để tra, bấm đọc to để luyện nghe theo.</p><a class="sh-cta" href="#/podcast" style="background:linear-gradient(120deg,#8B5CA8,#5B7FA6)">🎧 <b>Nghe như podcast</b><span>Phát liền mạch các bài theo trình độ, rảnh tay</span></a></div>
    <div class="row wrap reveal section" style="gap:10px"><div class="seg glass" id="ft">${[["all","Tất cả"],...Object.entries(LIBTYPE).map(([k,[n]])=>[k,n])].map(([k,n])=>`<button data-t="${k}" class="${k==="all"?"on":""}">${n}</button>`).join("")}</div>
-     <div class="seg glass" id="fl">${["all","A2","B1","B2"].map(k=>`<button data-l="${k}" class="${k==="all"?"on":""}">${k==="all"?"Mọi trình độ":k}</button>`).join("")}</div></div>
+     <div class="seg glass" id="fl">${["all","A1","A2","B1","B2"].map(k=>`<button data-l="${k}" class="${k==="all"?"on":""}">${k==="all"?"Mọi trình độ":k}</button>`).join("")}</div></div>
    <div class="grid g3" id="lib" style="margin-top:16px"></div>
    <p class="small muted reveal" style="margin-top:16px">Các bài bản tin và tạp chí được viết theo văn phong báo chí về các xu hướng chung; đây không phải tin thật.</p>`;
   const draw=()=>{ const list=LIBRARY.filter(r=>(fType==="all"||r.type===fType)&&(fLvl==="all"||r.level===fLvl));

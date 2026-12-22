@@ -1,0 +1,69 @@
+/* motion-pro: additive motion layer. Load after all other CSS.
+   Every rule needs html.mp-on (set by js/motion-pro.js) and no reduced-motion preference.
+   Entrance/press use the individual translate/scale properties so existing transforms survive. */
+@media (prefers-reduced-motion:no-preference){
+
+/* ---- route transitions (app.js already calls startViewTransition; this only restyles it) ---- */
+html.mp-on::view-transition-old(root){animation:mpOut .2s cubic-bezier(.4,0,1,1) both}
+html.mp-on::view-transition-new(root){animation:mpIn .42s cubic-bezier(.2,.8,.2,1) both}
+html.mp-on[data-dir="back"]::view-transition-old(root){animation:mpOutB .2s cubic-bezier(.4,0,1,1) both}
+html.mp-on[data-dir="back"]::view-transition-new(root){animation:mpInB .42s cubic-bezier(.2,.8,.2,1) both}
+/* fallback (no View Transitions): app.js re-adds .view on route change */
+html.mp-on .view{animation:mpView .45s cubic-bezier(.2,.8,.2,1) both}
+
+/* ---- staggered entrance: fill "backwards" only, so the end state is the element's own style ---- */
+html.mp-on .mp-in{animation:mpItem .5s cubic-bezier(.2,.8,.2,1) var(--mp-d,0ms) backwards}
+
+/* ---- press + lift ---- */
+html.mp-on .btn:active{transform:scale(.97)}
+html.mp-on a.glass,html.mp-on a.train-cta{
+  transition:transform .3s var(--spring),translate .3s var(--spring),scale .25s var(--spring),box-shadow .3s,background-color .2s}
+html.mp-on a.glass:active,html.mp-on a.train-cta:active{scale:.97}
+
+/* ---- focus ring ---- */
+html.mp-on :where(a,button,summary,[role="button"],[role="tab"],select):focus-visible{
+  outline:2px solid var(--terra);outline-offset:3px}
+html.mp-on :where(a,button:not(.rec),summary,[role="button"],[role="tab"],select):focus-visible{animation:mpRing .3s ease-out}
+
+/* ---- progress shimmer (two passes, not infinite) ---- */
+html.mp-on .bar i{position:relative;overflow:hidden}
+html.mp-on .bar i::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(100deg,transparent 25%,rgba(255,255,255,.65) 50%,transparent 75%);
+  transform:translateX(-100%);animation:mpShimmer 1.5s ease-in-out .5s 2}
+
+/* ---- glass sheen ---- */
+html.mp-on .glass.card:not(.blk)::after,html.mp-on a.glass:not(.blk):not(.chip)::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;
+  background:linear-gradient(135deg,rgba(255,255,255,.38),rgba(255,255,255,0) 38%,rgba(255,255,255,0) 72%,rgba(255,236,214,.18));
+  opacity:.55;transition:opacity .35s}
+html.mp-on[data-theme="dark"] .glass.card:not(.blk)::after,html.mp-on[data-theme="dark"] a.glass:not(.blk):not(.chip)::after{
+  background:linear-gradient(135deg,rgba(255,224,200,.09),transparent 38%,transparent 72%,rgba(232,185,142,.06))}
+
+/* ---- ambient: one extra slow light orb (blobs already drift) ---- */
+html.mp-on .ambient::after{content:"";position:absolute;width:70vmax;height:70vmax;left:15%;top:-20vmax;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,222,184,.28),transparent 62%);animation:mpOrb 44s ease-in-out infinite alternate}
+html.mp-on[data-theme="dark"] .ambient::after{background:radial-gradient(circle,rgba(224,150,110,.11),transparent 62%)}
+
+/* ---- ripple (fixed overlay, the button's own DOM is untouched) ---- */
+.mp-rip{position:fixed;overflow:hidden;pointer-events:none;z-index:200}
+.mp-rip i{position:absolute;border-radius:50%;background:currentColor;opacity:0;animation:mpRip .55s ease-out}
+}
+
+@media (prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine){
+  html.mp-on a.glass:hover,html.mp-on a.train-cta:hover{translate:0 -3px}
+  html.mp-on .btn:not([disabled]):hover{translate:0 -1px}
+  html.mp-on .btn{transition:transform .25s var(--spring),translate .25s var(--spring),filter .2s,box-shadow .2s}
+  html.mp-on .glass.card:hover::after,html.mp-on a.glass:hover::after{opacity:1}
+}
+@media (prefers-reduced-motion:reduce){.mp-rip{display:none}}
+
+@keyframes mpOut{to{opacity:0;transform:translateY(-8px) scale(.99)}}
+@keyframes mpIn{from{opacity:0;transform:translateY(12px) scale(.988)}}
+@keyframes mpOutB{to{opacity:0;transform:translateY(8px) scale(.99)}}
+@keyframes mpInB{from{opacity:0;transform:translateY(-12px) scale(.988)}}
+@keyframes mpView{from{opacity:0;transform:translateY(12px) scale(.99)}to{opacity:1;transform:none}}
+@keyframes mpItem{from{opacity:0;translate:0 12px;scale:.985}}
+@keyframes mpRing{from{outline-offset:7px;outline-color:transparent}}
+@keyframes mpShimmer{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+@keyframes mpOrb{from{transform:translate3d(-8%,0,0) scale(1)}to{transform:translate3d(10%,7%,0) scale(1.12)}}
+@keyframes mpRip{from{opacity:.22;transform:scale(0)}to{opacity:0;transform:scale(1)}}

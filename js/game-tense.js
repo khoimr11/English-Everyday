@@ -7,11 +7,11 @@ const T=60;
 const RAW=`My brother ___ to work by bus every day.|goes;go;has gone;going|every day → thói quen → hiện tại đơn (he + goes)|A2
 Water ___ at 100 degrees Celsius.|boils;is boiling;has boiled;boil|sự thật hiển nhiên → hiện tại đơn|A2
 The train to Hue ___ at 6:30 tomorrow morning, according to the timetable.|leaves;left;has left;leave|lịch trình cố định → hiện tại đơn (tomorrow nên không dùng quá khứ)|B1
-Mai never ___ coffee after 3 p.m.|drinks;drink;has drunk;is drinking|never → thói quen → hiện tại đơn (Mai + drinks)|A2
+Mai never ___ coffee after 3 p.m.|drinks;drink;drinking;is drinking|never → thói quen → hiện tại đơn (Mai + drinks)|A2
 How often ___ you visit your grandparents?|do;are;is;does|How often + thói quen → hiện tại đơn, mượn trợ động từ do|A2
 The shop ___ at 9 a.m. every day except Sunday.|opens;open;has opened;opening|every day → thói quen → hiện tại đơn (shop + opens)|A2
-She ___ French, so she can help us with the menu.|speaks;speak;spoke;speaking|khả năng hiện tại → hiện tại đơn (she + speaks)|A2
-Look! The baby ___ for the first time.|is walking;walks;walked;will walk|Look! → đang xảy ra ngay lúc nói → hiện tại tiếp diễn|A2
+She ___ French, so she can help us with the menu.|speaks;speak;is speak;speaking|khả năng hiện tại → hiện tại đơn (she + speaks)|A2
+Look! The baby ___ across the room right now.|is walking;walks;walked;walking|Look! → đang xảy ra ngay lúc nói → hiện tại tiếp diễn|A2
 Be quiet, please. I ___ on the phone right now.|am talking;talk;talked;have talked|right now → hiện tại tiếp diễn|A2
 Why ___ that jacket right now? It's 35 degrees outside.|are you wearing;do you wear;did you wear;have you worn|right now → đang diễn ra → hiện tại tiếp diễn|A2
 Nam can't come to the phone. He ___ a shower at the moment.|is taking;takes;took;has taken|at the moment → hiện tại tiếp diễn|A2
@@ -48,10 +48,10 @@ When the teacher came in, the students ___ loudly.|were talking;are talking;talk
 I ___ in Ho Chi Minh City since 2020.|have lived;lived;live;am living|since 2020 → còn kéo dài đến nay → hiện tại hoàn thành|B1
 We ___ each other since we were children.|have known;knew;know;are knowing|since + mốc quá khứ → hiện tại hoàn thành|B1
 How long ___ your sister lived in Canada?|has;did;does;is|How long + đến tận bây giờ → hiện tại hoàn thành (has + V3)|B1
-My sister ___ in Canada for five years, and she loves it.|has lived;lived;lives;is living|for five years, vẫn đang sống → hiện tại hoàn thành|B1
+My sister ___ in Canada for five years now, and she still loves it there.|has lived;lived;lives;is living|for five years, vẫn đang sống → hiện tại hoàn thành|B1
 ___ you ever been to Japan?|Have;Did;Do;Are|ever + trải nghiệm đến nay → hiện tại hoàn thành (Have you ever been)|A2
 He ___ to Singapore three times in his life.|has been;was;goes;is being|in his life (cuộc đời chưa kết thúc) → hiện tại hoàn thành|B1
-This is the first time she ___ a motorbike.|has ridden;had ridden;rides;is riding|This is the first time → hiện tại hoàn thành|B1
+This is the first time she ___ a motorbike.|has ridden;had ridden;rides;riding|This is the first time → hiện tại hoàn thành|B1
 I ___ Lan since 2015.|have known;knew;know;am knowing|since 2015 → hiện tại hoàn thành|B1
 Our team ___ more than 500 orders since the start of the sale.|has shipped;ships;shipped;is shipping|since the start of the sale → hiện tại hoàn thành|B1
 They ___ in the same house since they got married.|have lived;lived;live;are living|since + mốc quá khứ → hiện tại hoàn thành|B1
@@ -66,14 +66,14 @@ He ___ to lose weight for the past three months, but nothing has changed.|has be
 My eyes hurt. I ___ at the screen since morning.|have been staring;stared;stare;am staring|since morning → hiện tại hoàn thành tiếp diễn|B2
 She ___ a novel since last month, and she's on chapter 10.|has been writing;wrote;writes;is writing|since last month, vẫn đang viết → hiện tại hoàn thành tiếp diễn|B2
 Linh ___ at this café since she was a student.|has been working;worked;works;is working|since + mốc quá khứ, đến nay vẫn làm → hiện tại hoàn thành tiếp diễn|B2
-By the time we arrived, the film ___ .|had started;has started;starts;will start|By the time + quá khứ → xảy ra trước đó → quá khứ hoàn thành|B1
+By the time we arrived, the film ___.|had started;has started;starts;will start|By the time + quá khứ → xảy ra trước đó → quá khứ hoàn thành|B1
 By the time Linh got home, her family ___ dinner.|had finished;has finished;finishes;will finish|By the time + quá khứ → xảy ra trước đó → quá khứ hoàn thành|B1
 I couldn't open the door because I ___ my key at the office.|had left;have left;leave;am leaving|lý do xảy ra trước lúc không mở được cửa → quá khứ hoàn thành|B1
 She told me she ___ never tried pho before that day.|had;has;did;was|never ... before that day → quá khứ hoàn thành (had never tried)|B1
 By the end of 2019, they ___ in the city for ten years.|had lived;have lived;live;will live|By the end of 2019 (mốc quá khứ) → quá khứ hoàn thành|B2
 When we got to the airport, the plane ___ already left.|had;has;was;did|already left trước khi tới sân bay → quá khứ hoàn thành (had left)|B1
-We were late. By the time we got to the station, the last train ___ .|had gone;goes;has gone;is going|By the time + quá khứ → quá khứ hoàn thành|B1
-I didn't recognize him because he ___ so much since I last saw him.|had changed;has changed;changes;is changing|since I last saw him (mốc quá khứ) → quá khứ hoàn thành|B2
+We were late. By the time we got to the station, the last train ___.|had gone;goes;has gone;is going|By the time + quá khứ → quá khứ hoàn thành|B1
+I didn't recognize him because he ___ so much since I last saw him.|had changed;have changed;changes;is changing|since I last saw him (mốc quá khứ) → quá khứ hoàn thành|B2
 She was exhausted because she ___ since 5 a.m.|had been working;has been working;was working;works|since 5 a.m. + kéo dài đến mốc quá khứ → quá khứ hoàn thành tiếp diễn|B2
 When the manager arrived, we ___ for him for an hour.|had been waiting;have been waiting;wait;are waiting|for an hour, kéo dài tới lúc manager đến → quá khứ hoàn thành tiếp diễn|B2
 His eyes were red. He ___ for hours.|had been crying;has been crying;is crying;will cry|nguyên nhân kéo dài trước mốc quá khứ → quá khứ hoàn thành tiếp diễn|B2
@@ -85,13 +85,13 @@ In 2050, many people ___ electric cars.|will drive;drove;have driven;are driving
 I'm sure you ___ the exam next week.|will pass;passed;have passed;pass|I'm sure + next week → dự đoán → will|A2
 Perhaps Lan ___ us at the party tonight.|will join;joined;has joined;join|Perhaps + tonight → dự đoán → will|B1
 Stop! That car is driving straight at the tree. It ___ into it!|is going to crash;crashed;crash;crashing|thấy dấu hiệu ngay trước mắt (đang lao thẳng vào cây) → be going to|B1
-My sister has just decided: she ___ study medicine.|is going to;studies;studied;has studied|vừa quyết định, ý định cho tương lai → be going to|B1
+My sister has just decided: she ___ study medicine.|is going to;will to;going to;is go to|vừa quyết định, ý định cho tương lai → be going to|B1
 We ___ a baby next June, so we're very excited.|are going to have;had;have had;has|next June + ý định/kế hoạch → be going to|B1
-Be careful! You ___ the glass!|are going to drop;drop;dropping;have dropped|thấy dấu hiệu sắp xảy ra → be going to|B1
+Be careful! You ___ the glass!|are going to drop;drop;dropping;are drop|thấy dấu hiệu sắp xảy ra → be going to|B1
 She ___ be a doctor when she grows up. She has said so since she was five.|is going to;was going to;has gone to;goes to|when she grows up (tương lai) + ý định → is going to|B1
-I ___ my cousin in Hanoi this weekend. We booked the tickets already.|am visiting;visit;visited;have visited|đã sắp xếp (đặt vé rồi) → hiện tại tiếp diễn cho kế hoạch|B1
+I ___ my cousin in Hanoi next weekend. We booked the tickets already.|am visiting;visit;visited;have visited|đã sắp xếp (đặt vé rồi) → hiện tại tiếp diễn cho kế hoạch|B1
 What ___ you doing tonight? Do you want to see a movie?|are;do;did;have|hỏi kế hoạch tối nay → hiện tại tiếp diễn (are you doing)|A2
-We ___ dinner with my boss on Friday; it's already in my calendar.|are having;had;have had;having|đã có lịch (in my calendar) → hiện tại tiếp diễn cho kế hoạch|B1
+We ___ dinner with my boss next Friday; it's already in my calendar.|are having;had;have had;having|đã có lịch (in my calendar) → hiện tại tiếp diễn cho kế hoạch|B1
 Hoa ___ to Singapore next Monday. She has already bought her ticket.|is flying;flew;has flown;was flying|next Monday + đã mua vé → hiện tại tiếp diễn cho kế hoạch|B1
 Sorry, I can't come on Saturday. I ___ my sister move house.|am helping;helped;have helped;helping|kế hoạch đã định cho thứ Bảy → hiện tại tiếp diễn|B1
 They ___ a new office next month. The contract is signed.|are opening;opened;have opened;were opening|next month + đã ký hợp đồng → hiện tại tiếp diễn cho kế hoạch|B1
