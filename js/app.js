@@ -395,7 +395,7 @@ const backLink = (href,label) => `<a class="btn sm ghost" href="#${href}" style=
 
 /* ======================= ONBOARDING ======================= */
 function onboarding(step=0, data={}){
-  const v=view(); data.goals=data.goals||[]; data.goal=data.goal||30;
+  const v=view(); window.scrollTo({top:0,behavior:"instant"}); data.goals=data.goals||[]; data.goal=data.goal||30;
   const dots=n=>`<div class="ob-dots">${[0,1,2,3].map(i=>`<i class="${i<n?"done":i===n?"on":""}"></i>`).join("")}</div>`;
   const usesCloud = window.Cloud && Cloud.enabled;
   if (step===0){

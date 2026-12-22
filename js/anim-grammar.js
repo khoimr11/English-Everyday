@@ -109,7 +109,7 @@ const clock = (x,y,r,h,m,d=0) => `<circle cx="${x}" cy="${y}" r="${r}" class="ca
   +`<circle cx="${x}" cy="${y}" r="4" class="main"/>`;
 const month = (x,y,w,title,hi,d=0,every=false) => { const cw=(w-16)/7; let s=`<rect x="${x}" y="${y}" width="${w}" height="${30+cw*5+8}" rx="14" class="card"/><rect x="${x+6}" y="${y+6}" width="${w-12}" height="22" rx="9" class="main"/>${T(x+w/2,y+22,title,"s on-c")}`;
   for (let i=0;i<35;i++){ const cx=x+8+cw*(i%7)+cw/2, cy=y+34+cw*Math.floor(i/7)+cw/2, n=i+1;
-    if (n>31) break; const on=every||hi.includes(n);
+    if (n>(title.startsWith("JUNE")?30:31)) break; const on=every||hi.includes(n);
     s+= on ? pop(d+(every?i*55:300),`<circle cx="${cx}" cy="${cy}" r="${cw/2-1}" class="main"/>${T(cx,cy+3.5,every?"✓":n,"s on-c")}`) : `<text x="${cx}" y="${cy+3.5}" class="dim" style="font-size:10px">${n}</text>`; }
   return s; };
 const apple = (x,y) => `<g transform="translate(${x},${y})"><path d="M0-9C10-18 20-8 17 4S6 20 0 16C-6 20-14 16-17 4S-10-18 0-9Z" fill="#C9503F"/><path d="M0-10q1-8 5-10" stroke="#6B4A2A" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M2-15q8-8 13-3q-6 7-13 3Z" fill="#7E9460"/><ellipse cx="-8" cy="-3" rx="3.4" ry="6" fill="#fff" opacity=".35"/></g>`;
@@ -126,7 +126,7 @@ const DOOR=`<rect x="206" y="72" width="86" height="148" rx="6" class="wood2"/><
 
 const TOPICS = [
 {id:"place", icon:"📦", c:"#C98A67", title:"in · on · at (nơi chốn)", sub:"Trong hộp, trên bàn, ở cửa",
- th:`<i style="left:34%;top:42px;width:54px;height:36px"></i><i style="left:20%;top:30px;width:20px;height:20px;border-radius:50%;background:var(--ink);animation:agHop 2.4s var(--ease) infinite"></i><em style="left:8px;top:8px">in·on·at</em>`,
+ th:`<i style="left:34%;top:42px;width:54px;height:36px"></i><i style="left:20%;top:30px;width:20px;height:20px;border-radius:50%;background:var(--ink);animation:agHop 2.4s var(--ease) infinite"></i><em style="right:8px;top:8px">in·on·at</em>`,
  steps:[
   {w:"Where?",c:"Ba giới từ chỉ nơi chốn hay gặp nhất: <b>in</b> (bên trong), <b>on</b> (trên bề mặt), <b>at</b> (tại một điểm).",e:"Where is Cacao?",
    s:()=>floor()+[["in",62],["on",170],["at",278]].map(([t,x],i)=>pop(200+i*220,bob(`<circle cx="${x}" cy="80" r="42" class="soft"/>${T(x,93,t,"xl")}`,2400,i*300))).join("")+rise(900,cat(170,222,100,"think"))},
@@ -218,7 +218,7 @@ const TOPICS = [
    s:()=>floor()+cat(86,220,90,"happy")+g([{transform:"scale(.6)"},{transform:"scale(1)"}],300,1500,cat(236,222,138,"proud"),{org:"center bottom",e:SP})+rise(1200,pill(170,42,190,"bigg<tspan class='acc'>er</tspan> than",{t:"l"}))+T(86,246,"Milo","s")+T(236,248,"Coco","s")},
   {w:"the biggest",c:"So sánh <b>từ ba</b> trở lên, chọn ra con đứng đầu: <b>the</b> + tính từ + <b>-est</b>.",e:"Bear is the biggest cat of all.",
    s:()=>floor()+pop(100,cat(48,220,66,"happy"))+pop(350,cat(128,221,96,"smile"))+g([{transform:"scale(.4)"},{transform:"scale(1)"}],700,1600,cat(252,224,160,"cheer"),{org:"center bottom",e:SP})+from(0,-50,2100,700,`<g transform="translate(252,64)">${bob(`<text class="xl">👑</text>`)}</g>`)+[["big",48,140],["bigger",128,112],["the biggest",150,38]].map(([t,x,y],i)=>pop(500+i*600,pill(x,y,i===2?140:80,t,{c:i===2?"main":"card"}))).join("")+T(48,246,"Milo","s")+T(128,247,"Coco","s")+T(252,250,"Bear","s")},
-  {w:"more · the most",c:"Tính từ <b>dài</b> (từ 2–3 âm tiết) không thêm đuôi mà đặt <b>more / the most</b> phía trước.",e:"Coco is more careful than Milo.",
+  {w:"more · the most",c:"Tính từ <b>dài</b> (từ 2 âm tiết trở lên, trừ nhiều từ đuôi -y) không thêm đuôi mà đặt <b>more / the most</b> phía trước.",e:"Coco is more careful than Milo.",
    s:()=>`<path d="M20 190h300" class="line" style="stroke:#94603D;stroke-width:8"/>`+along("M20 186L40 182L60 186L86 182",300,2200,cat(0,0,88,"wow"))+along("M190 186L200 186L212 186L250 186",300,3200,cat(0,0,88,"think"))+pop(1800,pill(170,40,240,"<tspan class='acc'>more</tspan> careful than",{t:"l"}))+rise(2400,pill(170,226,230,"the most careful"))},
   {w:"bất quy tắc",c:"Vài tính từ đổi hẳn dạng, phải học thuộc: <b>good → better → the best</b>, <b>bad → worse → the worst</b>.",e:"Fish is better than rice, but tuna is the best.",
    s:()=>[["good","better","the best"],["bad","worse","the worst"],["far","farther","the farthest"]].map((r,j)=>r.map((t,i)=>pop(200+j*600+i*220,pill([46,143,268][i],46+j*48,i===2?124:80,t,{c:i===2?"main":"card"}))).join("")+rise(350+j*600,T(94,51+j*48,"›","l dim")+T(195,51+j*48,"›","l dim"))).join("")+pop(2200,cat(170,252,76,"love"))+from(-90,0,2400,900,fish(76,216))},
@@ -337,7 +337,7 @@ function play(id){
   stage.onpointermove=e=>{ if(still()) return; const r=stage.getBoundingClientRect(); bg.style.transform=`translate(${((e.clientX-r.left)/r.width-.5)*-16}px,${((e.clientY-r.top)/r.height-.5)*-12}px)`; };
 
   function setWord(w){
-    const box=$("#agWord",v); if (w===word) return; word=w;
+    const box=$("#agWord",v); while(box.childElementCount>1) box.firstElementChild.remove(); if (w===word) return; word=w;
     const old=box.lastElementChild, s=document.createElement("span"); s.textContent=w; box.appendChild(s);
     if (old){ const a=animate(old,[{opacity:1,transform:"none"},{opacity:0,transform:"translateY(-14px) scale(1.25)"}],{duration:300,easing:EO,fill:"forwards"}); if (a) a.onfinish=()=>old.remove(); else old.remove(); }
     animate(s,[{opacity:0,transform:"translateY(16px) scale(.6)"},{opacity:1,transform:"none"}],{duration:500,delay:old?120:0,easing:SP,fill:"backwards"});

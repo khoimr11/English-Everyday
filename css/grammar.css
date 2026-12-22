@@ -39,7 +39,7 @@
 .gr-card.tried small{color:#B07A1E}
 .gr-card.done{background:linear-gradient(#FFFBF4,color-mix(in oklab,var(--c) 12%,#FFFBF4));border-color:color-mix(in oklab,var(--c) 40%,transparent)}
 .gr-card.done small{color:#3E7A00}
-.gr-lv{position:absolute;top:8px;left:8px;font-size:10.5px;font-weight:800;letter-spacing:.04em;padding:2px 7px;border-radius:99px;color:#fff;background:var(--c)}
+.gr-lv{position:absolute;top:8px;left:8px;font-size:10.5px;font-weight:800;letter-spacing:.04em;padding:2px 7px;border-radius:99px;color:#fff;background:color-mix(in oklab,var(--c) 75%,#2a1a10)}
 .gr-lv.inline{position:static;display:inline-block;margin-right:6px;letter-spacing:.04em}
 .gr-empty{padding:24px;text-align:center;display:grid;justify-items:center;gap:6px;margin-top:16px}
 

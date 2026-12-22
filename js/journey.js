@@ -434,7 +434,7 @@ route(/^\/home$/, ()=>{
       <div class="row wrap" style="gap:8px"><a class="btn sm" href="#/shop">🛍️ Cửa hàng</a><a class="btn sm" href="#/wardrobe">👘 Tủ đồ</a><a class="btn sm" href="#/decorate">🪴 Trang trí</a></div></div>
     <button class="glass card gift-card ${g.boxes?"has":""}" id="openBox" ${g.boxes?"":"disabled"}><span class="gift-e">🎁</span><b>${g.boxes?`Mở hộp quà (${g.boxes})`:"Chưa có hộp quà"}</b><span class="muted small">${g.boxes?"Chạm để mở, có thể trúng đồ hiếm!":`Kiếm thêm ${BOX_XP-g.xpBank} XP để nhận hộp tiếp theo`}</span></button>
   </section>
-  <section class="section reveal"><div class="section-head"><h2>📔 Nhật ký của Cacao</h2><div class="row" style="gap:6px">${A.speakBtn(d.en,"btn sm","&nbsp;Nghe")}<button class="btn sm ghost" id="dVi">Dịch</button></div></div>
+  <section class="section reveal"><div class="section-head" style="flex-wrap:wrap"><h2>📔 Nhật ký của Cacao</h2><div class="row" style="gap:6px">${A.speakBtn(d.en,"btn sm","&nbsp;Nghe")}<button class="btn sm ghost" id="dVi">Dịch</button></div></div>
     <div class="diary glass">${d.html}</div></section>
   <section class="section reveal"><div class="grid g3">
     <a class="tile swatch blk c-olive-d" href="#/journey"><b>🗺️ Bản đồ hành trình</b><span class="small">Đang ở ${esc(SP(g.stop).city)}</span></a>
