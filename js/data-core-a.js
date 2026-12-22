@@ -231,7 +231,7 @@ window.CORE_WORDS = (window.CORE_WORDS || []).concat([
  {w:"email",pos:"n",lv:"A1",t:"communication",vi:"thư điện tử",ex:"Please send me an email.",exvi:"Gửi email cho tôi nhé."},
  {w:"be",pos:"v",lv:"A1",t:"actions",vi:"thì, là, ở",ex:"I want to be a pilot.",exvi:"Tôi muốn trở thành phi công."},
  {w:"have",pos:"v",lv:"A1",t:"actions",vi:"có",ex:"I have a new bike.",exvi:"Tôi có một chiếc xe đạp mới."},
- {w:"do",pos:"v",lv:"A1",t:"actions",vi:"làm",ex:"What do you do at weekends?",exvi:"Cuối tuần bạn làm gì?"},
+ {w:"do",pos:"v",lv:"A1",t:"actions",vi:"làm",ex:"I can do it.",exvi:"Tôi làm được việc đó."},
  {w:"go",pos:"v",lv:"A1",t:"actions",vi:"đi",ex:"We go to the beach in summer.",exvi:"Mùa hè chúng tôi đi biển."},
  {w:"come",pos:"v",lv:"A1",t:"actions",vi:"đến",ex:"Come here, please.",exvi:"Lại đây nào."},
  {w:"get",pos:"v",lv:"A1",t:"actions",vi:"nhận được; lấy",ex:"I get many emails every day.",exvi:"Ngày nào tôi cũng nhận nhiều email."},

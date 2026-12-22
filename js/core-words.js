@@ -260,7 +260,7 @@ function topicPage(l,slug){
 const reEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
 function variants(w){
   const i=w.indexOf(" "), head=i<0?w:w.slice(0,i), tail=i<0?"":w.slice(i);
-  const out=[head,head+"s",head+"es",head+"ed",head+"ing"];
+  const out=[head,head+"s",head+"es",head+"ed",head+"ing",...({tooth:["teeth"],grandchild:["grandchildren"],leaf:["leaves"],lose:["lost"],become:["became"],overcome:["overcame"],undergo:["underwent","undergone"]}[head]||[])];
   if (/[^aeiou]y$/i.test(head)) out.push(head.slice(0,-1)+"ies",head.slice(0,-1)+"ied");
   if (/ie$/i.test(head)) out.push(head.slice(0,-2)+"ying");
   if (/e$/i.test(head)) out.push(head+"d",head.slice(0,-1)+"ing");
@@ -325,6 +325,7 @@ function session(l,t){
 
 /* ---- lượt học: kiểm tra ---- */
 const senses=s=>s.toLowerCase().normalize("NFC").replace(/\([^)]*\)/g,"").split(/[,;/]/).map(p=>p.trim()).filter(Boolean);
+const NEAR=[["another","other"],["strong","healthy"],["durable","sustainable"],["effective","efficient"],["concentrate","focus"],["influence","affect"]];
 /* 3 đáp án nhiễu: cùng cấp và từ loại, không trùng nghĩa; thiếu thì nới dần */
 function distract(x,kind,gap){
   const taken=new Set(senses(x.vi)), words=new Set([x.k]), out=[];
@@ -336,7 +337,7 @@ function distract(x,kind,gap){
     if (gap) pool=[...pool.filter(o=>o.t!==x.t),...pool.filter(o=>o.t===x.t)]; // khác chủ đề để không có hai đáp án đều hợp
     for (const o of pool){
       if (out.length>=3) return out;
-      if (words.has(o.k) || senses(o.vi).some(s=>taken.has(s)) || inEx(o)) continue;
+      if (words.has(o.k) || senses(o.vi).some(s=>taken.has(s)) || NEAR.some(g=>g.includes(o.k)&&g.some(w=>words.has(w))) || inEx(o)) continue;
       if (art && tier===tiers[0] && vowel(o.w)!==(art[1].toLowerCase()==="an")) continue;
       words.add(o.k); senses(o.vi).forEach(s=>taken.add(s)); out.push(o);
     }

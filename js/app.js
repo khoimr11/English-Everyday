@@ -445,7 +445,7 @@ function onboarding(step=0, data={}){
     v.innerHTML = `<section class="glass ob-card reveal">${dots(2)}<div class="row" style="gap:14px;align-items:center">${Fun.mascot("love",72)}<div><div class="eyebrow">Tài khoản</div><h1 class="display ob-h">Giữ tiến độ của ${esc(data.name)} an toàn</h1></div></div>
       <p class="sub">Tạo tài khoản để học trên nhiều thiết bị, không mất tiến độ khi đổi máy, và kết bạn để cùng đua bảng xếp hạng. Mỗi người có một <b>@tên người dùng</b> riêng nên không bao giờ bị trùng.</p>
       <div id="acc"></div>
-      <div class="row between" style="margin-top:16px"><button class="btn ghost" id="back">Quay lại</button><button class="btn" id="skip">Dùng thử, đăng ký sau</button></div></section>`;
+      <div class="row between" style="margin-top:16px;flex-wrap:wrap;gap:8px"><button class="btn ghost" id="back">Quay lại</button><button class="btn" id="skip">Dùng thử, đăng ký sau</button></div></section>`;
     if (!Cloud.ready){ $("#acc").innerHTML=`<p class="muted">Đang kết nối…</p>`; Cloud.on(()=>{ if(Cloud.ready && $("#acc") && !$("#af")) accountForms($("#acc"),"up",()=>onboarding(4,data)); }); }
     else accountForms($("#acc"),"up",()=>onboarding(4,data));
     $("#back").onclick=()=>onboarding(data.goals.includes("work")?2:1,data); $("#skip").onclick=()=>onboarding(4,data); reveal(v); return;
@@ -924,7 +924,7 @@ function session(queue){
      <div class="bar" style="max-width:560px;margin:0 auto 18px"><i style="width:${done/total*100}%"></i></div>
      ${typing?typingCard(d):`<div class="fc-wrap"><div class="fc" id="fc">
        <div class="face front blk c-sand" style="border-radius:var(--r-xl)">${window.Art&&(d.e||(window.ART_MAP&&ART_MAP.w[d.w.toLowerCase()]))?`<div class="fc-art">${Art.word(d.w,d.e,"📘",104,"floaty")}</div>`:""}<div class="word">${esc(d.w)}</div>${d.ipa?`<div class="ipa">/${esc(d.ipa)}/</div>`:""}<div class="row" style="margin-top:18px">${speakBtn(d.w,"btn")}<button class="btn" id="sayit">${ic("mic")} Nói thử</button></div><div class="small muted" style="margin-top:22px">Chạm để lật thẻ <span class="kbd">Space</span></div></div>
-       <div class="face back blk c-olive-d" style="border-radius:var(--r-xl)"><div class="mean">${esc(d.vi)}</div><div class="ipa" style="font-size:16px">${esc(d.w)} · /${esc(d.ipa)}/</div><div class="ex">${esc(d.ex||"")}</div>${d.exvi?`<div class="ex" style="opacity:.75;font-size:14px">${esc(d.exvi)}</div>`:""}<div style="margin-top:12px">${speakBtn(d.ex,"btn sm"," Nghe câu")}</div></div>
+       <div class="face back blk c-olive-d" style="border-radius:var(--r-xl)"><div class="mean">${esc(d.vi)}</div><div class="ipa" style="font-size:16px">${esc(d.w)}${d.ipa?` · /${esc(d.ipa)}/`:""}</div><div class="ex">${esc(d.ex||"")}</div>${d.exvi?`<div class="ex" style="opacity:.75;font-size:14px">${esc(d.exvi)}</div>`:""}<div style="margin-top:12px">${speakBtn(d.ex,"btn sm"," Nghe câu")}</div></div>
      </div></div><div id="sayout" style="max-width:560px;margin:12px auto 0"></div>
      <div class="grades" id="gr" style="visibility:hidden">${["Quên","Khó","Nhớ","Dễ"].map((l,g)=>`<button class="btn ${g===0?"bad":g===3?"good":g===2?"primary":""}" data-g="${g}">${l}<small>${SRS.preview(c,g)}</small></button>`).join("")}</div>`}`;
     if (typing){ bindTyping(c,d); return; }
@@ -943,7 +943,7 @@ function session(queue){
     const inp=$("#ty",v); inp.focus(); inp.onkeydown=e=>{ if(e.key==="Enter") $("#tyc",v)&&$("#tyc",v).click(); };
     $("#tyc",v).onclick=()=>{ const a=inp.value.trim().toLowerCase(), t=d.w.toLowerCase(); const dist=Speech.lev(a,t); const g = dist===0?2: dist<=1?1:0;
       Speech.speak(d.w); $("#tyc",v).remove(); inp.disabled=true;
-      $("#tyf",v).innerHTML=`<div class="feedback ${g===2?"ok":g===1?"near":"no"}">${g===2?"Chính xác!":g===1?"Gần đúng — đúng chính tả là":"Đáp án:"} <b>${esc(d.w)}</b> /${esc(d.ipa)}/</div><button class="btn primary" id="tn" style="margin-top:12px">Tiếp</button>`;
+      $("#tyf",v).innerHTML=`<div class="feedback ${g===2?"ok":g===1?"near":"no"}">${g===2?"Chính xác!":g===1?"Gần đúng — đúng chính tả là":"Đáp án:"} <b>${esc(d.w)}</b>${d.ipa?` /${esc(d.ipa)}/`:""}</div><button class="btn primary" id="tn" style="margin-top:12px">Tiếp</button>`;
       $("#tn",v).onclick=()=>grade(c,g); };
   }
   function grade(c,g){ document.onkeydown=null; SRS.grade(c,g); queue.shift(); if(g===0) queue.splice(Math.min(queue.length,4),0,c); else done++; next(); }
