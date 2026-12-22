@@ -418,7 +418,7 @@ smell|mùi, ngửi|I like the smell of rain.
 smile|nụ cười|Your smile makes my day.
 smoke|khói|There is smoke in the kitchen.
 snack|đồ ăn vặt|Bring a snack for the trip.
-snake|con rắn|He is afraid of every snake.
+snake|con rắn|He saw a snake in the garden.
 solar|thuộc mặt trời|They use solar energy.
 solid|rắn chắc, vững|The table is made of solid wood.
 solve|giải quyết|We can solve this problem together.
@@ -590,7 +590,7 @@ const addDictWords=()=>{ for(const k in (A.DICT||{})) if(/^[a-z]{5}$/.test(k)) V
 
 const CSS=`
 .wd{--wd-ok:#57783F;--wd-near:#A9740F;--wd-no:#7D6E62;--t:clamp(38px,min(calc((100vw - 96px)/5),calc((100dvh - 500px)/6)),58px);max-width:520px;margin:0 auto;text-align:center}
-[data-theme="dark"] .wd{--wd-ok:#5F8246;--wd-near:#AD7A16;--wd-no:#574A40}
+[data-theme="dark"] .wd{--wd-ok:#5F8246;--wd-near:#AD7A16;--wd-no:#2A221D}
 .wd h1{font-size:26px;margin:0}
 .wd-meta{display:flex;justify-content:center;gap:12px;font-size:13px;font-weight:700;color:var(--ink2);margin:2px 0 8px;flex-wrap:wrap}
 .wd-bar{display:flex;gap:6px;justify-content:center;margin-bottom:8px;flex-wrap:wrap}
@@ -681,7 +681,7 @@ function draw(){
   const stars=()=>x.hint?2:3;
   v.innerHTML=`${A.backLink("/train","Luyện tập")}<div class="wd">
   <h1 class="display">Đoán chữ Cacao</h1>
-  <div class="wd-meta"><span>${mode==="daily"?"Từ hôm nay "+x.d.slice(8)+"/"+x.d.slice(5,7):"Luyện tập không giới hạn"}</span><span>🔥 ${liveStreak()}</span><span id="wdStar">⭐ ${store().stars}</span></div>
+  <div class="wd-meta"><span>${mode==="daily"?"Từ hôm nay "+x.d.slice(8)+"/"+x.d.slice(5,7):"Luyện tập không giới hạn"}</span><span id="wdFire">🔥 ${liveStreak()}</span><span id="wdStar">⭐ ${store().stars}</span></div>
   <div class="wd-bar"><button class="btn sm ${mode==="daily"?"primary":"ghost"}" id="wdDaily" aria-pressed="${mode==="daily"}">Hằng ngày</button><button class="btn sm ${mode==="practice"?"primary":"ghost"}" id="wdPrac" aria-pressed="${mode==="practice"}">Luyện tập</button>${x.done?"":`<button class="btn sm ghost" id="wdHint">💡 ${x.hint?"Xem gợi ý":"Gợi ý (−1⭐)"}</button>`}</div>
   <div class="wd-board" aria-label="Bảng đoán chữ">${[0,1,2,3,4,5].map(r=>{ const g=x.g[r], s=g&&score(x.w,g); return `<div class="wd-row">${[0,1,2,3,4].map(c=>`<div class="wd-tile${g?" s"+s[c]:""}">${g?g[c]:""}</div>`).join("")}</div>`; }).join("")}</div>
   <div class="wd-msg" id="wdMsg" role="status" aria-live="polite"></div>
@@ -766,7 +766,7 @@ function draw(){
       if(!x.done) return;
       window.Fun&&Fun.sfx&&Fun.sfx(won?"level":"wrong");
       if(won){ A.confetti&&A.confetti(); ts.forEach((t,i)=>{ t.classList.remove("flip"); t.style.animationDelay=i*.08+"s"; t.classList.add("jump"); }); }
-      $("#wdStats",root).innerHTML=statsHtml(x); $("#wdStar",root).textContent="⭐ "+store().stars;
+      $("#wdStats",root).innerHTML=statsHtml(x); $("#wdStar",root).textContent="⭐ "+store().stars; const wf=$("#wdFire",root); if(wf) wf.textContent="🔥 "+liveStreak();
       result(); if(won) msg($("#wdMsg",root).textContent+` +${xp} XP`);
       A.later(()=>{ const s=$(".wd-res",root); if(s){ s.style.scrollMarginTop="72px"; s.scrollIntoView({behavior:calm?"auto":"smooth",block:"start"}); } },calm?0:900);
     },wait);

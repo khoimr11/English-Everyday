@@ -71,3 +71,4 @@ h1.display{letter-spacing:-.035em;line-height:1.08}
 /* home stat cards sit in a clipped horizontal scroller: keep their shadow tight */
 .dash>.dash-c{box-shadow:var(--p31-edge),0 4px 10px -8px rgba(70,45,25,.4)}
 [data-theme="dark"] .ws-bar{background:rgba(255,232,205,.13)}
+body:has(.rn-hud) .ambient,body:has(.rn-hud) .ambient *,body:has(.rn-hud) .ambient::after{animation-play-state:paused!important}

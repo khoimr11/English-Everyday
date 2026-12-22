@@ -65,7 +65,7 @@ const D=[
 /* ---------- A2 ---------- */
 C("a01","A2","vm","Lịch nha sĩ",[
 ["Hello, this is Anna from Green Street Dental Clinic.","Xin chào, tôi là Anna ở Phòng khám Nha khoa Green Street."],
-["I'm calling about your appointment on Tuesday.","Tôi gọi về lịch hẹn của bạn hôm thứ Ba."],
+["I'm calling about your appointment on Tuesday.","Tôi gọi về lịch hẹn của bạn vào thứ Ba."],
 ["The dentist is sick, so we need to move it to Friday at ten o'clock.","Bác sĩ bị ốm nên chúng tôi cần dời sang thứ Sáu lúc mười giờ."],
 ["Please call us back before five today.","Vui lòng gọi lại cho chúng tôi trước năm giờ hôm nay."]],
 [G(["To change the time of an appointment","To ask for payment for a visit","To offer a job at the clinic"]),
@@ -398,7 +398,7 @@ const store = k => (A.state.flags[k] = A.state.flags[k] || {});
 const best = () => store("gist");          // {clipId: điểm cao nhất 0..3}
 const wrong = () => store("gistWrong");    // {clipId: [chỉ số câu sai lần gần nhất]}
 const challenge = () => A.state.flags.gistChallenge !== false;
-let tok=0, live=false, slow=false, level="", review=false, onStop=null;
+const revealed=new Set(); let tok=0, live=false, slow=false, level="", review=false, onStop=null;
 const stopPlay = () => { tok++; const f=onStop; onStop=null; if(f) f(); if(live){ live=false; try{ window.Speech && Speech.stop && Speech.stop(); }catch(e){} try{ window.speechSynthesis && speechSynthesis.cancel(); }catch(e){} } };
 window.addEventListener("hashchange",stopPlay);
 const speak = t => { live=true; try{ return Speech.speak(t,{slow}); }catch(e){ return Promise.resolve(); } };
@@ -493,7 +493,7 @@ function clip(v,c){
     const b=best(), w=wrong(), xpd=store("gistXP"), dd=today();
     if(b[c.id]==null||ok>b[c.id]) b[c.id]=ok;
     if(miss.length) w[c.id]=miss; else delete w[c.id];
-    const badge=challenge()&&!peeked&&!extra&&plays>=1&&plays<=3&&ok===3;
+    const badge=challenge()&&!revealed.has(c.id)&&!peeked&&!extra&&plays>=1&&plays<=3&&ok===3; revealed.add(c.id);
     const newBadge=badge&&!store("gistBadge")[c.id]; if(badge) store("gistBadge")[c.id]=1;
     let xp=0; if(xpd[c.id]!==dd){ xpd[c.id]=dd; xp=3+ok*2+(badge?2:0); A.addXP(xp); }
     A.save();
