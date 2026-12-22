@@ -473,7 +473,7 @@ function play(mod,ids){
     ${missed.length?`<div style="margin-top:10px"><p><b>Cần ôn lại</b></p>${missed.map((id,k)=>{const [t,,s]=name(id);return `<div class="pe-miss"><span><b>${esc(t)}</b><small>${esc(s)}</small></span><button class="btn sm ghost" type="button" data-say="${k}" aria-label="Nghe">🔊</button></div>`;}).join("")}</div>`:`<p>Không sai mục nào!</p>`}
     <div class="gm-row">${missIds().length?`<a class="btn primary" href="#/pron-ending/review" id="peRv">Ôn câu sai</a>`:""}<button class="btn" id="peAgain" type="button">Lượt mới</button><a class="btn ghost" href="#/pron-ending">Xong</a></div></section>`;
     $$("[data-say]",v).forEach(b=>b.onclick=async()=>{ const id=missed[+b.dataset.say], {mod:m,x}=ITEM[id];
-      if(m==="listen"){ await Speech.speak(x.a); A.later(()=>Speech.speak(x.b),350); } else Speech.speak(x.w); });
+      if(m==="listen"){ const g=A._gen; await Speech.speak(x.a); if(A._gen===g) A.later(()=>Speech.speak(x.b),350); } else Speech.speak(x.w); });
     const rv=$("#peRv",v); if(rv) rv.onclick=e=>{ if(location.hash==="#/pron-ending/review"){ e.preventDefault(); A.render(); } };
     $("#peAgain",v).onclick=()=>A.render();
   }

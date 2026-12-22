@@ -238,7 +238,7 @@ function confetti(){
 }
 function speakBtn(text, cls="btn icon sm", label=""){ return `<button class="${cls}" data-say="${esc(text)}" aria-label="Nghe">${ic("speaker")}${label}</button>`; }
 document.addEventListener("click", e=>{
-  const b = e.target.closest("[data-say]"); if (b){ e.stopPropagation(); Speech.speak(b.dataset.say,{slow:b.hasAttribute("data-slow")}); }
+  const b = e.target.closest("[data-say]"); if (b && !/^\d+$/.test(b.dataset.say||"")){ e.stopPropagation(); Speech.speak(b.dataset.say,{slow:b.hasAttribute("data-slow")}); }
 },true);
 function reveal(root){
   const els=$$(".reveal",root);

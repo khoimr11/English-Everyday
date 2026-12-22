@@ -266,7 +266,7 @@ formula:"would rather + V (than + V) · would rather + người khác + quá kh�
 explain:"Would rather là “thà, muốn… hơn”, theo sau là động từ nguyên mẫu. Khi muốn người khác làm gì, động từ lùi về quá khứ dù nói chuyện hiện tại. Had better là lời khuyên mạnh, có ý cảnh báo. It's time + quá khứ đơn nghĩa là “đến lúc phải… rồi”.",
 examples:[["I'd rather stay home tonight.","Tối nay tôi muốn ở nhà hơn."],["I'd rather you didn't tell anyone.","Tôi mong bạn đừng kể với ai."],["You'd better leave now.","Bạn nên đi ngay đi."],["It's time we went home.","Đến lúc chúng ta về rồi."],["I prefer walking to driving.","Tôi thích đi bộ hơn lái xe."]],
 mistakes:["“I'd rather to stay” → “I'd rather stay”.","“You had better to go” → “You had better go”.","“I prefer tea than coffee” → “I prefer tea to coffee”."],
-quiz:[["“I'd rather ___ the bus.”","take","to take","taking"],["“You'd better ___ late.”","not be","don't be","not to be"],["“It's time you ___ to bed.”","went","go to","going"]],
+quiz:[["“I'd rather ___ the bus.”","take","to take","taking"],["“You'd better ___ late.”","not be","don't be","not to be"],["“It's time you ___ to bed.”","went","will go","going"]],
 practice:[
 ["I'd rather ___ at home tonight.","stay","to stay","staying","would rather + V nguyên mẫu."],
 ["You'd better ___ a coat. It's freezing.","take","to take","taking","had better + V nguyên mẫu."],
