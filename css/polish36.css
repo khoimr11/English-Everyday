@@ -8,7 +8,7 @@
 [data-theme="dark"]{--p36-card:var(--p31-edge),0 1px 2px rgba(0,0,0,.3),0 10px 20px -14px rgba(0,0,0,.7)}
 
 /* 1. Back link: a real pill instead of floating text */
-#view>a.btn.sm.ghost,:is(.cw-wrap,.ag-wrap)>a.btn.sm.ghost{background:color-mix(in oklab,var(--surface-hi) 70%,transparent);border:1px solid var(--p36-line);box-shadow:var(--p36-card);margin-left:0!important;padding-left:12px;padding-right:16px}
+#view>a.btn.sm.ghost,:is(.cw-wrap,.ag-wrap,.cl-wrap,.dm-wrap,.md-wrap,.md-screen,.mr-wrap,.ld-wrap,.tp)>a.btn.sm.ghost{background:color-mix(in oklab,var(--surface-hi) 70%,transparent);border:1px solid var(--p36-line);box-shadow:var(--p36-card);margin-left:0!important;padding-left:12px;padding-right:16px}
 
 /* 2. Disabled primary: calm and readable, not a washed-out CTA (!important beats app.css .btn.primary) */
 #view .btn.primary[disabled]{opacity:.8;background:var(--surface-lo)!important;color:var(--ink2)!important;border:1px dashed color-mix(in oklab,var(--terra) 40%,transparent);box-shadow:none;text-shadow:none}
@@ -56,6 +56,8 @@ h1:has(+p.sub){text-wrap:balance}
 .p30-d.cur{outline:2px solid var(--terra);box-shadow:var(--p31-edge),0 14px 24px -16px rgba(150,70,40,.8)}
 .p30-d.cur .p30-c{background:var(--p36-go);border-color:transparent;color:#FFF8F1;box-shadow:var(--p36-go-sh)}
 .p30-d .chip{border:1px solid var(--p36-line)}
+.kn-card.p30-today{border-left:5px solid var(--terra)}
+.sm-empty{max-width:560px;margin:0 auto;padding:28px 18px;text-align:center}
 
 /* 11. Games: word rain, speed match, wordle */
 .glass.gm-end{border-radius:28px;background-clip:padding-box;border-top:4px solid var(--terra)}
