@@ -1049,19 +1049,64 @@ route(/^\/practice$/, ()=>{
 /* ======================= READING LIBRARY ======================= */
 const LIBTYPE={story:["Truyện ngắn","c-rose"],news:["Bản tin","c-olive-d"],magazine:["Tạp chí","c-clay"]};
 const LT=t=>LIBTYPE[t]||LIBTYPE.story;
+/* ---- shared list search + filters (library, chat list): accent-insensitive search, level & world chips, batches of 30 ---- */
+const foldVi=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/Đ/g,"D").toLowerCase();
+const WORLD_VI={shopping:"Mua sắm",health:"Sức khỏe",other:"Khác"};
+const worldName=id=>{ const w=(window.VOCAB_WORLDS||[]).find(x=>x.id===id); return w?w.name:(WORLD_VI[id]||id); };
+const lvlBucket=l=>{ const b=String(l||"").slice(0,2).toUpperCase(); return b==="C1"||b==="C2"?"B2":b; };
+function listFilter(o){
+  const {box,key,items,searchText,render,placeholder="Tìm bài…",extra,unit="bài"}=o; const BATCH=30;
+  const f=Object.assign({q:"",lv:[],w:[]},st.flags[key]||{}); if(!Array.isArray(f.lv)) f.lv=[]; if(!Array.isArray(f.w)) f.w=[];
+  const idx=items.map(it=>{ const [t,b]=searchText(it); return [" "+foldVi(t).replace(/[^a-z0-9]+/g," ")+" "," "+foldVi(b).replace(/[^a-z0-9]+/g," ")+" "]; });
+  const score=(i,toks)=>{ let s=0; for(const t of toks){ const [ti,bo]=idx[i]; const w=" "+t+" ", pf=" "+t; const v=ti.includes(w)?8:ti.includes(pf)?5:bo.includes(w)?3:bo.includes(pf)?1:0; if(!v) return 0; s+=v; } return s; };
+  const wOf=it=>it.world||"other";
+  const wCount={}; items.forEach(it=>{ const w=wOf(it); wCount[w]=(wCount[w]||0)+1; });
+  const worlds=Object.keys(wCount).sort((a,b)=>(a==="other")-(b==="other")||wCount[b]-wCount[a]);
+  f.w=f.w.filter(w=>wCount[w]);
+  box.innerHTML=`<i class="sx-sent" aria-hidden="true"></i><div class="sx-bar"><label class="sx-in"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" class="sx-q" placeholder="${esc(placeholder)}" aria-label="Tìm kiếm" autocomplete="off" enterkeyhint="search" value="${esc(f.q)}"><button type="button" class="sx-x" aria-label="Xoá tìm kiếm"${f.q?"":" hidden"}>✕</button></label>
+    <div class="sx-chips" role="group" aria-label="Trình độ">${["A1","A2","B1","B2"].map(l=>`<button type="button" class="sx-chip lv" data-lv="${l}" aria-pressed="${f.lv.includes(l)}">${l}</button>`).join("")}<span class="sx-sep"></span>${worlds.map(w=>`<button type="button" class="sx-chip" data-w="${w}" aria-pressed="${f.w.includes(w)}">${esc(worldName(w))} <i>${wCount[w]}</i></button>`).join("")}</div></div>
+    ${extra||""}<div class="sx-meta row between"><span class="sx-count small muted" aria-live="polite"></span><button type="button" class="btn sm ghost sx-reset" hidden>Bỏ lọc</button></div>
+    <div class="grid g3 sx-grid"></div><div class="sx-more"></div>`;
+  const q=$(".sx-q",box), grid=$(".sx-grid",box), more=$(".sx-more",box), cnt=$(".sx-count",box), rs=$(".sx-reset",box), xb=$(".sx-x",box);
+  let list=[], shown=0, io=null;
+  const page=()=>{ const next=list.slice(shown,shown+BATCH); shown+=next.length; grid.insertAdjacentHTML("beforeend",next.map(render).join("")); $$(".tile:not(.in)",grid).forEach(t=>t.classList.add("in"));
+    more.innerHTML=shown<list.length?`<button type="button" class="btn sx-mbtn">Xem thêm (${list.length-shown})</button>`:""; const mb=$(".sx-mbtn",more); if(mb){ mb.onclick=page; io&&io.observe(mb); } };
+  if ("IntersectionObserver" in window) io=new IntersectionObserver(es=>es.forEach(e=>{ if(!e.target.isConnected){ io.disconnect(); return; } if(e.isIntersecting){ io.unobserve(e.target); page(); } }),{rootMargin:"400px 0px"});
+  const apply=(persist=true)=>{ const toks=foldVi(f.q).split(/\s+/).filter(Boolean);
+    const qs=toks.map(t=>t.replace(/[^a-z0-9]+/g," ").trim()).filter(Boolean).flatMap(t=>t.split(" "));
+    const hit=[]; items.forEach((it,i)=>{ if((f.lv.length&&!f.lv.includes(lvlBucket(it.level)))||(f.w.length&&!f.w.includes(wOf(it)))||(o.pre&&!o.pre(it))) return; const sc=qs.length?score(i,qs):1; if(sc) hit.push([sc,i]); });
+    if(qs.length) hit.sort((a,b)=>b[0]-a[0]||a[1]-b[1]); list=hit.map(h=>items[h[1]]);
+    shown=0; grid.innerHTML=""; const any=f.q||f.lv.length||f.w.length||(o.active&&o.active());
+    cnt.textContent=any?`${list.length} / ${items.length} kết quả`:`${items.length} ${unit}`; rs.hidden=!any; xb.hidden=!f.q;
+    if(!list.length){ more.innerHTML=""; grid.innerHTML=`<div class="sx-empty glass">${Fun.mascot("think",96)}<div><b>Cacao chưa tìm thấy ${unit} nào</b><p class="small muted">${f.q?`Không có kết quả cho “${esc(f.q)}”. `:""}Thử bỏ bớt bộ lọc hoặc gõ từ khác nhé.</p><button type="button" class="btn sm primary sx-reset2">Bỏ lọc</button></div></div>`; $(".sx-reset2",grid).onclick=reset; }
+    else page();
+    if(persist){ st.flags[key]={q:f.q,lv:f.lv,w:f.w,...(o.save?o.save():{})}; save(); } };
+  let t=null; q.oninput=()=>{ clearTimeout(t); t=setTimeout(()=>{ f.q=q.value.trim(); apply(); },220); };
+  q.onkeydown=e=>{ if(e.key==="Enter"){ clearTimeout(t); f.q=q.value.trim(); apply(); q.blur(); } };
+  xb.onclick=()=>{ q.value=""; f.q=""; apply(); q.focus(); };
+  $$(".sx-chip",box).forEach(b=>b.onclick=()=>{ const [arr,v]=b.dataset.lv?[f.lv,b.dataset.lv]:[f.w,b.dataset.w]; const i=arr.indexOf(v); if(i<0) arr.push(v); else arr.splice(i,1); b.setAttribute("aria-pressed",i<0); apply(); });
+  function reset(){ f.q=""; q.value=""; f.lv.length=0; f.w.length=0; $$(".sx-chip",box).forEach(b=>b.setAttribute("aria-pressed","false")); o.onReset&&o.onReset(); apply(); }
+  rs.onclick=reset;
+  if ("IntersectionObserver" in window){ const bar=$(".sx-bar",box), so=new IntersectionObserver(([e])=>{ if(!box.isConnected){ so.disconnect(); return; } bar.classList.toggle("stuck",!e.isIntersecting&&e.boundingClientRect.top<80); },{rootMargin:"-72px 0px 0px 0px"}); so.observe($(".sx-sent",box)); }
+  apply(false);
+  return {apply};
+}
+App.listFilter=listFilter; App.foldVi=foldVi;
 route(/^\/library$/, ()=>{
-  const v=view(); let fType="all", fLvl="all";
+  const v=view(); const sv=st.flags.libFilter||{}; let fType=LIBTYPE[sv.t]?sv.t:"all";
   v.innerHTML=`<div class="reveal"><div class="eyebrow">Thư viện đọc</div><h1 class="display" style="font-size:clamp(34px,6vw,60px);margin-top:8px">Đọc mỗi ngày, <span class="hl">hiểu từng chữ.</span></h1>
     <p class="sub">${LIBRARY.length} bài viết riêng cho app: truyện ngắn, bản tin và tạp chí, chia theo trình độ A1 → B2. Chạm vào từ để tra, bấm đọc to để luyện nghe theo.</p><a class="sh-cta" href="#/podcast" style="background:linear-gradient(120deg,#8B5CA8,#5B7FA6)">🎧 <b>Nghe như podcast</b><span>Phát liền mạch các bài theo trình độ, rảnh tay</span></a></div>
-   <div class="row wrap reveal section" style="gap:10px"><div class="seg glass" id="ft">${[["all","Tất cả"],...Object.entries(LIBTYPE).map(([k,[n]])=>[k,n])].map(([k,n])=>`<button data-t="${k}" class="${k==="all"?"on":""}">${n}</button>`).join("")}</div>
-     <div class="seg glass" id="fl">${["all","A1","A2","B1","B2"].map(k=>`<button data-l="${k}" class="${k==="all"?"on":""}">${k==="all"?"Mọi trình độ":k}</button>`).join("")}</div></div>
-   <div class="grid g3" id="lib" style="margin-top:16px"></div>
+   <div class="section sx-wrap" id="libx"></div>
    <p class="small muted reveal" style="margin-top:16px">Các bài bản tin và tạp chí được viết theo văn phong báo chí về các xu hướng chung; đây không phải tin thật.</p>`;
-  const draw=()=>{ const list=LIBRARY.filter(r=>(fType==="all"||r.type===fType)&&(fLvl==="all"||r.level===fLvl));
-    $("#lib",v).innerHTML=list.map(r=>{ const w=(r.text.match(/[A-Za-z']+/g)||[]).length; const done=st.library[r.id]; return `<a class="tile swatch blk ${LT(r.type)[1]} reveal" href="#/read/${r.id}"><div class="row between"><span class="badge">${LT(r.type)[0]} · ${r.level}</span>${done!=null?`<span class="badge">${done}%</span>`:""}</div><div class="foot"><h4>${esc(r.title)}</h4><span class="rule"></span><p>${w} từ · ${Math.max(1,Math.round(w/120))} phút</p></div></a>`; }).join("")||'<p class="muted">Chưa có bài phù hợp bộ lọc.</p>';
-    reveal($("#lib",v)); };
-  [["#ft","t"],["#fl","l"]].forEach(([id,k])=>{ const seg=$(id,v); requestAnimationFrame(()=>segLens(seg)); $$("button",seg).forEach(b=>b.onclick=()=>{ $$("button",seg).forEach(x=>x.classList.toggle("on",x===b)); segLens(seg); if(k==="t") fType=b.dataset.t; else fLvl=b.dataset.l; draw(); }); });
-  draw();
+  const seg=`<div class="seg glass sx-type" id="ft">${[["all","Tất cả"],...Object.entries(LIBTYPE).map(([k,[n]])=>[k,n])].map(([k,n])=>`<button type="button" data-t="${k}" class="${k===fType?"on":""}">${n}</button>`).join("")}</div>`;
+  const tile=r=>{ const w=(r.text.match(/[A-Za-z']+/g)||[]).length; const done=st.library[r.id]; return `<a class="tile swatch blk ${LT(r.type)[1]}" href="#/read/${r.id}"><div class="row between"><span class="badge">${LT(r.type)[0]} · ${r.level}</span>${done!=null?`<span class="badge">${done}%</span>`:""}</div><div class="foot"><h4>${esc(r.title)}</h4><span class="rule"></span><p>${w} từ · ${Math.max(1,Math.round(w/120))} phút</p></div></a>`; };
+  const ctl=listFilter({box:$("#libx",v),key:"libFilter",items:LIBRARY,extra:seg,placeholder:"Tìm bài, từ khoá… (vd: pho)",render:tile,
+    searchText:r=>[`${r.title} ${r.vi||r.titleVi||""}`,`${LT(r.type)[0]} ${r.text.split(/\s+/,40).join(" ")}`],
+    pre:r=>fType==="all"||r.type===fType, active:()=>fType!=="all", save:()=>({t:fType}),
+    onReset:()=>{ fType="all"; $$("#ft button",v).forEach(x=>x.classList.toggle("on",x.dataset.t==="all")); segLens($("#ft",v)); }});
+  const sg=$("#ft",v); requestAnimationFrame(()=>segLens(sg));
+  $$("button",sg).forEach(b=>b.onclick=()=>{ $$("button",sg).forEach(x=>x.classList.toggle("on",x===b)); segLens(sg); fType=b.dataset.t; ctl.apply(); });
+  reveal(v);
 });
 route(/^\/read\/(\w+)$/, id=>{
   const r=LIBRARY.find(x=>x.id===id); if(!r) return go("/library"); const v=view();

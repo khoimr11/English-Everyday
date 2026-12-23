@@ -1,0 +1,27 @@
+/* search150: sticky search + level/world chips + batched results for the library (#/library) and chat list (#/chat). Remove the <link> to roll back. */
+.sx-sent{display:block;height:1px}
+.sx-bar{position:sticky;top:64px;z-index:6;margin:0 -8px;padding:6px 8px;border-radius:24px;display:grid;gap:8px;transition:background .25s,box-shadow .25s}
+.sx-bar.stuck{background:color-mix(in oklab,var(--bg) 95%,transparent);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);box-shadow:0 10px 22px -18px rgba(60,35,20,.6)}
+.sx-in{display:flex;align-items:center;gap:8px;padding:0 6px 0 14px;border-radius:999px;border:1px solid var(--p36-line,var(--stroke));background:color-mix(in oklab,var(--surface-hi,#fff) 82%,transparent);box-shadow:var(--p36-card,0 6px 14px -10px rgba(60,35,20,.5));color:var(--ink2);transition:border-color .2s,box-shadow .2s}
+.sx-in:focus-within{border-color:var(--terra);box-shadow:var(--p36-card,none),0 0 0 3px color-mix(in oklab,var(--terra) 22%,transparent)}
+.sx-q{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-size:16px;padding:12px 0;color:var(--ink)}
+.sx-q::-webkit-search-cancel-button{display:none}
+.sx-x{border:0;background:var(--surface-lo,rgba(0,0,0,.06));color:var(--ink2);width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:13px;flex-shrink:0}
+.sx-chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 4px;scroll-snap-type:x proximity}
+.sx-chips::-webkit-scrollbar{display:none}
+.sx-chip{flex-shrink:0;scroll-snap-align:start;border:1px solid var(--p36-line,var(--stroke));background:color-mix(in oklab,var(--surface-hi,#fff) 70%,transparent);color:var(--ink2);border-radius:999px;padding:7px 13px;min-height:36px;font:inherit;font-size:13px;font-weight:650;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s,box-shadow .2s}
+.sx-chip i{font-style:normal;font-weight:600;opacity:.55;font-size:11px;margin-left:2px}
+.sx-chip.lv{min-width:44px}
+.sx-chip[aria-pressed="true"]{background:var(--p36-go,var(--terra));color:#FFF6EE;border-color:transparent;box-shadow:var(--p36-go-sh,none)}
+.sx-chip[aria-pressed="true"] i{opacity:.8}
+.sx-sep{flex:0 0 1px;align-self:stretch;margin:4px 2px;background:var(--p36-line,var(--stroke))}
+.sx-type{margin-top:6px;width:max-content;max-width:100%}
+.sx-meta{margin:12px 2px 10px;min-height:32px;align-items:center}
+.sx-count{font-weight:600}
+.sx-grid:empty{display:none}
+.sx-empty{grid-column:1/-1;display:flex;gap:16px;align-items:center;padding:20px;border-radius:22px;box-shadow:var(--p36-card,none)}
+.sx-empty p{margin:4px 0 12px}
+.sx-more{display:flex;justify-content:center;margin-top:16px}
+.sx-more:empty{display:none}
+.sx-mbtn{box-shadow:var(--p36-card,none)}
+@media (max-width:520px){.sx-bar{top:58px}.sx-empty{flex-direction:column;text-align:center}}
