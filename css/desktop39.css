@@ -1,0 +1,87 @@
+/* desktop39: tablet and laptop layer (>=700px only; phones untouched). Loads after polish36.css. Remove the <link> to roll back.
+   #view prefixes are deliberate: several screens inject their own <style> at runtime, after this file. */
+
+@media screen and (min-width:700px){
+  /* 1. One content column for every screen: 1120px shell, about 1056px of content */
+  .app{max-width:1120px;padding-left:32px;padding-right:32px}
+
+  /* 2. Readable line length */
+  #view p.sub{max-width:64ch}
+  #view .hero p.sub,#view .train-hero p.sub,#view .tp-hero p.sub{text-wrap:pretty}
+  #view .passage{max-width:64ch}
+  #view .cw-hero p{max-width:70ch}
+  #view .wk-msg,#view>p.small.muted{max-width:68ch}
+
+  /* 3. Floating dock */
+  .tabbar{width:min(580px,calc(100% - 48px));bottom:calc(env(safe-area-inset-bottom) + 18px);border:1px solid color-mix(in oklab,var(--terra) 16%,var(--stroke));box-shadow:inset 0 1px 0 rgba(255,250,240,.35),0 22px 40px -22px rgba(50,28,12,.6),0 4px 12px -8px rgba(50,28,12,.35)}
+  [data-theme="dark"] .tabbar{box-shadow:inset 0 1px 0 rgba(255,235,210,.08),0 22px 40px -20px rgba(0,0,0,.85)}
+
+  /* 4. Home: three stat cards in a row (app.css stacks them up to 820px) */
+  #view .dash{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #view .dash>.dash-c{min-width:0}
+  #view .dash .row.between{flex-wrap:wrap;gap:4px 8px}
+
+  /* 5. Grids */
+  #view .grid.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+  #view #lib.grid.g3,#view .section>.grid.g3:has(>a.tile.swatch){grid-template-columns:repeat(3,minmax(0,1fr))}
+  #view .gr-tools{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+  #view .cw-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #view .cl-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+
+  /* 6. Full-width buttons and fields no longer span the whole screen */
+  #view .cw-go,#view .cl-actions>.btn{width:100%;max-width:440px;margin-left:auto;margin-right:auto}
+  #view .cl-actions{justify-content:center}
+  #view .cw-search{display:block;max-width:640px;margin-left:auto;margin-right:auto}
+  #view .train-hero input{max-width:560px}
+  #view .train-hero>a.tr-result{align-self:center;min-width:240px;min-height:120px}
+
+  /* 7. Focused single-column screens */
+  /* journey: path nodes stay near the spine instead of floating in a wide card */
+  #view .chap>.trail{width:100%;max-width:640px;margin-left:auto;margin-right:auto;box-sizing:border-box}
+  /* chat: header, messages and composer share one column */
+  #view>.chat-top,#view>.chat-head,#view>.chat-log{max-width:760px;margin-left:auto;margin-right:auto}
+  #view>.composer{width:min(760px,calc(100% - 48px))}
+  /* animated grammar: stage and controls fit one laptop screen */
+  #view .ag-wrap{max-width:720px;margin-left:auto;margin-right:auto}
+  #view .ag-stage svg.ag-svg{max-height:max(260px,calc(100dvh - 440px))}
+  /* IELTS reading: back link lines up with the centred column */
+  #view#view>a.btn.sm.ghost:has(+.ird-wrap){display:flex;width:max-content;margin-left:max(0px,calc(50% - 340px))!important}
+
+  /* 8. Games */
+  #view .rn-wrap{max-width:760px}
+  #view .wd{max-width:600px}
+  #view .wd .wd-kb{max-width:560px;margin-left:auto;margin-right:auto}
+  #view .wd .wd-key{max-width:50px;height:54px}
+  #view .wd .wd-key.wide{max-width:76px}
+  #view .wd #wdStats{max-width:520px;margin-left:auto;margin-right:auto}
+}
+
+/* 4 columns once there is room */
+@media screen and (min-width:1000px){
+  #view #lib.grid.g3,#view .section>.grid.g3:has(>a.tile.swatch){grid-template-columns:repeat(4,minmax(0,1fr))}
+  #view .cw-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  /* task lists (today's plan and similar) in two columns */
+  #view .section>.glass:has(>a.task+a.task){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:10px}
+}
+
+/* Laptop-shaped screens: Wordle board beside the keyboard, so both stay above the dock */
+@media screen and (min-width:1000px) and (orientation:landscape){
+  #view .wd{display:grid;grid-template-columns:auto minmax(0,500px);grid-template-rows:auto auto auto auto auto 1fr;column-gap:56px;justify-content:center;align-content:start;max-width:960px}
+  #view .wd>h1,#view .wd>.wd-meta,#view .wd>.wd-bar{grid-column:1/-1}
+  #view .wd>.wd-board{grid-column:1;grid-row:4/span 3;align-content:start}
+  #view .wd>.wd-msg,#view .wd>#wdBottom,#view .wd>#wdStats{grid-column:2;min-width:0}
+  #view .wd>.wd-msg{grid-row:4}
+  #view .wd>#wdBottom{grid-row:5}
+  #view .wd>#wdStats{grid-row:6;width:100%}
+  /* fit() in game-wordle.js sizes tiles as if the keyboard sat below the board; side by side there is more height */
+  #view .wd{--t:clamp(44px,calc((100dvh - 380px)/6),64px)!important}
+}
+
+/* 9. Pointer hover: depth and edge only, no movement, so entrance animations are unaffected */
+@media screen and (min-width:700px) and (hover:hover) and (pointer:fine){
+  #view :is(a.tile,a.sk-item,a.fs-card,a.gr-tool,a.gr-card,a.cw-topic,a.ag-card,a.cl-grp,a.ird-card,a.dash-c,a.tr-result,a.sh-cta,a.rm-cta,a.j-trailer,.glass.task,.st-list a:not(.lock)){transition:box-shadow .25s,border-color .25s,filter .2s,transform .3s var(--spring)}
+  #view :is(a.tile,a.fs-card,a.sh-cta,a.rm-cta,a.j-trailer):hover{filter:brightness(1.06) saturate(1.04)}
+  #view :is(a.gr-tool,a.gr-card,a.cw-topic,a.ag-card,a.cl-grp,a.ird-card,a.sk-item,a.dash-c,a.tr-result,.glass.task,.st-list a:not(.lock)):hover{border-color:color-mix(in oklab,var(--terra) 50%,transparent);box-shadow:0 16px 28px -18px rgba(80,40,20,.7),inset 0 1px 0 rgba(255,250,240,.25)}
+  .tabbar a:hover:not(.on){background:color-mix(in oklab,var(--terra) 12%,transparent);color:var(--ink)}
+  #view .wd-key:hover{filter:brightness(1.05);border-color:var(--terra)}
+}

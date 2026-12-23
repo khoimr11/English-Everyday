@@ -5,7 +5,7 @@ const ic = A.ic;
 const cfg = window.EE_CONFIG || {};
 const aiOn = () => !!(cfg.aiEndpoint && window.Cloud && Cloud.user);
 const nameAscii = () => (Fun.name()||"").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/đ/g,"d").replace(/Đ/g,"D");
-const personal = s => s.replace(/\bMinh\b/g, nameAscii()||"Minh");
+const personal = s => s.replace(/\bMinh\b(?! Anh)/g, nameAscii()||"Minh");
 
 /* ---------------- list ---------------- */
 route(/^\/chat$/, ()=>{
@@ -166,9 +166,9 @@ route(/^\/chat\/(\w+)$/, id=>{
       let data=null;
       try{
         const token=await Cloud.token();
-        const r=await fetch(cfg.aiEndpoint,{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+token,apikey:cfg.supabaseAnonKey},body:JSON.stringify({messages:history.slice(-16),name:Fun.name(),level:A.state.profile.level,industries:A.state.industries})});
-        if(!r.ok) throw new Error("HTTP "+r.status); data=await r.json();
-      }catch(e){ typing.remove(); bubble("fix",`<div class="fix-card">Không kết nối được AI (${esc(e.message)}). Thử lại sau hoặc dùng các tình huống có sẵn.</div>`); continue; }
+        const r=await fetch(cfg.aiEndpoint,{method:"POST",signal:AbortSignal.timeout(20000),headers:{"Content-Type":"application/json",Authorization:"Bearer "+token,apikey:cfg.supabaseAnonKey},body:JSON.stringify({messages:history.slice(-16),name:Fun.name(),level:A.state.profile.level,industries:A.state.industries})});
+        if(!r.ok) throw new Error("HTTP "+r.status); data=await r.json(); if(!data.reply) throw new Error("phản hồi trống");
+      }catch(e){ typing.remove(); bubble("fix",`<div class="fix-card">Không kết nối được AI. Thử lại sau hoặc dùng các tình huống có sẵn.</div>`); continue; }
       typing.remove();
       if (!ans.typed){ // score what they said against their own words to surface unclear words
         const sc=Speech.score(ans.text, ans.res); if(sc && sc.conf) scores.push(Math.round(sc.conf*.4+sc.fluency*.6));
