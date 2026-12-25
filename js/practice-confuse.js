@@ -41,7 +41,7 @@ const SETS = [
   P("hear / listen","<b>hear</b> là nghe thấy, âm thanh tự đến tai. <b>listen (to)</b> là chủ động lắng nghe.",
     "I heard a strange noise.","Mình nghe thấy một tiếng động lạ.","I listen to music at work.","Mình nghe nhạc khi làm việc."),
   P("look / see / watch","<b>see</b> là nhìn thấy. <b>look (at)</b> là chủ động nhìn vào. <b>watch</b> là xem, theo dõi thứ đang chuyển động hoặc diễn ra.",
-    "Look at this chart.","Hãy nhìn biểu đồ này.","We watched a film and saw some old friends in it.","Chúng tôi xem phim và thấy vài người bạn cũ trong đó.")
+    "Look at this chart.","Hãy nhìn biểu đồ này.","While we were watching the match, we saw some old friends.","Đang xem trận đấu thì chúng tôi thấy vài người bạn cũ.")
  ],
  qs:[
   G("Can I ___ your pen for a minute?",["borrow","lend"],"Người nói muốn mượn về dùng nên là borrow."),
@@ -51,7 +51,7 @@ const SETS = [
   G("He ___ goodbye and left the office.",["said","told"],"Cụm cố định: say goodbye."),
   G("Please ___ these documents to the bank on your way home.",["take","bring"],"Mang từ đây đến một nơi khác: take."),
   G("You're coming to my house tonight, right? Don't forget to ___ your laptop.",["bring","take"],"Mang đến chỗ người nói (my house): bring."),
-  G("Sorry, the line is bad. I can't ___ you very well.",["hear","listen"],"Không nghe thấy rõ: hear. Listen phải có to khi theo sau là người."),
+  G("Sorry, the line is bad. I can't ___ you very well.",["hear","listen"],"Không nghe thấy rõ: hear. Listen phải có to khi có tân ngữ theo sau."),
   G("I like to ___ to podcasts on the bus.",["listen","hear"],"Cụm listen to: chủ động nghe."),
   G("___ at this photo. Isn't it beautiful?",["Look","See","Watch"],"Chỉ look đi với at."),
   G("We stayed up late to ___ the football match on TV.",["watch","look"],"Theo dõi trận đấu đang diễn ra: watch."),
@@ -241,7 +241,7 @@ const SETS = [
   G("Thank you for your ___ about our products. Here is the information you asked for.",["inquiry","appointment","schedule"],"Người ta hỏi thông tin về sản phẩm: inquiry (tiếng Anh Anh viết enquiry)."),
   G("I have a dentist's ___ at 3 p.m.",["appointment","meeting","schedule"],"Lịch hẹn với nha sĩ: appointment."),
   G("The whole sales team has a weekly ___ every Monday.",["meeting","appointment"],"Cả nhóm họp: meeting."),
-  G("The project is two weeks behind ___.",["schedule","plan"],"Cụm cố định: behind schedule (trễ tiến độ)."),
+  G("The project is two weeks behind ___.",["schedule","appointment"],"Cụm cố định: behind schedule (trễ tiến độ)."),
   G("We ___ to open a second showroom next year.",["plan","schedule"],"Dự định làm gì: plan to + động từ. schedule thường dùng dạng be scheduled to."),
   G("We need a business ___ before asking the bank for a loan.",["plan","schedule"],"Kế hoạch kinh doanh: business plan."),
   G("According to the train ___, the next one leaves at 5:15.",["schedule","plan"],"Lịch tàu chạy: train schedule.")
