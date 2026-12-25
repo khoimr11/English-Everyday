@@ -181,10 +181,10 @@ const UNITS = [
  ex:[["What's the reason for the delay?","Lý do chậm trễ là gì?"],["We found a solution to the problem.","Chúng tôi đã tìm ra cách giải quyết."],["There is an increase in orders.","Đơn hàng đang tăng."],["There's a lack of time.","Đang thiếu thời gian."],["Price has an effect on sales.","Giá có ảnh hưởng đến doanh số."]],
  qs:[
  G("What's the reason ___ the delay?",["for","of","at"],"reason for: lý do của việc gì."),
- G("We need a solution ___ this problem.",["to","of","at"],"solution to: giải pháp cho."),
+ G("We need a solution ___ this problem.",["to","at","by"],"solution to: giải pháp cho."),
  G("There's been a sharp increase ___ online orders.",["in","at","for"],"increase in + thứ tăng lên."),
  G("There is high demand ___ this model.",["for","to","at"],"demand for: nhu cầu đối với."),
- G("The main advantage ___ this plan is its low cost.",["of","to","at"],"advantage of: ưu điểm của."),
+ G("The main advantage ___ this plan is its low cost.",["of","at","by"],"advantage of: ưu điểm của."),
  G("Nobody knows the answer ___ that question.",["to","of","at"],"answer to: câu trả lời cho."),
  G("The storm caused serious damage ___ the roof.",["to","for","at"],"damage to: thiệt hại đối với."),
  G("The new rule will have a big effect ___ sales.",["on","to","at"],"effect on: ảnh hưởng đến."),

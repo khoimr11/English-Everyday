@@ -14,7 +14,7 @@ Tom and Lisa [has] a small dog.|have;having;is having|Hai người là chủ ng�
 Everyone in my class [like] the new teacher.|likes;liking;are liking|Everyone được tính là số ít → likes.|sva
 We [go] to the beach last Sunday.|went;gone;going|last Sunday → quá khứ đơn: went.|tense
 I [see] a good film yesterday.|saw;seen;seeing|yesterday → quá khứ đơn: saw.|tense
-Look! The cat [sleep] on my laptop.|is sleeping;sleeping;slept|Look! → đang diễn ra → is + V-ing.|tense
+Look! The cat [sleep] on my laptop.|is sleeping;sleeping;are sleeping|Look! → đang diễn ra → is + V-ing.|tense
 She didn't [went] to work this morning.|go;gone;going|Sau didn't dùng động từ nguyên mẫu.|tense
 I [am visit] my grandma tomorrow.|am going to visit;am visited;was visit|Kế hoạch ngày mai → be going to + V.|tense
 He is [a] honest man.|an;some;many|honest có h câm, bắt đầu bằng âm nguyên âm → an.|art
@@ -30,11 +30,11 @@ There are three [childs] in the park.|children;childrens;child|Số nhiều củ
 I brush my [tooths] twice a day.|teeth;teeths;toothes|Số nhiều của tooth là teeth.|plural
 We need two [box] for these books.|boxes;boxs;boxies|two → danh từ số nhiều: boxes.|plural
 Five [mans] are waiting outside.|men;mens;man|Số nhiều của man là men.|plural
-An elephant is [more big] than a horse.|bigger;more bigger;biggest|Tính từ ngắn: thêm -er → bigger.|comp
+An elephant is [more big] than a horse.|bigger;more bigger;biggest|Tính từ ngắn thêm -er, riêng big gấp đôi g → bigger.|comp
 This test is [more] easier than the last one.|-;most;very|easier đã là so sánh hơn, không thêm more.|comp
 He is the [taller] boy in our class.|tallest;more tall;most tallest|the ... in our class → so sánh nhất: tallest.|comp
 My phone is [gooder] than yours.|better;more good;best|good → better → the best.|comp
-She [always is] late on Fridays.|is always;always be;always being|Trạng từ tần suất đứng sau động từ to be.|order
+She [comes always] late on Fridays.|always comes;coming always;always coming|Trạng từ tần suất đứng trước động từ thường.|order
 I have [a car red].|a red car;red a car;car a red|Thứ tự: mạo từ + tính từ + danh từ.|order
 Can you tell me where [is the station]?|the station is;is station the;station the is|Câu hỏi gián tiếp: chủ ngữ đứng trước động từ.|order
 I [like very much] ice cream.|very much like;like much very;much like very|very much không chen giữa động từ và tân ngữ.|order
@@ -46,10 +46,10 @@ She wants [buying] a new bag.|to buy;buy;bought|want + to V.|ger
 Thank you for [help] me.|helping;to help;helped|Sau giới từ dùng V-ing.|ger`,
 B1:`I [have seen] him at the gym yesterday.|saw;have been seeing;seeing|Có mốc yesterday → quá khứ đơn, không dùng hiện tại hoàn thành.|tense
 She [lives] here since 2019.|has lived;is living;lived|since 2019, đến giờ vẫn ở → hiện tại hoàn thành.|tense
-While I [cooked] dinner, the phone rang.|was cooking;have cooked;cook|Việc đang diễn ra thì bị chen ngang → quá khứ tiếp diễn.|tense
+While I [am cooking] dinner, the phone rang.|was cooking;have cooked;cook|Việc đang diễn ra thì bị chen ngang → quá khứ tiếp diễn.|tense
 If it [will rain] tomorrow, we will stay home.|rains;rained;would rain|Câu điều kiện loại 1: mệnh đề if dùng hiện tại đơn.|tense
 I will call you when I [will arrive].|arrive;arrived;am arrive|Sau when nói về tương lai dùng hiện tại đơn.|tense
-This is the first time I [eat] sushi.|have eaten;ate;eating|This is the first time + hiện tại hoàn thành.|tense
+This is the first time I [eat] sushi.|have eaten;had eaten;eating|This is the first time + hiện tại hoàn thành.|tense
 One of my friends [live] in Japan.|lives;living;are living|Chủ ngữ chính là One → động từ số ít.|sva
 The list of prices [are] on the wall.|is;be;were being|Chủ ngữ chính là The list (số ít) → is.|sva
 Each of the rooms [have] a balcony.|has;having;are having|Each of ... → động từ số ít.|sva
@@ -61,7 +61,7 @@ It depends [of] the weather.|on;in;at|depend on: tùy thuộc vào.|prep
 She has been married [with] a doctor for two years.|to;for;at|married to someone, không dùng with.|prep
 We arrived [to] the airport very late.|at;on;of|arrive at + địa điểm cụ thể.|prep
 I'm really looking forward [for] the holiday.|to;on;at|look forward to: mong chờ.|prep
-You should apologise [with] her for being late.|to;at;for|apologise to someone for something.|prep
+You should apologise [with] her for being late.|to;at;on|apologise to someone for something.|prep
 We have a lot of [informations] about the tour.|information;an information;informationes|information không đếm được, không thêm -s.|count
 Can you give me [an] advice?|some;many;a few|advice không đếm được → some advice.|count
 They bought new [furnitures] for the flat.|furniture;a furniture;furniturs|furniture không đếm được.|count
@@ -111,7 +111,7 @@ His house is twice as [bigger] as mine.|big;biggest;more big|twice as + tính t�
 This model is far [most] expensive than that one.|more;very;much|far + more + tính từ dài + than.|comp
 Never [I have seen] such a beautiful sunset.|have I seen;I seen have;seen I have|Never đứng đầu câu → đảo trợ động từ lên trước chủ ngữ.|order
 Hardly [he had] sat down when the phone rang.|had he;he has;has he|Hardly đứng đầu câu → đảo ngữ: had he.|order
-Not until midnight [we could] leave the office.|could we;we can;can we|Not until ... đứng đầu → đảo ngữ, giữ thì quá khứ.|order
+Not until midnight [we could] leave the office.|could we;we can;did we could|Not until ... đứng đầu → đảo ngữ, giữ thì quá khứ.|order
 I remember [to meet] her at a party years ago.|meeting;meet;met|remember + V-ing: nhớ việc đã làm.|ger
 Please remember [locking] the door when you leave tonight.|to lock;lock;locked|remember + to V: nhớ phải làm.|ger
 The house needs [to paint] before winter.|painting;paint;painted|need + V-ing mang nghĩa bị động.|ger

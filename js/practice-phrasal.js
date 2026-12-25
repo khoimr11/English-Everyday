@@ -51,17 +51,17 @@ chill out|thư giãn, xả hơi|On Sundays I just [chill out] at home with a goo
 stay up|thức khuya|I shouldn't [stay up] so late on work nights.|Tối trước ngày đi làm tôi không nên thức khuya như vậy.|i|in,on|stay in/get up
 `},
 work:{e:"💼",name:"Công việc văn phòng",d:`
-carry out|tiến hành, thực hiện|We will [carry out] a customer survey next month.|Tháng tới chúng tôi sẽ tiến hành khảo sát khách hàng.|s|on,off|carry on/look out
+carry out|tiến hành, thực hiện|We will [carry out] a customer survey next month.|Tháng tới chúng tôi sẽ tiến hành khảo sát khách hàng.|s|away,off|carry away/look out
 hand in|nộp (cho cấp trên, thầy cô)|Please [hand in] your report by Friday.|Vui lòng nộp báo cáo trước thứ Sáu.|s|on,at|hand out/give up
 set up|sắp xếp, tổ chức (cuộc họp)|Can you [set up] a meeting with the design team?|Bạn sắp xếp một cuộc họp với nhóm thiết kế được không?|s|on,by|set off/put up
-fill in|điền (biểu mẫu)|New staff need to [fill in] this form.|Nhân viên mới cần điền vào mẫu này.|s|off,over|fill up/give in
+fill in|điền (biểu mẫu)|New staff need to [fill in] this form.|Nhân viên mới cần điền vào mẫu này.|s|off,over|fall in/give up
 take on|nhận thêm (việc, trách nhiệm)|I can't [take on] any more work this week.|Tuần này tôi không thể nhận thêm việc nữa.|s|off,in|take off/put down
-put off|hoãn lại|They decided to [put off] the meeting until Monday.|Họ quyết định hoãn cuộc họp đến thứ Hai.|s|on,by|put on/call off
+put off|hoãn lại|They decided to [put off] the meeting until Monday.|Họ quyết định hoãn cuộc họp đến thứ Hai.|s|on,by|put on/take off
 go over|xem lại, rà soát|Let's [go over] the figures before we send them.|Mình rà lại số liệu trước khi gửi đi nhé.|n|off,out|go off/get over
 draw up|soạn thảo (hợp đồng, kế hoạch)|Our lawyer will [draw up] the contract.|Luật sư của chúng tôi sẽ soạn hợp đồng.|s|off,over|draw back/dress up
 catch up on|làm bù, giải quyết việc còn tồn|I came in early to [catch up on] my emails.|Tôi đến sớm để xử lý nốt email còn tồn.|n|out of,away from|look up to/run out of
 wrap up|kết thúc, chốt lại|Let's [wrap up] the meeting; it's almost noon.|Mình kết thúc cuộc họp thôi, gần trưa rồi.|s|on,in|warm up/bring up
-take over|tiếp quản|Mai will [take over] my duties while I'm on leave.|Mai sẽ đảm nhận công việc của tôi khi tôi nghỉ phép.|s|away,up|take after/hand in
+take over|tiếp quản|Mai will [take over] my duties while I'm on leave.|Mai sẽ đảm nhận công việc của tôi khi tôi nghỉ phép.|s|away,down|take after/hand in
 step down|từ chức, rời vị trí|The director plans to [step down] at the end of the year.|Giám đốc dự định rời vị trí vào cuối năm.|i|off,out|sit down/fall down
 `},
 phone:{e:"📞",name:"Điện thoại và cuộc gọi",d:`
@@ -76,17 +76,17 @@ cut off|làm ngắt cuộc gọi giữa chừng|Sorry, we got [cut off] while yo
 break up|(sóng) chập chờn, ngắt quãng|You're [breaking up]; I can't hear you clearly.|Tiếng bạn bị ngắt quãng, tôi nghe không rõ.|i|in,on|hanging up/speaking up
 speak up|nói to lên|Could you [speak up]? It's very noisy here.|Bạn nói to hơn được không? Ở đây ồn quá.|i|out of,off|hang up/stay up
 get back to|phản hồi lại sau|I'll check and [get back to] you this afternoon.|Tôi sẽ kiểm tra rồi phản hồi bạn trong chiều nay.|n|up to,on with|get on with/look up to
-top up|nạp thêm tiền điện thoại|I need to [top up] my phone before the trip.|Tôi cần nạp thêm tiền điện thoại trước chuyến đi.|s|in,off|fill in/turn off
+top up|nạp thêm tiền điện thoại|I need to [top up] my phone before the trip.|Tôi cần nạp thêm tiền điện thoại trước chuyến đi.|s|in,out|fill in/turn off
 `},
 travel:{e:"✈️",name:"Du lịch",d:`
 set off|khởi hành, lên đường|We [set off] at six to avoid the traffic.|Chúng tôi lên đường lúc sáu giờ để tránh kẹt xe.|i|in,by|set up/put off
 check in|làm thủ tục vào (khách sạn, chuyến bay)|You can [check in] online before your flight.|Bạn có thể làm thủ tục trực tuyến trước chuyến bay.|i|on,at|stay up/fill in
 check out|trả phòng|We have to [check out] before noon.|Chúng tôi phải trả phòng trước 12 giờ trưa.|i|off,away|work out/turn out
-take off|(máy bay) cất cánh|Our plane will [take off] in twenty minutes.|Máy bay của chúng ta sẽ cất cánh sau 20 phút nữa.|i|on,over|take over/get off
+take off|(máy bay) cất cánh|Our plane will [take off] in twenty minutes.|Máy bay của chúng ta sẽ cất cánh sau 20 phút nữa.|i|on,over|take over/get on
 get on|lên (xe buýt, tàu, máy bay)|We need to [get on] the train now.|Mình phải lên tàu ngay thôi.|n|at,up|get over/get by
 get off|xuống (xe buýt, tàu)|[Get off] the bus at the next stop.|Bạn xuống xe buýt ở trạm kế tiếp nhé.|n|down,out|Get over/Get by
 drop off|chở đến rồi cho xuống|Can you [drop off] my parents at the airport?|Bạn chở bố mẹ tôi ra sân bay được không?|s|over,out|drop out/see through
-see off|tiễn|My whole family came to [see] me [off].|Cả nhà tôi đến tiễn tôi.|s|away,out|see … through/turn … down
+see off|tiễn|My whole family came to [see] me [off].|Cả nhà tôi đến tiễn tôi.|s|away,up|see … through/turn … down
 look around|đi một vòng tham quan|We have two hours to [look around] the old town.|Chúng ta có hai tiếng để dạo quanh khu phố cổ.|n|after,into|look after/look into
 stop over|quá cảnh, dừng chân giữa đường|We'll [stop over] in Singapore for one night.|Chúng tôi sẽ dừng chân ở Singapore một đêm.|i|up,out|take over/set off
 get away|đi nghỉ đâu đó, đổi gió|I just want to [get away] for a few days.|Tôi chỉ muốn đi đâu đó vài hôm cho khuây khỏa.|i|by,on|get by/get up
@@ -109,12 +109,12 @@ bring up|nuôi dạy|It isn't easy to [bring up] three children.|Nuôi dạy ba 
 solve:{e:"🧩",name:"Vấn đề và giải pháp",d:`
 figure out|tìm ra, hiểu ra|I can't [figure out] why the app keeps crashing.|Tôi không tìm ra vì sao ứng dụng cứ bị văng.|s|off,in|give up/fill out
 sort out|giải quyết cho ổn thỏa|Don't worry, we'll [sort out] the problem today.|Đừng lo, hôm nay chúng tôi sẽ giải quyết xong vấn đề.|s|off,in|sell out/set off
-deal with|xử lý, đối phó|Our team has to [deal with] many complaints.|Nhóm chúng tôi phải xử lý rất nhiều khiếu nại.|n|off,up|do without/agree with
+deal with|đối phó, ứng phó với|Our team has to [deal with] many complaints.|Nhóm chúng tôi phải xử lý rất nhiều khiếu nại.|n|off,up|do without/agree with
 come up with|nghĩ ra (ý tưởng, giải pháp)|We need to [come up with] a better plan.|Chúng ta cần nghĩ ra một kế hoạch tốt hơn.|n|down with,out of|catch up with/put up with
 run into|gặp phải (khó khăn)|If you [run into] any problems, just ask me.|Nếu gặp vấn đề gì, cứ hỏi tôi nhé.|n|onto,up|run over/run after
 give up|bỏ cuộc|The puzzle was hard, but she didn't [give up].|Câu đố khó, nhưng cô ấy không bỏ cuộc.|i|off,on|give back/get up
 break down|bị hỏng, chết máy|I'm late because my motorbike [broke down] on the way.|Tôi đến muộn vì xe máy bị hỏng giữa đường.|i|off,up|broke up/broke in
-look into|điều tra, xem xét|The manager promised to [look into] the complaint.|Quản lý hứa sẽ xem xét khiếu nại đó.|n|after,for|look after/look for
+look into|điều tra, xem xét|The manager promised to [look into] the complaint.|Quản lý hứa sẽ xem xét khiếu nại đó.|n|after,for|look out/look for
 point out|chỉ ra|Thank you for taking the time to [point out] the mistake.|Cảm ơn bạn đã dành thời gian chỉ ra lỗi sai.|s|off,in|put out/make up
 rule out|loại trừ (khả năng)|The police can't [rule out] any possibility yet.|Cảnh sát chưa thể loại trừ khả năng nào.|s|off,away|run out/work out
 get over|vượt qua (cú sốc, bệnh)|It took him months to [get over] the failure.|Anh ấy mất nhiều tháng mới vượt qua được thất bại đó.|n|off,by|get on/take over
@@ -127,7 +127,7 @@ pick out|chọn ra|Help me [pick out] a gift for my dad.|Giúp tôi chọn một
 take back|đem trả lại cửa hàng|The shirt was too small, so I had to [take] it [back].|Áo chật quá nên tôi phải đem trả lại.|s|after,over|take … off/put … on
 sell out|bán hết sạch|Concert tickets usually [sell out] within an hour.|Vé hòa nhạc thường bán hết trong vòng một tiếng.|i|on,away|show up/give back
 run out of|hết, cạn|We've [run out of] milk, so I'll buy some.|Nhà mình hết sữa rồi, để tôi đi mua.|n|off with,away from|run into/come up with
-save up|dành dụm|I'm trying to [save up] for a new laptop.|Tôi đang cố dành dụm để mua máy tính xách tay mới.|i|off,out|pay off/give up
+save up|dành dụm|I'm trying to [save up] for a new laptop.|Tôi đang cố dành dụm để mua máy tính xách tay mới.|s|off,out|pay off/give up
 pay back|trả lại tiền (đã mượn)|I'll [pay back] the money next week.|Tuần sau tôi sẽ trả lại số tiền đó.|s|away,on|pay for/give up
 pay off|trả hết (nợ)|It took us ten years to [pay off] the loan.|Chúng tôi mất mười năm mới trả hết khoản vay.|s|out of,away from|pay for/put off
 cut back on|cắt giảm|We need to [cut back on] eating out.|Chúng ta cần bớt đi ăn ngoài.|n|off with,out of|catch up on/look back on
@@ -143,7 +143,7 @@ brush up on|ôn lại, trau dồi lại|I need to [brush up on] my English befor
 keep up with|theo kịp|He speaks so fast that I can't [keep up with] him.|Anh ấy nói nhanh quá, tôi không theo kịp.|n|off with,in with|put up with/come up with
 catch up with|đuổi kịp, học bù cho bằng|I studied all weekend to [catch up with] my classmates.|Tôi học cả cuối tuần để đuổi kịp các bạn trong lớp.|n|off with,in with|run out of/put up with
 fall behind|bị tụt lại|If you miss too many classes, you'll [fall behind].|Nếu nghỉ học quá nhiều, bạn sẽ bị tụt lại.|i|below,under|fall asleep/stay up
-drop out of|bỏ học giữa chừng|He had to [drop out of] college to support his family.|Anh ấy phải bỏ đại học giữa chừng để phụ giúp gia đình.|n|off at,away with|get out of/run out of
+drop out of|bỏ học giữa chừng|He had to [drop out of] college to support his family.|Anh ấy phải bỏ đại học giữa chừng để phụ giúp gia đình.|n|off at,away with|look out of/run out of
 sign up for|đăng ký (khóa học)|I'm going to [sign up for] a cooking class.|Tôi sẽ đăng ký một lớp nấu ăn.|n|off at,on with|stand up for/fill up with
 cross out|gạch bỏ|[Cross out] the wrong answer and write the correct one.|Gạch bỏ đáp án sai rồi viết đáp án đúng.|s|off with,away|Look after/Hand out
 take in|tiếp thu, hiểu được|There was too much information to [take in] at once.|Quá nhiều thông tin, không thể tiếp thu hết một lúc.|s|at,by|take off/give in

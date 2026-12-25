@@ -94,7 +94,8 @@ function css(){
 .cw-c.on{border-color:var(--cw-caramel);box-shadow:0 0 0 2px var(--cw-caramel)}
 .cw-c.ok{opacity:.6;text-decoration:line-through}
 .cw-res{display:flex;align-items:center;gap:10px;text-align:left;padding:6px 8px 6px 12px;border-radius:12px;border:1px solid var(--stroke);background:var(--surface-hi);color:var(--ink);font-size:14px}
-.cw-res span{flex:1;color:var(--ink2);text-align:right}`;
+.cw-res span{flex:1;color:var(--ink2);text-align:right}
+@media (max-height:700px){.cw-wrap{--cw-max:36px}.cw-grid{margin:6px 0}.cw-clue{min-height:54px;padding:5px 10px;scroll-margin-top:74px}.cw-kbwrap{padding:2px 4px;bottom:calc(env(safe-area-inset-bottom) + 80px)}.cw-kr{margin:3px 0}.cw-key{height:40px}}`;
   document.head.appendChild(s);
 }
 
@@ -121,7 +122,7 @@ function play(v,P){
   <div class="gm-stat" style="text-align:center"><small>${esc(THEMES[P.theme])} · ${P.lv}</small><span id="cwN">0/${P.words.length}</span></div>
   <button class="btn sm" id="cwHint">Gợi ý 1 chữ (−${HINT_COST})</button></div>
   <div class="cw-clue" aria-live="polite"><div id="cwClue"></div><button class="cw-ear" id="cwEar">🔊 Nghe từ</button></div>
-  <div class="cw-grid" style="grid-template-columns:repeat(${P.cols},minmax(36px,46px))">${keys.map(k=>P.sol[k]?`<button class="cw-cell" data-k="${k}"></button>`:"<span></span>").join("")}</div>
+  <div class="cw-grid" style="grid-template-columns:repeat(${P.cols},minmax(36px,var(--cw-max,46px)))">${keys.map(k=>P.sol[k]?`<button class="cw-cell" data-k="${k}"></button>`:"<span></span>").join("")}</div>
   <div class="cw-kbwrap">${KEYS.map((row,i)=>`<div class="cw-kr">${Array.from(row,ch=>`<button class="cw-key" data-c="${ch}">${ch}</button>`).join("")}${i===2?`<button class="cw-key del" data-c="del" aria-label="Xóa">⌫</button>`:""}</div>`).join("")}</div>
   <div class="cw-clues">${[["a","Hàng ngang"],["d","Hàng dọc"]].map(([d,n])=>`<h2>${n}</h2>${P.words.map((x,i)=>x.d===d?`<button class="cw-c" data-i="${i}">${x.no}. ${esc(x.clue)} (${x.w.length} chữ)</button>`:"").join("")}`).join("")}</div></div>`;
   const cells={}; $$(".cw-cell",v).forEach(b=>cells[b.dataset.k]=b);
