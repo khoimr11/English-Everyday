@@ -69,7 +69,7 @@ const TENSES = [
  F("My father ___ the newspaper every morning.",["reads","read","is read","reading"],"every morning chỉ thói quen, chủ ngữ số ít nên động từ thêm -s."),
  F("Water ___ at 100 degrees Celsius.",["boils","boil","is boil","boiling"],"Sự thật khoa học dùng hiện tại đơn; water không đếm được nên chia số ít."),
  F("They usually ___ lunch at noon.",["have","has","having","are have"],"usually chỉ thói quen; they đi với động từ nguyên mẫu."),
- F("The library ___ at 9 a.m. every day.",["opens","open","is open at","opening"],"Giờ giấc cố định hằng ngày dùng hiện tại đơn."),
+ F("The library ___ at 9 a.m. every day.",["opens","open","has open","opening"],"Giờ giấc cố định hằng ngày dùng hiện tại đơn."),
  F("My brother ___ TV on weekdays.",["never watches","watches never","never watch","is never watch"],"Trạng từ tần suất đứng trước động từ thường; my brother là số ít."),
  F("___ your sister speak French?",["Does","Do","Is","Has"],"Chủ ngữ số ít, câu hỏi hiện tại đơn dùng Does + V."),
  S("Lan goes to the gym twice a week.",["twice a week","to the gym","goes","Lan"],"twice a week (mỗi tuần hai lần) cho biết việc lặp lại."),
@@ -107,7 +107,7 @@ const TENSES = [
  F("I ___ this film three times so far.",["have seen","see","am seeing","have saw"],"so far (tính đến nay) dùng have + V3."),
  F("She ___ in this company since 2021.",["has worked","works","is working","have worked"],"since + mốc thời gian, việc còn tiếp diễn; she đi với has."),
  F("___ you ever been to Da Lat?",["Have","Did","Are","Has"],"ever + been hỏi về trải nghiệm: Have you ever been…?"),
- F("We ___ the results yet.",["haven't received","don't received","aren't receiving","haven't receive"],"yet trong câu phủ định: haven't + V3."),
+ F("We ___ the results yet.",["haven't received","don't received","aren't received","haven't receive"],"yet trong câu phủ định: haven't + V3."),
  F("My sister ___ her homework, so now she can go out.",["has finished","finish","is finish","have finished"],"Đã làm xong và bây giờ được đi chơi: kết quả ở hiện tại."),
  F("They ___ each other for ten years, and they are still good friends.",["have known","know","are knowing","knew"],"Quen được mười năm và vẫn còn: hiện tại hoàn thành."),
  S("I have just sent you the file.",["just","you","the file","sent"],"just (vừa mới) là dấu hiệu của hiện tại hoàn thành."),
@@ -359,7 +359,7 @@ route(/^\/practice\/tenses\/([\w-]+)$/, id=>{
     let i=0, score=0; const missed=[];
     const show=()=>{
       const x=qs[i];
-      const ask=x.t==="sig"?`<div class="tn-ask">Cụm nào cho biết thì của câu này?</div>`:x.t==="form"?"":`<div class="tn-ask">Chọn câu chuyển đúng, giữ nguyên thì.</div>`;
+      const ask=x.t==="sig"?`<div class="tn-ask">Cụm từ nào là dấu hiệu nhận biết thì (không tính động từ)?</div>`:x.t==="form"?"":`<div class="tn-ask">Chọn câu chuyển đúng, giữ nguyên thì.</div>`;
       v.innerHTML=`<div class="tn">${back}<div class="dr-top"><div class="dr-bar"><i style="width:${i/qs.length*100}%"></i></div><div class="dr-n">${i+1}/${qs.length}</div></div><div class="dr-q"><div class="dr-mode">${MODE[x.t]}</div><div class="tn-src">${esc(x.q)}</div>${ask}</div><div class="dr-opts">${A.shuffle(x.o.slice()).map(o=>`<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div><div id="tnFb" aria-live="polite"></div></div>`;
       top();
       $$(".opt",v).forEach(b=>b.onclick=()=>{

@@ -45,7 +45,7 @@ A2:[
 ["easy","She passed the exam ___. It was no problem for her.","easily",["easy","ease","easier"],"một cách dễ dàng"]
 ],
 B1:[
-["develop","The ___ of the new app took six months.","development",["develop","developed","developer"],"sự phát triển"],
+["develop","The ___ of the new app took six months.","development",["develop","developed","developmental"],"sự phát triển"],
 ["agree","After a long meeting, they finally reached an ___.","agreement",["agree","agreeable","agreeably"],"thỏa thuận"],
 ["improve","There has been a big ___ in your writing.","improvement",["improve","improved","improving"],"sự tiến bộ"],
 ["educate","Every child has the right to a good ___.","education",["educate","educational","educated"],"nền giáo dục"],
@@ -101,12 +101,12 @@ B2:[
 ["apology","You should ___ to her for what you said.","apologise",["apology","apologetic","apologetically"],"xin lỗi"],
 ["strong","Regular practice will ___ your memory.","strengthen",["strength","strongly","strong"],"làm mạnh lên"],
 ["wide","The council plans to ___ the road to reduce traffic jams.","widen",["width","widely","wide"],"mở rộng"],
-["commit","The job requires a serious ___ of time and energy.","commitment",["commit","committed","committing"],"sự cam kết, dành trọn"],
+["commit","The job requires a serious ___ of time and energy.","commitment",["commit","committed","committing"],"sự cam kết, sự đầu tư công sức"],
 ["curious","Out of ___, I opened the mysterious box.","curiosity",["curious","curiously","incurious"],"sự tò mò"],
 ["resist","The new material is highly ___ to heat.","resistant",["resistance","resist","resistor"],"chịu được, kháng"],
 ["accurate","Please check that the figures are recorded ___.","accurately",["accurate","accuracy","inaccurate"],"một cách chính xác"],
 ["sustain","We need more ___ sources of energy that will not run out.","sustainable",["sustainably","sustainability","sustain"],"bền vững"],
-["meaning","Without friends, his success felt empty and ___.","meaningless",["meaningful","meaningfully","meaningness"],"vô nghĩa"]
+["meaning","Without friends, his success felt empty and ___.","meaningless",["meaningful","meaningfully","meaning"],"vô nghĩa"]
 ]};
 
 const rnd=(a,b)=>a+Math.random()*(b-a);

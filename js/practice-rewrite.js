@@ -131,7 +131,7 @@ const UNITS = [
  R("I've never seen a better film than this.","This is",["the best film I have ever seen.","the best film I have seen.","the best I have ever seen.","the best I have seen."],"the best… I have ever seen: hay nhất từ trước đến nay.","better than"),
  R("No month is as busy as December for us.","December is",["our busiest month.","the busiest month for us.","the busiest month.","the busiest for us."],"busy → busiest.","more busy"),
  R("He drives more carefully than his brother.","His brother doesn't drive as",["carefully as he does.","carefully as him.","carefully as he."],"as + trạng từ + as.","careful than"),
- R("This phone is cheaper than all the others.","This is",["the cheapest phone of all.","the cheapest of all.","the cheapest phone."],"Rẻ hơn mọi máy khác là rẻ nhất.","cheaper than"),
+ R("This phone is cheaper than all the others.","This is",["the cheapest phone of all.","the cheapest of all.","the cheapest phone.","the cheapest."],"Rẻ hơn mọi máy khác là rẻ nhất.","cheaper than"),
  R("My old flat was not as big as this one.","This flat is",["bigger than my old one.","bigger than my old flat."],"big → bigger (gấp đôi g).","more big")
 ]},
 {id:"usedto", e:"🕰️", name:"used to, would", sub:"Thói quen trong quá khứ",
@@ -147,7 +147,7 @@ const UNITS = [
  R("Did you live in Hue in the past?","Did you",["use to live in Hue?"],"Sau did là use to.","used living"),
  R("My grandma told me stories every night when I was little.","When I was little, my grandma",["would tell me stories every night.","used to tell me stories every night.","would tell stories to me every night.","used to tell stories to me every night."],"Thói quen lặp lại mỗi tối.","telling say"),
  R("He had long hair when he was a student.","He used",["to have long hair when he was a student."],"have (sở hữu) là trạng thái nên dùng used to.","would having"),
- R("I usually took the bus, but now I drive.","I used to",["take the bus, but now I drive.","take the bus, but I drive now."],"used to đối lập thói quen cũ với hiện tại.","took driving"),
+ R("I usually took the bus, but now I drive.","I used to",["take the bus, but now I drive.","take the bus, but I drive now.","take the bus, but I now drive."],"used to đối lập thói quen cũ với hiện tại.","took driving"),
  R("I wake up early now, but I didn't before.","I didn't",["use to wake up early."],"didn't use to: trước đây không hay.","used waking"),
  R("As a child, I was afraid of dogs, but not now.","As a child, I",["used to be afraid of dogs."],"be afraid là trạng thái nên không dùng would.","would being"),
  R("On Sundays, Dad always cooked breakfast for us.","Dad",["would cook breakfast for us on Sundays.","used to cook breakfast for us on Sundays.","would cook us breakfast on Sundays.","used to cook us breakfast on Sundays.","would cook breakfast on Sundays for us.","used to cook breakfast on Sundays for us."],"Việc làm đều đặn ngày xưa.","cooking use"),
