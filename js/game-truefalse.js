@@ -34,7 +34,7 @@ A2:`🧑‍🍳🍜🕗|Đầu bếp nấu phở lúc 8 giờ sáng|The chef coo
 👫🎬🍿|Hai bạn xem phim ở rạp|Three friends are watching a film.|F|Chỉ có hai bạn: two friends, không phải three.
 🐦🌳⬆️|Con chim đậu trên cây|The bird is in the tree.|T|Chim đậu trên cành cây thì nói in the tree.
 👧🎹🎶|Bé gái chơi đàn piano|The boy is playing the piano.|F|Người chơi đàn là bé gái: the girl, không phải the boy.
-👨🛒🍞|Ông mua bánh mì ở tiệm|The old man is buying bread.|T|buying bread = mua bánh mì.
+👴🛒🍞|Ông mua bánh mì ở tiệm|The old man is buying bread.|T|buying bread = mua bánh mì.
 🖼️🛋️⬆️|Bức tranh treo phía trên ghế sofa|The picture is above the sofa.|T|above = phía trên, không chạm vào.
 🏊‍♀️🌊☀️|Cô ấy bơi ở biển vào mùa hè|She swims in the sea in winter.|F|Cô ấy bơi vào mùa hè: in summer, không phải in winter.
 🐕🐕🐕🏃|Ba con chó đang chạy|Three dogs are running.|T|three dogs = ba con chó.
@@ -60,7 +60,7 @@ B1:`✈️🕤🧳|Chuyến bay đã cất cánh lúc 9 giờ 30|The flight took
 🐱🚪🔙|Con mèo trốn sau cánh cửa|The cat is hiding behind the door.|T|behind = phía sau.
 👨‍🔧🚿🕑|Thợ sửa ống nước sẽ đến lúc 2 giờ chiều|The plumber is coming at twelve o'clock.|F|Hẹn lúc 2 giờ chiều: two, không phải twelve.
 🏨🛏️3️⃣|Họ đặt phòng khách sạn ba đêm|They have booked a room for three nights.|T|for three nights = trong ba đêm.
-🌉🚶‍♀️🌊|Cô ấy đi bộ qua cầu|She is walking across the bridge.|T|walk across = đi ngang qua.
+🌉🚶‍♀️🌊|Cô ấy đi bộ qua cầu|She is walking across the bridge.|T|walk across = đi bộ qua.
 👧📚🕚|Bạn ấy học đến 11 giờ đêm qua|She studied until eleven o'clock last night.|T|until eleven = cho đến 11 giờ.
 🧥🌡️❄️|Hôm nay lạnh hơn hôm qua|Today is warmer than yesterday.|F|Hôm nay LẠNH hơn: colder, không phải warmer.
 👨‍👩‍👦🏖️🗓️|Gia đình đi Đà Nẵng tuần trước|The family went to Da Nang last week.|T|last week = tuần trước.
@@ -76,15 +76,15 @@ B1:`✈️🕤🧳|Chuyến bay đã cất cánh lúc 9 giờ 30|The flight took
 👨‍🍳🥚4️⃣|Công thức cần bốn quả trứng|The recipe needs two eggs.|F|Cần bốn quả: four eggs, không phải two.
 🧒🚴🌳|Các con đạp xe quanh hồ|The children are cycling around the lake.|T|around the lake = quanh hồ.
 ☂️🚕🌧️|Trời mưa nên họ bắt taxi|They took a bus because it was raining.|F|Họ đi taxi: a taxi, không phải a bus.
-🏢🛗5️⃣|Văn phòng ở tầng năm|The office is on the fourth floor.|F|Tầng năm: the fifth floor, không phải fourth.
+🏢🚪5️⃣|Văn phòng ở phòng số năm|The office is in room four.|F|Phòng số năm: room five, không phải room four.
 👩‍⚕️💊🍽️|Bác sĩ dặn uống thuốc sau bữa ăn|You should take the medicine before meals.|F|Uống SAU bữa ăn: after meals, không phải before.
 ⚽🏆2️⃣|Đội nhà thắng hai không|The home team won two nil.|T|two nil = hai không.
-👔🧺🕐|Anh ấy phải nộp báo cáo trước 1 giờ|He must hand in the report before three o'clock.|F|Hạn là trước 1 giờ: one, không phải three.
+👔🧺🕐|Anh ấy phải nộp báo cáo trước 1 giờ|The deadline for the report is three o'clock.|F|Hạn là trước 1 giờ: one, không phải three.
 🐕📮🏃|Con chó đuổi theo người đưa thư|The postman is chasing the dog.|F|Con CHÓ đuổi người đưa thư: the dog is chasing the postman.
 📸🗼👫|Một người lạ chụp ảnh giúp hai bạn|A stranger is taking a photo of the two friends.|T|take a photo of = chụp ảnh ai.
 🪟🌬️📄|Gió thổi tờ giấy bay ra ngoài cửa sổ|The paper blew out of the window.|T|out of the window = ra ngoài cửa sổ.
-👨‍🏫🗣️🤫|Cô giáo bảo học sinh đừng nói chuyện|The teacher told the students to stop talking.|T|tell someone to stop = bảo ai ngừng làm gì.
-🛋️🚪🔙|Ghế sofa được đặt giữa hai cửa sổ|The sofa is opposite the two windows.|F|Sofa ở GIỮA hai cửa sổ: between, không phải opposite.
+👩‍🏫🗣️🤫|Cô giáo bảo học sinh đừng nói chuyện|The teacher told the students to stop talking.|T|tell someone to stop = bảo ai ngừng làm gì.
+🪟🛋️🪟|Ghế sofa được đặt giữa hai cửa sổ|The sofa is opposite the two windows.|F|Sofa ở GIỮA hai cửa sổ: between, không phải opposite.
 🎂👧🔟|Bé Mai vừa tròn mười tuổi|Mai has just turned twelve.|F|Mai tròn mười tuổi: ten, không phải twelve.
 🧑‍🚒🔥🏚️|Lính cứu hỏa đã dập tắt đám cháy|The firefighters have put out the fire.|T|put out a fire = dập lửa.
 🚆🕠⏳|Tàu bị trễ nửa tiếng|The train is delayed by an hour.|F|Trễ nửa tiếng: half an hour, không phải an hour.
@@ -100,7 +100,7 @@ B2:`📊📉🗓️|Doanh số quý này giảm 15%|Sales have fallen by fifteen
 💡🤝👥|Ý tưởng đó do thực tập sinh đề xuất|The idea was put forward by the manager.|F|Thực tập sinh đề xuất: the intern, không phải the manager.
 🌧️❌⚽|Trận đấu bị hoãn vì mưa|The match was put off because of the rain.|T|put off = hoãn lại.
 📦↩️7️⃣|Khách được đổi trả trong vòng bảy ngày|Items can be returned within thirty days.|F|Chỉ trong bảy ngày: seven, không phải thirty.
-🧑‍🔬🧪🔟|Thí nghiệm được lặp lại mười lần|The experiment was repeated two times.|F|Lặp lại mười lần: ten times, không phải two.
+🧑‍🔬🧪🔟|Thí nghiệm được lặp lại mười lần|The experiment was repeated twice.|F|Lặp lại mười lần: ten times, không phải twice.
 🚗🔧👨‍🔧|Anh ấy thuê thợ sửa xe cho mình|He had his car repaired at a garage.|T|have something done = nhờ người khác làm.
 📱🔋🪫|Nếu pin không hết thì cô ấy đã gọi rồi|She would have called if her battery hadn't died.|T|Câu điều kiện loại 3: thực tế pin đã hết nên không gọi.
 🏢🕴️🔟|Cuộc họp bị dời từ 9 giờ sang 10 giờ|The meeting has been moved from ten to nine.|F|Dời TỪ 9 SANG 10: from nine to ten.
@@ -115,7 +115,7 @@ B2:`📊📉🗓️|Doanh số quý này giảm 15%|Sales have fallen by fifteen
 🖨️📄📄|Máy in hết giấy nên tài liệu chưa được in|The documents haven't been printed yet.|T|haven't been printed yet = chưa được in.
 🎓📜🥇|Chị ấy được trao học bổng toàn phần|Her brother was awarded a full scholarship.|F|Người nhận là chị ấy: she, không phải her brother.
 🏠🌳⬅️|Bãi đỗ xe nằm phía sau tòa nhà|The car park is located at the rear of the building.|T|at the rear of = ở phía sau.
-🧾💳5️⃣|Đơn hàng trên năm trăm nghìn được miễn phí giao|Delivery is free on orders over five million dong.|F|Trên năm trăm NGHÌN: five hundred thousand, không phải five million.
+🧾💳5️⃣|Đơn hàng trên năm trăm nghìn được miễn phí giao|You must spend over five million dong to get free delivery.|F|Trên năm trăm NGHÌN: five hundred thousand, không phải five million.
 🌋🏃‍♂️🏘️|Dân làng đã được sơ tán kịp thời|The villagers were evacuated in time.|T|in time = kịp lúc.
 📉🏭👷|Công ty phải cắt giảm hai mươi nhân viên|The company had to lay off twelve workers.|F|Cắt giảm hai mươi người: twenty, không phải twelve.
 🕰️🏫🔔|Lẽ ra anh ấy phải đến lúc 8 giờ nhưng 9 giờ mới tới|He was supposed to arrive at eight.|T|be supposed to = lẽ ra phải.

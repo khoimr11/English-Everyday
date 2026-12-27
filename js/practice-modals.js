@@ -76,7 +76,7 @@ const UNITS = [
   [["I have to start work at eight.","Tôi phải vào làm lúc tám giờ."],["You mustn't park here.","Bạn không được đỗ xe ở đây."],["You don't have to pay now.","Bạn chưa cần trả tiền ngay."],["We had to wait for an hour.","Chúng tôi đã phải đợi một tiếng."]]),
  mis:[["You must to go.","You must go.","Sau must không có to."],["You mustn't come if you're busy.","You don't have to come if you're busy.","Không bắt buộc thì không dùng mustn't."],["Yesterday I must work.","Yesterday I had to work.","must không có dạng quá khứ."]],
  qs:[
-  G("Tomorrow is Sunday, so I ___ get up early.",["don't have to","mustn't","haven't to"],"Không cần dậy sớm: don't have to."),
+  G("Tomorrow is Sunday, so I ___ get up early.",["don't have to","mustn't","don't must"],"Không cần dậy sớm: don't have to."),
   G("You ___ smoke here. This is a gas station.",["mustn't","don't have to","don't need to"],"Cấm hút thuốc ở trạm xăng: mustn't."),
   G("She ___ wear a uniform at her new job.",["has to","have to","musts"],"Chủ ngữ she: has to. must không thêm s."),
   G("I ___ work last Saturday, so I missed the party.",["had to","must","have to"],"Quá khứ (last Saturday): had to."),
@@ -127,11 +127,11 @@ const UNITS = [
  ]},
 {id:"pastguess", e:"🔍", name:"Đoán chuyện đã qua", sub:"must have, might have, can't have",
  card:C("Thêm have + phân từ hai","Đoán về quá khứ: <b>must have done</b> (chắc là đã), <b>might have done</b> (có thể đã), <b>can't have done</b> (không thể nào đã). Sau động từ khuyết thiếu luôn là <b>have</b>, không chia thành has.",
-  [["You must have been very happy.","Chắc lúc đó bạn vui lắm."],["He might have missed the bus.","Có thể anh ấy lỡ xe buýt."],["She can't have finished already.","Cô ấy không thể làm xong nhanh thế được."],["They may have changed the time.","Có thể họ đã đổi giờ."]]),
+  [["You must have been very happy.","Chắc lúc đó bạn vui lắm."],["He might have missed the bus.","Có thể anh ấy lỡ xe buýt."],["She can't have finished already.","Không thể nào cô ấy đã làm xong rồi được."],["They may have changed the time.","Có thể họ đã đổi giờ."]]),
  mis:[["He must has left.","He must have left.","Sau must là have, không chia has."],["She might have go.","She might have gone.","Sau have là phân từ hai."],["It must rain last night.","It must have rained last night.","Đoán chuyện đã qua phải có have."]],
  qs:[
   G("The streets are all wet. It ___ last night.",["must have rained","can't have rained","must rain"],"Đường ướt là bằng chứng rõ: must have rained."),
-  G("She ___ the email. I haven't sent it yet!",["can't have seen","must have seen","should see"],"Chưa gửi thì không thể đã thấy: can't have seen."),
+  G("She ___ the email. I haven't sent it yet!",["can't have seen","must have seen","can't see have"],"Chưa gửi thì không thể đã thấy: can't have seen."),
   G("I can't find my wallet. I ___ it in the taxi, but I'm not sure.",["might have left","must have left","can't have left"],"Không chắc: might have left."),
   G("They're not answering. They might have ___ asleep.",["fallen","fell","fall"],"might have + phân từ hai: fallen."),
   G("You ___ Hoa yesterday. She was in Singapore all week.",["can't have seen","must have seen","might have seen"],"Hoa ở Singapore nên bạn không thể gặp: can't have seen."),
@@ -156,7 +156,7 @@ const UNITS = [
   G("He ___ helped us, but he just sat there and watched.",["could have","must have","can't have"],"Có thể giúp mà không giúp: could have."),
   S(["I","should of","called you."],1,"should have","Viết đúng là should have."),
   S(["You","should have ask","me first."],1,"should have asked","should have + phân từ hai."),
-  S(["I forgot her birthday.","I should","remembered it."],1,"I should have","Thiếu have: should have remembered."),
+  S(["I forgot her birthday.","I should remembered","it."],1,"I should have remembered","Thiếu have: should have remembered."),
   R("I didn't save the file and I lost everything.",["Oh no. You should have saved it more often.","Oh no. You should save it yesterday.","Oh no. You must have saved it more often."],"Chuyện đã rồi, lẽ ra nên lưu: should have saved."),
   R("Sorry I'm late. The traffic was terrible.",["You could have sent me a message.","You could sent me a message.","You can have sent me a message."],"Trách nhẹ “lẽ ra bạn nhắn được mà”: could have sent."),
   R("Here, I bought you some flowers.",["Oh, you shouldn't have! They're lovely.","Oh, you shouldn't buy! They're lovely.","Oh, you should have not! They're lovely."],"“You shouldn't have!” là câu cảm ơn khi được tặng quà: bạn bày vẽ quá.")
@@ -164,7 +164,7 @@ const UNITS = [
 {id:"work", e:"💼", name:"Khuyết thiếu nơi công sở", sub:"Email và họp hành: would you mind, could you possibly",
  card:C("Nhờ việc cho khéo","Thay vì ra lệnh, hãy dùng <b>Could you (possibly)…?</b>, <b>Would you mind + V-ing?</b>, <b>Would it be possible to…?</b> hoặc <b>I was wondering if you could…</b>. Từ chối thì mở đầu bằng <b>I'm afraid…</b>. <b>You must</b> nói với khách hay đồng nghiệp nghe rất gắt.",
   [["Could you possibly send it today?","Liệu bạn gửi trong hôm nay được không?"],["Would you mind sharing your screen?","Phiền bạn chia sẻ màn hình được không?"],["I was wondering if you could help me.","Mình đang định hỏi xem bạn giúp mình được không."],["I'm afraid I can't make it on Friday.","Rất tiếc là thứ Sáu mình không tham dự được."]]),
- mis:[["Would you mind to check this?","Would you mind checking this?","Sau mind là V-ing."],["You must send me the file.","Could you send me the file, please?","Câu với must nghe như mệnh lệnh."],["Yes, I'd be happy to. (đáp Would you mind…?)","Not at all. I'd be happy to.","Yes ở đây nghĩa là có phiền."]],
+ mis:[["Would you mind to check this?","Would you mind checking this?","Sau mind là V-ing."],["You must send me the file.","Could you send me the file, please?","Câu với must nghe như mệnh lệnh."],["Yes, I'd be happy to. (đáp Would you mind…?)","Not at all. I'd be happy to.","Yes ở đây dễ bị hiểu là có phiền."]],
  qs:[
   G("Would you mind ___ me the report by Friday?",["sending","send","to send"],"Would you mind + V-ing."),
   G("___ you possibly move the meeting to 3 p.m.?",["Could","May","Must"],"Nhờ lịch sự: Could you possibly…?"),
