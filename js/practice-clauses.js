@@ -51,7 +51,7 @@ const UNITS = [
   S(["The people","which work here","are very friendly."],1,"who work here","people là người: who."),
   S(["I have a colleague","who she","sits next to me."],1,"who","who đã là chủ ngữ, bỏ she."),
   S(["The parcel","who arrived this morning","is for you."],1,"which arrived this morning","parcel là vật: which."),
-  S(["We bought a printer","what","prints on both sides."],1,"that","what không thay cho danh từ đứng trước. Dùng that."),
+  S(["We bought a printer","what","prints on both sides."],1,"that","what không thay cho danh từ đứng trước. Dùng that hoặc which."),
   R("I met a designer. She used to work in Seoul.",["I met a designer who used to work in Seoul.","I met a designer which used to work in Seoul.","I met a designer who she used to work in Seoul."],"Người thì dùng who và bỏ she."),
   R("The lamp is broken. It is on my desk.",["The lamp which is on my desk is broken.","The lamp is broken which is on my desk it.","The lamp who is on my desk is broken."],"Mệnh đề quan hệ đứng ngay sau the lamp. Vật thì dùng which."),
   R("A man called. He wants to rent the flat.",["A man who wants to rent the flat called.","A man called who he wants to rent the flat.","A man which wants to rent the flat called."],"A man + who + động từ, không lặp he."),
@@ -71,7 +71,7 @@ const UNITS = [
   S(["This is","the village","which my grandparents live."],2,"where my grandparents live.","Phía sau cần ý “ở đó”: where my grandparents live."),
   S(["The hotel","where we stayed there","was near the beach."],1,"where we stayed","where đã mang nghĩa “ở đó”, bỏ there."),
   R("I have a friend. His brother is a chef.",["I have a friend whose brother is a chef.","I have a friend who his brother is a chef.","I have a friend whose his brother is a chef."],"whose thay cho his, nên không giữ lại his."),
-  R("This is the park. I run here every morning.",["This is the park where I run every morning.","This is the park which I run every morning.","This is the park where I run here every morning."],"here được thay bằng where."),
+  R("This is the park. I run here every morning.",["This is the park where I run every morning.","This is the park which I go running every morning.","This is the park where I run here every morning."],"here được thay bằng where."),
   R("I'll never forget the summer. We moved to Da Nang then.",["I'll never forget the summer when we moved to Da Nang.","I'll never forget the summer when we moved to Da Nang then.","I'll never forget the summer who we moved to Da Nang."],"then được thay bằng when."),
   R("We have a supplier. Their prices are very good.",["We have a supplier whose prices are very good.","We have a supplier who prices are very good.","We have a supplier whose their prices are very good."],"whose + danh từ, thay cho their.")
  ]},
@@ -88,13 +88,13 @@ const UNITS = [
   S(["My father, who is sixty","still cycles","to work."],0,"My father, who is sixty,","Mệnh đề thêm thông tin ở giữa câu cần dấu phẩy ở cả hai đầu."),
   S(["My sister Lan,","who she lives in Hue,","is a nurse."],1,"who lives in Hue,","who đã là chủ ngữ, bỏ she."),
   S(["The Eiffel Tower which is in Paris,","attracts","many visitors."],0,"The Eiffel Tower, which is in Paris,","Tên riêng đã rõ, cần dấu phẩy mở đầu mệnh đề thêm vào."),
-  R("I have only one brother. He lives in Canada.",["My brother, who lives in Canada, is my only brother.","My brother who lives in Canada is my only brother.","My brother, that lives in Canada, is my only brother."],"Chỉ có một anh em trai nên đã rõ là ai: thêm thông tin giữa hai dấu phẩy, dùng who. Bỏ dấu phẩy sẽ ngầm hiểu còn anh em khác."),
+  R("I have only one brother. He lives in Canada. He is a chef.",["My brother, who lives in Canada, is a chef.","My brother who lives in Canada is a chef.","My brother, that lives in Canada, is a chef."],"Chỉ có một anh em trai nên đã rõ là ai: thêm thông tin giữa hai dấu phẩy, dùng who. Bỏ dấu phẩy sẽ ngầm hiểu còn anh em khác."),
   R("I have two printers. One is upstairs. That one is broken.",["The printer which is upstairs is broken.","The printer, which is upstairs, is broken.","The printer, that is upstairs, is broken."],"Có hai máy, phải chỉ rõ máy nào: mệnh đề xác định, không có dấu phẩy."),
   R("Sapa is in the north. It is very cold in January.",["Sapa, which is in the north, is very cold in January.","Sapa which is in the north, is very cold in January.","Sapa, that is in the north, is very cold in January."],"Sapa là tên riêng: hai dấu phẩy và which."),
   R("My aunt makes great soup. She is a retired teacher.",["My aunt, who is a retired teacher, makes great soup.","My aunt, who is a retired teacher makes great soup.","My aunt, which is a retired teacher, makes great soup."],"Người thì dùng who, nhớ đóng dấu phẩy thứ hai.")
  ]},
 {id:"omit", e:"✂️", name:"Lược bỏ đại từ quan hệ", sub:"khi nào được bỏ who, which, that",
- card:C("Sau đại từ là chủ ngữ mới thì bỏ được","Nếu ngay sau who, which, that là <b>một chủ ngữ khác</b> (I, you, my boss…), đại từ đang làm tân ngữ và <b>bỏ được</b>: the film (that) I watched. Nếu ngay sau nó là <b>động từ</b>, nó đang làm chủ ngữ và <b>không bỏ được</b>: the man who lives here. Mệnh đề có dấu phẩy cũng không được bỏ. Giới từ vẫn giữ lại: the song I told you about.",
+ card:C("Sau đại từ là chủ ngữ mới thì bỏ được","Nếu ngay sau who, which, that là <b>một chủ ngữ khác</b> (I, you, my boss…), đại từ đang làm tân ngữ và <b>bỏ được</b>: the film (that) I watched. Nếu ngay sau nó là <b>động từ</b>, nó đang làm chủ ngữ và <b>không bỏ được</b>: the man who lives here. Trong mệnh đề có dấu phẩy cũng không được bỏ đại từ. Giới từ vẫn giữ lại: the song I told you about.",
   [["The film I watched last night was great.","Bộ phim tối qua mình xem hay lắm."],["The woman you met is my boss.","Người phụ nữ bạn gặp là sếp mình."],["Is this the file you're looking for?","Đây có phải tệp bạn đang tìm không?"]]),
  mis:[["The book I bought it is boring.","The book I bought is boring.","the book đã là tân ngữ của bought, không thêm it."],["The girl sits there is my cousin.","The girl who sits there is my cousin.","who làm chủ ngữ của sits nên không được bỏ."],["The person I talked was helpful.","The person I talked to was helpful.","Bỏ đại từ nhưng vẫn phải giữ giới từ to."]],
  qs:[
@@ -137,7 +137,7 @@ const UNITS = [
   G("January is ___ month of the year here.",["the coldest","the most cold","colder"],"cold ngắn: the coldest."),
   G("This is one of the most popular ___ in Vietnam.",["apps","app","app's"],"one of + danh từ số nhiều."),
   G("That was the ___ meal I've ever had.",["worst","worse","baddest"],"bad → worse → the worst."),
-  G("It's ___ expensive camera in the shop.",["the most","the more","most of"],"Tính từ dài trong một nhóm: the most."),
+  G("It's ___ expensive camera in the shop.",["the most","most","most of"],"Tính từ dài trong một nhóm: the most."),
   S(["He is","one of the best player","in the club."],1,"one of the best players","Sau one of là danh từ số nhiều."),
   S(["This is","the most cheapest","laptop we have."],1,"the cheapest","Chỉ dùng -est, không thêm most."),
   S(["My mum is","best cook","in our family."],1,"the best cook","Trước so sánh nhất cần the."),
@@ -181,7 +181,7 @@ const UNITS = [
   R("You sleep little. Then you feel very tired.",["The less you sleep, the more tired you feel.","The less you sleep, the more you feel tired than.","Less you sleep, more tired you feel."],"Hai vế đều có the: the less…, the more tired…"),
   R("Last year we had 100 orders a day. Now we have 300.",["We now have three times as many orders as last year.","We now have three times as much orders as last year.","We now have three times as many orders than last year."],"orders đếm được: three times as many … as."),
   R("Plan A costs 10 million dong. Plan B costs 5 million dong.",["Plan B is half as expensive as Plan A.","Plan A is half as expensive as Plan B.","Plan B is half expensive than Plan A."],"Bằng một nửa: half as … as."),
-  R("The report is short. That makes it good.",["The shorter the report is, the better it is.","The shorter is the report, the better is it good.","Shorter the report is, better it is."],"The + so sánh hơn + chủ ngữ + động từ, lặp lại ở vế sau.")
+  R("A report gets shorter. As a result, it gets better.",["The shorter the report is, the better it is.","The shorter is the report, the better is it good.","Shorter the report is, better it is."],"The + so sánh hơn + chủ ngữ + động từ, lặp lại ở vế sau.")
  ]}
 ];
 

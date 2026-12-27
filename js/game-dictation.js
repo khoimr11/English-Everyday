@@ -11,10 +11,10 @@ const ROUNDS=8, FULL=100, HINT=20, MISS=30, FLOOR=10, TRIES=2;
    "please", cụm động từ tách được hay hai vế đổi chỗ được. Ô nhiễu không thay được vào câu. */
 const RAW={
 A2:`Their house is very big.|their:there,very:vary|Nhà của họ rất to.
-There is a cat under my chair.|there:they're,my:by|Có một con mèo dưới ghế của tôi.
+There is a cat under my chair.|there:they're,my:may|Có một con mèo dưới ghế của tôi.
 This present is for your mother.|for:four,your:you're|Món quà này dành cho mẹ bạn.
 My brother has four small dogs.|four:for,has:as|Anh trai tôi có bốn con chó nhỏ.
-Can you write your name here?|write:right,here:hear|Bạn viết tên mình vào đây được không?
+Can you write your name here?|write:ride,here:hear|Bạn viết tên mình vào đây được không?
 I can't hear the music.|hear:here,the:they|Tôi không nghe thấy tiếng nhạc.
 We need to buy some bread.|buy:by,some:sum|Chúng ta cần mua ít bánh mì.
 She wants to meet your family.|meet:meat,your:you're|Cô ấy muốn gặp gia đình bạn.
@@ -25,37 +25,37 @@ Their son is a good student.|son:sun,their:there|Con trai họ là một học s
 Which hat will you wear to the party?|wear:where,which:witch|Bạn sẽ đội mũ nào đi dự tiệc?
 I would like a cup of tea.|would:wood,tea:tee|Tôi muốn một tách trà.
 This table is made of wood.|wood:would,made:maid|Cái bàn này làm bằng gỗ.
-The shop is over there.|there:they're,the:they|Cửa hàng ở đằng kia.
+Can you see the shop over there?|there:they're,the:they|Bạn có thấy cửa hàng ở đằng kia không?
 Our room is on the third floor.|our:are,floor:flour|Phòng chúng tôi ở tầng ba.
 There isn't enough flour for a cake.|flour:flower,for:four|Không đủ bột mì để làm bánh.
 What a beautiful red flower!|flower:flour,red:read|Bông hoa đỏ đẹp quá!
-The blue bag is mine.|blue:blew,mine:mind|Cái túi màu xanh là của tôi.
-I have two older sisters.|two:too,have:half|Tôi có hai chị gái.
-This soup is too salty.|too:two,is:his|Món súp này mặn quá.
-Turn right at the bank.|right:write,at:hat|Rẽ phải ở chỗ ngân hàng.
+Can you carry my blue bag?|blue:blew,carry:curry|Bạn xách cái túi màu xanh của tôi được không?
+I have two older sisters.|two:to,have:half|Tôi có hai chị gái.
+This soup is too salty.|too:two,this:these|Món súp này mặn quá.
+Did you turn right at the bank?|right:ripe,at:hat|Bạn đã rẽ phải ở chỗ ngân hàng à?
 Which bus goes to the beach?|which:witch,bus:buzz|Xe buýt nào đi ra bãi biển?
 I don't know the answer.|know:no,the:they|Tôi không biết câu trả lời.
-There are seven days in a week.|week:weak,there:they're|Một tuần có bảy ngày.
+A week has seven days.|week:weak,has:as|Một tuần có bảy ngày.
 My legs feel very weak.|weak:week,feel:fill|Chân tôi thấy rất yếu.
 Would you like a piece of cake?|piece:peace,would:wood|Bạn ăn một miếng bánh nhé?
 Can I pay by card?|by:bye,pay:pair|Tôi trả bằng thẻ được không?
 The children are in the sea.|sea:see,are:or|Bọn trẻ đang ở dưới biển.
 I can see the tall green mountains.|see:sea,tall:toll|Tôi nhìn thấy những ngọn núi cao xanh.
 Is your sister at home?|your:you're,home:hope|Chị bạn có ở nhà không?
-You're my very best friend.|you're:your,best:vest|Bạn là bạn thân nhất của tôi.
+You're my very best friend.|friend:fried,best:vest|Bạn là bạn thân nhất của tôi.
 It's a very long road.|it's:its,road:rode|Đó là một con đường rất dài.
-The dog is eating its food.|its:it's,dog:dock|Con chó đang ăn thức ăn của nó.
-We walk to school with our friends.|walk:work,our:are|Chúng tôi đi bộ đến trường cùng bạn bè.
+The dog likes its food.|its:it's,dog:dock|Con chó thích thức ăn của nó.
+We walk to our new school.|walk:work,our:are|Chúng tôi đi bộ đến ngôi trường mới của mình.
 My parents work at a hospital.|work:wok,at:hat|Bố mẹ tôi làm việc ở bệnh viện.
 I want a pair of black shoes.|pair:pear,want:won't|Tôi muốn một đôi giày đen.
 Would you like a ripe pear?|pear:pair,would:wood|Bạn ăn một quả lê chín nhé?
-Our team won the game.|won:one,our:are|Đội chúng tôi đã thắng trận đấu.`,
+Our team won the game.|team:teem,our:are|Đội chúng tôi đã thắng trận đấu.`,
 
 B1:`I wonder whether the weather will change.|wonder:wander,will:well|Tôi tự hỏi liệu thời tiết có thay đổi không.
 You're going to lose your ticket.|lose:loose,to:too|Bạn sẽ làm mất vé cho mà xem.
 These trousers are too loose for me.|loose:lose,too:two|Cái quần này rộng quá so với tôi.
-They're waiting for their luggage.|their:there,for:four|Họ đang đợi hành lý của mình.
-The library is a very quiet place.|quiet:quite,place:plays|Thư viện là một nơi rất yên tĩnh.
+They're waiting for their luggage.|their:theirs,for:four|Họ đang đợi hành lý của mình.
+The library is a very quiet place.|quiet:quit,place:plays|Thư viện là một nơi rất yên tĩnh.
 The exam was quite difficult.|quite:quiet,was:wars|Bài thi khá khó.
 My boss didn't accept the offer.|accept:except,boss:bus|Sếp tôi không chấp nhận lời đề nghị.
 I agree with everything except the last point.|except:accept,the:they|Tôi đồng ý với mọi thứ trừ ý cuối cùng.
@@ -63,7 +63,7 @@ We drove past the old church.|past:passed,old:owed|Chúng tôi lái xe ngang qua
 She has passed her driving test.|passed:past,her:here|Cô ấy đã thi đỗ bằng lái.
 Could you give me some advice?|advice:advise,some:sum|Bạn cho tôi vài lời khuyên được không?
 Your new coat is warmer than mine.|than:then,new:knew|Áo khoác mới của bạn ấm hơn áo của tôi.
-The price includes breakfast for two guests.|two:too,guests:guessed|Giá đã gồm bữa sáng cho hai khách.
+Is breakfast included in the price?|in:inn,price:pries|Giá đã gồm bữa sáng chưa?
 Have you ever been to our city?|been:bean,our:are|Bạn đã bao giờ đến thành phố chúng tôi chưa?
 The flight to Paris was full.|flight:fright,full:fool|Chuyến bay đi Paris đã kín chỗ.
 I've read the whole report.|whole:hole,read:reed|Tôi đã đọc hết bản báo cáo.
@@ -71,9 +71,9 @@ There is a hole in my sock.|hole:whole,there:they're|Tất của tôi bị thủ
 He threw the ball through an open window.|ball:bawl,an:and|Cậu ấy ném quả bóng qua một ô cửa sổ đang mở.
 The nurse told me to get some rest.|some:sum,told:tolled|Y tá bảo tôi nghỉ ngơi một chút.
 The manager allowed us to leave early.|allowed:aloud,leave:live|Quản lý cho phép chúng tôi về sớm.
-The teacher asked him to read aloud.|aloud:allowed,read:red|Giáo viên bảo cậu ấy đọc to lên.
+The teacher asked him to read aloud.|aloud:allow,read:red|Giáo viên bảo cậu ấy đọc to lên.
 We're looking for a cheaper place to stay.|we're:were,for:four|Chúng tôi đang tìm chỗ ở rẻ hơn.
-The guests were very happy with their rooms.|were:we're,their:there|Khách rất hài lòng với phòng của họ.
+The guests were very happy with the food.|were:we're,very:vary|Khách rất hài lòng với đồ ăn.
 I'd rather not wait in the rain.|rain:rein,wait:weight|Tôi không muốn đứng chờ dưới mưa.
 Have you checked the weight of your suitcase?|weight:wait,your:you're|Bạn đã kiểm tra cân nặng vali chưa?
 The company sells its products online.|sells:cells,its:it's|Công ty bán sản phẩm của mình trên mạng.
@@ -81,54 +81,54 @@ It's much easier than I expected.|it's:its,than:then|Nó dễ hơn tôi tưởng
 Who's going to drive us to the airport?|who's:whose,to:too|Ai sẽ lái xe đưa chúng ta ra sân bay?
 Whose car is parked outside our house?|whose:who's,our:are|Xe của ai đang đỗ ngoài nhà chúng ta vậy?
 You should wear a warm coat.|wear:where,should:showed|Bạn nên mặc áo khoác ấm.
-The store is having a big sale.|sale:sail,is:his|Cửa hàng đang giảm giá lớn.
+The store is having a big sale.|sale:sail,is:ease|Cửa hàng đang giảm giá lớn.
 I need to break this bad habit.|break:brake,need:knead|Tôi cần bỏ thói quen xấu này.
-The new brakes on my bike work well.|brakes:breaks,new:knew|Phanh mới của xe đạp tôi ăn tốt.
-She knew the right answer.|knew:new,right:write|Cô ấy đã biết đáp án đúng.
+Both brakes on my bike work well.|brakes:breaks,my:may|Cả hai phanh xe đạp của tôi đều ăn tốt.
+She knew the right answer.|knew:knee,right:write|Cô ấy đã biết đáp án đúng.
 He rode his horse along the beach.|rode:road,horse:hoarse|Anh ấy cưỡi ngựa dọc bãi biển.
 My voice is hoarse from shouting.|hoarse:horse,from:form|Giọng tôi khản đi vì hò hét.
 We shouldn't waste so much paper.|waste:waist,so:sew|Chúng ta không nên lãng phí nhiều giấy như vậy.
 This skirt is tight around the waist.|waist:waste,tight:tide|Chiếc váy này chật ở phần eo.
-The room has a lovely sea view.|sea:see,view:few|Căn phòng có tầm nhìn ra biển rất đẹp.
+The room has a sea view.|sea:see,view:few|Căn phòng có tầm nhìn ra biển.
 Is there a fee for changing flights?|is:his,there:they're|Đổi chuyến bay có mất phí không?`,
 
-B2:`The new policy will affect all our employees.|affect:effect,our:are|Chính sách mới sẽ ảnh hưởng đến toàn bộ nhân viên.
+B2:`This policy will affect all employees.|affect:effect,will:well|Chính sách này sẽ ảnh hưởng đến toàn bộ nhân viên.
 The medicine had no effect on him.|effect:affect,no:know|Thuốc không có tác dụng gì với anh ấy.
 I'm not sure whether they've received our invoice.|whether:weather,our:are|Tôi không chắc họ đã nhận hóa đơn của chúng tôi chưa.
-The delay was caused by severe weather.|weather:whether,by:buy|Sự chậm trễ là do thời tiết khắc nghiệt.
+The delay was due to the weather.|weather:whether,due:dew|Sự chậm trễ là do thời tiết.
 She paid me a lovely compliment.|compliment:complement,paid:played|Cô ấy dành cho tôi một lời khen rất dễ thương.
-The sauce is a perfect complement to the fish.|complement:compliment,sauce:source|Nước sốt kết hợp với món cá thật hoàn hảo.
-Our principal concern is the safety of passengers.|principal:principle,our:are|Mối quan tâm chính của chúng tôi là sự an toàn của hành khách.
-He refuses to lie as a matter of principle.|principle:principal,matter:madder|Anh ấy không chịu nói dối vì đó là nguyên tắc.
-The traffic on the bridge was completely stationary.|stationary:stationery,was:wars|Xe cộ trên cầu hoàn toàn đứng yên.
-We've ordered new stationery for the whole office.|stationery:stationary,whole:hole|Chúng tôi đã đặt văn phòng phẩm mới cho cả văn phòng.
+Herbs are a perfect complement to this dish.|complement:compliment,perfect:prefect|Rau thơm kết hợp với món này thật hoàn hảo.
+What is your principal concern?|principal:principle,your:you're|Mối quan tâm chính của bạn là gì?
+He is a man of principle.|principle:principal,man:main|Anh ấy là người có nguyên tắc.
+The traffic was completely stationary.|stationary:stationery,was:wars|Xe cộ hoàn toàn đứng yên.
+We've ordered stationery for the whole office.|stationery:stationary,whole:hole|Chúng tôi đã đặt văn phòng phẩm cho cả văn phòng.
 The board has approved the revised budget.|board:bored,has:as|Hội đồng quản trị đã phê duyệt ngân sách sửa đổi.
 The audience looked bored by his long speech.|bored:board,by:buy|Khán giả trông chán ngán vì bài phát biểu dài của anh ấy.
-You're expected to submit your own work.|own:owe,to:too|Bạn phải nộp bài do chính mình làm.
+You're expected to submit your own work.|own:owe,to:two|Bạn phải nộp bài do chính mình làm.
 The committee couldn't reach a fair decision.|fair:fare,reach:rich|Ủy ban không thể đưa ra quyết định công bằng.
 The bus fare has risen by ten percent.|fare:fair,by:buy|Giá vé xe buýt đã tăng mười phần trăm.
 The construction site is closed to the public.|site:sight,to:too|Công trường không mở cửa cho công chúng.
-She fainted at the sight of blood.|sight:site,at:hat|Cô ấy ngất xỉu khi nhìn thấy máu.
-They're likely to raise their prices again.|raise:rays,their:there|Nhiều khả năng họ sẽ lại tăng giá.
+He can't stand the sight of blood.|sight:site,stand:stained|Anh ấy không chịu được cảnh nhìn thấy máu.
+They're likely to raise their prices again.|raise:rays,their:theirs|Nhiều khả năng họ sẽ lại tăng giá.
 The city council plans to ban private cars.|council:counsel,plans:planes|Hội đồng thành phố định cấm ô tô cá nhân.
-The hotel is situated near the main station.|main:mane,near:knee|Khách sạn nằm gần ga chính.
+The hotel is situated near several shops.|near:knee,shops:sharps|Khách sạn nằm gần một vài cửa hàng.
 I would have preferred to travel by plane.|plane:plain,would:wood|Lẽ ra tôi thích đi máy bay hơn.
 The instructions were written in plain English.|plain:plane,were:we're|Hướng dẫn được viết bằng tiếng Anh dễ hiểu.
 He seems to have mistaken me for someone else.|seems:seams,for:four|Có vẻ anh ấy đã nhầm tôi với người khác.
-The thief was seen leaving through the back door.|seen:scene,through:threw|Tên trộm bị nhìn thấy chuồn ra bằng cửa sau.
+The thief was seen leaving through the back door.|seen:scene,through:threw|Tên trộm bị nhìn thấy đang rời đi bằng cửa sau.
 The police refused to leave the crime scene.|scene:seen,to:too|Cảnh sát không chịu rời hiện trường vụ án.
 We can't afford to waste any more time.|waste:waist,more:moor|Chúng ta không thể lãng phí thêm thời gian nữa.
 She's the colleague whose advice I value most.|whose:who's,advice:advise|Cô ấy là đồng nghiệp mà tôi coi trọng lời khuyên nhất.
 Who's responsible for updating the customer database?|who's:whose,for:four|Ai chịu trách nhiệm cập nhật dữ liệu khách hàng?
 The museum doesn't allow visitors to take photos.|allow:aloud,to:too|Bảo tàng không cho khách tham quan chụp ảnh.
-The wedding ceremony took place in a tiny chapel.|place:plaice,in:inn|Lễ cưới được tổ chức trong một nhà nguyện nhỏ xíu.
-Our sales figures have been rising for months.|sales:sails,been:bean|Số liệu bán hàng của chúng tôi đã tăng suốt nhiều tháng.
+The wedding ceremony took place in a tiny chapel.|place:plaice,took:tuck|Lễ cưới được tổ chức trong một nhà nguyện nhỏ xíu.
+Our sales figures look very promising.|sales:sails,look:luck|Số liệu bán hàng của chúng tôi trông rất hứa hẹn.
 The patient has made a remarkably quick recovery.|made:maid,patient:patience|Bệnh nhân đã hồi phục nhanh đáng kinh ngạc.
 Learning a language requires a lot of patience.|patience:patients,a:ay|Học ngoại ngữ đòi hỏi rất nhiều kiên nhẫn.
 The doctor has too many patients to see.|patients:patience,too:two|Bác sĩ có quá nhiều bệnh nhân phải khám.
-The job involves dealing with difficult clients.|involves:evolves,dealing:dialling|Công việc này phải làm việc với những khách hàng khó tính.
+The job involves dealing with angry clients.|involves:evolves,dealing:dialling|Công việc này phải tiếp xúc với những khách hàng đang nổi giận.
 We were led to believe the tickets were free.|led:lead,were:we're|Chúng tôi đã tưởng là vé miễn phí.
-The farmers are worried about losing their crops.|losing:loosing,their:there|Nông dân đang lo bị mất mùa.
+The farmers are worried about losing their crops.|losing:loosing,their:theirs|Nông dân đang lo bị mất mùa.
 Neither of them knew the way to the station.|knew:new,way:weigh|Cả hai người họ đều không biết đường ra ga.
 He couldn't bear the thought of moving abroad.|bear:bare,thought:taught|Anh ấy không chịu nổi ý nghĩ phải ra nước ngoài sống.
 The walls of the flat were completely bare.|bare:bear,walls:wars|Tường trong căn hộ hoàn toàn trống trơn.`
