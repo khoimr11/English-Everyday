@@ -46,7 +46,7 @@ The children [ate] all the pizza in two minutes.|devoured|dined|fed|swallowed up
 She [looked at] the old photo for a long time.|gazed at|glanced at|glimpsed|viewed on|"Gaze" là nhìn đăm đắm. "Glance" và "glimpse" chỉ là nhìn lướt.
 He [walked] slowly along the beach, enjoying the sunset.|strolled|marched|rushed|stepped on|"Stroll" là đi dạo thong thả. "March" là đi đều, dứt khoát.
 The dog [ran] towards us very fast.|dashed|wandered|crept|jogged on|"Dash" là lao vút đi. "Creep" là rón rén, "wander" là đi lang thang.
-The weather was [very bad] on our holiday.|awful|badly|awfully|worse|"Awful" là tệ hại. "Awfully" là trạng từ, ví dụ "awfully cold".
+The weather was [very bad] on our holiday.|awful|badly|awfully|badness|"Awful" là tệ hại. "Awfully" là trạng từ, ví dụ "awfully cold".
 This film is [very boring].|dull as dishwater|bored to death|boredom|boringly|"Dull as dishwater" là chán ngắt, cách nói hình ảnh trong văn nói.
 The library is [very quiet] at night.|silent|quietness|quite|silently|"Silent" là im phăng phắc. Cẩn thận đừng nhầm "quiet" với "quite".
 Thank you, that's [very kind].|most thoughtful|kindness|very kindly|a kind|"That's most thoughtful of you" là lời cảm ơn lịch thiệp.
@@ -65,7 +65,7 @@ The number of visitors [went down] in winter.|declined|reduced down|shortened|fe
 We need to [make this process better].|improve this process|increase this process|improvise this process|recover this process|Gộp "make… better" thành "improve" cho gọn.
 Scientists are trying to [find out] the cause of the disease.|identify|invent|found|search for out|"Identify the cause" là xác định nguyên nhân. "Invent" là phát minh ra cái chưa có.
 The manager will [look into] your complaint. Choose a more formal verb.|investigate|research about|inspect into|examine over|"Investigate" là điều tra, xem xét kỹ, hợp với complaint, problem.
-The factory [makes] 500 chairs a day.|produces|does|creates up|performs|"Produce" là sản xuất. "Perform" dùng cho biểu diễn hoặc thực hiện nhiệm vụ.
+The factory [makes] 500 chairs a day.|produces|productivity|creates up|performs|"Produce" là sản xuất. "Perform" dùng cho biểu diễn hoặc thực hiện nhiệm vụ.
 We should [keep] our old customers.|retain|remain|contain|sustain to|"Retain customers" là giữ chân khách. "Remain" là vẫn còn, không có tân ngữ.
 The government plans to [get rid of] this tax.|abolish|demolish|vanish|extinguish|"Abolish" là bãi bỏ luật, thuế. "Demolish" là phá dỡ công trình.
 They had to [put off] the meeting until Monday.|postpone|prolong|post|preserve|"Postpone" là hoãn sang lúc khác. "Prolong" là kéo dài thêm.
@@ -90,7 +90,7 @@ I [completely agree] with you.|couldn't agree more|can't agree at all|am agree t
 The mountain air was [very fresh].|crisp|crispy|freshly|fleshy|"Crisp air" là không khí mát lạnh, trong lành. "Crispy" là giòn, dùng cho đồ ăn.
 The children were [very noisy] at the party.|rowdy|noise|loudness|aloud|"Rowdy" là ồn ào, quậy phá.
 Winning the prize made him [very proud].|immensely proud|immense proud|hugely pride|proudly much|"Immensely" là trạng từ nhấn mạnh trang nhã hơn "very".
-The instructions were [very confusing].|baffling|baffled|confused|puzzle|"Baffling" là khó hiểu đến bó tay; "baffled" tả người đang bối rối.
+The instructions were [very confusing].|baffling|baffled|confusion|puzzle|"Baffling" là khó hiểu đến bó tay; "baffled" tả người đang bối rối.
 They [started] a new business together.|launched|opened up to|began off|initialised|"Launch a business/product" là khai trương, tung ra.`,
 
 B2:`Our team will [help] you with the installation.|assist|assist to|aid to|contribute|"Assist someone with something" là cách nói chuẩn trong thư công việc.
@@ -104,7 +104,7 @@ We must [deal with] this problem immediately.|tackle|handle with|cope|solve with
 The report [points out] the main risks.|highlights|enlightens|heightens|spotlights on|"Highlight" là nêu bật. "Heighten" là làm tăng lên.
 We will [carry out] a survey next month.|conduct|behave|lead up|operate on|"Conduct a survey" là tiến hành khảo sát. "Operate on" là phẫu thuật.
 The delay [caused] a lot of complaints.|prompted|resulted|led|aroused to|"Prompt complaints" là làm dấy lên phàn nàn. "Result", "lead" cần "in", "to".
-This policy may [hurt] our reputation.|damage|injure|wound|harm to|Uy tín thì "damage". "Injure", "wound" dùng cho thân thể.
+This policy may [hurt] our reputation.|damage|damaging|wound|harm to|"Damage our reputation" là kết hợp tự nhiên nhất. "Wound" chủ yếu dùng cho thân thể hoặc cảm xúc.
 The merger will [make our position stronger].|consolidate our position|solidify up our position|condense our position|strength our position|"Consolidate a position" là củng cố vị thế.
 I [think] the deadline is realistic. Choose a formal phrase.|am of the opinion that|have opinion that|am in thought that|consider of|"I am of the opinion that…" rất trang trọng, hợp văn bản hơn là nói chuyện.
 We [got] a 20% growth in revenue.|achieved|succeeded|reached to|accomplished at|"Achieve growth" là đạt tăng trưởng. "Succeed" cần "in".
