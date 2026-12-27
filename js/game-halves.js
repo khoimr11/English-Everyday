@@ -18,7 +18,7 @@ Please turn off|the lights before you leave the room.|Làm ơn tắt đèn trư�
 My father usually drinks|a cup of coffee in the morning.|Bố mình thường uống một tách cà phê vào buổi sáng.
 
 When I get home,|I take off my shoes.|Về đến nhà là mình cởi giày.
-He can't buy the phone because|it is too expensive.|Anh ấy không mua được chiếc điện thoại đó vì nó đắt quá.
+He can't buy the phone because|he hasn't saved enough money.|Anh ấy không mua được chiếc điện thoại đó vì chưa để dành đủ tiền.
 Although the soup smelled great,|it didn't taste very good.|Món súp ngửi rất thơm nhưng ăn lại không ngon lắm.
 This is the restaurant where|my parents first met.|Đây là nhà hàng nơi bố mẹ mình gặp nhau lần đầu.
 Can you help me look|for my keys?|Bạn tìm chìa khóa giúp mình được không?
@@ -91,7 +91,7 @@ He looked really tired|after working a night shift.|Làm ca đêm xong trông an
 
 Although the hotel was cheap,|the rooms were very clean.|Khách sạn tuy rẻ nhưng phòng rất sạch.
 My boss asked me to fill in|a form before Friday.|Sếp bảo mình điền một tờ đơn trước thứ Sáu.
-If she didn't live so far away,|we would see her more often.|Nếu cô ấy không ở xa thế thì chúng mình đã gặp cô ấy thường hơn.
+If she didn't live so far away,|we would see her more often.|Nếu cô ấy không ở xa thế thì chúng mình sẽ được gặp cô ấy thường xuyên hơn.
 While I was walking the dog,|I bumped into an old friend.|Lúc đang dắt chó đi dạo, mình tình cờ gặp một người bạn cũ.
 This medicine may make you|feel a bit sleepy.|Thuốc này có thể làm bạn hơi buồn ngủ.
 
@@ -114,7 +114,7 @@ Provided that you meet the deadline,|there will be no penalty fee.|Miễn là b�
 It's high time we|did something about this leaking roof.|Đã đến lúc chúng ta phải xử lý cái mái dột này.
 
 No sooner had we sat down|than the fire alarm went off.|Chúng tôi vừa ngồi xuống thì chuông báo cháy reo.
-He takes after|his grandfather, who was also a gifted musician.|Cậu ấy giống ông nội, một nhạc công cũng rất có tài.
+He takes after|his grandfather, who was also a gifted musician.|Cậu ấy giống ông của mình, người cũng là một nhạc công rất tài năng.
 Despite having revised thoroughly,|I found the exam extremely challenging.|Dù đã ôn kỹ, mình vẫn thấy đề thi cực khó.
 The scientist whose research led to the vaccine|has been awarded a major prize.|Nhà khoa học có nghiên cứu dẫn đến vắc-xin đã được trao một giải thưởng lớn.
 We need to come up with|a solution before the board meets.|Ta cần nghĩ ra giải pháp trước khi ban lãnh đạo họp.
@@ -128,7 +128,7 @@ Sales have fallen sharply as a result of|increased competition from abroad.|Doan
 I wish I had|taken your advice when I had the chance.|Giá mà hồi còn cơ hội mình đã nghe lời bạn khuyên.
 By this time next year,|I will have finished my degree.|Giờ này sang năm, mình đã học xong đại học.
 She turned down the job offer because|the salary was far too low.|Cô ấy từ chối lời mời làm việc vì lương quá thấp.
-Much as I admire his work,|I can't agree with him on this.|Dù rất phục công việc của anh ấy, chuyện này mình không đồng ý được.
+Much as I admire his work,|I can't agree with him on this.|Dù rất nể những gì anh ấy làm, chuyện này mình không đồng ý với anh ấy được.
 Please refrain from|using your phone during the performance.|Xin vui lòng không dùng điện thoại trong lúc biểu diễn.
 
 Supposing you lost your passport abroad,|what would you do?|Giả sử bạn mất hộ chiếu ở nước ngoài thì bạn sẽ làm gì?
@@ -140,12 +140,12 @@ So exhausted was the driver|that he pulled over to sleep.|Tài xế mệt đến
 Only after the meeting had ended|did she realise her mistake.|Mãi đến khi họp xong cô ấy mới nhận ra mình sai.
 Even if they offered me double,|I wouldn't move to that department.|Kể cả có trả gấp đôi, mình cũng không chuyển sang phòng đó.
 The new policy is likely to bring about|significant changes in the industry.|Chính sách mới nhiều khả năng sẽ tạo ra thay đổi lớn trong ngành.
-I'm sick and tired of|being treated like a junior.|Mình chán ngấy cảnh bị đối xử như lính mới.
+I'm sick and tired of being|treated like a junior.|Mình chán ngấy cảnh bị đối xử như lính mới.
 You'd better write the address down,|otherwise you're bound to forget it.|Bạn nên ghi địa chỉ lại, không thì thế nào cũng quên.
 
 But for your support,|I would never have got through that year.|Không có bạn ủng hộ thì mình đã không vượt qua được năm đó.
 Having lived in Japan for a decade,|he speaks the language fluently.|Sống ở Nhật mười năm nên anh ấy nói tiếng Nhật rất trôi chảy.
-The manager insisted that|every employee attend the training.|Quản lý yêu cầu nhân viên nào cũng phải dự buổi đào tạo.
+The manager insisted that every employee|attend the training.|Quản lý yêu cầu nhân viên nào cũng phải dự buổi đào tạo.
 We regret to inform you that|your application has been unsuccessful.|Chúng tôi rất tiếc phải báo rằng hồ sơ của bạn chưa trúng tuyển.
 It was not so much the cost that worried me|as the amount of time involved.|Điều làm mình lo không hẳn là chi phí mà là lượng thời gian phải bỏ ra.
 

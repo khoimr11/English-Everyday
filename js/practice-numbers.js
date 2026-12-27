@@ -153,7 +153,7 @@ const UNITS = [
   R("¾",["three quarters","three quarter","third fours"],"Tử lớn hơn 1 nên quarters thêm s. Mỹ cũng nói three fourths."),
   R("⅕",["a fifth","a five","a fiveth"],"five đổi thành fifth. Cũng nói: one fifth."),
   R("1½",["one and a half","one and half","one a half"],"Phải có đủ and a half."),
-  S(["She finished","in the nineth place,","which was a surprise."],1,"in the ninth place,","Số thứ tự của nine viết là ninth, bỏ chữ e."),
+  S(["She finished","in nineth place,","which was a surprise."],1,"in ninth place,","Số thứ tự của nine viết là ninth, bỏ chữ e."),
   S(["About","two third","of the staff work from home."],1,"two thirds","Tử là hai nên third thêm s."),
   S(["This is","the twenty-oneth","time I've watched it."],1,"the twenty-first","one đổi thành first."),
   S(["The trip takes","an hour and half","by bus."],1,"an hour and a half","half cần mạo từ a.")
