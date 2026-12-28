@@ -98,9 +98,9 @@ blanket|a thick, warm cover that you put on a bed|cái chăn
 towel|a piece of soft cloth that you use to dry your body|khăn tắm
 scissors|a tool with two blades that you use to cut paper|cái kéo
 helmet|a hard hat that protects your head|mũ bảo hiểm
-ticket|a piece of paper that shows you have paid to travel or to enter a show|vé
+ticket|a piece of paper that you must show to get on a train or to see a show|vé
 passport|an official document that you need to travel to another country|hộ chiếu
-receipt|a piece of paper that proves you have paid for something|hóa đơn, biên lai
+receipt|a piece of paper from a store that lists what you bought and how much you paid|hóa đơn, biên lai
 map|a drawing that shows where roads, towns, and rivers are|bản đồ
 calendar|a chart that shows the days, weeks, and months of a year|tờ lịch
 #thiên nhiên
@@ -183,7 +183,7 @@ deliver|to take goods or letters to a person's address|giao hàng
 exaggerate|to describe something as bigger or worse than it really is|phóng đại
 predict|to say what you think will happen in the future|dự đoán
 improve|to become better, or to make something better|cải thiện
-commute|to travel regularly between your home and your workplace|đi lại hằng ngày đi làm
+commute|to travel regularly between your home and your workplace|đi lại hằng ngày giữa nhà và chỗ làm
 retire|to stop working for good, usually because of age|nghỉ hưu
 hesitate|to pause before doing something because you are not sure|do dự
 rescue|to save someone from a dangerous situation|giải cứu

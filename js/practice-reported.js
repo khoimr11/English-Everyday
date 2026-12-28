@@ -90,7 +90,7 @@ const UNITS = [
   G("Vài tuần sau, ở nơi khác. Hà: “I was sick yesterday.”",["Hà said she had been sick the day before.","Hà said she had been sick the next day.","Hà said she had been sick the following day."],"yesterday đổi thành the day before."),
   G("Vài tuần sau, ở nơi khác. Leo: “I like working here.”",["Leo said he liked working there.","Leo said he liked working the there.","Leo said he liked working at there."],"here đổi thành there, trước there không thêm at hay the."),
   F("Vài tuần sau. Mia: “I am leaving today.”","Mia said she was leaving ___.",["that day","the day that","that the day"],"today đổi thành that day."),
-  F("Vài tuần sau. Đức: “I got married two years ago.”","Đức said he had got married two years ___.",["before","ago before","previous"],"ago đổi thành before."),
+  F("Vài tuần sau. Đức: “I got married two years ago.”","Đức said he had got married two years ___.",["before","ago before","the before"],"ago đổi thành before."),
   F("Vài tuần sau. Kim: “We will move next month.”","Kim said they would move ___ month.",["the following","the previous","following the"],"next month đổi thành the following month."),
   F("Vài tuần sau. Bảo: “I am busy now.”","Bảo said he was busy ___.",["then","than","the then"],"now đổi thành then. than là từ dùng để so sánh."),
   S("Vài tuần sau. Nhi: “I bought it last week.”",["Nhi said","she had bought it","the week ago."],2,"the week before.","last week đổi thành the week before."),
@@ -136,22 +136,22 @@ const UNITS = [
   M([["“You should see a doctor.”","She advised me to see a doctor."],["“Don't forget to see the doctor.”","She reminded me to see the doctor."],["“Please take me to a doctor.”","She asked me to take her to a doctor."]],"Lời khuyên: advise. Lời nhắc: remind. Lời nhờ: ask.")
  ]},
 {id:"verbs", e:"🎯", name:"Động từ tường thuật (B2)", sub:"suggest, promise, refuse, admit và hơn thế",
- card:C("Mỗi động từ đi với một mẫu","<b>+ to V</b>: promise, refuse, offer, agree.<br><b>+ V-ing</b>: suggest, admit, deny (suggest và admit còn đi được với <b>that</b> + mệnh đề).<br><b>+ người + to V</b>: advise, warn, invite, persuade.<br><b>+ giới từ + V-ing</b>: apologise for, insist on, accuse someone of.<br>Không nói <b>suggest to do</b> hay <b>suggest someone to do</b>.",
+ card:C("Mỗi động từ đi với một mẫu","<b>+ to V</b>: promise, refuse, offer, agree.<br><b>+ V-ing</b>: suggest, admit, deny (suggest và admit còn đi được với <b>that</b> + mệnh đề).<br><b>+ người + to V</b>: advise, warn, invite, persuade.<br><b>+ giới từ + V-ing</b>: apologize for, insist on, accuse someone of.<br>Không nói <b>suggest to do</b> hay <b>suggest someone to do</b>.",
   [["He suggested taking a taxi.","Trực tiếp: “Let's take a taxi.”"],["She promised to pay me back.","Trực tiếp: “I'll pay you back, I promise.”"],["They refused to sign the contract.","Trực tiếp: “No, we won't sign the contract.”"],["He admitted breaking the window.","Trực tiếp: “Yes, I broke the window.”"]]),
- mis:[["She suggested to go out.","She suggested going out.","suggest không đi với to V."],["He refused helping us.","He refused to help us.","refuse đi với to V."],["He apologised to be late.","He apologised for being late.","apologise for + V-ing."]],
+ mis:[["She suggested to go out.","She suggested going out.","suggest không đi với to V."],["He refused helping us.","He refused to help us.","refuse đi với to V."],["He apologized to be late.","He apologized for being late.","apologize for + V-ing."]],
  qs:[
   G("Quân: “Let's eat out tonight.”",["Quân suggested eating out that night.","Quân suggested to eat out that night.","Quân suggested us to eat out that night."],"suggest + V-ing."),
   G("Trâm: “I will never lie to you again.”",["Trâm promised never to lie to me again.","Trâm promised never lying to me again.","Trâm promised me never lie again."],"promise + (never) to V."),
-  G("Khang: “No, I won't apologise.”",["Khang refused to apologise.","Khang refused apologising.","Khang refused that he apologise."],"refuse + to V."),
+  G("Khang: “No, I won't apologize.”",["Khang refused to apologize.","Khang refused apologizing.","Khang refused that he apologize."],"refuse + to V."),
   F("Yến: “Yes, I took your umbrella.”","Yến admitted ___ my umbrella.",["taking","to take","take"],"admit + V-ing."),
   F("Long: “I didn't read your messages.”","Long denied ___ my messages.",["reading","to read","read"],"deny + V-ing: chối là đã làm."),
   F("Hân: “Shall I carry your bag?”","Hân offered ___ my bag.",["to carry","carrying","carry"],"Đề nghị giúp: offer to V."),
-  F("Tuấn: “I'm sorry I forgot your birthday.”","Tuấn apologised ___ my birthday.",["for forgetting","to forget","of forgetting"],"apologise for + V-ing."),
+  F("Tuấn: “I'm sorry I forgot your birthday.”","Tuấn apologized ___ my birthday.",["for forgetting","to forget","of forgetting"],"apologize for + V-ing."),
   S("Oanh: “Why don't we take a break?”",["Oanh suggested","to take","a break."],1,"taking","suggest + V-ing."),
   S("Sơn: “You should save some money.”",["Sơn advised me","saving","some money."],1,"to save","advise someone to V."),
   S("Chi: “You broke my cup!”",["Chi accused me","to break","her cup."],1,"of breaking","accuse someone of + V-ing."),
   M([["“I'll help you, I promise.”","He promised to help me."],["“No, I won't help you.”","He refused to help me."],["“Shall I help you?”","He offered to help me."]],"Hứa: promise. Từ chối: refuse. Đề nghị giúp: offer."),
-  M([["“Yes, I lied.”","She admitted lying."],["“No, I didn't lie!”","She denied lying."],["“I'm sorry I lied.”","She apologised for lying."]],"Nhận: admit. Chối: deny. Xin lỗi: apologise for.")
+  M([["“Yes, I lied.”","She admitted lying."],["“No, I didn't lie!”","She denied lying."],["“I'm sorry I lied.”","She apologized for lying."]],"Nhận: admit. Chối: deny. Xin lỗi: apologize for.")
  ]}
 ];
 
