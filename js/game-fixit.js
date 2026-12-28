@@ -81,7 +81,7 @@ I'm looking forward to [see>seeing] you.|Look forward to đi với V-ing.
 It depends [of>on] the weather.|Cụm đúng là depend on.
 The movie was really [bored>boring], so we left early.|Vật gây chán dùng boring; người thấy chán dùng bored.
 I have never [ate>eaten] sushi before.|Sau have dùng quá khứ phân từ: eaten.
-While I [cooked>was cooking], the phone rang.|Việc đang diễn ra thì bị chen ngang dùng quá khứ tiếp diễn.
+While I [am>was] cooking dinner last night, the phone rang.|Last night là quá khứ nên dùng was cooking.
 If it rains tomorrow, we [stayed>will stay] home.|Câu điều kiện loại 1: mệnh đề chính dùng will.
 You must [to>] wear a helmet.|Sau must không có to.
 She has [much>many] friends at work.|Friends đếm được nên dùng many.
@@ -113,10 +113,10 @@ I [live>have lived] in this city since 2019.|Since + mốc thời gian đi với
 If I [will>] have time, I'll call you tonight.|Sau if ở câu điều kiện loại 1 không dùng will.
 She suggested [take>taking] a taxi.|Sau suggest dùng V-ing.
 He explained [me>to me] how the app works.|Explain something to somebody.
-I'm used to [work>working] night shifts.|Be used to + V-ing: đã quen với việc gì.
+I'm getting used to [work>working] night shifts.|Get used to + V-ing: dần quen với việc gì.
 Despite [of>] the rain, we enjoyed the trip.|Despite không đi với of.
-Although it was late, [but>] they kept working.|Đã có although thì không dùng but.
-Because I was sick, [so>] I stayed home.|Đã có because thì không dùng so.
+[Despite>Although] it was late, they kept working.|Trước mệnh đề có chủ ngữ và động từ dùng although, không dùng despite.
+Because I was sick, I [stay>stayed] home.|Was cho biết chuyện trong quá khứ nên dùng stayed.
 The news [are>is] better than we expected.|News là danh từ không đếm được, đi với is.
 She has been working here [since>for] three months.|Three months là khoảng thời gian nên dùng for.
 I'd rather [to>] stay in tonight.|Sau would rather dùng động từ nguyên mẫu không to.
@@ -154,7 +154,7 @@ I prefer tea [than>to] coffee.|Prefer A to B.
 The hotel where we stayed [there>] was lovely.|Đã có where thì không lặp lại there.
 This shirt needs to be [wash>washed] before Friday.|Bị động: to be + quá khứ phân từ.
 He [said>told] me that he liked his new job.|Có người nghe ngay sau thì dùng tell.
-I wish I [can>could] speak Korean.|Ước điều không có thật ở hiện tại dùng could.
+If only I [can>could] speak Korean.|Ước điều không có thật ở hiện tại dùng could.
 This is the [worse>worst] coffee I've ever had.|So sánh nhất của bad là worst.`,
 
 B2:`If I had known about the sale, I [will>would] have bought two.|Điều kiện loại 3: would have + quá khứ phân từ.
@@ -162,7 +162,7 @@ The company is looking for someone [which>who] can speak Japanese.|Chỉ ngườ
 Not only is she smart, [and>but] she is also kind.|Cấu trúc not only … but also.
 Hardly had we sat down [than>when] the phone rang.|Cấu trúc hardly … when.
 No sooner had he left [when>than] it started to pour.|Cấu trúc no sooner … than.
-I wish you [will>would] stop interrupting me.|Mong người khác thay đổi thói quen: wish + would.
+If only you [will>would] stop interrupting me.|Mong người khác thay đổi thói quen: if only + would.
 It's high time we [do>did] something about the leak.|It's high time + quá khứ đơn.
 The report needs to be finished [until>by] Friday.|Hạn chót dùng by; until là kéo dài đến lúc đó.
 Our sales have increased [of>by] twenty percent.|Mức tăng thêm dùng by.
@@ -179,7 +179,7 @@ The manager demanded that the report [was>be] rewritten.|Sau demand that dùng �
 I recommend that he [sees>see] a specialist.|Sau recommend that, tiếng Anh Mỹ dùng động từ nguyên mẫu.
 Had I [knew>known], I would have called you.|Đảo ngữ điều kiện loại 3: had + quá khứ phân từ.
 The more you practice, the [most>more] confident you become.|Cấu trúc the more … the more.
-She is used to [be>being] the center of attention.|Be used to + V-ing: đã quen với việc gì.
+She is getting used to [be>being] the center of attention.|Get used to + V-ing: dần quen với việc gì.
 This is the first time I [try>have tried] Ethiopian food.|This is the first time đi với hiện tại hoàn thành.
 By next June, I will have [work>worked] here for five years.|Tương lai hoàn thành: will have + quá khứ phân từ.
 I regret [tell>telling] him my password; now he uses my account.|Hối tiếc việc đã làm: regret + V-ing.
@@ -193,7 +193,7 @@ She has difficulty [remember>remembering] names.|Have difficulty + V-ing.
 The article [rises>raises] an important question.|Raise cần tân ngữ; rise thì không.
 Prices have [raised>risen] sharply this year.|Prices tự tăng nên dùng rise, không có tân ngữ.
 I need to [lay>lie] down for a while.|Lie là nằm; lay là đặt vật gì xuống.
-Unless you [don't>] book early, you won't get a seat.|Unless đã mang nghĩa phủ định.
+You won't get a seat unless you [will>] book early.|Sau unless nói về tương lai dùng hiện tại đơn.
 The movie was [so>such] a success that they made a sequel.|Such a + danh từ; so + tính từ.
 Scarcely had I [arrive>arrived] when the meeting began.|Sau had dùng quá khứ phân từ.
 I'm writing with regard [of>to] your recent order.|Cụm đúng là with regard to.

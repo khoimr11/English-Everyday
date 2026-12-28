@@ -54,7 +54,7 @@ const UNITS = [
   S(["The blue sofa","is beautifuller","than the grey one."],1,"is more beautiful","beautiful dài nên dùng more, không thêm -er."),
   T(["","Phòng A","Phòng B"],[["Giá một đêm","$40","$65"],["Diện tích","18 m²","25 m²"]],"Room A is ___ than Room B.",["cheaper","more expensive","bigger"],"Phòng A giá $40, thấp hơn $65, nên rẻ hơn (cheaper). Phòng A cũng không to hơn."),
   T(["","Phone X","Phone Y"],[["Khối lượng","170 g","210 g"],["Giá","$500","$350"]],"Phone Y is ___ than Phone X.",["heavier","lighter","more expensive"],"210 g nặng hơn 170 g: heavier. Phone Y lại rẻ hơn Phone X."),
-  T(["","Café Lan","Café Minh"],[["Điểm đánh giá","4.8","4.1"],["Giá cà phê","35.000đ","35.000đ"]],"Café Lan is ___ than Café Minh.",["more popular with reviewers","cheaper","less popular with reviewers"],"Điểm của Café Lan là 4.8, cao hơn 4.1: được người đánh giá thích hơn. Giá hai quán bằng nhau.")
+  T(["","Café Lan","Café Minh"],[["Điểm đánh giá","4.8","4.1"],["Giá cà phê","35.000đ","35.000đ"]],"Café Lan is ___ than Café Minh.",["more highly rated","cheaper","less highly rated"],"Điểm của Café Lan là 4.8, cao hơn 4.1: được đánh giá cao hơn. Giá hai quán bằng nhau.")
  ]},
 {id:"superlative", e:"🏆", name:"So sánh nhất", sub:"the -est, the most",
  card:C("Nhất trong một nhóm","Tính từ ngắn: <b>the + -est</b> (the tallest, the biggest, the busiest). Tính từ dài: <b>the most + tính từ</b> (the most expensive). Ngược lại là <b>the least</b>. Dùng <b>in</b> với nơi chốn hoặc tập thể (in the city, in my class), dùng <b>of</b> với số lượng hoặc khoảng thời gian (of the three, of the year).",
@@ -62,12 +62,12 @@ const UNITS = [
  qs:[
   G("Mount Everest is ___ mountain in the world.",["the highest","the higher","the most high"],"high là tính từ ngắn: the highest."),
   G("That was ___ film I saw last year.",["the most interesting","the interestingest","the more interesting"],"interesting là tính từ dài: the most interesting."),
-  G("June has ___ days of the year here.",["the longest","the longer","the most long"],"So trong cả năm: the longest."),
-  B("He is the tallest player ___ the team.",["in","than","from"],"Nói về một tập thể: the tallest … in the team."),
+  G("June has ___ days of the year here.",["the longest","the most longest","the most long"],"So trong cả năm: the longest."),
+  B("He is the tallest student ___ the class.",["in","than","from"],"Nói về một tập thể thì dùng in: the tallest in the class."),
   B("Of the three bags, the black one is ___.",["the smallest","smaller than","the most small"],"Ba cái trở lên, chọn cái nhỏ nhất: the smallest."),
   B("This is ___ most useful app on my phone.",["the","a more","than"],"So sánh nhất với tính từ dài: the most + tính từ."),
   S(["It is","the most cheap","hotel in this area."],1,"the cheapest","cheap ngắn nên thêm -est, không dùng most."),
-  S(["My office is","the biggest","room of the building."],2,"room in the building.","Nói về nơi chốn thì dùng in."),
+  S(["My office is","the biggest","room than the building."],2,"room in the building.","So sánh nhất không đi với than. Nói về nơi chốn thì dùng in."),
   S(["August is","the most busiest","month for our shop."],1,"the busiest","Đã có -est thì không thêm most."),
   T(["Khách sạn","Giá một đêm","Điểm"],[["Sun","$30","4.2"],["Moon","$55","4.9"],["Star","$80","4.5"]],"Moon has ___ rating of the three.",["the highest","the lowest","the higher"],"4.9 là điểm cao nhất trong ba khách sạn: the highest."),
   T(["Khách sạn","Giá một đêm","Điểm"],[["Sun","$30","4.2"],["Moon","$55","4.9"],["Star","$80","4.5"]],"Star is ___ hotel of the three.",["the most expensive","the cheapest","the most highly rated"],"Star giá $80, cao nhất trong ba. Điểm cao nhất thì thuộc về Moon."),
@@ -82,8 +82,8 @@ const UNITS = [
   G("That was the ___ meal I've had all year. It was delicious.",["best","better","goodest"],"good → the best."),
   G("For ___ details, please see our website.",["further","farther","farthest"],"“Thêm chi tiết” dùng further, không dùng farther."),
   B("I drink ___ coffee than I did last year. Now it's only one cup a day.",["less","fewer","little"],"coffee không đếm được: little → less."),
-  B("Of all my subjects, I like maths the ___. It's my weakest one.",["least","less","little"],"So sánh nhất của little là the least."),
-  B("The station is two kilometres away, but the airport is much ___.",["farther","more far","farthest"],"far → farther (khoảng cách xa hơn)."),
+  B("Of all my subjects, I like math the ___. It's my weakest one.",["least","less","little"],"So sánh nhất của little là the least."),
+  B("The station is two kilometers away, but the airport is much ___.",["farther","more far","farthest"],"far → farther (khoảng cách xa hơn)."),
   S(["My cold","is more bad","than it was yesterday."],1,"is worse","bad → worse, không nói more bad."),
   S(["Who is","the goodest","singer in your office?"],1,"the best","good → the best."),
   S(["This month","we sold much","than last month."],1,"we sold more","So sánh hơn của much là more."),
@@ -105,7 +105,7 @@ const UNITS = [
   S(["Our team","is as more careful as","theirs."],1,"is as careful as","Giữa as…as không dùng more."),
   T(["","Vali đỏ","Vali xanh"],[["Khối lượng","12 kg","12 kg"],["Giá","$45","$70"]],"The red suitcase is ___ the blue one.",["as heavy as","heavier than","as expensive as"],"Cả hai cùng 12 kg: as heavy as. Giá thì khác nhau."),
   T(["","Lớp A","Lớp B"],[["Số học viên","15","30"],["Học phí","$100","$100"]],"Class A is not as ___ as Class B.",["large","expensive","larger"],"Lớp A có 15 người, lớp B 30 người: lớp A không đông bằng (not as large as). Học phí hai lớp bằng nhau."),
-  T(["","Căn hộ 1","Căn hộ 2"],[["Diện tích","40 m²","80 m²"],["Tiền thuê","$300","$450"]],"Flat 2 is ___ Flat 1.",["twice as big as","as big as","twice as expensive as"],"80 m² gấp đôi 40 m². Tiền thuê $450 chỉ gấp rưỡi $300.")
+  T(["","Căn hộ 1","Căn hộ 2"],[["Diện tích","40 m²","80 m²"],["Tiền thuê","$300","$450"]],"Apartment 2 is ___ Apartment 1.",["twice as big as","as big as","twice as expensive as"],"80 m² gấp đôi 40 m². Tiền thuê $450 chỉ gấp rưỡi $300.")
  ]},
 {id:"modify", e:"🎚️", name:"Hơn nhiều hay hơn một chút", sub:"much, far, a lot, a bit, slightly",
  card:C("Nói rõ hơn bao nhiêu","Trước so sánh hơn, dùng <b>much, far, a lot</b> khi chênh lệch lớn; <b>a bit, a little, slightly</b> khi chênh lệch nhỏ. Ví dụ: much cheaper, far more useful, a bit longer. <b>Không dùng very</b> trước so sánh hơn. Câu hỏi và phủ định có thể dùng <b>any</b>: Do you feel any better?",
@@ -126,7 +126,7 @@ const UNITS = [
  ]},
 {id:"the-the", e:"🚀", name:"Càng… càng và ngày càng… (B1–B2)", sub:"the more…the more, better and better",
  card:C("Hai thứ cùng thay đổi, hoặc thay đổi dần dần","<b>Càng… càng</b>: <b>The + so sánh hơn + S + V, the + so sánh hơn + S + V</b>. <b>Ngày càng</b>: lặp lại so sánh hơn, <b>better and better</b>, <b>hotter and hotter</b>. Với tính từ dài: <b>more and more + tính từ</b> (more and more expensive). Thường đi với get, become hoặc thì tiếp diễn.",
-  [["The more you practise, the better you get.","Càng luyện nhiều, bạn càng giỏi."],["The earlier we leave, the sooner we will arrive.","Mình đi càng sớm thì đến càng sớm."],["Your pronunciation is getting better and better.","Phát âm của bạn ngày càng tốt."],["Houses are becoming more and more expensive.","Nhà cửa ngày càng đắt."]]),
+  [["The more you practice, the better you get.","Càng luyện nhiều, bạn càng giỏi."],["The earlier we leave, the sooner we will arrive.","Mình đi càng sớm thì đến càng sớm."],["Your pronunciation is getting better and better.","Phát âm của bạn ngày càng tốt."],["Houses are becoming more and more expensive.","Nhà cửa ngày càng đắt."]]),
  qs:[
   G("The days are getting ___ as summer comes.",["longer and longer","long and longer","more and more long"],"Tính từ ngắn: lặp lại so sánh hơn, longer and longer."),
   G("Online shopping is becoming ___ popular.",["more and more","most and most","much and much"],"Tính từ dài: more and more + tính từ."),
