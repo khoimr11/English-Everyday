@@ -10,10 +10,10 @@ const SIZE=15, LIVES=3;
    Từ sai phải sai hẳn: sửa hay thêm câu nào thì thử từng từ sai, từ nào người bản xứ Mỹ vẫn nói được thì đổi. */
 const RAW={
 A2:`an|heavy ___|rain|sun,sky,moon|mưa to|We got caught in heavy rain on the way home.
-an|___ coffee|strong|powerful,thick,loud|cà phê đậm|I need a cup of strong coffee this morning.
+an|___ coffee|strong|muscular,tough,loud|cà phê đậm|I need a cup of strong coffee this morning.
 an|___ food|fast|quick,rapid,hurried|đồ ăn nhanh|He eats too much fast food.
 an|___ hair|blond|sunny,wheat,butter|tóc vàng hoe|Her daughter has blond hair and blue eyes.
-an|heavy ___|traffic|going,moving,driving|giao thông đông đúc|There is heavy traffic downtown after five.
+an|heavy ___|traffic|traffics,movings,goings|giao thông đông đúc|There is heavy traffic downtown after five.
 an|___ cold|bad|strong,large,thick|cảm nặng|I can't come because I have a bad cold.
 an|___ fever|high|tall,large,thick|sốt cao|The baby had a high fever last night.
 an|___ sister|older|bigger-aged,more,taller-aged|chị gái|My older sister lives in Boston.
@@ -35,16 +35,16 @@ vn|___ breakfast|have|play,drink,work|ăn sáng|We have breakfast at seven.
 vn|___ the bed|make|do,cook,work|dọn giường|Please make the bed before you leave.
 vn|___ the dishes|do|play,work,act|rửa bát|I'll cook if you do the dishes.
 vn|___ the bus|catch|seize,capture,hunt|bắt kịp xe buýt|Hurry up or we won't catch the bus.
-vn|___ money|save|rescue,protect,economize|tiết kiệm tiền|She's trying to save money for a trip.
+vn|___ money|save|rescue,safety,economize|tiết kiệm tiền|She's trying to save money for a trip.
 vn|___ TV|watch|look,see,stare|xem tivi|The kids watch TV after school.
 vn|___ a question|ask|say,speak,talk|đặt câu hỏi|May I ask a question?
 vn|___ the truth|tell|talk,do,make|nói thật|You should tell the truth.
 vn|___ exercise|get|make,play,work|tập thể dục, vận động|I don't get enough exercise during the week.
-vn|___ a break|take|make,do,rest|nghỉ giải lao|Let's take a break for ten minutes.
+vn|___ a break|take|play,do,rest|nghỉ giải lao|Let's take a break for ten minutes.
 vn|___ a diet|go on|go to,walk on,come in|bắt đầu ăn kiêng|I plan to go on a diet after the holidays.
 vn|___ an umbrella|open|turn on,switch on,start|mở ô (dù)|It's starting to pour, so open your umbrella.
 av|___ tired|very|much,many,a lot|rất mệt|I'm very tired after work.
-av|___ different|completely|highly,deeply,heavily|hoàn toàn khác|The city looks completely different now.
+av|___ different|completely|tall,fatly,heavily|hoàn toàn khác|The city looks completely different now.
 av|___ asleep|fast|quick,rapid,speedy|ngủ say|The dog is fast asleep on the sofa.
 av|___ awake|wide|big,large,tall|tỉnh như sáo|I was wide awake at three a.m.
 av|___ sorry|really|much,many,a lot|thật sự xin lỗi|I'm really sorry about your bike.
@@ -65,31 +65,31 @@ nn|living ___|room|chamber,place,house|phòng khách|The sofa is in the living r
 nn|___ room|waiting|delay,pause,stay|phòng chờ|Please have a seat in the waiting room.
 nn|parking ___|lot|land,yard,piece|bãi đỗ xe|The parking lot is behind the store.
 nn|___ office|post|mail-send,letter,stamp|bưu điện|I mailed the box at the post office.
-nn|birthday ___|party|meeting,feast,ceremony|tiệc sinh nhật|Are you coming to my birthday party?
-nn|___ machine|washing|wash,clean,soap|máy giặt|The washing machine is making a strange noise.
-nn|swimming ___|pool|lake,pond,tank|hồ bơi|The hotel has a swimming pool.
+nn|birthday ___|party|meeting,congress,ceremony|tiệc sinh nhật|Are you coming to my birthday party?
+nn|___ machine|washing|washed,cleaned,soaped|máy giặt|The washing machine is making a strange noise.
+nn|swimming ___|pool|puddle,bucket,sink|hồ bơi|The hotel has a swimming pool.
 nn|___ ticket|plane|flying,sky,wing|vé máy bay|I bought my plane ticket online.
 nn|grocery ___|store|house,office,station|cửa hàng tạp hóa|I stopped by the grocery store for milk.
-nn|___ forecast|weather|climate,sky,air|dự báo thời tiết|The weather forecast says it will snow.`,
+nn|___ forecast|weather|whether,sky,air|dự báo thời tiết|The weather forecast says it will snow.`,
 
 B1:`an|___ smoker|heavy|strong,big-time-much,thick|người hút thuốc nhiều|My grandfather used to be a heavy smoker.
 an|___ wind|strong|thick,fat,deep|gió mạnh|A strong wind knocked over the fence.
 an|___ accent|strong|powerful-sounding,hard-made,big-sized|giọng địa phương nặng|He speaks with a strong accent.
 an|___ reason|main|head,mother,front|lý do chính|The main reason I left was the long commute.
-an|___ opportunity|golden|silver-made,shining,yellow|cơ hội vàng|This job is a golden opportunity for you.
-an|___ knowledge|general|total,whole,usual|kiến thức phổ thông|The quiz tests your general knowledge.
-an|___ experience|valuable|expensive,pricey,worthy|kinh nghiệm quý giá|Working abroad was a valuable experience.
+an|___ opportunity|golden|silver-made,goldish,yellow|cơ hội vàng|This job is a golden opportunity for you.
+an|___ knowledge|general|generally,whole,usual|kiến thức phổ thông|The quiz tests your general knowledge.
+an|___ experience|valuable|worth,value,worthful|kinh nghiệm quý giá|Working abroad was a valuable experience.
 an|___ damage|serious|strict,solemn,stern|thiệt hại nghiêm trọng|The fire caused serious damage to the roof.
 an|___ importance|great|large,fat,tall|tầm quan trọng lớn|Sleep is of great importance to your health.
-an|___ memory|vivid|alive,lively,loud|ký ức sống động|I have a vivid memory of my first day at school.
+an|___ memory|vivid|alive,vivacious,loud|ký ức sống động|I have a vivid memory of my first day at school.
 an|___ interest|keen|edged,pointed,spiky|sự quan tâm sâu sắc|She has a keen interest in photography.
 an|___ habit|bad|low,weak,sick|thói quen xấu|Biting your nails is a bad habit.
-an|___ schedule|busy|noisy,occupied,active|lịch trình bận rộn|She has a busy schedule this week.
+an|___ schedule|busy|noisy,occupied,occupying|lịch trình bận rộn|She has a busy schedule this week.
 an|___ trip|business|commerce,trade,office|chuyến công tác|Dad is away on a business trip.
 an|___ silence|complete|whole-wide,entire-made,fat|sự im lặng hoàn toàn|The room fell into complete silence.
-an|___ majority|vast|wide,broad,fat|đại đa số|The vast majority of students passed the test.
+an|___ majority|vast|widely,tall,fat|đại đa số|The vast majority of students passed the test.
 an|___ impression|lasting|staying,remaining-on,continual|ấn tượng khó phai|The speech made a lasting impression on me.
-vn|___ attention|pay|spend,cost,buy|chú ý|Please pay attention to the instructions.
+vn|___ attention|pay|spend,cost,price|chú ý|Please pay attention to the instructions.
 vn|___ a promise|keep|guard,store,save|giữ lời hứa|He always tries to keep a promise.
 vn|___ a risk|take|make,do,play|chấp nhận rủi ro|Sometimes you have to take a risk.
 vn|___ an effort|make|do,work,play|nỗ lực|She didn't even make an effort to help.
@@ -107,17 +107,17 @@ vn|___ a profit|make|do,win,work|có lãi|The shop didn't make a profit last yea
 vn|___ responsibility|take|catch,carry off,do|nhận trách nhiệm|I'll take responsibility for the delay.
 vn|___ the gap|bridge|road,tie up,sew|thu hẹp khoảng cách|The program aims to bridge the gap between school and work.
 av|___ aware|fully|fatly,heavily,thickly|nhận thức rõ|I'm fully aware of the risks.
-av|___ recommended|highly|tall,hardly,upward|rất được khuyên dùng|This course is highly recommended.
+av|___ recommended|highly|tall,hardy,upward|rất được khuyên dùng|This course is highly recommended.
 av|___ disappointed|deeply|lowly,thickly,widely|vô cùng thất vọng|Fans were deeply disappointed by the result.
 av|___ injured|seriously|strictly,solemnly,sternly|bị thương nặng|Luckily, nobody was seriously injured.
 av|___ available|readily|eagerly,hastily,willingly|có sẵn, dễ tìm|Fresh fruit is readily available here.
 av|___ expensive|incredibly|unbelievingly,greatly,largely|đắt không tưởng|Rent downtown is incredibly expensive.
 av|___ married|happily|joyful,merry,cheerful|hôn nhân hạnh phúc|My parents have been happily married for thirty years.
-av|___ interested|genuinely|originally,correctly,rightly|thật lòng quan tâm|She seemed genuinely interested in my idea.
+av|___ interested|genuinely|truthly,correctly,rightly|thật lòng quan tâm|She seemed genuinely interested in my idea.
 av|___ impossible|virtually|visually,virtuously,vitally|gần như không thể|It's virtually impossible to park here on weekends.
 av|___ different|significantly|heavily,thickly,tall|khác biệt đáng kể|This year's sales are significantly different from last year's.
 av|___ tired|extremely|extreme,utmost,terrible|cực kỳ mệt|The players looked extremely tired.
-av|___ related|closely|nearly,nearby,shortly|liên quan chặt chẽ|The two problems are closely related.
+av|___ related|closely|neighborly,nearby,shortly|liên quan chặt chẽ|The two problems are closely related.
 av|___ divided|equally|alike,same-wise,fairly-much|chia đều|The prize money was equally divided among us.
 av|___ unaware|completely|fatly,highly,strongly|hoàn toàn không hay biết|I was completely unaware of the change.
 av|___ organized|well|good,nice,fine|được tổ chức tốt|The conference was well organized.
@@ -127,10 +127,10 @@ nn|___ service|customer|buyer,buying,money|dịch vụ khách hàng|Call custome
 nn|___ date|due|owe,debt,pay-must|hạn chót|The due date for the report is Monday.
 nn|___ card|business|commerce,trade-man,office-name|danh thiếp|Here's my business card.
 nn|___ jam|traffic|car,road-crowd,vehicle|tắc đường|We were stuck in a traffic jam for an hour.
-nn|___ rate|exchange|changing-money,swap,trade-off|tỷ giá hối đoái|What's the exchange rate today?
+nn|___ rate|exchange|changing-money,swapping,trade-off|tỷ giá hối đoái|What's the exchange rate today?
 nn|boarding ___|pass|paper,sheet,page|thẻ lên máy bay|Please show your boarding pass.
 nn|___ attendant|flight|fly,plane-going,sky-way|tiếp viên hàng không|The flight attendant brought me some water.
-nn|health ___|insurance|assurance,guarantee,safety|bảo hiểm y tế|My job includes health insurance.
+nn|health ___|insurance|insuring,ensurance,safeness|bảo hiểm y tế|My job includes health insurance.
 nn|___ pollution|air|wind,sky,breath|ô nhiễm không khí|Air pollution is worse in winter.
 nn|___ hour|rush|run,hurry-up,fast|giờ cao điểm|I try not to drive during rush hour.
 nn|news ___|article|essay,composition,thesis|bài báo|I read an interesting news article about bees.
@@ -142,17 +142,17 @@ nn|___ center|fitness|fit,strong-body,healthy|trung tâm thể hình|There's a n
 B2:`an|___ criticism|harsh|rough-made,coarse,hard-set|lời chỉ trích gay gắt|The plan drew harsh criticism from parents.
 an|___ concern|growing|raising,enlarging,climbing|mối lo ngại ngày càng tăng|There is growing concern about water quality.
 an|___ evidence|compelling|pushing,driving,dragging|bằng chứng thuyết phục|The study offers compelling evidence that sleep affects memory.
-an|___ curiosity|insatiable|unfilled,hungry,starving|sự tò mò vô độ|Children have an insatiable curiosity about animals.
-an|___ consequences|dire|dense,deep-set,stiff|hậu quả thảm khốc|Ignoring the warning could have dire consequences.
-an|___ reminder|stark|stiff,rigid,solid|lời nhắc nhở rõ ràng, phũ phàng|The flood was a stark reminder of the danger.
+an|___ curiosity|insatiable|unfilled,unfed,overeaten|sự tò mò vô độ|Children have an insatiable curiosity about animals.
+an|___ consequences|dire|dense,deep-set,thick|hậu quả thảm khốc|Ignoring the warning could have dire consequences.
+an|___ reminder|stark|stiff,rigid,sturdy|lời nhắc nhở rõ ràng, phũ phàng|The flood was a stark reminder of the danger.
 an|___ effort|concerted|concert,gathered-up,collected|nỗ lực phối hợp|We need a concerted effort to cut waste.
-an|___ interest|vested|dressed,invested-on,clothed|lợi ích nhóm, lợi ích riêng|He has a vested interest in the outcome.
+an|___ interest|vested|dressed,invested-on,clothed|lợi ích riêng gắn liền với kết quả|He has a vested interest in the outcome.
 an|___ opposition|fierce|wild,thick,cruel|sự phản đối dữ dội|The new tax met fierce opposition.
 an|___ demand|soaring|flying,jumping-up,winged|nhu cầu tăng vọt|Soaring demand pushed prices up.
 an|___ decline|sharp|pointed,edged,spiky|sự sụt giảm mạnh|The company reported a sharp decline in sales.
 an|___ knowledge|thorough|through,fat,careful|kiến thức thấu đáo|She has a thorough knowledge of tax law.
 an|___ point|valid|legal-pass,usable,effective-date|ý kiến xác đáng|You raise a valid point about the budget.
-an|___ deadline|tight|narrow,thin,small|hạn gấp|We're working to a tight deadline.
+an|___ deadline|tight|narrow,thin,small|hạn gấp|We're working on a tight deadline.
 an|___ effect|adverse|reverse-bad,backward,against|tác động bất lợi|The drug may have an adverse effect on sleep.
 an|___ role|pivotal|turning-around,axle,spinning|vai trò then chốt|Teachers play a pivotal role in this project.
 an|___ rumor|unfounded|unbuilt,unplanted,bottomless|tin đồn vô căn cứ|The company denied the unfounded rumor.
@@ -160,21 +160,21 @@ vn|___ a concern|raise|rise,lift up,grow|nêu mối lo ngại|I'd like to raise 
 vn|___ a deadline|meet|see,greet,encounter|kịp hạn|We worked late to meet a deadline.
 vn|___ a conclusion|draw|paint,drag out,write down on|rút ra kết luận|It's too early to draw a conclusion.
 vn|___ a compromise|reach|arrive,get up to,come|đạt được thỏa hiệp|After hours of talks, they managed to reach a compromise.
-vn|___ research|conduct|make,behave,drive|tiến hành nghiên cứu|The team will conduct research on sleep habits.
-vn|___ a threat|pose|post,place up,position|gây ra mối đe dọa|Rising seas pose a threat to coastal towns.
-vn|___ a contract|terminate|exterminate,kill,quit|chấm dứt hợp đồng|Either side may terminate a contract with 30 days' notice.
-vn|___ restrictions|impose|implant,pose,lean|áp đặt hạn chế|The city may impose restrictions on water use.
+vn|___ research|conduct|make,behave,act|tiến hành nghiên cứu|The team will conduct research on sleep habits.
+vn|___ a threat|pose|pause,place up,position|gây ra mối đe dọa|Rising seas pose a threat to coastal towns.
+vn|___ a contract|terminate|exterminate,determinate,quit|chấm dứt hợp đồng|Either side may terminate a contract with 30 days' notice.
+vn|___ restrictions|impose|implant,compose,lean|áp đặt hạn chế|The city may impose restrictions on water use.
 vn|___ awareness|raise|rise,ascend,climb|nâng cao nhận thức|The campaign aims to raise awareness of hearing loss.
 vn|___ an objective|accomplish|succeed,win,arrive|hoàn thành mục tiêu|The team worked hard to accomplish an objective set in May.
 vn|___ pressure|exert|execute,insert,expel|gây sức ép|Investors began to exert pressure on the board.
-vn|___ a balance|strike|hit on,beat,knock|đạt sự cân bằng|It's hard to strike a balance between work and family.
+vn|___ a balance|strike|punch,beat,knock|đạt sự cân bằng|It's hard to strike a balance between work and family.
 vn|___ a grudge|hold|grab,catch,wear|để bụng, ôm hận|She doesn't hold a grudge against anyone.
 vn|___ doubt on|cast|toss,drop,pitch|làm dấy lên nghi ngờ|The new data cast doubt on the old theory.
 vn|___ a lawsuit|file|fill,fold,store|đệ đơn kiện|The tenants decided to file a lawsuit.
 vn|___ an impact|have|do,give off,work|có tác động|Social media can have an impact on self-esteem.
 vn|___ a priority|set|lay down on,sit,stand|đặt ưu tiên|At the start of each week, I set a priority for the team.
 av|___ aware|acutely|sharpened,pointedly,edgily|nhận thức sâu sắc|We are acutely aware of the problem.
-av|___ opposed|strongly|fatly,powerfully-built,hardly|phản đối mạnh mẽ|Residents are strongly opposed to the plan.
+av|___ opposed|strongly|fatly,powerfully-built,hard|phản đối mạnh mẽ|Residents are strongly opposed to the plan.
 av|___ unlikely|highly|tall,heavily,thickly|rất khó xảy ra|It's highly unlikely that the flight will leave on time.
 av|___ qualified|eminently|imminently,famously,emptily|hoàn toàn đủ năng lực|He is eminently qualified for the position.
 av|___ different|radically|rootedly,basely,originally|khác biệt tận gốc|The new design is radically different.
@@ -184,21 +184,21 @@ av|___ ashamed|bitterly|sourly,saltily,spicily|hổ thẹn cay đắng|He felt b
 av|___ obvious|blindingly|blindly,blinkingly,darkly|rõ như ban ngày|The answer was blindingly obvious.
 av|___ exhausted|utterly|utmost,outer,uttermost|hoàn toàn kiệt sức|By midnight we were utterly exhausted.
 av|___ populated|densely|fatly,tightly,strongly|đông dân|This is a densely populated area.
-av|___ anticipated|eagerly|hungry,sharply,warmly|được háo hức mong chờ|Her eagerly anticipated novel comes out in May.
+av|___ anticipated|eagerly|hungry,sharply,wetly|được háo hức mong chờ|Her eagerly anticipated novel comes out in May.
 av|___ mistaken|sorely|sorrowly,painly,achingly-much|lầm to|If you think it will be easy, you are sorely mistaken.
 av|___ prohibited|strictly|stiffly,tightly,narrowly|bị cấm nghiêm ngặt|Smoking is strictly prohibited.
 av|___ grateful|eternally|foreverly,agelessly,lastingly-on|biết ơn mãi mãi|I will be eternally grateful for your help.
 av|___ affected|adversely|adversarially,reversely,contrarily|bị ảnh hưởng xấu|Crops were adversely affected by the drought.
 nn|___ chain|supply|give,provide,offering|chuỗi cung ứng|The strike disrupted the supply chain.
 nn|___ flow|cash|coin,wallet,purse|dòng tiền|Late payments hurt our cash flow.
-nn|___ force|labor|toil,effort,job-doing|lực lượng lao động|Women make up half of the labor force.
+nn|___ force|labor|toil,effort,job-doing|lực lượng lao động|Women make up nearly half of the U.S. labor force.
 nn|peer ___|pressure|press,push-down,stress weight|áp lực từ bạn bè|Some teens start vaping because of peer pressure.
 nn|___ gap|generation|birth,years,young|khoảng cách thế hệ|The argument showed a clear generation gap.
 nn|___ footprint|carbon|coal,smoke,soot|dấu chân carbon|Taking the train reduces your carbon footprint.
 nn|___ drain|brain|mind,head,skull|chảy máu chất xám|Low salaries have caused a brain drain.
 nn|profit ___|margin|edge,border,rim|biên lợi nhuận|Higher costs have squeezed our profit margin.
 nn|___ span|attention|notice,focusing-on,caring|khoảng thời gian tập trung|Young children have a short attention span.
-nn|___ rate|turnover|overturn,turnaround,rollover|tỷ lệ nghỉ việc|The store has a high turnover rate.
+nn|___ rate|turnover|overturn,turnabout,turnback|tỷ lệ nghỉ việc|The store has a high turnover rate.
 nn|market ___|share|slice-up,portion-out,piece|thị phần|The brand is losing market share.
 nn|___ curve|learning|studying,knowing,teaching-up|đường cong học tập (độ khó lúc mới học)|The new software has a steep learning curve.
 nn|trade ___|deficit|lack,shortness,absence|thâm hụt thương mại|The country's trade deficit grew last year.

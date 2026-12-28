@@ -1,7 +1,7 @@
 /* Lazy loader for the big reading-library and chat data files.
    Home renders without them; any other route waits for them (usually already warm). */
 (function(){
-  var LIB_N = 1005, CHAT_N = 1004;
+  var LIB_N = 1017, CHAT_N = 1016;
   var cur = document.currentScript && document.currentScript.src || "";
   var VER = (cur.match(/[?&]v=(\d+)/) || [])[1] || "";
   function list(prefix, n){ var a=[prefix+".js"]; for (var i=2;i<=n;i++) a.push(prefix+i+".js"); return a; }

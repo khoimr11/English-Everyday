@@ -41,17 +41,17 @@ const UNITS = [
   [["Orders are shipped every morning.","Đơn hàng được gửi đi vào mỗi buổi sáng."],["The email was sent at nine o'clock.","Email đã được gửi lúc chín giờ."],["This product isn't sold in our online store.","Sản phẩm này không được bán ở cửa hàng online của chúng tôi."],["Were the invoices paid last week?","Các hóa đơn đã được thanh toán tuần trước chưa?"]]),
  qs:[
   G("Our orders ___ every day at 4 p.m.",["are packed","is packed","are packing"],"Orders số nhiều, việc lặp lại hằng ngày: are + V3."),
-  G("The package ___ to the customer yesterday.",["was delivered","is delivered","delivered"],"Gói hàng được giao, hôm qua: was + V3."),
+  G("The package ___ to the customer yesterday.",["was delivered","is delivered","was deliver"],"Gói hàng được giao, hôm qua: was + V3."),
   G("English ___ in all our meetings with overseas clients.",["is spoken","is speaking","speaks"],"Tiếng Anh được nói: is + V3 (speak → spoken)."),
   B("The new chairs ___ made in Vietnam.",["are","is","do"],"Chủ ngữ số nhiều The new chairs đi với are + V3."),
   B("When was this report ___?",["written","wrote","write"],"Bị động cần V3: write → wrote → written."),
   B("The discount code ___ not accepted at checkout last night.",["was","were","did"],"The discount code số ít, quá khứ: was not + V3."),
   R("The warehouse team checks every item.",["Every item is checked by the warehouse team.","Every item is checking by the warehouse team.","Every item was checked by the warehouse team."],"checks là hiện tại đơn: every item + is + V3."),
-  R("Someone cancelled the order.",["The order was cancelled.","The order is cancelled.","The order cancelled."],"cancelled là quá khứ đơn: was + V3. Không rõ ai hủy nên bỏ by someone."),
+  R("Someone cancelled the order.",["The order was cancelled.","The order is cancelled.","The order was cancel."],"cancelled là quá khứ đơn: was + V3. Không rõ ai hủy nên bỏ by someone."),
   R("We sent two emails last Monday.",["Two emails were sent last Monday.","Two emails was sent last Monday.","Two emails have sent last Monday."],"Two emails số nhiều, quá khứ đơn: were + V3."),
   S(["The invoice","was send","to the wrong address."],1,"was sent","Sau be dùng V3: send → sent."),
   S(["All returns","is handled","by our support team."],1,"are handled","All returns số nhiều nên dùng are."),
-  S(["When","did the parcel","delivered?"],1,"was the parcel","Câu hỏi bị động dùng be, không dùng did: When was the parcel delivered?")
+  S(["When","did the invoice","paid?"],1,"was the invoice","Câu hỏi bị động dùng be, không dùng did: When was the invoice paid?")
  ]},
 {id:"aspects", e:"⏳", name:"Bị động tiếp diễn và hoàn thành", sub:"is being done, has been done",
  card:C("Đang được làm hay đã làm xong","<b>Tiếp diễn</b>: <b>am/is/are being + V3</b> (đang được làm), <b>was/were being + V3</b> (lúc đó đang được làm). <b>Hoàn thành</b>: <b>have/has been + V3</b> (đã được làm, tính đến nay), <b>had been + V3</b> (đã được làm trước một mốc trong quá khứ). Nhớ: <b>being</b> đi với tiếp diễn, <b>been</b> đi sau have, has, had.",
@@ -81,7 +81,7 @@ const UNITS = [
   B("The invoice has to be ___ by the end of the month.",["paid","pay","paying"],"has to be + V3; pay → paid."),
   B("Will the new catalog ___ printed before the trade fair?",["be","is","been"],"Câu hỏi với will: Will + S + be + V3?"),
   R("You must wear a helmet in the factory.",["A helmet must be worn in the factory.","A helmet must be wore in the factory.","A helmet must worn in the factory."],"must be + V3; wear → wore → worn."),
-  R("We will send the tracking number tomorrow.",["The tracking number will be sent tomorrow.","The tracking number will send tomorrow.","The tracking number will be send tomorrow."],"will be + V3; send → sent."),
+  R("We will send the tracking number tomorrow.",["The tracking number will be sent tomorrow.","The tracking number will sent tomorrow.","The tracking number will be send tomorrow."],"will be + V3; send → sent."),
   R("Staff can't use this room on Sundays.",["This room can't be used by staff on Sundays.","This room can't used by staff on Sundays.","This room can't be using by staff on Sundays."],"can't be + V3."),
   S(["The form","must be fill in","before noon."],1,"must be filled in","Sau be là V3: filled."),
   S(["Refunds","can are requested","on our website."],1,"can be requested","Sau modal dùng be, không dùng are."),
@@ -119,7 +119,7 @@ const UNITS = [
   R("Someone broke into his shop last week. (Use his shop.)",["He had his shop broken into last week.","He had broken into his shop last week.","He had his shop broke into last week."],"Chuyện không may: had + đồ vật + V3 (broken), giữ giới từ into."),
   S(["I must","get repaired my printer","this week."],1,"get my printer repaired","Đồ vật đứng giữa get và V3."),
   S(["We had","the documents translate","into Japanese."],1,"the documents translated","have + đồ vật + V3."),
-  S(["She will have","her website redesign","next month."],1,"her website redesigned","Trang web được người khác thiết kế lại: V3 redesigned.")
+  S(["She will have","her website redesigning","next month."],1,"her website redesigned","Trang web được người khác thiết kế lại: V3 redesigned.")
  ]},
 {id:"reporting", e:"🗣️", name:"It is said that… / He is believed to… (B2)", sub:"Đưa tin, nêu ý kiến chung một cách khách quan",
  card:C("Người ta nói, người ta tin rằng…","Có hai cách. <b>It + is said / believed / expected / reported + that + mệnh đề</b>. Hoặc <b>S + is said / believed / expected… + to V</b>. Nếu việc trong mệnh đề xảy ra <b>trước</b> lúc người ta nói, dùng <b>to have + V3</b>; nếu đang diễn ra, dùng <b>to be + V-ing</b>. Lối nói này hay gặp trong tin tức và báo cáo.",
